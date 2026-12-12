@@ -112,6 +112,9 @@ def engine(folder,cfg,pace):
         a,b = 4*k,24*k
         words = list(map(int,r["lane_beats"].split(",")))
         hp2 = {"single":0,"p0":b//2,"p1":b//2+k}[cfg]
+        cmds = list(map(int,r["lane_cmds"].split(",")))
+        gaps = list(map(int,r["lane_gaps"].split(",")))
+        check(len(cmds)==2 and gaps==[pace*(w-c) for w,c in zip(words,cmds)],r)
         check(int(r["node"])==i and int(r["pace"])==pace and words==[a+b-hp2,hp2]
               and f"W3_RESULT node={i} checked_int32=6144 all_match=1" in log
               and int(r["read_bytes"])==8*(a+b) and r["lane_cmds"]==r["lane_sts"]
@@ -129,18 +132,20 @@ def engine(folder,cfg,pace):
             check(ident[key]==sha(folder/f"p{i}.{ext}"),(folder,key))
         yield dict(window="W3",cfg=cfg,pace=pace,m=32,node=node,k=k,first=first-start,
                    last=last-start,cycles=irq-start,both=int(r["read_pairs"]),ab=int(r["p1_a_b0"]),
-                   read_cmds=sum(map(int,r["lane_cmds"].split(","))),
+                   read_cmds=sum(cmds),
                    input_id=ident["a_sha256"]+"+"+ident["panel_sha256"],golden_id=ident["c_sha256"])
 
 
-def compare(root,out):
+def compare(root,out,w3_label=""):
+    check(not w3_label or re.fullmatch(r"[a-zA-Z0-9_]+",w3_label),"invalid run label")
+    suffix = f"-{w3_label}" if w3_label else ""
     _,log = result(root/"guards")
     check("W3_GUARDS_PASS" in log and log.count("W3_GUARD_PASS ")==5,"guards")
     rows = []
     for cfg in CFG:
         rows.extend(local(root/f"pd-{cfg}-b",cfg))
         for pace,tag in enumerate(("fast","half")):
-            rows.extend(engine(root/f"w3-{cfg}-{tag}",cfg,pace))
+            rows.extend(engine(root/f"w3-{cfg}-{tag}{suffix}",cfg,pace))
     check(len(rows)==48,"projection count")
     pairs = []
     for window in ("PD","W3"):
@@ -175,10 +180,11 @@ if __name__=="__main__":
     parser.add_argument("--root",type=Path,default=ROOT/"build/pd03")
     parser.add_argument("--guards",action="store_true",help="run only the directed MMIO guard tests")
     parser.add_argument("--out",type=Path)
+    parser.add_argument("--w3-label",default="",help="optional suffix on all six W3 run directories")
     args=parser.parse_args()
     if args.guards:
         run_guards(args.root/"guards")
     elif args.out is not None:
-        compare(args.root,args.out)
+        compare(args.root,args.out,args.w3_label)
     else:
         parser.error("--out is required when comparing the runs")

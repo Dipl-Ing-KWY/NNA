@@ -36,7 +36,7 @@ module tb_matrix_w3_engine;
     bit c_seen[0:6143];
     integer lane_addr[0:1],lane_left[0:1],lane_delay[0:1];
     bit lane_active[0:1],lane_status[0:1];
-    integer lane_cmds[0:1],lane_beats[0:1],lane_statuses[0:1],lane_bytes[0:1],lane_short[0:1];
+    integer lane_cmds[0:1],lane_beats[0:1],lane_statuses[0:1],lane_bytes[0:1],lane_short[0:1],lane_gaps[0:1];
     integer read_bytes_total=0,read_pairs=0,a_b_simul=0,p1_a_b0_simul=0,a_bytes_seen=0,b0_bytes_seen=0;
     integer c_addr=0,c_left=0,c_delay=0,c_commands=0,c_beats=0,c_statuses=0,c_bytes=0;
     integer c_short=0,c_data_stalls=0,c_overlap=0,c_nextrow_overlap=0;
@@ -110,7 +110,7 @@ module tb_matrix_w3_engine;
         if(!rstn) begin
             for(integer i=0;i<2;i=i+1) begin
                 lane_active[i]<=0;lane_status[i]<=0;lane_addr[i]<=0;lane_left[i]<=0;lane_delay[i]<=0;
-                lane_cmds[i]<=0;lane_beats[i]<=0;lane_statuses[i]<=0;lane_bytes[i]<=0;lane_short[i]<=0;
+                lane_cmds[i]<=0;lane_beats[i]<=0;lane_statuses[i]<=0;lane_bytes[i]<=0;lane_short[i]<=0;lane_gaps[i]<=0;
                 read_a_cmds[i]<=0;read_b_cmds[i]<=0;
             end
             read_bytes_total<=0;read_pairs<=0;a_b_simul<=0;p1_a_b0_simul<=0;a_bytes_seen<=0;b0_bytes_seen<=0;
@@ -134,6 +134,7 @@ module tb_matrix_w3_engine;
                    (current_read_is_a[1] && current_read_panel[0]==0)) p1_a_b0_simul<=p1_a_b0_simul+1;
             end
             for(integer i=0;i<LANES;i=i+1) begin
+                if(lane_active[i] && lane_delay[i]>0) lane_gaps[i]<=lane_gaps[i]+1;
                 if(cmd_valid[i] && cmd_ready[i]) begin
                     logic [71:0] c;
                     integer addr,bytes,panelbytes,b_offset,is_a;
@@ -230,7 +231,7 @@ module tb_matrix_w3_engine;
         begin
             for(integer z=0;z<544768;z=z+1) read_seen[z]=0;
             for(integer z=0;z<6144;z=z+1) c_seen[z]=0;
-            for(integer z=0;z<2;z=z+1) begin lane_active[z]=0;lane_status[z]=0;lane_addr[z]=0;lane_left[z]=0;lane_delay[z]=0;lane_cmds[z]=0;lane_beats[z]=0;lane_statuses[z]=0;lane_bytes[z]=0;lane_short[z]=0;read_a_cmds[z]=0;read_b_cmds[z]=0;current_read_is_a[z]=0;current_read_panel[z]=-1;end
+            for(integer z=0;z<2;z=z+1) begin lane_active[z]=0;lane_status[z]=0;lane_addr[z]=0;lane_left[z]=0;lane_delay[z]=0;lane_cmds[z]=0;lane_beats[z]=0;lane_statuses[z]=0;lane_bytes[z]=0;lane_short[z]=0;lane_gaps[z]=0;read_a_cmds[z]=0;read_b_cmds[z]=0;current_read_is_a[z]=0;current_read_panel[z]=-1;end
             read_bytes_total=0;read_pairs=0;a_b_simul=0;p1_a_b0_simul=0;a_bytes_seen=0;b0_bytes_seen=0;
             c_addr=0;c_left=0;c_delay=0;c_active=0;c_commands=0;c_beats=0;c_statuses=0;c_bytes=0;c_short=0;c_data_stalls=0;c_overlap=0;c_nextrow_overlap=0;
             first_read_cmd=-1;last_read_status=-1;first_c_cmd=-1;first_c_data=-1;last_c_data=-1;last_c_status=-1;input_done_cycle=-1;done_cycle=-1;irq_cycle=-1;start_cycle=-1;start_issue_cycle=-1;pre_program_cycle=cycles;last_write_row=-1;
@@ -252,13 +253,17 @@ module tb_matrix_w3_engine;
                 $fatal(1,"W3 totals node=%0d reads=%0d C bytes=%0d cmds=%0d sts=%0d beats=%0d",id,read_bytes_total,c_bytes,c_commands,c_statuses,c_beats);
             for(integer q=0;q<6144;q=q+1) if(!c_seen[q]) $fatal(1,"W3 missing C index=%0d",q);
             for(integer q=0;q<(id==1?544768:143360)/8;q=q+1) if(!read_seen[q]) $fatal(1,"W3 missing input word=%0d",q);
-            for(integer i=0;i<LANES;i=i+1) if(lane_cmds[i]!=lane_statuses[i] || lane_bytes[i]!=lane_beats[i]*8)
-                $fatal(1,"W3 lane ledger lane=%0d cmds=%0d sts=%0d bytes=%0d beats=%0d",i,lane_cmds[i],lane_statuses[i],lane_bytes[i],lane_beats[i]);
+            for(integer i=0;i<LANES;i=i+1) begin
+                if(lane_cmds[i]!=lane_statuses[i] || lane_bytes[i]!=lane_beats[i]*8)
+                    $fatal(1,"W3 lane ledger lane=%0d cmds=%0d sts=%0d bytes=%0d beats=%0d",i,lane_cmds[i],lane_statuses[i],lane_bytes[i],lane_beats[i]);
+                if(lane_gaps[i]!=(read_half ? lane_beats[i]-lane_cmds[i] : 0))
+                    $fatal(1,"W3 read pacing lane=%0d half=%0d gaps=%0d expected=%0d",i,read_half,lane_gaps[i],read_half ? lane_beats[i]-lane_cmds[i] : 0);
+            end
             if(!OVERLAP_A && DUAL_HP && a_b_simul!=0) $fatal(1,"P0 unexpectedly overlapped A/B");
             if(OVERLAP_A && DUAL_HP && p1_a_b0_simul==0) $fatal(1,"P1 lacked HP0 A/HP2 B0 same-cycle data");
             mm_write(16,4);mm_expect(20,0);mm_write(16,4,2);
-            $display("W3_METRIC node=%0d cfg=%0d overlap_a=%0d pace=%0d cycles=%0d pre_program=%0d start=%0d start_issue=%0d irq=%0d first_read=%0d last_read_sts=%0d first_c_cmd=%0d first_c_data=%0d last_c_data=%0d last_c_sts=%0d done=%0d read_bytes=%0d lane_cmds=%0d,%0d lane_beats=%0d,%0d lane_sts=%0d,%0d lane_short=%0d,%0d read_pairs=%0d a_b_simul=%0d p1_a_b0=%0d c_cmds=%0d c_bytes=%0d c_sts=%0d c_stalls=%0d c_overlap=%0d c_nextrow_overlap=%0d",
-                id,DUAL_HP,OVERLAP_A,read_half,irq_cycle-start_cycle,pre_program_cycle,start_cycle,start_issue_cycle,irq_cycle,first_read_cmd,last_read_status,first_c_cmd,first_c_data,last_c_data,last_c_status,done_cycle,read_bytes_total,lane_cmds[0],lane_cmds[1],lane_beats[0],lane_beats[1],lane_statuses[0],lane_statuses[1],lane_short[0],lane_short[1],read_pairs,a_b_simul,p1_a_b0_simul,c_commands,c_bytes,c_statuses,c_data_stalls,c_overlap,c_nextrow_overlap);
+            $display("W3_METRIC node=%0d cfg=%0d overlap_a=%0d pace=%0d cycles=%0d pre_program=%0d start=%0d start_issue=%0d irq=%0d first_read=%0d last_read_sts=%0d first_c_cmd=%0d first_c_data=%0d last_c_data=%0d last_c_sts=%0d done=%0d read_bytes=%0d lane_cmds=%0d,%0d lane_beats=%0d,%0d lane_sts=%0d,%0d lane_short=%0d,%0d lane_gaps=%0d,%0d read_pairs=%0d a_b_simul=%0d p1_a_b0=%0d c_cmds=%0d c_bytes=%0d c_sts=%0d c_stalls=%0d c_overlap=%0d c_nextrow_overlap=%0d",
+                id,DUAL_HP,OVERLAP_A,read_half,irq_cycle-start_cycle,pre_program_cycle,start_cycle,start_issue_cycle,irq_cycle,first_read_cmd,last_read_status,first_c_cmd,first_c_data,last_c_data,last_c_status,done_cycle,read_bytes_total,lane_cmds[0],lane_cmds[1],lane_beats[0],lane_beats[1],lane_statuses[0],lane_statuses[1],lane_short[0],lane_short[1],lane_gaps[0],lane_gaps[1],read_pairs,a_b_simul,p1_a_b0_simul,c_commands,c_bytes,c_statuses,c_data_stalls,c_overlap,c_nextrow_overlap);
             $display("W3_RESULT node=%0d checked_int32=6144 all_match=1",id);
         end
     endtask
