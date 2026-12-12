@@ -1,0 +1,31 @@
+{
+  "assets": {
+    "model.int8.onnx": "68c9c943840f7d9cf3e8a4970ba50f404feb5277f611fa82b7e72267786fa84a",
+    "tokens.txt": "6fed8c6c248516f38e7faa19404b57413e8ce259f1cbc1fa4aebc86eac32fdfd",
+    "test_wavs/1.wav": "30edbabea84ca4c076f5b43bb44495f436f6711319c32a200d3fc5c67c1fee1d"
+  },
+  "archived": {
+    "p2.a.bin": "0bf74a4774196a8363057e8e89e73da4f7582cf82a2aa1ebf35b906b993c8a0c",
+    "p2.b.bin": "3666fad16d5093df478272dabbde67d0745824bea90d5e17b090327bc1c8b8e3"
+  },
+  "second_capture": {
+    "a.bin": "f87ef71421c27e3f1f4de7e50b48cfaa0729fabf3b7c0e366d7c47f5f63f425f",
+    "c.bin": "b8a774e5978f907f85d847d94610453a8b094ebc63320b8a5e0f79e9f2e59412"
+  },
+  "rtl_descriptors": [
+    "28b9e1d26367fe085b212a1fdb501b0bfb5c3faf3bbea7c2290b0f0e92c45bd4",
+    "88ca445749765f2740244e6e84f8d636950c2463563a1e76248cdd957bfef003"
+  ],
+  "local_tools": {
+    "clang++.exe": "a8b7a614eeadd9105f814be3701a7f312cda4cea51751b75b408c16100c94e85",
+    "onnxruntime.dll": "8b695444d1a35ed0c8338b8c14438b3be5e0a3b222b88b1e7b4ce8753f135b50",
+    "onnxruntime.lib": "4b8482a2b5cc3b825e468a13672e65e1e2b771c669cc6f29bb90cea3a87e16b0",
+    "onnxruntime_providers_shared.dll": "ebc55b0f28e8a79cbf78e810a7f510ba70e75a2dfbcfcc6aca31ab2b8710a59a"
+  },
+  "python_versions": {
+    "numpy": "1.26.4",
+    "onnx": "1.20.1",
+    "onnxruntime": "1.23.2",
+    "sherpa_onnx": "1.12.40"
+  }
+}

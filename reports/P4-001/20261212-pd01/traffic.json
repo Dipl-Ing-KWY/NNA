@@ -1,0 +1,445 @@
+{
+  "deployable": false,
+  "scope": "analytical, no physical DMA or AXI measurement",
+  "model_sha256": "68c9c943840f7d9cf3e8a4970ba50f404feb5277f611fa82b7e72267786fa84a",
+  "input_order": "prefix rows of captured A, Bpanel-v1",
+  "page_bytes": 4096,
+  "max_burst_beats": 16,
+  "base_addresses": {
+    "aligned": [
+      1048576,
+      2097152,
+      4194304
+    ],
+    "tb_page_edges": [
+      1052664,
+      2101224,
+      4202488
+    ]
+  },
+  "assumptions": [
+    "Phase budgets omit control, RAM fill, output packing gaps and external stalls.",
+    "Read sensitivity is for A+B only. Do not add it again to phase budgets.",
+    "One request per A matrix, per B panel, and per 64-byte C row segment.",
+    "Contiguous C needs a reorder buffer for M>1. No W0 support for M<32.",
+    "Command, status, DDR contention and software costs are not measured."
+  ],
+  "cuts": [
+    {
+      "node": "OUT",
+      "m": 1,
+      "n": 192,
+      "k": 2432,
+      "za": 114,
+      "mac": 466944,
+      "a_prefix_sha256": "7e4e05c940ff331e2c782d1d08a8855e8f17e392958769bf8421c5d455afefce",
+      "bpanel_sha256": "ccd7e01f087b13ab55d79715ac617e36d23b28cbc79fd6bfa4c64e6292f30c9c",
+      "bytes_abc": [
+        2432,
+        466944,
+        768
+      ],
+      "beats_abc": [
+        304,
+        58368,
+        96
+      ],
+      "external_b_copies": 1,
+      "onchip_replay_vectors_generic": 29184,
+      "onchip_replay_vectors_streaming": 0,
+      "active_os_pe_fraction": 0.0625,
+      "phase_budget_cycles": {
+        "generic": 88408,
+        "shared": 59224,
+        "gemv": 58768
+      },
+      "transfer_plan": {
+        "aligned": {
+          "read": {
+            "beats": 58672,
+            "commands": 121,
+            "min_incr_bursts": 3667
+          },
+          "scatter_c": {
+            "beats": 96,
+            "commands": 12,
+            "min_incr_bursts": 12
+          },
+          "contiguous_c": {
+            "beats": 96,
+            "commands": 1,
+            "min_incr_bursts": 6
+          }
+        },
+        "tb_page_edges": {
+          "read": {
+            "beats": 58672,
+            "commands": 128,
+            "min_incr_bursts": 3680
+          },
+          "scatter_c": {
+            "beats": 96,
+            "commands": 13,
+            "min_incr_bursts": 13
+          },
+          "contiguous_c": {
+            "beats": 96,
+            "commands": 2,
+            "min_incr_bursts": 7
+          }
+        }
+      },
+      "read_service_cycles_at_payload_fraction": {
+        "100": 58672,
+        "75": 78230,
+        "50": 117344
+      }
+    },
+    {
+      "node": "OUT",
+      "m": 16,
+      "n": 192,
+      "k": 2432,
+      "za": 114,
+      "mac": 7471104,
+      "a_prefix_sha256": "a640f47b7f0b01d1e30327999c7dbdd5c00d25b6c5b78e02918803f3aa31c823",
+      "bpanel_sha256": "ccd7e01f087b13ab55d79715ac617e36d23b28cbc79fd6bfa4c64e6292f30c9c",
+      "bytes_abc": [
+        38912,
+        466944,
+        12288
+      ],
+      "beats_abc": [
+        4864,
+        58368,
+        1536
+      ],
+      "external_b_copies": 1,
+      "onchip_replay_vectors_generic": 29184,
+      "onchip_replay_vectors_streaming": 0,
+      "active_os_pe_fraction": 1.0,
+      "phase_budget_cycles": {
+        "generic": 95848,
+        "shared": 66664
+      },
+      "transfer_plan": {
+        "aligned": {
+          "read": {
+            "beats": 63232,
+            "commands": 130,
+            "min_incr_bursts": 3952
+          },
+          "scatter_c": {
+            "beats": 1536,
+            "commands": 192,
+            "min_incr_bursts": 192
+          },
+          "contiguous_c": {
+            "beats": 1536,
+            "commands": 3,
+            "min_incr_bursts": 96
+          }
+        },
+        "tb_page_edges": {
+          "read": {
+            "beats": 63232,
+            "commands": 137,
+            "min_incr_bursts": 3965
+          },
+          "scatter_c": {
+            "beats": 1536,
+            "commands": 195,
+            "min_incr_bursts": 195
+          },
+          "contiguous_c": {
+            "beats": 1536,
+            "commands": 4,
+            "min_incr_bursts": 97
+          }
+        }
+      },
+      "read_service_cycles_at_payload_fraction": {
+        "100": 63232,
+        "75": 84310,
+        "50": 126464
+      }
+    },
+    {
+      "node": "OUT",
+      "m": 32,
+      "n": 192,
+      "k": 2432,
+      "za": 114,
+      "mac": 14942208,
+      "a_prefix_sha256": "7a6034fa5fb4f3fdf197a23fff9330764efcaa7582feb28678ad8d7a44a9f558",
+      "bpanel_sha256": "ccd7e01f087b13ab55d79715ac617e36d23b28cbc79fd6bfa4c64e6292f30c9c",
+      "bytes_abc": [
+        77824,
+        466944,
+        24576
+      ],
+      "beats_abc": [
+        9728,
+        58368,
+        3072
+      ],
+      "external_b_copies": 1,
+      "onchip_replay_vectors_generic": 58368,
+      "onchip_replay_vectors_streaming": 29184,
+      "active_os_pe_fraction": 1.0,
+      "phase_budget_cycles": {
+        "generic": 133328,
+        "shared": 104144
+      },
+      "transfer_plan": {
+        "aligned": {
+          "read": {
+            "beats": 68096,
+            "commands": 139,
+            "min_incr_bursts": 4256
+          },
+          "scatter_c": {
+            "beats": 3072,
+            "commands": 384,
+            "min_incr_bursts": 384
+          },
+          "contiguous_c": {
+            "beats": 3072,
+            "commands": 6,
+            "min_incr_bursts": 192
+          }
+        },
+        "tb_page_edges": {
+          "read": {
+            "beats": 68096,
+            "commands": 146,
+            "min_incr_bursts": 4269
+          },
+          "scatter_c": {
+            "beats": 3072,
+            "commands": 390,
+            "min_incr_bursts": 390
+          },
+          "contiguous_c": {
+            "beats": 3072,
+            "commands": 7,
+            "min_incr_bursts": 193
+          }
+        }
+      },
+      "read_service_cycles_at_payload_fraction": {
+        "100": 68096,
+        "75": 90795,
+        "50": 136192
+      }
+    },
+    {
+      "node": "FFN3",
+      "m": 1,
+      "n": 192,
+      "k": 640,
+      "za": 1,
+      "mac": 122880,
+      "a_prefix_sha256": "c85fd1eb78d1669d3e524f25058245266c5f9486ea79c80d108e7c4392fe5eac",
+      "bpanel_sha256": "3d1f25e2af9b596f2fffe3b0272086eeaff7c3cd30457852204a64754dbf6f36",
+      "bytes_abc": [
+        640,
+        122880,
+        768
+      ],
+      "beats_abc": [
+        80,
+        15360,
+        96
+      ],
+      "external_b_copies": 1,
+      "onchip_replay_vectors_generic": 7680,
+      "onchip_replay_vectors_streaming": 0,
+      "active_os_pe_fraction": 0.0625,
+      "phase_budget_cycles": {
+        "generic": 23672,
+        "shared": 15992,
+        "gemv": 15536
+      },
+      "transfer_plan": {
+        "aligned": {
+          "read": {
+            "beats": 15440,
+            "commands": 37,
+            "min_incr_bursts": 965
+          },
+          "scatter_c": {
+            "beats": 96,
+            "commands": 12,
+            "min_incr_bursts": 12
+          },
+          "contiguous_c": {
+            "beats": 96,
+            "commands": 1,
+            "min_incr_bursts": 6
+          }
+        },
+        "tb_page_edges": {
+          "read": {
+            "beats": 15440,
+            "commands": 44,
+            "min_incr_bursts": 978
+          },
+          "scatter_c": {
+            "beats": 96,
+            "commands": 13,
+            "min_incr_bursts": 13
+          },
+          "contiguous_c": {
+            "beats": 96,
+            "commands": 2,
+            "min_incr_bursts": 7
+          }
+        }
+      },
+      "read_service_cycles_at_payload_fraction": {
+        "100": 15440,
+        "75": 20587,
+        "50": 30880
+      }
+    },
+    {
+      "node": "FFN3",
+      "m": 16,
+      "n": 192,
+      "k": 640,
+      "za": 1,
+      "mac": 1966080,
+      "a_prefix_sha256": "2e6bd22c853cab1c9956e075ac3d48ac816b8993212e1718d08a10426456b1e2",
+      "bpanel_sha256": "3d1f25e2af9b596f2fffe3b0272086eeaff7c3cd30457852204a64754dbf6f36",
+      "bytes_abc": [
+        10240,
+        122880,
+        12288
+      ],
+      "beats_abc": [
+        1280,
+        15360,
+        1536
+      ],
+      "external_b_copies": 1,
+      "onchip_replay_vectors_generic": 7680,
+      "onchip_replay_vectors_streaming": 0,
+      "active_os_pe_fraction": 1.0,
+      "phase_budget_cycles": {
+        "generic": 27752,
+        "shared": 20072
+      },
+      "transfer_plan": {
+        "aligned": {
+          "read": {
+            "beats": 16640,
+            "commands": 39,
+            "min_incr_bursts": 1040
+          },
+          "scatter_c": {
+            "beats": 1536,
+            "commands": 192,
+            "min_incr_bursts": 192
+          },
+          "contiguous_c": {
+            "beats": 1536,
+            "commands": 3,
+            "min_incr_bursts": 96
+          }
+        },
+        "tb_page_edges": {
+          "read": {
+            "beats": 16640,
+            "commands": 46,
+            "min_incr_bursts": 1053
+          },
+          "scatter_c": {
+            "beats": 1536,
+            "commands": 195,
+            "min_incr_bursts": 195
+          },
+          "contiguous_c": {
+            "beats": 1536,
+            "commands": 4,
+            "min_incr_bursts": 97
+          }
+        }
+      },
+      "read_service_cycles_at_payload_fraction": {
+        "100": 16640,
+        "75": 22187,
+        "50": 33280
+      }
+    },
+    {
+      "node": "FFN3",
+      "m": 32,
+      "n": 192,
+      "k": 640,
+      "za": 1,
+      "mac": 3932160,
+      "a_prefix_sha256": "0bf74a4774196a8363057e8e89e73da4f7582cf82a2aa1ebf35b906b993c8a0c",
+      "bpanel_sha256": "3d1f25e2af9b596f2fffe3b0272086eeaff7c3cd30457852204a64754dbf6f36",
+      "bytes_abc": [
+        20480,
+        122880,
+        24576
+      ],
+      "beats_abc": [
+        2560,
+        15360,
+        3072
+      ],
+      "external_b_copies": 1,
+      "onchip_replay_vectors_generic": 15360,
+      "onchip_replay_vectors_streaming": 7680,
+      "active_os_pe_fraction": 1.0,
+      "phase_budget_cycles": {
+        "generic": 40144,
+        "shared": 32464
+      },
+      "transfer_plan": {
+        "aligned": {
+          "read": {
+            "beats": 17920,
+            "commands": 41,
+            "min_incr_bursts": 1120
+          },
+          "scatter_c": {
+            "beats": 3072,
+            "commands": 384,
+            "min_incr_bursts": 384
+          },
+          "contiguous_c": {
+            "beats": 3072,
+            "commands": 6,
+            "min_incr_bursts": 192
+          }
+        },
+        "tb_page_edges": {
+          "read": {
+            "beats": 17920,
+            "commands": 48,
+            "min_incr_bursts": 1133
+          },
+          "scatter_c": {
+            "beats": 3072,
+            "commands": 390,
+            "min_incr_bursts": 390
+          },
+          "contiguous_c": {
+            "beats": 3072,
+            "commands": 7,
+            "min_incr_bursts": 193
+          }
+        }
+      },
+      "read_service_cycles_at_payload_fraction": {
+        "100": 17920,
+        "75": 23894,
+        "50": 35840
+      }
+    }
+  ]
+}

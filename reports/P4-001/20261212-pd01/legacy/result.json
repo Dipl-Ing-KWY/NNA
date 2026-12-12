@@ -1,0 +1,19 @@
+{
+  "mode":"HOST_ORTRUNTIME_CUSTOM_OP_XSIM_RESPONSE_REPLAY_ONLY",
+  "physical_dma":false,
+  "dispatch":"FixedProjectionKernel -> MatrixJobBackend",
+  "clock_guard":"prior HOST snapshot predicate only; not live runtime evidence",
+  "lease_addresses":"below-DDR simulation sentinels only",
+  "ffn3_b_installs":1,
+"a_inputs":2,
+  "input0_provenance":"captured p2.a FFN3 tensor",
+  "input1_provenance":"pinned 1.wav exact-model activation",
+  "xsim_terminal_ack_retirements":2,
+"exact_int32_compared":12288,
+  "c_publications":2,
+"cpu_fallback":false,
+  "late_generation":"rejected; OFFLINE; quarantined; no C read/publication",
+  "retired_c_bytes":49152,
+"late_case_c_bytes":0,
+  "report_label":"D:\\Github_Project\\NNA-PD\\build\\pd01\\ort\\result.json"
+}

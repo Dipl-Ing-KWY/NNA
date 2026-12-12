@@ -1,0 +1,156 @@
+Output directory: D:\Github_Project\NNA-PD\build\pd01\ort\rtl0
+HOST: 12288 INT32 matched; 73728 logical M8 vectors
+HOST clock guard rejected (50mhz)
+HOST ABI identity rejected (identity)
+HOST descriptor prepared: FFN3 shadow order node/gen_lo/gen_hi/A/B/C/Za; synthetic clock+ABI guard PASS (not board evidence)
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Github_Project/NNA-PD/pl/rtl/integration/matrix_w0_projection_input.sv" into library work
+INFO: [VRFC 10-311] analyzing module matrix_w0_projection_input
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Github_Project/NNA-PD/pl/rtl/compute/systolic_array.sv" into library work
+INFO: [VRFC 10-311] analyzing module systolic_array
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Github_Project/NNA-PD/pl/rtl/compute/compute_engine_top.sv" into library work
+INFO: [VRFC 10-311] analyzing module compute_engine_top
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Github_Project/NNA-PD/pl/rtl/dataflow/m7_a_panel_cache.sv" into library work
+INFO: [VRFC 10-311] analyzing module m7_a_panel_cache
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Github_Project/NNA-PD/pl/rtl/dataflow/matrix_raw_loader.sv" into library work
+INFO: [VRFC 10-311] analyzing module matrix_raw_loader
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Github_Project/NNA-PD/pl/rtl/control/matrix_w0_panel_read.sv" into library work
+INFO: [VRFC 10-311] analyzing module matrix_w0_panel_read
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Github_Project/NNA-PD/pl/tb/dataflow/tb_matrix_raw_loader.sv" into library work
+INFO: [VRFC 10-311] analyzing module tb_matrix_raw_loader
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Github_Project/NNA-PD/pl/rtl/integration/matrix_w0_projection.sv" into library work
+INFO: [VRFC 10-311] analyzing module matrix_w0_projection
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Github_Project/NNA-PD/pl/rtl/dataflow/matrix_private_c_writer.sv" into library work
+INFO: [VRFC 10-311] analyzing module matrix_private_c_writer
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Github_Project/NNA-PD/pl/rtl/integration/matrix_w0_mmio.sv" into library work
+INFO: [VRFC 10-311] analyzing module matrix_w0_mmio
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Github_Project/NNA-PD/pl/rtl/control/axil_frontend.sv" into library work
+INFO: [VRFC 10-311] analyzing module axil_frontend
+Vivado Simulator v2025.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: D:/vivado/2025.2/Vivado/bin/unwrapped/win64.o/xelab.exe --mt 2 --timescale 1ns/1ps --override_timeunit --override_timeprecision tb_matrix_raw_loader -s ffn3_replay 
+Using 2 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+WARNING: [XSIM 43-4328] File: D:/Github_Project/NNA-PD/pl/tb/dataflow/tb_matrix_raw_loader.sv Line: 186 : Sensitivity on input argument "k" of task "run_job" may never get triggered.
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module work.axil_frontend
+Compiling module work.matrix_w0_panel_read
+Compiling module work.m7_a_panel_cache(PANEL_WORDS=608...
+Compiling module work.matrix_raw_loader
+Compiling module work.matrix_w0_projection_input_defau...
+Compiling module work.matrix_private_c_writer
+Compiling module work.matrix_w0_projection_default
+Compiling module work.matrix_w0_mmio_default
+Compiling module work.systolic_array(M_ROWS=16,N_COLS=...
+Compiling module work.compute_engine_top(M_ROWS=16,N_C...
+Compiling module work.tb_matrix_raw_loader
+Built simulation snapshot ffn3_replay
+
+****** xsim v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Sat Dec 12 19:43:45 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/ffn3_replay/xsim_script.tcl
+# xsim {ffn3_replay} -autoloadwcfg -runall -onerror quit
+Time resolution is 1 ps
+run -all
+node=2 cycles=44716 requests=13 cmds=48 bytes=143360 vectors=15360 stalls=26 M8_results=6144
+private C node=2 commands=390 short=12 bytes=24576 cycles=44757 delayed_final=32
+W0_EVENTS node=2 sampled=44757 bins_000_to_111=8533,2944,15288,72,17864,56,0,0 stalls_R_M_W=0,26,388 status_wait=420
+FFN3 RTL stale generation rejected before any new transfer
+$finish called at time : 449150 ns : File "D:/Github_Project/NNA-PD/pl/tb/dataflow/tb_matrix_raw_loader.sv" Line 314
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:00:12 . Memory (MB): peak = 223.684 ; gain = 0.000
+exit
+INFO: xsimkernel Simulation Memory Usage: 16348 KB (Peak: 16348 KB), Simulation CPU Usage: 11734 ms
+INFO: [Common 17-206] Exiting xsim at Sat Dec 12 19:44:00 2026...
+node=2 6144 INT32 matched independent golden
+RETIRE REJECTED: owner=2 acquired=0 published=0 ACK_parse=PASS IRQ_quiescence=FAIL; C remains private
+RETIRE PASS: generation=1 IRQ/status quiesced; 6144 exact INT32 words match independent golden; C published once
+HOST/RTL replay: all 6144 published FFN3 INT32 words match; bad ACK published nothing
+Output directory: D:\Github_Project\NNA-PD\build\pd01\ort\rtl1
+HOST: 12288 INT32 matched; 73728 logical M8 vectors
+HOST clock guard rejected (50mhz)
+HOST ABI identity rejected (identity)
+HOST descriptor prepared: FFN3 shadow order node/gen_lo/gen_hi/A/B/C/Za; synthetic clock+ABI guard PASS (not board evidence)
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Github_Project/NNA-PD/pl/rtl/integration/matrix_w0_projection_input.sv" into library work
+INFO: [VRFC 10-311] analyzing module matrix_w0_projection_input
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Github_Project/NNA-PD/pl/rtl/compute/systolic_array.sv" into library work
+INFO: [VRFC 10-311] analyzing module systolic_array
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Github_Project/NNA-PD/pl/rtl/compute/compute_engine_top.sv" into library work
+INFO: [VRFC 10-311] analyzing module compute_engine_top
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Github_Project/NNA-PD/pl/rtl/dataflow/m7_a_panel_cache.sv" into library work
+INFO: [VRFC 10-311] analyzing module m7_a_panel_cache
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Github_Project/NNA-PD/pl/rtl/dataflow/matrix_raw_loader.sv" into library work
+INFO: [VRFC 10-311] analyzing module matrix_raw_loader
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Github_Project/NNA-PD/pl/rtl/control/matrix_w0_panel_read.sv" into library work
+INFO: [VRFC 10-311] analyzing module matrix_w0_panel_read
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Github_Project/NNA-PD/pl/tb/dataflow/tb_matrix_raw_loader.sv" into library work
+INFO: [VRFC 10-311] analyzing module tb_matrix_raw_loader
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Github_Project/NNA-PD/pl/rtl/integration/matrix_w0_projection.sv" into library work
+INFO: [VRFC 10-311] analyzing module matrix_w0_projection
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Github_Project/NNA-PD/pl/rtl/dataflow/matrix_private_c_writer.sv" into library work
+INFO: [VRFC 10-311] analyzing module matrix_private_c_writer
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Github_Project/NNA-PD/pl/rtl/integration/matrix_w0_mmio.sv" into library work
+INFO: [VRFC 10-311] analyzing module matrix_w0_mmio
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Github_Project/NNA-PD/pl/rtl/control/axil_frontend.sv" into library work
+INFO: [VRFC 10-311] analyzing module axil_frontend
+Vivado Simulator v2025.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: D:/vivado/2025.2/Vivado/bin/unwrapped/win64.o/xelab.exe --mt 2 --timescale 1ns/1ps --override_timeunit --override_timeprecision tb_matrix_raw_loader -s ffn3_replay 
+Using 2 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+WARNING: [XSIM 43-4328] File: D:/Github_Project/NNA-PD/pl/tb/dataflow/tb_matrix_raw_loader.sv Line: 186 : Sensitivity on input argument "k" of task "run_job" may never get triggered.
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module work.axil_frontend
+Compiling module work.matrix_w0_panel_read
+Compiling module work.m7_a_panel_cache(PANEL_WORDS=608...
+Compiling module work.matrix_raw_loader
+Compiling module work.matrix_w0_projection_input_defau...
+Compiling module work.matrix_private_c_writer
+Compiling module work.matrix_w0_projection_default
+Compiling module work.matrix_w0_mmio_default
+Compiling module work.systolic_array(M_ROWS=16,N_COLS=...
+Compiling module work.compute_engine_top(M_ROWS=16,N_C...
+Compiling module work.tb_matrix_raw_loader
+Built simulation snapshot ffn3_replay
+
+****** xsim v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Sat Dec 12 19:44:20 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/ffn3_replay/xsim_script.tcl
+# xsim {ffn3_replay} -autoloadwcfg -runall -onerror quit
+Time resolution is 1 ps
+run -all
+node=2 cycles=44716 requests=13 cmds=48 bytes=143360 vectors=15360 stalls=26 M8_results=6144
+private C node=2 commands=390 short=12 bytes=24576 cycles=44757 delayed_final=32
+W0_EVENTS node=2 sampled=44757 bins_000_to_111=8533,2944,15288,72,17864,56,0,0 stalls_R_M_W=0,26,388 status_wait=420
+FFN3 RTL stale generation rejected before any new transfer
+$finish called at time : 449150 ns : File "D:/Github_Project/NNA-PD/pl/tb/dataflow/tb_matrix_raw_loader.sv" Line 314
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:00:12 . Memory (MB): peak = 224.215 ; gain = 0.000
+exit
+INFO: xsimkernel Simulation Memory Usage: 16380 KB (Peak: 16380 KB), Simulation CPU Usage: 12015 ms
+INFO: [Common 17-206] Exiting xsim at Sat Dec 12 19:44:34 2026...
+node=2 6144 INT32 matched independent golden
+RETIRE REJECTED: owner=2 acquired=0 published=0 ACK_parse=PASS IRQ_quiescence=FAIL; C remains private
+RETIRE PASS: generation=2 IRQ/status quiesced; 6144 exact INT32 words match independent golden; C published once
+HOST/RTL replay: all 6144 published FFN3 INT32 words match; bad ACK published nothing
+PASS ORT Custom Op FFN3 HOST/XSim replay: B installs=1; two changing sample-derived A; 2 XSim terminal/ACK retirements; exact INT32 compared=12288; C publications=2; late generation quarantined; CPU fallback=0; physical DMA=0
+REPORT D:\Github_Project\NNA-PD\build\pd01\ort\result.json
