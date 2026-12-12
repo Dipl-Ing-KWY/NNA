@@ -100,13 +100,21 @@ def local(folder,cfg):
                    input_id=c["input_sha256"],golden_id=c["golden_sha256"])
 
 
-def engine(folder,cfg,pace):
+def engine(folder,cfg,pace,*,board=False):
     data,log = result(folder)
     check(data["config"]==cfg and data["source_stable_during_run"] and "W3_PASS " in log
           and data["source_sha256_before"]==data["source_sha256_after"]
           and len(data["metrics"])==2 and data["metrics"]==trace_rows(log,"W3_METRIC"),folder)
     check(data["pacing"]==("half" if pace else "fast"),folder)
-    check(f"W3_PASS cfg={int(cfg!='single')} overlap_a={int(cfg=='p1')} nodes=2 private_c_words=12288" in log,folder)
+    check(not board or cfg=="p1",folder)
+    check(data.get("board_p1",False) is board,folder)
+    # A board build must never enter a local PD-03 comparison silently.
+    board_field = f" board_p1={int(board)}" if "board_p1" in data else ""
+    if board_field:
+        identity = "build=f6060003 config=f6064301" if board else "build=f6060002 config=f6064001"
+        check(f"W3_IDENTITY{board_field} magic=4d4a5631 {identity} abi=1" in log.splitlines(),folder)
+    marker = f"W3_PASS cfg={int(cfg!='single')} overlap_a={int(cfg=='p1')}{board_field}"
+    check(marker+" nodes=2 private_c_words=12288" in log.splitlines(),folder)
     for i,r in enumerate(data["metrics"],1):
         k,node = [(2432,"OUT"),(640,"FFN3")][i-1]
         a,b = 4*k,24*k

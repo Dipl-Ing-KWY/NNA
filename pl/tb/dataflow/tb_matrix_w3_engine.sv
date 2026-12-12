@@ -12,6 +12,11 @@ module tb_matrix_w3_engine;
 `else
     localparam bit OVERLAP_A=1'b0;
 `endif
+`ifdef W3_BOARD_P1
+    localparam bit BOARD_P1=1'b1;
+`else
+    localparam bit BOARD_P1=1'b0;
+`endif
     bit clk=0,rstn=0,mover_fault=0;
     integer cycles=0;
     logic [LANES-1:0] cmd_valid,cmd_ready,rd_valid,rd_last,rd_ready;
@@ -54,12 +59,16 @@ module tb_matrix_w3_engine;
 
 `ifdef W3_DUAL
 `ifdef W3_P1
-    navigator_matrix_w0_engine #(.PREFETCH_B(1'b1),.QUEUE_C(1'b1),.DUAL_HP(1'b1),.OVERLAP_A(1'b1)) dut(.*);
+`ifdef W3_BOARD_P1
+    navigator_matrix_w0_engine #(.PREFETCH_B(1'b1),.QUEUE_C(1'b1),.DUAL_HP(1'b1),.OVERLAP_A(1'b1),.W3_BOARD(1'b1)) dut(.*);
 `else
-    navigator_matrix_w0_engine #(.PREFETCH_B(1'b1),.QUEUE_C(1'b1),.DUAL_HP(1'b1),.OVERLAP_A(1'b0)) dut(.*);
+    navigator_matrix_w0_engine #(.PREFETCH_B(1'b1),.QUEUE_C(1'b1),.DUAL_HP(1'b1),.OVERLAP_A(1'b1),.W3_BOARD(1'b0)) dut(.*);
 `endif
 `else
-    navigator_matrix_w0_engine #(.PREFETCH_B(1'b1),.QUEUE_C(1'b1)) dut(.*);
+    navigator_matrix_w0_engine #(.PREFETCH_B(1'b1),.QUEUE_C(1'b1),.DUAL_HP(1'b1),.OVERLAP_A(1'b0),.W3_BOARD(1'b0)) dut(.*);
+`endif
+`else
+    navigator_matrix_w0_engine #(.PREFETCH_B(1'b1),.QUEUE_C(1'b1),.DUAL_HP(1'b0),.OVERLAP_A(1'b0),.W3_BOARD(1'b0)) dut(.*);
 `endif
 
     function automatic [63:0] data_at(input integer addr);
@@ -271,10 +280,17 @@ module tb_matrix_w3_engine;
     initial begin
         if($test$plusargs("W3_READ_HALF")) read_half=1;
         repeat(5) @(negedge clk);rstn=1;repeat(5) @(negedge clk);
-        mm_expect(0,32'h4d4a5631);mm_expect(4,32'hf6060002);mm_expect(8,32'hf6064001);mm_expect(12,1);
+        mm_expect(0,32'h4d4a5631);
+`ifdef W3_BOARD_P1
+        mm_expect(4,32'hf6060003);mm_expect(8,32'hf6064301);mm_expect(12,1);
+        $display("W3_IDENTITY board_p1=1 magic=%08x build=%08x config=%08x abi=%0d",32'h4d4a5631,32'hf6060003,32'hf6064301,1);
+`else
+        mm_expect(4,32'hf6060002);mm_expect(8,32'hf6064001);mm_expect(12,1);
+        $display("W3_IDENTITY board_p1=0 magic=%08x build=%08x config=%08x abi=%0d",32'h4d4a5631,32'hf6060002,32'hf6064001,1);
+`endif
         mm_write(0,0,2);mm_expect(96,{16'h0001,15'b0,irq});mm_write(96,32'hffffffff,2);
         load_node(1,2432);load_node(2,640);
-        $display("W3_PASS cfg=%0d overlap_a=%0d nodes=2 private_c_words=12288",DUAL_HP,OVERLAP_A);
+        $display("W3_PASS cfg=%0d overlap_a=%0d board_p1=%0d nodes=2 private_c_words=12288",DUAL_HP,OVERLAP_A,BOARD_P1);
         $finish;
     end
     initial #10000000 $fatal(1,"W3 global watchdog");

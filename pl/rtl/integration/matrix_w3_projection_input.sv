@@ -44,10 +44,17 @@ module matrix_w3_projection_input #(
     logic bank_valid[0:1];
     logic active_bank_q,valid_q;
     logic [1023:0] rows;
-    (* ram_style="block" *) logic [63:0] b0_low[0:2431];
-    (* ram_style="block" *) logic [63:0] b0_high[0:2431];
-    (* ram_style="block" *) logic [63:0] b1_low[0:2431];
-    (* ram_style="block" *) logic [63:0] b1_high[0:2431];
+    logic [10:0] bank0_front_wr_addr,bank0_back_wr_addr;
+    logic [10:0] bank1_front_wr_addr,bank1_back_wr_addr;
+    logic [127:0] bank0_front_wr_data,bank0_back_wr_data;
+    logic [127:0] bank1_front_wr_data,bank1_back_wr_data;
+    logic bank0_front_wr_en,bank0_back_wr_en;
+    logic bank1_front_wr_en,bank1_back_wr_en;
+    logic bank0_front_rd_en,bank0_back_rd_en;
+    logic bank1_front_rd_en,bank1_back_rd_en;
+    wire [127:0] bank0_front_rd_data,bank0_back_rd_data;
+    wire [127:0] bank1_front_rd_data,bank1_back_rd_data;
+    logic read_bank_q,read_back_q;
 
     wire [31:0] a_bytes={15'd0,depth,5'b0};
     wire [31:0] panel_bytes={16'd0,depth,4'b0};
@@ -103,6 +110,16 @@ module matrix_w3_projection_input #(
                     fill_state==F_B_WAIT && !reader_isolation;
     wire b0_load=payload_valid[1] && payload_ready[1] &&
                  fill_state==F_A_B0_WAIT && !reader_isolation;
+    wire b_low_pair_write=b_low_load && pair_phase_q[0];
+    wire b_high_pair_write=b_high_load && pair_phase_q[1];
+    wire b0_pair_write=b0_load && pair_phase_q[1];
+    wire [10:0] half_depth=depth[11:1];
+    // Back-half addresses are sampled only for K/2 <= index < K.
+    wire [11:0] back_read_index=issued-{1'b0,half_depth};
+    wire [11:0] back_write_index=pair_count_q[1]-{1'b0,half_depth};
+    wire issue=compute_state==C_FEED && issued<depth &&
+               (!valid_q || vec_ready) && !reader_isolation;
+    wire b0_pair_to_back=pair_count_q[1]>=half_depth;
     wire start_event=fill_state==F_IDLE && start;
     wire clear_b_counts=start_event ||
         (fill_state==F_A_WAIT && committed[0]) ||
@@ -114,9 +131,87 @@ module matrix_w3_projection_input #(
         ((fill_state==F_B_WAIT && high_words_q<depth) ||
          (fill_state==F_A_B0_WAIT && full_words_q<{1'b0,depth,1'b0}));
 
+    // Each physical K half is a single 128-bit, one-write/one-read RAM.
+    // HP0's B stream fills the front half and HP2's stream fills the back
+    // half in P0. During P1's full B0 read, consecutive vectors are split
+    // across the same two physical halves.
+    always_comb begin
+        bank0_front_wr_en=1'b0; bank0_back_wr_en=1'b0;
+        bank1_front_wr_en=1'b0; bank1_back_wr_en=1'b0;
+        bank0_front_wr_addr=11'd0; bank0_back_wr_addr=11'd0;
+        bank1_front_wr_addr=11'd0; bank1_back_wr_addr=11'd0;
+        bank0_front_wr_data=128'd0; bank0_back_wr_data=128'd0;
+        bank1_front_wr_data=128'd0; bank1_back_wr_data=128'd0;
+        if(b_low_pair_write) begin
+            if(fill_panel_q[0]) begin
+                bank1_front_wr_en=1'b1;
+                bank1_front_wr_addr=pair_count_q[0][10:0];
+                bank1_front_wr_data={payload[63:0],pair_first_q[0]};
+            end else begin
+                bank0_front_wr_en=1'b1;
+                bank0_front_wr_addr=pair_count_q[0][10:0];
+                bank0_front_wr_data={payload[63:0],pair_first_q[0]};
+            end
+        end
+        if(b_high_pair_write) begin
+            if(fill_panel_q[0]) begin
+                bank1_back_wr_en=1'b1;
+                bank1_back_wr_addr=pair_count_q[1][10:0];
+                bank1_back_wr_data={payload[127:64],pair_first_q[1]};
+            end else begin
+                bank0_back_wr_en=1'b1;
+                bank0_back_wr_addr=pair_count_q[1][10:0];
+                bank0_back_wr_data={payload[127:64],pair_first_q[1]};
+            end
+        end
+        if(b0_pair_write) begin
+            if(b0_pair_to_back) begin
+                bank0_back_wr_en=1'b1;
+                bank0_back_wr_addr=back_write_index[10:0];
+                bank0_back_wr_data={payload[127:64],pair_first_q[1]};
+            end else begin
+                bank0_front_wr_en=1'b1;
+                bank0_front_wr_addr=pair_count_q[1][10:0];
+                bank0_front_wr_data={payload[127:64],pair_first_q[1]};
+            end
+        end
+    end
+
+    assign bank0_front_rd_en=issue && !active_bank_q && issued<half_depth;
+    assign bank0_back_rd_en =issue && !active_bank_q && issued>=half_depth;
+    assign bank1_front_rd_en=issue &&  active_bank_q && issued<half_depth;
+    assign bank1_back_rd_en =issue &&  active_bank_q && issued>=half_depth;
+    matrix_w3_projection_k_half bank0_front(
+        .clk(clk),.wr_en(bank0_front_wr_en),.wr_addr(bank0_front_wr_addr),
+        .wr_data(bank0_front_wr_data),.rd_en(bank0_front_rd_en),
+        .rd_addr(issued[10:0]),.rd_data(bank0_front_rd_data));
+    matrix_w3_projection_k_half bank0_back(
+        .clk(clk),.wr_en(bank0_back_wr_en),.wr_addr(bank0_back_wr_addr),
+        .wr_data(bank0_back_wr_data),.rd_en(bank0_back_rd_en),
+        .rd_addr(back_read_index[10:0]),.rd_data(bank0_back_rd_data));
+    matrix_w3_projection_k_half bank1_front(
+        .clk(clk),.wr_en(bank1_front_wr_en),.wr_addr(bank1_front_wr_addr),
+        .wr_data(bank1_front_wr_data),.rd_en(bank1_front_rd_en),
+        .rd_addr(issued[10:0]),.rd_data(bank1_front_rd_data));
+    matrix_w3_projection_k_half bank1_back(
+        .clk(clk),.wr_en(bank1_back_wr_en),.wr_addr(bank1_back_wr_addr),
+        .wr_data(bank1_back_wr_data),.rd_en(bank1_back_rd_en),
+        .rd_addr(back_read_index[10:0]),.rd_data(bank1_back_rd_data));
+    always_ff @(posedge clk) begin
+        if(!rstn) begin read_bank_q<=0;read_back_q<=0;end
+        else if(issue) begin
+            read_bank_q<=active_bank_q;
+            read_back_q<=issued>=half_depth;
+        end
+    end
+    always_comb begin
+        if(read_bank_q)
+            bvec=read_back_q ? bank1_back_rd_data : bank1_front_rd_data;
+        else
+            bvec=read_back_q ? bank0_back_rd_data : bank0_front_rd_data;
+    end
+
     assign vec_valid=compute_state==C_FEED && valid_q && !reader_isolation;
-    wire issue=compute_state==C_FEED && issued<depth &&
-               (!valid_q || vec_ready) && !reader_isolation;
     assign done=compute_state==C_COMPLETE && !reader_isolation;
     assign offline=fill_state==F_STOP || compute_state==C_STOP ||
                    (|read_fault) || reject_edge;
@@ -148,13 +243,6 @@ module matrix_w3_projection_input #(
             if(!pair_phase_q[0]) begin
                 pair_first_q[0]<=payload[63:0];pair_phase_q[0]<=1'b1;
             end else begin
-                if(fill_panel_q[0]) begin
-                    b1_low[pair_count_q[0]]<=pair_first_q[0];
-                    b1_high[pair_count_q[0]]<=payload[63:0];
-                end else begin
-                    b0_low[pair_count_q[0]]<=pair_first_q[0];
-                    b0_high[pair_count_q[0]]<=payload[63:0];
-                end
                 pair_count_q[0]<=pair_count_q[0]+1'b1;pair_phase_q[0]<=1'b0;
             end
             low_words_q<=low_words_q+1'b1;
@@ -163,13 +251,6 @@ module matrix_w3_projection_input #(
             if(!pair_phase_q[1]) begin
                 pair_first_q[1]<=payload[127:64];pair_phase_q[1]<=1'b1;
             end else begin
-                if(fill_panel_q[0]) begin
-                    b1_low[({1'b0,depth[11:1]}+pair_count_q[1])]<=pair_first_q[1];
-                    b1_high[({1'b0,depth[11:1]}+pair_count_q[1])]<=payload[127:64];
-                end else begin
-                    b0_low[({1'b0,depth[11:1]}+pair_count_q[1])]<=pair_first_q[1];
-                    b0_high[({1'b0,depth[11:1]}+pair_count_q[1])]<=payload[127:64];
-                end
                 pair_count_q[1]<=pair_count_q[1]+1'b1;pair_phase_q[1]<=1'b0;
             end
             high_words_q<=high_words_q+1'b1;
@@ -178,20 +259,9 @@ module matrix_w3_projection_input #(
             if(!pair_phase_q[1]) begin
                 pair_first_q[1]<=payload[127:64];pair_phase_q[1]<=1'b1;
             end else begin
-                b0_low[pair_count_q[1]]<=pair_first_q[1];
-                b0_high[pair_count_q[1]]<=payload[127:64];
                 pair_count_q[1]<=pair_count_q[1]+1'b1;pair_phase_q[1]<=1'b0;
             end
             full_words_q<=full_words_q+1'b1;
-        end
-        if(issue) begin
-            if(active_bank_q) begin
-                bvec[63:0]<=b1_low[issued];
-                bvec[127:64]<=b1_high[issued];
-            end else begin
-                bvec[63:0]<=b0_low[issued];
-                bvec[127:64]<=b0_high[issued];
-            end
         end
         end
     end
@@ -307,5 +377,23 @@ module matrix_w3_projection_input #(
                 default: ;
             endcase
         end
+    end
+endmodule
+
+// Inferred synchronous 128-bit simple dual-port RAM: one independent write
+// address and one registered read address, with no reset on the memory.
+module matrix_w3_projection_k_half (
+    input logic clk,
+    input logic wr_en,
+    input logic [10:0] wr_addr,
+    input logic [127:0] wr_data,
+    input logic rd_en,
+    input logic [10:0] rd_addr,
+    output logic [127:0] rd_data
+);
+    (* ram_style="block" *) logic [127:0] mem [0:1215];
+    always_ff @(posedge clk) begin
+        if(wr_en) mem[wr_addr]<=wr_data;
+        if(rd_en) rd_data<=mem[rd_addr];
     end
 endmodule

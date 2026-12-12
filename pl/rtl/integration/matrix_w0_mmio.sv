@@ -3,7 +3,8 @@ module matrix_w0_mmio #(
     parameter bit PREFETCH_B = 1'b0,
     parameter bit QUEUE_C = 1'b0,
     parameter bit DUAL_HP = 1'b0,
-    parameter bit OVERLAP_A = 1'b0
+    parameter bit OVERLAP_A = 1'b0,
+    parameter bit W3_BOARD = 1'b0
 ) (
     input logic clk,rstn, input logic m8_fault, output logic irq,
     output logic ffn3, output logic cancel,
@@ -125,8 +126,8 @@ module matrix_w0_mmio #(
         reg_rdata=0;rd_resp=0;
         case(rd_addr)
         0: reg_rdata=32'h4d4a5631;
-        4: reg_rdata=32'hf6060002;
-        8: reg_rdata=32'hf6064001;
+        4: reg_rdata=W3_BOARD ? 32'hf6060003 : 32'hf6060002;
+        8: reg_rdata=W3_BOARD ? 32'hf6064301 : 32'hf6064001;
         12: reg_rdata=1;
         20: reg_rdata=state;
         24: reg_rdata=error_code;

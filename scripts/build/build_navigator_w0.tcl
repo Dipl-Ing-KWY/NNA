@@ -1,8 +1,9 @@
 # Offline experimental route or PS handoff; neither mode packages boot media.
-if {$argc!=3 || [lindex $argv 0] ni {W0_ROUTE_ONLY W0_PS_HANDOFF}} {
-    error "usage: W0_ROUTE_ONLY|W0_PS_HANDOFF <new-output-directory> <verified-matrix_mover.xci>"
+if {$argc!=3 || [lindex $argv 0] ni {W0_ROUTE_ONLY W0_PS_HANDOFF W3_ROUTE_ONLY W3_PS_HANDOFF}} {
+    error "usage: W0_ROUTE_ONLY|W0_PS_HANDOFF|W3_ROUTE_ONLY|W3_PS_HANDOFF <new-output-directory> <verified-matrix_mover.xci>"
 }
 if {![string match "2025.2*" [version -short]]} {error "Vivado 2025.2 required"}
+set w3 [string match "W3_*" [lindex $argv 0]]
 set root [file normalize [file join [file dirname [info script]] ../..]]
 set out [file normalize [lindex $argv 1]]
 set xci [file normalize [lindex $argv 2]]
@@ -122,7 +123,9 @@ if {[llength $spaces]!=2} {error "expected two dedicated DDR address spaces: $sp
 foreach space $spaces {
     assign_bd_address -offset 0 -range 0x40000000 -target_address_space $space [get_bd_addr_segs ps7/S_AXI_HP0/HP0_DDR_LOWOCM] -force
 }
+if {$w3} {source [file join $root scripts build navigator_w3_hp2.tcl]}
 validate_bd_design
+if {$w3} {audit_hp2}
 foreach {port bytes flags} {RD_CMD 9 0 WR_CMD 9 0 RD_STS 1 1 WR_STS 1 1} {
     set iface [get_bd_intf_ports $port]
     foreach {key wanted} [list TDATA_NUM_BYTES $bytes HAS_TREADY 1 HAS_TKEEP $flags HAS_TLAST $flags] {
@@ -154,7 +157,7 @@ dict for {p val} $expected {
     if {![string equal -nocase [get_property $p $dm] $val]} {error "reference XCI mismatch $p expected $val"}
 }
 save_bd_design
-write_bd_tcl -force [file join $out w0_bd.tcl]
+write_bd_tcl -force [file join $out [expr {$w3 ? "w3_bd.tcl" : "w0_bd.tcl"}]]
 report_property -file [file join $out datamover_properties.txt] $dm
 set rtl [file join $root pl rtl]
 foreach src {
@@ -166,6 +169,7 @@ foreach src {
     audio/audio_cdc_fifo.sv audio/audio_finite_capture.sv audio/es8388_capture_init.sv audio/i2s_rx.sv
     audio/pcm_packetizer.sv audio/i2s_tx_serializer.sv audio/navigator_audio_tx.sv
 } {add_files -norecurse [file join $rtl $src]}
+if {$w3} {add_files -norecurse [file join $rtl integration matrix_w3_projection_input.sv]}
 foreach xdc {navigator_audio_mic.xdc navigator_audio_tx.xdc} {
     add_files -fileset constrs_1 [file join $root pl constraints $xdc]
 }
@@ -177,8 +181,16 @@ generate_target all $bd
 set_property GENERATE_SYNTH_CHECKPOINT false [get_files es8388_smoke_clock.xci]
 generate_target all [get_ips es8388_smoke_clock]
 set_property top navigator_audio_mic_top [current_fileset]
-set_property verilog_define {NAVIGATOR_PLAYBACK NAVIGATOR_W0_EXPERIMENT} [current_fileset]
+set defs {NAVIGATOR_PLAYBACK NAVIGATOR_W0_EXPERIMENT}
+if {$w3} {lappend defs NAVIGATOR_W3_P1}
+set_property verilog_define $defs [current_fileset]
 update_compile_order -fileset sources_1
+if {$w3} {
+    audit_owners
+    write_hw_platform -fixed -file [file join $out w3_100mhz.xsa]
+    if {[lindex $argv 0] eq "W3_ROUTE_ONLY"} {source [file join $root scripts build route_navigator_w3.tcl]}
+    return
+}
 if {[lindex $argv 0] eq "W0_PS_HANDOFF"} {
     audit_owners
     write_hw_platform -fixed -file [file join $out w0_100mhz.xsa]

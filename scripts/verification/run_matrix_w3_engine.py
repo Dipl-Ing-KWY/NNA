@@ -34,6 +34,8 @@ SOURCES = [
     "pl/tb/dataflow/tb_matrix_w3_engine.sv",
     "scripts/benchmark/matrix_job_baseline.py",
     "scripts/verification/run_matrix_w3_engine.py",
+    "docs/spec/implementation/NAVIGATOR_W3_P1.md",
+    "build/pd03/board04/criteria.md",
 ]
 
 
@@ -73,13 +75,23 @@ def make_hex_fixtures(out: Path) -> dict[str, str]:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", choices=("single", "p0", "p1"), default="single")
-    parser.add_argument("--out", type=Path, help="fresh result directory; defaults to w3-{config}-{fast|half}")
+    parser.add_argument("--board-p1", action="store_true", help="select W3_BOARD=1 board P1 identity; only valid with --config p1")
+    parser.add_argument("--out", type=Path, help="fresh result directory; legacy W3 default is preserved, board P1 defaults under board04")
     parser.add_argument("--half", action="store_true", help="return each read lane beat every other cycle")
     parser.add_argument("--sim", choices=("xsim",), default="xsim")
     parser.add_argument("--timeout", type=int, default=1800)
     parser.add_argument("--compile-only", action="store_true", help="compile and elaborate without running simulation")
     args = parser.parse_args()
-    out = (args.out or (ROOT / "build/pd03" / f"w3-{args.config}-{'half' if args.half else 'fast'}")).resolve()
+    if args.board_p1 and args.config != "p1":
+        parser.error("--board-p1 is valid only with --config p1")
+    pace_tag = "half" if args.half else "fast"
+    if args.out is not None:
+        out = args.out.resolve()
+    elif args.board_p1:
+        out = (ROOT / "build/pd03/board04" / f"board-p1-{pace_tag}").resolve()
+    else:
+        # Preserve the pre-V06-06 default for existing PD-03 callers.
+        out = (ROOT / "build/pd03" / f"w3-{args.config}-{pace_tag}").resolve()
     allowed = (ROOT / "build/pd03").resolve()
     if allowed not in out.parents:
         parser.error("--out must be a fresh directory below build/pd03")
@@ -91,6 +103,8 @@ def main() -> int:
     macros = ["--define", "W3_DUAL"] if dual else []
     if args.config == "p1":
         macros += ["--define", "W3_P1"]
+    if args.board_p1:
+        macros += ["--define", "W3_BOARD_P1"]
     try:
         absent = [x for x in SOURCES if not (ROOT / x).is_file()]
         if absent:
@@ -118,8 +132,9 @@ def main() -> int:
         if args.compile_only:
             after = {name: sha(ROOT / name) for name in SOURCES}
             stable = before == after
-            result = {"task": "PD-03-W3-independent-sim", "status": "COMPILE_ONLY_PASS" if stable else "FAIL",
-                      "config": args.config, "repository_head": repo_head, "source_stable_during_run": stable,
+            result = {"task": "V06-06-W3-board-identity-independent-sim", "status": "COMPILE_ONLY_PASS" if stable else "FAIL",
+                      "config": args.config, "board_p1": args.board_p1, "pacing": "half" if args.half else "fast",
+                      "repository_head": repo_head, "source_stable_during_run": stable,
                       "source_sha256_before": before, "source_sha256_after": after, "stages": stages}
             (out / "result.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
             (out / "stages.json").write_text(json.dumps(stages, indent=2) + "\n", encoding="utf-8")
@@ -142,17 +157,46 @@ def main() -> int:
                         key, value = token.split("=", 1)
                         fields[key] = value
                 metrics.append(fields)
+        expected_identity = {
+            "magic": "4d4a5631",
+            "build": "f6060003" if args.board_p1 else "f6060002",
+            "config": "f6064301" if args.board_p1 else "f6064001",
+            "abi": "1",
+        }
+        identity_line = next((line for line in sim_log.splitlines() if line.startswith("W3_IDENTITY ")), "")
+        identity_ok = all(f"{key}={value}" in identity_line for key, value in [
+            ("board_p1", "1" if args.board_p1 else "0"), ("magic", expected_identity["magic"]),
+            ("build", expected_identity["build"]), ("config", expected_identity["config"]),
+            ("abi", expected_identity["abi"])])
+        historical = {
+            ("single", False, "fast"): {"OUT": 80022, "FFN3": 26221},
+            ("p0", False, "fast"): {"OUT": 77579, "FFN3": 25578},
+            ("p1", False, "fast"): {"OUT": 75133, "FFN3": 24930},
+            ("p1", True, "fast"): {"OUT": 75133, "FFN3": 24930},
+            ("p1", True, "half"): {"OUT": 84841, "FFN3": 27483},
+        }
+        pace_name = "half" if args.half else "fast"
+        expected_cycles = historical.get((args.config, args.board_p1, pace_name))
+        observed_cycles = {"OUT" if m.get("node") == "1" else "FFN3": int(m["cycles"]) for m in metrics}
+        cycle_match = expected_cycles is None or observed_cycles == expected_cycles
         results = {
-            "task": "PD-03-W3-independent-sim",
-            "status": "PASS" if stable and "W3_PASS" in sim_log and len(metrics) == 2 else "FAIL",
+            "task": "V06-06-W3-board-identity-independent-sim",
+            "status": "PASS" if stable and "W3_PASS" in sim_log and len(metrics) == 2 and identity_ok and cycle_match else "FAIL",
             "config": args.config,
-            "pacing": "half" if args.half else "fast",
+            "board_p1": args.board_p1,
+            "pacing": pace_name,
             "repository_head": repo_head,
             "source_stable_during_run": stable,
             "source_sha256_before": before,
             "source_sha256_after": after,
             "fixture_sha256": fixture_hashes,
             "baseline_manifest": json.loads((out / "baseline_manifest.json").read_text(encoding="utf-8")),
+            "identity_expected": expected_identity,
+            "identity_observed": identity_line,
+            "identity_match": identity_ok,
+            "historical_cycles_expected": expected_cycles,
+            "historical_cycles_observed": observed_cycles,
+            "historical_cycle_match": cycle_match,
             "metrics": metrics,
             "stages": stages,
             "sim_log": "xsim.log",
@@ -162,11 +206,12 @@ def main() -> int:
         if results["status"] != "PASS":
             raise RuntimeError("simulation completed without PASS marker, 2 metric rows, or source stability")
         print(json.dumps({"status": results["status"], "out": str(out), "config": args.config,
-                          "metrics": metrics}, indent=2))
+                          "board_p1": args.board_p1, "identity_match": identity_ok,
+                          "historical_cycle_match": cycle_match, "metrics": metrics}, indent=2))
         return 0
     except Exception as exc:
         after = {name: sha(ROOT / name) for name in SOURCES if (ROOT / name).is_file()}
-        (out / "failure.json").write_text(json.dumps({"status": "FAIL", "config": args.config,
+        (out / "failure.json").write_text(json.dumps({"status": "FAIL", "config": args.config, "board_p1": args.board_p1,
             "error": repr(exc), "source_sha256_after": after, "stages": stages}, indent=2) + "\n",
             encoding="utf-8")
         raise

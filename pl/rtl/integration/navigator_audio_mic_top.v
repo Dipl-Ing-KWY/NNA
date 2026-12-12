@@ -74,6 +74,13 @@ module navigator_audio_mic_top #(
     wire [7:0] read_status,write_status;
     wire rc_valid,rc_ready,wc_valid,wc_ready,rs_valid,rs_ready,ws_valid,ws_ready;
     wire rs_keep,rs_last,ws_keep,ws_last,mm2s_err,s2mm_err;
+`ifdef NAVIGATOR_W3_P1
+    // Separate read-only MM2S on HP2. The low lane stays on HP0.
+    wire [71:0] hp2_cmd;
+    wire [63:0] hp2_data;
+    wire [7:0] hp2_keep,hp2_sts;
+    wire hp2_cv,hp2_cr,hp2_v,hp2_r,hp2_last,hp2_sv,hp2_sr,hp2_sk,hp2_sl,hp2_err;
+`endif
 `endif
     navigator_ps ps_bd (
         .DDR_addr(DDR_addr), .DDR_ba(DDR_ba), .DDR_cas_n(DDR_cas_n),
@@ -98,6 +105,13 @@ module navigator_audio_mic_top #(
         .RD_STS_tdata(read_status), .RD_STS_tvalid(rs_valid), .RD_STS_tready(rs_ready), .RD_STS_tkeep(rs_keep), .RD_STS_tlast(rs_last),
         .WR_STS_tdata(write_status), .WR_STS_tvalid(ws_valid), .WR_STS_tready(ws_ready), .WR_STS_tkeep(ws_keep), .WR_STS_tlast(ws_last),
         .mm2s_err(mm2s_err), .s2mm_err(s2mm_err),
+`ifdef NAVIGATOR_W3_P1
+        .HP2_CMD_tdata(hp2_cmd), .HP2_CMD_tvalid(hp2_cv), .HP2_CMD_tready(hp2_cr),
+        .HP2_DATA_tdata(hp2_data), .HP2_DATA_tkeep(hp2_keep), .HP2_DATA_tlast(hp2_last),
+        .HP2_DATA_tvalid(hp2_v), .HP2_DATA_tready(hp2_r),
+        .HP2_STS_tdata(hp2_sts), .HP2_STS_tvalid(hp2_sv), .HP2_STS_tready(hp2_sr),
+        .HP2_STS_tkeep(hp2_sk), .HP2_STS_tlast(hp2_sl), .hp2_err(hp2_err),
+`endif
 `endif
         .joint_clk(clk_compute), .joint_rst(rst_compute), .joint_gpio_reset(local_reset),
         .joint_gpio_status(probe_status), .joint_irq(irq),
@@ -114,16 +128,31 @@ module navigator_audio_mic_top #(
 
  `ifdef NAVIGATOR_W0_EXPERIMENT
     assign probe_status=0;
+`ifdef NAVIGATOR_W3_P1
+    wire mover_error = mm2s_err || s2mm_err || hp2_err;
+    navigator_matrix_w0_engine #(.PREFETCH_B(1'b1), .QUEUE_C(1'b1), .DUAL_HP(1'b1),
+        .OVERLAP_A(1'b1), .W3_BOARD(1'b1)) engine(
+`else
+    wire mover_error = mm2s_err || s2mm_err;
     navigator_matrix_w0_engine #(.PREFETCH_B(PREFETCH_B), .QUEUE_C(QUEUE_C)) engine(
-        .clk(clk_compute),.rstn(!rst_compute),.irq(irq),.mover_fault(mm2s_err || s2mm_err),
+`endif
+        .clk(clk_compute),.rstn(!rst_compute),.irq(irq),.mover_fault(mover_error),
         .s_axi_awaddr(awaddr), .s_axi_awprot(awprot), .s_axi_awvalid(awvalid), .s_axi_awready(awready),
         .s_axi_wdata(wdata), .s_axi_wstrb(wstrb), .s_axi_wvalid(wvalid), .s_axi_wready(wready),
         .s_axi_bresp(bresp), .s_axi_bvalid(bvalid), .s_axi_bready(bready),
         .s_axi_araddr(araddr), .s_axi_arprot(arprot), .s_axi_arvalid(arvalid), .s_axi_arready(arready),
         .s_axi_rdata(rdata), .s_axi_rresp(rresp), .s_axi_rvalid(rvalid), .s_axi_rready(rready),
+`ifdef NAVIGATOR_W3_P1
+        .cmd({hp2_cmd,read_cmd}),.cmd_valid({hp2_cv,rc_valid}),.cmd_ready({hp2_cr,rc_ready}),
+        .sts({hp2_sts,read_status}),.sts_valid({hp2_sv,rs_valid}),.sts_ready({hp2_sr,rs_ready}),
+        .sts_keep({hp2_sk,rs_keep}),.sts_last({hp2_sl,rs_last}),
+        .rd_data({hp2_data,in_data}),.rd_keep({hp2_keep,in_keep}),.rd_valid({hp2_v,in_valid}),
+        .rd_ready({hp2_r,in_ready}),.rd_last({hp2_last,in_last}),
+`else
         .cmd(read_cmd),.cmd_valid(rc_valid),.cmd_ready(rc_ready),
         .sts(read_status),.sts_valid(rs_valid),.sts_ready(rs_ready),.sts_keep(rs_keep),.sts_last(rs_last),
         .rd_data(in_data),.rd_keep(in_keep),.rd_valid(in_valid),.rd_ready(in_ready),.rd_last(in_last),
+`endif
         .c_cmd(write_cmd),.c_cmd_valid(wc_valid),.c_cmd_ready(wc_ready),
         .c_sts(write_status),.c_sts_valid(ws_valid),.c_sts_ready(ws_ready),.c_sts_keep(ws_keep),.c_sts_last(ws_last),
         .wr_data(out_data),.wr_keep(out_keep),.wr_valid(out_valid),.wr_ready(out_ready),.wr_last(out_last)
