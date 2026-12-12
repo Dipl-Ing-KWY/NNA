@@ -1,0 +1,8 @@
+run_id,variant,suite,status,cases,source_stable,result_path,logs
+w0-baseline,host+harness,raw-loader,PASS,2,not-recorded,build/pd01/verify/w0-baseline-run/baseline_manifest.json,"xvlog.log;xelab.log;xsim.log"
+generic-all-final-9a92,generic,all,PASS,9,true,build/pd01/verify/generic-all-final-9a92/result.json,"xvlog.log;xelab.log;xsim.log"
+shared-all-final-9a92,shared,all,PASS,50,true,build/pd01/verify/shared-all-final-9a92/result.json,"xvlog.log;xelab.log;xsim.log"
+gemv-all-final-9a92,gemv,all,PASS,50,true,build/pd01/verify/gemv-all-final-9a92/result.json,"xvlog.log;xelab.log;xsim.log"
+shared-boundaries-v3-ackedge,shared,boundaries,PASS,37,true,build/pd01/verify/shared-boundaries-v3-ackedge/result.json,"xvlog.log;xelab.log;xsim.log"
+gemv-boundaries-v3-ackedge,gemv,boundaries,PASS,37,true,build/pd01/verify/gemv-boundaries-v3-ackedge/result.json,"xvlog.log;xelab.log;xsim.log"
+default-priority-final3,disabled+gemv-macro,priority,PASS,3,true,build/pd01/verify/default-priority-final3/result.json,"xvlog.log;xelab.log;xsim.log"

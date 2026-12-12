@@ -1,0 +1,196 @@
+{
+  "task_id": "P4-001/PD-01",
+  "record_type": "independent RTL simulation evidence; not acceptance",
+  "baseline_commit": "4759826ce45eed69122ed3d3dec9eb1292aab926",
+  "verification_commit": "da6ee85634acd6073e9a991c36eddd8da6079390",
+  "spec": {
+    "path": "docs/spec/implementation/M8_PREFILL_DECODE_V01.md",
+    "sha256": "bfc6f6a4caa739d16a559f43fb9c55924a0eb3dea78cb703aa6f792d71640d39"
+  },
+  "criteria": {
+    "path": "reports/P4-001/20261212-pd01-verify/criteria_v0.5.md",
+    "sha256": "a0f0b9e54fade0fd67f26e3516bd84d1d269237f10726c88c724d9963785db45"
+  },
+  "dut_snapshot": {
+    "rtl_commit": "9a92c23b51a6a32958890eea18ca12f120bf688c",
+    "top_sha256": "dcb84cfeb0a901cf5267f4e7a7dcb2ece97f177d83aad34a16a4571a14a6f9c9",
+    "gemv_sha256": "9933b555249f34499ad4c58683a6e17b1a8a704bdcf8b586c6574d8596b63b09",
+    "testbench_sha256": "24dfecc8ca80d01d43fd35fbf0a4b593be76f3adca7ce90de395579cc56689c0",
+    "runner_sha256": "19870655a80726a47a13c02577b3e98801c003bb2eec32453314a25e8ffae195"
+  },
+  "oracle": {
+    "script": "scripts/verification/run_m8_prefill_decode_oracle.py",
+    "script_sha256": "32320220a5e19efcc879bb10fd366a21eead95850b8a5abaeb7cd73ac817e98b",
+    "artifact": "build/pd01/verify/reference.json",
+    "golden_sha256": "ccee74d3d9602aa19ad8ab93e8d9a5aae26aa00b1383a71a09da26738a6db487",
+    "shapes": [
+      "OUT M32 N192 K2432 ZA114",
+      "FFN3 M32 N192 K640 ZA1"
+    ],
+    "golden_archive_match": true
+  },
+  "runs": [
+    {
+      "id": "w0-baseline",
+      "status": "PASS",
+      "command": "python scripts/verification/run_m8_prefill_decode_w0_baseline.py --sim xsim --private-c --mmio --out build/pd01/verify/w0-baseline-run",
+      "evidence": "build/pd01/verify/w0-baseline-run/",
+      "checked_int32_values": 12288,
+      "logical_m8_vectors": 73728,
+      "private_C_bytes_per_projection": 24576,
+      "physical_board": false,
+      "cycles_to_done": {
+        "OUT": 138098,
+        "FFN3": 44720
+      },
+      "cycles_to_job_done": {
+        "OUT": 138139,
+        "FFN3": 44761
+      }
+    },
+    {
+      "id": "generic-all-final-9a92",
+      "variant": "generic",
+      "suite": "all",
+      "status": "PASS",
+      "cases": 9,
+      "source_stable_during_run": true,
+      "result": "build/pd01/verify/generic-all-final-9a92/result.json",
+      "logs": [
+        "xvlog.log",
+        "xelab.log",
+        "xsim.log"
+      ],
+      "command": "python scripts/verification/run_m8_prefill_decode.py --variant generic --suite all --sim xsim --out build/pd01/verify/generic-all-final-9a92"
+    },
+    {
+      "id": "shared-all-final-9a92",
+      "variant": "shared",
+      "suite": "all",
+      "status": "PASS",
+      "cases": 50,
+      "source_stable_during_run": true,
+      "result": "build/pd01/verify/shared-all-final-9a92/result.json",
+      "logs": [
+        "xvlog.log",
+        "xelab.log",
+        "xsim.log"
+      ],
+      "command": "python scripts/verification/run_m8_prefill_decode.py --variant shared --suite all --sim xsim --out build/pd01/verify/shared-all-final-9a92"
+    },
+    {
+      "id": "gemv-all-final-9a92",
+      "variant": "gemv",
+      "suite": "all",
+      "status": "PASS",
+      "cases": 50,
+      "source_stable_during_run": true,
+      "result": "build/pd01/verify/gemv-all-final-9a92/result.json",
+      "logs": [
+        "xvlog.log",
+        "xelab.log",
+        "xsim.log"
+      ],
+      "command": "python scripts/verification/run_m8_prefill_decode.py --variant gemv --suite all --sim xsim --out build/pd01/verify/gemv-all-final-9a92"
+    },
+    {
+      "id": "shared-boundaries-v3-ackedge",
+      "variant": "shared",
+      "suite": "boundaries",
+      "status": "PASS",
+      "cases": 37,
+      "source_stable_during_run": true,
+      "result": "build/pd01/verify/shared-boundaries-v3-ackedge/result.json",
+      "logs": [
+        "xvlog.log",
+        "xelab.log",
+        "xsim.log"
+      ],
+      "command": "python scripts/verification/run_m8_prefill_decode.py --variant shared --suite boundaries --sim xsim --out build/pd01/verify/shared-boundaries-v3-ackedge",
+      "fault_terminal_to_ack_cycles": 1,
+      "successor_ACK_to_E0_cycles": 1,
+      "successor_MODE_SWITCH": true
+    },
+    {
+      "id": "gemv-boundaries-v3-ackedge",
+      "variant": "gemv",
+      "suite": "boundaries",
+      "status": "PASS",
+      "cases": 37,
+      "source_stable_during_run": true,
+      "result": "build/pd01/verify/gemv-boundaries-v3-ackedge/result.json",
+      "logs": [
+        "xvlog.log",
+        "xelab.log",
+        "xsim.log"
+      ],
+      "command": "python scripts/verification/run_m8_prefill_decode.py --variant gemv --suite boundaries --sim xsim --out build/pd01/verify/gemv-boundaries-v3-ackedge",
+      "fault_terminal_to_ack_cycles": 1,
+      "successor_ACK_to_E0_cycles": 1,
+      "successor_MODE_SWITCH": true
+    },
+    {
+      "id": "default-priority-final3",
+      "status": "PASS",
+      "cases": 3,
+      "runner_sha256": "eede9d8b0a315e8368c0110365ed27ad2d49808e2af9c602b56b56db2e07d710",
+      "compile_defines": [
+        "PD_GEMV_ON"
+      ],
+      "PD_OPT_ON": "absent",
+      "effective_ENABLE_PD": 0,
+      "effective_DECODE_IMPL": 1,
+      "source_stable_during_run": true,
+      "result": "build/pd01/verify/default-priority-final3/result.json",
+      "logs": [
+        "xvlog.log",
+        "xelab.log",
+        "xsim.log"
+      ],
+      "command": "python scripts/verification/run_m8_prefill_decode_default_priority.py --out build/pd01/verify/default-priority-final3"
+    }
+  ],
+  "performance_samples_cycles_from_E0_to_DONE": [
+    {
+      "shape": "FFN3 M32 mode0 pace0",
+      "generic": 40241,
+      "shared": 40241,
+      "gemv": 40241
+    },
+    {
+      "shape": "FFN3 M32 mode1 pace0",
+      "generic": null,
+      "shared": 32561,
+      "gemv": 32561
+    },
+    {
+      "shape": "FFN3 M1 mode0 pace1",
+      "generic": 30613,
+      "shared": 30613,
+      "gemv": 30613
+    },
+    {
+      "shape": "FFN3 M1 mode2 pace0",
+      "generic": null,
+      "shared": 16041,
+      "gemv": 15597
+    },
+    {
+      "shape": "FFN3 M1 mode2 pace1",
+      "generic": null,
+      "shared": 22956,
+      "gemv": 22484
+    }
+  ],
+  "diagnostics_not_counted_as_final": [
+    "shared-boundaries-v3-9a92: direct force of top-level compute_fault did not create an internal sticky fault; successor timed out; superseded by natural bad_mac injection and final ackedge run",
+    "shared-boundaries-v3-natural-fault and gemv-boundaries-v3-natural-fault: natural fault path passed but ACK was sampled one edge later than the criterion; superseded by final ackedge and suite=all runs"
+  ],
+  "limits": [
+    "XSim simulation only; local cycle counts are not physical board latency",
+    "No physical DDR, PS, VM, board, implementation, or CDC conclusion is included",
+    "Final acceptance is outside this verifier's authority"
+  ],
+  "summary": "reports/P4-001/20261212-pd01-verify/summary.md",
+  "result_index": "reports/P4-001/20261212-pd01-verify/results.csv"
+}

@@ -1,0 +1,224 @@
+{
+  "task_id": "P4-001",
+  "experiment": "PD-01",
+  "run_id": "20261212-pd01",
+  "host": "WUJIE14",
+  "os": "Windows",
+  "date": "2026-12-12",
+  "deployable": false,
+  "acceptance": "NOT_SIGNED_OFF",
+  "scope": "M8 RTL and functional simulation only. No timing or board claims.",
+  "baseline": "4759826ce45eed69122ed3d3dec9eb1292aab926",
+  "spec_commit": "8f3cd913a60c449793d0167c8a8b8286977e2303",
+  "spec_sha256_lf": "bfc6f6a4caa739d16a559f43fb9c55924a0eb3dea78cb703aa6f792d71640d39",
+  "rtl_commit": "9a92c23b51a6a32958890eea18ca12f120bf688c",
+  "core_verification_sources_commit": "aef9b3b19d6e82bed6114a203b2185dadbaaf6af",
+  "final_verification_sources_commit": "da6ee85634acd6073e9a991c36eddd8da6079390",
+  "comparison_commit": "5a7663d50471e7aa95e8ded3c8158351f8b28299",
+  "verification_report": "reports/P4-001/20261212-pd01-verify",
+  "evidence_version": "da6ee85634acd6073e9a991c36eddd8da6079390",
+  "model_sha256": "68c9c943840f7d9cf3e8a4970ba50f404feb5277f611fa82b7e72267786fa84a",
+  "tools": {
+    "XSim": "2025.2",
+    "python": "3.11.5"
+  },
+  "tests": {
+    "T-COMPUTE-01/PD-01-V1": {
+      "generic": {
+        "status": "PASS",
+        "cases": 9,
+        "path": "build/pd01/verify/generic-core-final-9a92",
+        "source_stable": true,
+        "hashes_native": {
+          "snapshot_before.json": "6e2bd8f2d9ecc1875aadc3e37aaa892516cc89c17e4dd675329948e97e08b7b0",
+          "xvlog.log": "9e134f5a601f4a19ea1f5ce89acb3ede4dbbe35a378774a29d5af79ae5351995",
+          "xelab.log": "4e8661f30b94eb379b955456f1f9a398df79e2c4a0b676d9f9e191f5faf27a10",
+          "xsim.log": "b25fcea7bf74f044de3d921c15325e544f1edf5a76e03cd802760aefdd13c9b8",
+          "result.json": "b8c54822cb1fb5c7a9b50cfd389d0badd7cae76a1ad3eb28831f0f8b7000d73e"
+        }
+      },
+      "shared": {
+        "status": "PASS",
+        "cases": 13,
+        "path": "build/pd01/verify/shared-core-final-9a92",
+        "source_stable": true,
+        "hashes_native": {
+          "snapshot_before.json": "ced6ed89f996de04ecdb88833aa565bd00d736b1cf4c9981293ebf1c245e5cc8",
+          "xvlog.log": "9e134f5a601f4a19ea1f5ce89acb3ede4dbbe35a378774a29d5af79ae5351995",
+          "xelab.log": "be1337b88bc6b185cdf7c6447d31b1337fdfdd8df1a14bda8543079b3a88261f",
+          "xsim.log": "8e5eae07d2def19f67b9cfb63f00fe0a00870caee3d9e036e162321f3c8bb046",
+          "result.json": "3a5c05a7dddefce9cea68fea320912a05d064351aefe19cc876ccbf3bc2871a3"
+        }
+      },
+      "gemv": {
+        "status": "PASS",
+        "cases": 13,
+        "path": "build/pd01/verify/gemv-core-final-9a92",
+        "source_stable": true,
+        "hashes_native": {
+          "snapshot_before.json": "4c071ac40d28435233a2fde0e860989105ade680b3f44459f7080e209f63bd95",
+          "xvlog.log": "9e134f5a601f4a19ea1f5ce89acb3ede4dbbe35a378774a29d5af79ae5351995",
+          "xelab.log": "be1337b88bc6b185cdf7c6447d31b1337fdfdd8df1a14bda8543079b3a88261f",
+          "xsim.log": "f49b3a8e6cec708ac8ed6b5b0672ffc7acac29d0ae39df849453f5f97d9580d0",
+          "result.json": "e6ab0c2867a0de66c5914827227fdbc2c9873178729fb8a2cd7a6d516c48d060"
+        }
+      }
+    },
+    "T-COMPUTE-02/PD-01-V2-V3": {
+      "shared": {
+        "status": "PASS",
+        "cases": 37,
+        "path": "build/pd01/verify/shared-boundaries-v3-ackedge",
+        "source_stable": true,
+        "hashes_native": {
+          "snapshot_before.json": "c4f9a3e0fad489f31635410c88fb37e749563d00362aa93ec264d358e468c63f",
+          "xvlog.log": "9e134f5a601f4a19ea1f5ce89acb3ede4dbbe35a378774a29d5af79ae5351995",
+          "xelab.log": "be1337b88bc6b185cdf7c6447d31b1337fdfdd8df1a14bda8543079b3a88261f",
+          "xsim.log": "2e9d43f72a43cad958fe8b933cc2695a6df8fd54d944862916d09d1388a472aa",
+          "result.json": "8fec75fbfd35276e72d7a6a2c3db0f9596529686ac45a9a57c144f57474ef47f"
+        }
+      },
+      "gemv": {
+        "status": "PASS",
+        "cases": 37,
+        "path": "build/pd01/verify/gemv-boundaries-v3-ackedge",
+        "source_stable": true,
+        "hashes_native": {
+          "snapshot_before.json": "d6a3d514157d633d0cfd919807d56eb718072f2244a9900c563b6d132ea305c2",
+          "xvlog.log": "9e134f5a601f4a19ea1f5ce89acb3ede4dbbe35a378774a29d5af79ae5351995",
+          "xelab.log": "be1337b88bc6b185cdf7c6447d31b1337fdfdd8df1a14bda8543079b3a88261f",
+          "xsim.log": "70b5b7c87a12dc257cda9099905f8bdbbe5e9781382ae746f192edebbde2a6c9",
+          "result.json": "70d12ee6052c50c4a5f50795d3f4cb577bc2322ad1ed79d3ce822e9d2e72ffdf"
+        }
+      }
+    },
+    "PD-01-all-rerun": {
+      "generic": {
+        "status": "PASS",
+        "cases": 9,
+        "path": "build/pd01/verify/generic-all-final-9a92",
+        "source_stable": true,
+        "hashes_native": {
+          "snapshot_before.json": "5dcd6e92b39820075f3577be3bea0661d3cb36d4890644d12b0809afd70a0288",
+          "xvlog.log": "9e134f5a601f4a19ea1f5ce89acb3ede4dbbe35a378774a29d5af79ae5351995",
+          "xelab.log": "4e8661f30b94eb379b955456f1f9a398df79e2c4a0b676d9f9e191f5faf27a10",
+          "xsim.log": "1b1a3656426335805e8793ef9ea066e58eeef2f6a0a02c5333c0a11bfd3f0a4a",
+          "result.json": "d628ecbea36d80b452f91d4e85026ce7adf02965e82a5999cbfbf4a52f08d6c2"
+        }
+      },
+      "shared": {
+        "status": "PASS",
+        "cases": 50,
+        "path": "build/pd01/verify/shared-all-final-9a92",
+        "source_stable": true,
+        "hashes_native": {
+          "snapshot_before.json": "6f2f73d3042bf4c669f029478dd83b7fcd6a018439d1c6d50ee36b558561d8e8",
+          "xvlog.log": "9e134f5a601f4a19ea1f5ce89acb3ede4dbbe35a378774a29d5af79ae5351995",
+          "xelab.log": "be1337b88bc6b185cdf7c6447d31b1337fdfdd8df1a14bda8543079b3a88261f",
+          "xsim.log": "19bc73cf22436fd210df2d629620d0995fb64bb8dbb35fcf121d2786df443f08",
+          "result.json": "10988b5b595debac6b2c0e464b71a2df163a683312173c622fa2805c43a9670f"
+        }
+      },
+      "gemv": {
+        "status": "PASS",
+        "cases": 50,
+        "path": "build/pd01/verify/gemv-all-final-9a92",
+        "source_stable": true,
+        "hashes_native": {
+          "snapshot_before.json": "2a19a1d10de641ae33b6ebe4255cdb54517ce6d9a50a2eb15f4c9a1b15ba03cf",
+          "xvlog.log": "9e134f5a601f4a19ea1f5ce89acb3ede4dbbe35a378774a29d5af79ae5351995",
+          "xelab.log": "be1337b88bc6b185cdf7c6447d31b1337fdfdd8df1a14bda8543079b3a88261f",
+          "xsim.log": "b20e8a3186bc463b3a658b0b5697519a74bf13937dfacfa5a81508e8e015523c",
+          "result.json": "0ce2c1be4ff3222a067d7665cb86419235fd310dbc5752c0d7be2ca222d4eb0b"
+        }
+      }
+    },
+    "PD-01-disabled-priority": {
+      "path": "build/pd01/verify/default-priority-final3",
+      "status": "PASS",
+      "cases": [
+        "real_ffn3_m1_mode0_pace0",
+        "mode1_disabled",
+        "mode2_disabled"
+      ],
+      "result_sha256_native": "d387bade6840988776263c5ed25618c54588f315fcc0e4560f9c7a913e68f741"
+    },
+    "PD-01-V4-local-cycles": {
+      "file": "cycles.csv",
+      "rows": 32,
+      "exact_rerun": true
+    },
+    "V06-00-matrix_job_baseline": {
+      "exit_code": 0,
+      "compared": 12288
+    },
+    "FFN3-runtime-XSim-replay": {
+      "exit_code": 0,
+      "details": {
+        "mode": "HOST_ORTRUNTIME_CUSTOM_OP_XSIM_RESPONSE_REPLAY_ONLY",
+        "physical_dma": false,
+        "dispatch": "FixedProjectionKernel -> MatrixJobBackend",
+        "clock_guard": "prior HOST snapshot predicate only; not live runtime evidence",
+        "lease_addresses": "below-DDR simulation sentinels only",
+        "ffn3_b_installs": 1,
+        "a_inputs": 2,
+        "input0_provenance": "captured p2.a FFN3 tensor",
+        "input1_provenance": "pinned 1.wav exact-model activation",
+        "xsim_terminal_ack_retirements": 2,
+        "exact_int32_compared": 12288,
+        "c_publications": 2,
+        "cpu_fallback": false,
+        "late_generation": "rejected; OFFLINE; quarantined; no C read/publication",
+        "retired_c_bytes": 49152,
+        "late_case_c_bytes": 0,
+        "report_label": "D:\\Github_Project\\NNA-PD\\build\\pd01\\ort\\result.json"
+      }
+    }
+  },
+  "related_issues": [
+    3,
+    23,
+    24
+  ],
+  "remote_writes": false,
+  "out_of_scope": [
+    "physical implementation",
+    "integrated timing",
+    "physical HP0 DDR DMA",
+    "PS software, AXI-Lite & IRQ latency for PD",
+    "board execution",
+    "real autoregressive traces"
+  ],
+  "sha256_git_blob": {
+    "docs/PROJECT_STRUCTURE.md": "e563af04382c10b3e1e8d7cfe092bbf0256a2bf7f407d22103980e6993342a6f",
+    "docs/spec/implementation/M8_PREFILL_DECODE_V01.md": "bfc6f6a4caa739d16a559f43fb9c55924a0eb3dea78cb703aa6f792d71640d39",
+    "pl/rtl/compute/m8_pd_gemv.sv": "9933b555249f34499ad4c58683a6e17b1a8a704bdcf8b586c6574d8596b63b09",
+    "pl/rtl/compute/m8_prefill_decode_top.sv": "dcb84cfeb0a901cf5267f4e7a7dcb2ece97f177d83aad34a16a4571a14a6f9c9",
+    "pl/tb/compute/tb_m8_prefill_decode.sv": "24dfecc8ca80d01d43fd35fbf0a4b593be76f3adca7ce90de395579cc56689c0",
+    "reports/P4-001/20261212-pd01-verify/criteria_v0.1.md": "6e7906460f81a4411d24306cfd4389a7ae8072cb6ba620529efc1906f9ef38a6",
+    "reports/P4-001/20261212-pd01-verify/criteria_v0.2.md": "1a2d9f0ba74ccacce3339f32bbfbd4a968641891af1c58cc610275cd68ac55f0",
+    "reports/P4-001/20261212-pd01-verify/criteria_v0.3.md": "2bd2f451266f94d6f700d2ece1f52c7cb2b2c7d072631540bdce2cb30b510570",
+    "reports/P4-001/20261212-pd01-verify/criteria_v0.4.md": "bf70ffe7e0834e96cb9f55c0c2656482609ae7dbbed692451d164aa7c0eb41db",
+    "reports/P4-001/20261212-pd01-verify/criteria_v0.5.md": "a0f0b9e54fade0fd67f26e3516bd84d1d269237f10726c88c724d9963785db45",
+    "reports/P4-001/20261212-pd01-verify/manifest.json": "2c0264ab35cf9b70c0ceb351cf850a0adfb4e3e6af3879298c176ee3d3de83b4",
+    "reports/P4-001/20261212-pd01-verify/results.csv": "3b1877ad5e9c92f2fd3b7d35dd810aa371b6014c75c40a27a59968d4c4f68487",
+    "reports/P4-001/20261212-pd01-verify/summary.md": "fa5e9a3d018981eccb7c23c4484c56210b4073e0f2a6f1bb2a36fc294af8aa2f",
+    "reports/P4-001/20261212-pd01/baseline.md": "bf32e18b8e2a02cab1949747e6423b53d989ef43e1aa0b5fb65c0af81f5ff368",
+    "reports/P4-001/20261212-pd01/cycles.csv": "620d87e665dfcb54fcba089e274c68a478c270d59f910f9cea9c08b2724fe344",
+    "reports/P4-001/20261212-pd01/history.md": "6897ac3cc8c3f69624c7b33c5c7879b12922b7f6e4277de27bb7f2658ace4a1c",
+    "reports/P4-001/20261212-pd01/legacy/inputs.json": "701d2728d34da1833b5aaf61bee06b1fbb3e126b0402c11da884e2e2fc6d3a5f",
+    "reports/P4-001/20261212-pd01/legacy/ort.log": "a623c816726c846c94e90d46d688365a8109e66f3ea3f7f2035c1c9bbeda6ccc",
+    "reports/P4-001/20261212-pd01/legacy/replay.manifest": "e3e5d03115e147de203e444fddb4cfd035f00707dd1648cc0eaef2fa7a8bb17b",
+    "reports/P4-001/20261212-pd01/legacy/result.json": "ef3fbfe27bf30da2d8a73199331e08bea95fcb0603dfccf038848630dc03ebe3",
+    "reports/P4-001/20261212-pd01/reproduce.md": "0b84d6e5102519fa883dd9315ca2a43a45933859b5b03ada77c0d4761fadb55d",
+    "reports/P4-001/20261212-pd01/summary.md": "370a26fda4c8e13f79bce360a7ca2ec8753202c8019968358a1737db57a93849",
+    "reports/P4-001/20261212-pd01/traffic.json": "3145de17b295b692bcbedea6a9d91139d1b63c9e885c77897a9fe754e2e3dc96",
+    "reports/P4-001/20261212-pd01/traffic.md": "d8149c88bc0388a7208995328aa9dbf252a35b9112cf573d1bad295826b4bcf2",
+    "scripts/benchmark/m8_prefill_decode.py": "5306702215b1006782ced5e50c1dc2d1cf35c22422d1601d543a7678fd69db3c",
+    "scripts/benchmark/summarize_m8_prefill_decode.py": "8e6b01bb0d3d16d3aa8d0e610feef14bf3a842137b7a56a438a6aac526c7eb14",
+    "scripts/verification/run_m8_prefill_decode.py": "19870655a80726a47a13c02577b3e98801c003bb2eec32453314a25e8ffae195",
+    "scripts/verification/run_m8_prefill_decode_default_priority.py": "eede9d8b0a315e8368c0110365ed27ad2d49808e2af9c602b56b56db2e07d710",
+    "scripts/verification/run_m8_prefill_decode_oracle.py": "32320220a5e19efcc879bb10fd366a21eead95850b8a5abaeb7cd73ac817e98b",
+    "scripts/verification/run_m8_prefill_decode_w0_baseline.py": "3d19e6d683163dd4ef38e41466c358522396cd00c046a31913b09778887aa9ae"
+  }
+}
