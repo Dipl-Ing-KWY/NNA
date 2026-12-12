@@ -89,7 +89,7 @@ module matrix_w3_projection_input #(
     assign rd_ready=reader_rd_ready;
 
     for(genvar p=0;p<2;p++) begin: readers
-        matrix_w0_panel_read reader(
+        matrix_w0_panel_read #(.PREDECODE_LAST(1'b1)) reader(
             .clk(clk),.rstn(rstn),.cancel(reader_cancel[p]),
             .req_valid(req_valid[p]),.base_addr(p==0 ? request_base0 : request_base1),
             .byte_count(p==0 ? request_bytes0 : request_bytes1),
