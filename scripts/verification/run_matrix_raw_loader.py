@@ -2,7 +2,9 @@
 from pathlib import Path
 import argparse
 import hashlib
+import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -78,6 +80,10 @@ def retire_ffn3_bridge(executable, out, second):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--sim", choices=("iverilog","verilator","xsim"), default="iverilog")
+    parser.add_argument("--prefetch-b", action="store_true",
+                        help="enable W0 B-panel prefetch through the MMIO integration path")
+    parser.add_argument("--queue-c", action="store_true",
+                        help="enable W0 C result queue through the MMIO integration path")
     parser.add_argument("--private-c", action="store_true")
     parser.add_argument("--fixtures-only", action="store_true")
     parser.add_argument("--ps-boundary", action="store_true",
@@ -89,6 +95,8 @@ def main():
                         help="opt in to the pinned second natural FFN3 capture (generation 2)")
     parser.add_argument("--ffn3-output", type=Path, help="fresh HOST replay path under build/")
     args = parser.parse_args()
+    if (args.prefetch_b or args.queue_c) and not (args.private_c and args.mmio):
+        parser.error("--prefetch-b/--queue-c require --private-c --mmio")
     if (args.ffn3_output or args.ffn3_second_capture) and not args.ffn3_host_replay:
         parser.error("FFN3 fixture and output arguments require --ffn3-host-replay")
     if args.ffn3_host_replay:
@@ -144,14 +152,56 @@ def main():
     if args.mmio:
         flags.append("-DMATRIX_MMIO")
         files.extend(["pl/rtl/integration/matrix_w0_mmio.sv","pl/rtl/control/axil_frontend.sv"])
+    if args.prefetch_b:
+        flags.append("-DMATRIX_PREFETCH_B_ON")
+    if args.queue_c:
+        flags.append("-DMATRIX_QUEUE_C_ON")
     if args.ffn3_host_replay:
         flags.append("-DMATRIX_FFN3_HOST_REPLAY")
         bridge = prepare_ffn3_bridge(out, a_ffn3, second)
     sources = [ROOT/f for f in files]
+    # Preserve non-XSim runs, whose trace format and filenames differ.
+    capture_w0 = simulator == "xsim" and args.mmio and args.private_c and not args.ffn3_host_replay
+    tracked = list(sources)
+    if args.private_c and not args.ffn3_host_replay:
+        tracked.append(ROOT/"pl/tb/dataflow/matrix_private_c_transport.svh")
+    if args.mmio and not args.ffn3_host_replay:
+        tracked.append(ROOT/"pl/tb/dataflow/matrix_mmio_driver.svh")
+    tracked.extend([
+        ROOT/"scripts/verification/run_matrix_raw_loader.py",
+        ROOT/"scripts/verification/run_m8_prefill_decode_w0_baseline.py",
+    ])
+    tracked = list(dict.fromkeys(path.resolve() for path in tracked))
+    source_hashes = {str(path.relative_to(ROOT)): hashlib.sha256(path.read_bytes()).hexdigest()
+                     for path in tracked}
+    stage_records = []
+
+    def run_stage(name, command, timeout=None):
+        command = [str(x) for x in command]
+        record = {"stage": name, "command": command}
+        stage_records.append(record)
+        if capture_w0:
+            proc = subprocess.run(command, cwd=out, check=False, timeout=timeout,
+                                  stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+            (out/f"{name}.log").write_text(proc.stdout, encoding="utf-8")
+            record["returncode"] = proc.returncode
+            if proc.returncode:
+                (out/"commands.json").write_text(json.dumps(stage_records, indent=2), encoding="utf-8")
+                (out/"result.json").write_text(json.dumps({
+                    "task": "PD-02-W0", "status": "FAIL", "stage": name,
+                    "returncode": proc.returncode, "config": {
+                        "prefetch_b": args.prefetch_b, "queue_c": args.queue_c},
+                    "source_sha256": source_hashes, "commands": stage_records,
+                }, indent=2), encoding="utf-8")
+                raise subprocess.CalledProcessError(proc.returncode, command, output=proc.stdout)
+            print(f"{name}: PASS (log: {out/name}.log)", flush=True)
+            return
+        subprocess.run(command, cwd=out, check=True, timeout=timeout)
+
     if simulator == "verilator":
-        subprocess.run(["verilator","--binary","--timing","-Wno-fatal","-j","4",
-                        "--top-module","tb_matrix_raw_loader","--Mdir",out/"obj",
-                        *flags,*sources],check=True)
+        run_stage("compile", ["verilator","--binary","--timing","-Wno-fatal","-j","4",
+                              "--top-module","tb_matrix_raw_loader","--Mdir",out/"obj",
+                              *flags,*sources])
         command = [out/"obj/Vtb_matrix_raw_loader"]
     elif simulator == "xsim":
         xvflags = []
@@ -160,17 +210,17 @@ def main():
         xvlog, xelab, xsim = (shutil.which(tool) for tool in ("xvlog", "xelab", "xsim"))
         if not (xvlog and xelab and xsim):
             raise RuntimeError("XSim requires xvlog, xelab and xsim on PATH")
-        subprocess.run([xvlog, "--sv", *xvflags, *sources], cwd=out, check=True)
-        subprocess.run([xelab, "--mt", "2", "--timescale", "1ns/1ps",
-                        "--override_timeunit", "--override_timeprecision",
-                        "tb_matrix_raw_loader", "-s", "ffn3_replay"],
-                       cwd=out, check=True)
+        run_stage("xvlog", [xvlog, "--sv", *xvflags, *sources])
+        run_stage("xelab", [xelab, "--mt", "2", "--timescale", "1ns/1ps",
+                            "--override_timeunit", "--override_timeprecision",
+                            "tb_matrix_raw_loader", "-s", "ffn3_replay"])
         command = [xsim, "ffn3_replay", "--runall", "--onerror", "quit"]
     else:
-        subprocess.run(["iverilog","-g2012","-s","tb_matrix_raw_loader","-o",out/"sim",
-                        *flags,*sources],check=True)
+        run_stage("compile", ["iverilog","-g2012","-s","tb_matrix_raw_loader","-o",out/"sim",
+                              *flags,*sources])
         command = ["vvp","sim"]
-    subprocess.run(command,cwd=out,check=True,timeout=180 if args.ffn3_host_replay else None)
+    run_stage("xsim" if simulator == "xsim" else "simulation", command,
+              timeout=180 if args.ffn3_host_replay else None)
     with (out/'vectors.txt').open() as trace:
         for node,k in cases:
             za=2 if second else int((FIX/f'p{node}.za.txt').read_text())
@@ -192,6 +242,79 @@ def main():
             raise ValueError("extra vector")
     if args.ffn3_host_replay:
         retire_ffn3_bridge(bridge, out, second)
+    if capture_w0:
+        final_hashes = {str(path.relative_to(ROOT)): hashlib.sha256(path.read_bytes()).hexdigest()
+                        for path in tracked}
+        if final_hashes != source_hashes:
+            raise RuntimeError("source changed during simulation; run is not bound to a stable snapshot")
+        log_text = (out/"xsim.log").read_text(encoding="utf-8", errors="replace")
+        projections = []
+        for match in re.finditer(
+                r"node=(\d+) cycles=(\d+) requests=(\d+) cmds=(\d+) bytes=(\d+) vectors=(\d+) stalls=(\d+) M8_results=(\d+)", log_text):
+            node, cycles, requests, cmds, nbytes, vectors, stalls, results = map(int, match.groups())
+            projections.append({"node": node, "cycles_to_input_done": cycles, "read_requests": requests,
+                                "read_commands": cmds, "read_bytes": nbytes,
+                                "mac_vectors": vectors, "mac_stalls": stalls,
+                                "m8_results": results})
+        events = []
+        for match in re.finditer(
+                r"W0_EVENTS node=(\d+) sampled=(\d+) bins_000_to_111=([0-9,]+) stalls_R_M_W=(\d+),(\d+),(\d+) status_wait=(\d+)", log_text):
+            node, sampled = map(int, match.group(1, 2))
+            bins = list(map(int, match.group(3).split(",")))
+            events.append({"node": node, "sampled_cycles": sampled, "bins_000_to_111": bins,
+                           "read_mac_overlap_edges": bins[6]+bins[7],
+                           "stalls_read_mac_write": list(map(int, match.group(4, 5, 6))),
+                           "status_wait_cycles": int(match.group(7))})
+        overlap = []
+        for match in re.finditer(
+                r"W0_OVERLAP node=(\d+) read_mac=(\d+) c_overlap=(\d+) result_inflight=(\d+) result_write_samebeat=(\d+) nextrow_write_samebeat=(\d+) result_stalls=(\d+) c_statuses=(\d+)", log_text):
+            overlap.append({"node": int(match.group(1)), "read_mac_samebeat": int(match.group(2)),
+                            "c_overlap": int(match.group(3)),
+                            "result_accept_while_c_dma_outstanding": int(match.group(4)),
+                            "result_accept_with_c_data_fire": int(match.group(5)),
+                            "next_row_result_accept_with_prior_row_write": int(match.group(6)),
+                            "result_stall_cycles": int(match.group(7)),
+                            "c_statuses": int(match.group(8))})
+        c_writes = []
+        for match in re.finditer(
+                r"private C node=(\d+) commands=(\d+) short=(\d+) bytes=(\d+) cycles=(\d+) delayed_final=(\d+)", log_text):
+            values = list(map(int, match.groups()))
+            c_writes.append(dict(zip(("node", "commands", "page_tail_commands",
+                                      "bytes", "cycles_to_job_done", "final_status_delay"), values)))
+        if len(projections) != 2 or len(events) != 2 or len(overlap) != 2 or len(c_writes) != 2:
+            raise RuntimeError("W0 structured metrics missing from simulator log")
+        manifest = {
+            "task": "PD-02-W0", "status": "PASS", "git_commit": subprocess.check_output(
+                ["git", "-C", str(ROOT), "rev-parse", "HEAD"], text=True).strip(),
+            "simulator": simulator, "shape_set": "OUT M32/N192/K2432; FFN3 M32/N192/K640",
+            "config": {"prefetch_b": args.prefetch_b, "queue_c": args.queue_c},
+            "source_sha256": source_hashes, "source_stable_during_run": True,
+            "commands": stage_records,
+            "metrics": {"projection": projections, "W0_EVENTS": events,
+                        "W0_OVERLAP": overlap, "private_C": c_writes},
+            "log": str(out/"xsim.log"),
+            "metric_definitions": {
+                "read_mac_samebeat": "Accepted reader beat and M8 MAC vector on same sampled edge; W0_EVENTS bins 110+111.",
+                "result_accept_while_c_dma_outstanding": "result_valid && result_ready while prior C command/data/STS has not completed.",
+                "result_accept_with_c_data_fire": "Accepted C result and accepted C write data beat on the same sampled edge.",
+                "next_row_result_accept_with_prior_row_write": "Same-edge accepted result row differs from accepted C write beat row (C row stride 768 bytes).",
+            },
+        }
+        (out/"commands.json").write_text(json.dumps(stage_records, indent=2), encoding="utf-8")
+        (out/"result.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+        with (out/"metrics.csv").open("w", newline="", encoding="utf-8") as csv_file:
+            import csv
+            writer = csv.writer(csv_file)
+            writer.writerow(["node","cycles_to_input_done","cycles_to_job_done","read_mac_overlap_edges","read_stall","mac_stall",
+                             "write_stall","status_wait","result_stall_cycles","result_accept_while_c_dma_outstanding",
+                             "result_accept_with_c_data_fire","next_row_result_accept_with_prior_row_write"])
+            for p_row, e_row, o_row in zip(projections, events, overlap):
+                writer.writerow([p_row["node"],p_row["cycles_to_input_done"],c_writes[p_row["node"]-1]["cycles_to_job_done"],e_row["read_mac_overlap_edges"],
+                                 *e_row["stalls_read_mac_write"],e_row["status_wait_cycles"],o_row["result_stall_cycles"],
+                                 o_row["result_accept_while_c_dma_outstanding"],
+                                 o_row["result_accept_with_c_data_fire"],
+                                 o_row["next_row_result_accept_with_prior_row_write"]])
+        print(f"W0 metrics: {out/'result.json'}", flush=True)
 
 
 if __name__=="__main__":

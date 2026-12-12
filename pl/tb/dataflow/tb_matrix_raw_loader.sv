@@ -1,5 +1,15 @@
 `timescale 1ns/1ps
 module tb_matrix_raw_loader;
+`ifdef MATRIX_PREFETCH_B_ON
+    localparam bit TEST_PREFETCH_B = 1'b1;
+`else
+    localparam bit TEST_PREFETCH_B = 1'b0;
+`endif
+`ifdef MATRIX_QUEUE_C_ON
+    localparam bit TEST_QUEUE_C = 1'b1;
+`else
+    localparam bit TEST_QUEUE_C = 1'b0;
+`endif
     bit clk,rstn,start,cancel,ack,ffn3,allow_mac;
     bit [31:0] a_base=32'h100ff8,b_base=32'h200fe8;
     bit [63:0] generation;
@@ -101,6 +111,8 @@ module tb_matrix_raw_loader;
     `define INPUT_PATH dut
 `endif
     assign req_valid=`INPUT_PATH.req_valid;
+    assign base_addr=`INPUT_PATH.base_addr;
+    assign byte_count=`INPUT_PATH.byte_count;
     assign req_ready=`INPUT_PATH.req_ready;
     assign is_b=`INPUT_PATH.is_b;
     assign read_fault=`INPUT_PATH.read_fault;
@@ -110,8 +122,16 @@ module tb_matrix_raw_loader;
     always @(posedge clk) if(rstn) begin
         cycles<=cycles+1;
         if(req_valid && req_ready) begin
-            if(is_b!==(requests!=0) || panel!==(requests==0 ? 0 : requests-1) ||
-               active_generation!==generation) $fatal(1,"request identity");
+            if(active_generation!==generation) $fatal(1,"request generation");
+            if(requests==0) begin
+                if(is_b || base_addr!==a_base || byte_count!==(ffn3 ? 32'd20480 : 32'd77824))
+                    $fatal(1,"A request identity base=%h bytes=%0d",base_addr,byte_count);
+            end else begin
+                if(requests>12 || !is_b ||
+                   base_addr!==(b_base+(requests-1)*(ffn3 ? 32'd10240 : 32'd38912)) ||
+                   byte_count!==(ffn3 ? 32'd10240 : 32'd38912))
+                    $fatal(1,"B request identity index=%0d base=%h bytes=%0d",requests-1,base_addr,byte_count);
+            end
             requests<=requests+1;
         end
         if(cmd_valid && cmd_ready) begin
@@ -218,6 +238,14 @@ module tb_matrix_raw_loader;
         $display("REAL_IP_PRIVATE_C node=%0d AW=%0d B=%0d bytes=%0d statuses=%0d",id,aw_count,b_count,write_bytes,status_count);
 `else
         for(integer i=0;i<6144;i++) if(!seen[i] || private_c[i]!==gold[i]) $fatal(1,"private C index %d",i);
+        if(writes!=390 || status_count!=390 || short_cmds!=12 || write_bytes!=24576)
+            $fatal(1,"private C commands/statuses/bytes");
+        if(TEST_QUEUE_C && result_inflight_overlap==0) $fatal(1,"QUEUE_C did not accept results while DMA was in flight");
+        if(!TEST_QUEUE_C && result_inflight_overlap!=0) $fatal(1,"legacy C accepted results while DMA was in flight");
+        if(TEST_QUEUE_C && nextrow_write_samebeat==0) $fatal(1,"QUEUE_C missed next-row receive during prior-row write");
+        if(!TEST_QUEUE_C && nextrow_write_samebeat!=0) $fatal(1,"legacy C accepted a next row during prior-row write");
+        $display("W0_OVERLAP node=%0d read_mac=%0d c_overlap=%0d result_inflight=%0d result_write_samebeat=%0d nextrow_write_samebeat=%0d result_stalls=%0d c_statuses=%0d",
+            id,activity[6]+activity[7],result_inflight_overlap,result_inflight_overlap,result_write_samebeat,nextrow_write_samebeat,result_stalls,status_count);
 `endif
         if(short_cmds==0) $fatal(1,"missing page split");
         $display("private C node=%0d commands=%0d short=%0d bytes=%0d cycles=%0d delayed_final=32",id,writes,short_cmds,write_bytes,cycles-t0);

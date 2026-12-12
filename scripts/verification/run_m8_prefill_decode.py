@@ -130,6 +130,13 @@ def synth_case(case: Case) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
 def build_cases(variant: str, suite: str) -> list[tuple[Case, np.ndarray, np.ndarray, np.ndarray]]:
     result: list[tuple[Case, np.ndarray, np.ndarray, np.ndarray]] = []
     impl_pd = variant != "generic"
+    if suite == "pipeline":
+        if variant != "shared":
+            raise ValueError("the pipeline comparison uses the shared array")
+        for projection in ("FFN3", "OUT"):
+            for m in (1, 16, 17, 32):
+                result.append(real_case(projection, m, 2 if m == 1 else 1))
+        return result
     if suite == "throughput":
         if variant != "shared":
             raise ValueError("the throughput audit is defined only for the shared-array build")
@@ -225,7 +232,20 @@ def run(args: argparse.Namespace) -> dict:
     if out.exists() and any(out.iterdir()):
         raise FileExistsError(f"use a fresh evidence directory: {out}")
     out.mkdir(parents=True, exist_ok=True)
+    if args.overlap and args.variant != "shared":
+        raise ValueError("--overlap selects the PD-02 shared build")
     cases = build_cases(args.variant, args.suite)
+    if args.overlap and args.suite in ("boundaries", "all"):
+        extra = [
+            Case("ring_wrap_tail", 1, 191, 137, 255, 2, pace=2, seed=121, pace_seed=0x1ACE0010),
+            Case("three_panel_tail", 17, 49, 13, 37, 1, pace=2, seed=122, pace_seed=0x1ACE0011),
+            Case("late_bad_last_queued_c", 1, 32, 48, 1, 2, pace=3, expected_error=3),
+            Case("recover_queued_error", 32, 35, 7, 127, 1, pace=6, seed=123),
+            Case("reset_queued_c", 32, 32, 7, 255, 1, pace=3, busy_probe=4, seed=124),
+            Case("recover_queued_reset", 1, 192, 7, 0, 2, seed=125),
+        ]
+        for c in extra:
+            cases.append((c, *synth_case(c)))
     if args.case_filter:
         cases = [entry for entry in cases if entry[0].label == args.case_filter]
         if not cases:
@@ -255,6 +275,8 @@ def run(args: argparse.Namespace) -> dict:
                ROOT / "pl/rtl/compute/m8_prefill_decode_top.sv", ROOT / "pl/tb/compute/tb_m8_prefill_decode.sv"]
     source_hashes_before = {str(p.relative_to(ROOT)): sha256(p.read_bytes()) for p in sources}
     spec_path = ROOT / "docs/spec/implementation/M8_PREFILL_DECODE_V01.md"
+    if args.overlap:
+        spec_path = ROOT / "docs/spec/implementation/M8_SHARED_OVERLAP_V02.md"
     spec_hash = sha256(spec_path.read_bytes())
     runner_hash = sha256(Path(__file__).read_bytes())
     identity = {"baseline_commit": "4759826ce45eed69122ed3d3dec9eb1292aab926",
@@ -262,7 +284,7 @@ def run(args: argparse.Namespace) -> dict:
                                                    capture_output=True, check=True).stdout.strip(),
                 "spec_sha256": spec_hash, "runner_sha256": runner_hash,
                 "variant": args.variant, "suite": args.suite, "simulator": args.sim,
-                "case_filter": args.case_filter,
+                "case_filter": args.case_filter, "overlap": args.overlap,
                 "source_hashes_before_compile": source_hashes_before}
     (out / "snapshot_before.json").write_text(json.dumps(identity, indent=2) + "\n", encoding="utf-8")
     if sim == "xsim":
@@ -271,7 +293,8 @@ def run(args: argparse.Namespace) -> dict:
             raise RuntimeError("XSim requires xvlog, xelab, xsim")
         commands = [
             [xvlog, "--sv", *( ["--define", "PD_OPT_ON"] if variant_bits[0] else [] ),
-             *( ["--define", "PD_GEMV_ON"] if variant_bits[1] else [] ), *map(str, sources)],
+             *( ["--define", "PD_GEMV_ON"] if variant_bits[1] else [] ),
+             *( ["--define", "PD_OVERLAP"] if args.overlap else [] ), *map(str, sources)],
             [xelab, "--mt", "2", "--timescale", "1ns/1ps", "--override_timeunit", "--override_timeprecision", "tb_m8_prefill_decode", "-s", "pd_verify"],
             [xsim, "pd_verify", "--runall", "--onerror", "quit"],
         ]
@@ -281,6 +304,8 @@ def run(args: argparse.Namespace) -> dict:
         if not (iverilog and vvp):
             raise RuntimeError("iverilog and vvp are required")
         defines = (["-DPD_OPT_ON"] if variant_bits[0] else []) + (["-DPD_GEMV_ON"] if variant_bits[1] else [])
+        if args.overlap:
+            defines.append("-DPD_OVERLAP")
         commands = [[iverilog, "-g2012", "-s", "tb_m8_prefill_decode", *defines,
                      "-o", str(out/"sim"), *map(str, sources)],
                     [vvp, str(out/"sim")]]
@@ -311,7 +336,8 @@ def run(args: argparse.Namespace) -> dict:
     source_stable = source_hashes_before == source_hashes_after
     passed = passed and source_stable
     report = {"status": "PASS" if passed else "FAIL", "variant": args.variant, "suite": args.suite,
-              "simulator": args.sim, "compile_defines": {"PD_ENABLE": variant_bits[0], "PD_DECODE_IMPL": variant_bits[1]},
+              "simulator": args.sim, "compile_defines": {"PD_ENABLE": variant_bits[0], "PD_DECODE_IMPL": variant_bits[1],
+                                  **({"PD_OVERLAP": 1} if args.overlap else {})},
               "case_filter": args.case_filter,
               "cases_passed": cases_passed,
               "baseline_commit": "4759826ce45eed69122ed3d3dec9eb1292aab926",
@@ -336,8 +362,9 @@ def run(args: argparse.Namespace) -> dict:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--variant", choices=("generic", "shared", "gemv"), required=True)
-    parser.add_argument("--suite", choices=("core", "boundaries", "all", "throughput"), default="core")
+    parser.add_argument("--suite", choices=("core", "boundaries", "all", "throughput", "pipeline"), default="core")
     parser.add_argument("--sim", choices=("xsim", "iverilog"), default="xsim")
+    parser.add_argument("--overlap", action="store_true", help="enable PD-02 in the shared build")
     parser.add_argument("--case-filter", default="", help="run one exact named case for fast replay")
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()

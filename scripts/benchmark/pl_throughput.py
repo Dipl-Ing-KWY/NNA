@@ -6,6 +6,7 @@ import io
 import json
 from pathlib import Path
 import re
+import subprocess
 
 from m8_prefill_decode import build, divup
 
@@ -68,7 +69,18 @@ def check_history(cuts):
     return len(seen)
 
 
-def check_pd(folder, cuts):
+# Archived results are bound to their original source, even after later RTL changes.
+# A caller supplying a new run directory always checks the live checkout.
+ARCHIVE_REV = "acfcb880bf3d804b626141ea289dba53c753467f"
+
+
+def source_bytes(name, archived):
+    if archived:
+        return subprocess.check_output(["git", "show", f"{ARCHIVE_REV}:{name}"], cwd=ROOT)
+    return (ROOT / name).read_bytes()
+
+
+def check_pd(folder, cuts, archived=False):
     run = json.loads((folder / "result.json").read_bytes())
     log = (folder / "xsim.log").read_text(encoding="utf-8")
     require(run["status"] == "PASS" and run["suite"] == "throughput"
@@ -82,7 +94,7 @@ def check_pd(folder, cuts):
     sources["scripts/verification/run_m8_prefill_decode.py"] = run["runner_sha256"]
     sources["docs/spec/implementation/M8_PREFILL_DECODE_V01.md"] = run["spec_sha256"]
     for p, sha in sources.items():
-        original = (ROOT / p).read_bytes()
+        original = source_bytes(p, archived)
         lf = original.replace(b"\r\n", b"\n")
         variants = (original, lf, lf.replace(b"\n", b"\r\n"))
         require(sha in {hashlib.sha256(b).hexdigest() for b in variants},
@@ -216,7 +228,7 @@ def chart(rows):
     return "\n".join(parts) + "\n"
 
 
-def w0_sources():
+def w0_sources(archived=False):
     # Normalized line endings let the manifest survive a Git checkout on either OS.
     inputs = [
         "pl/rtl/integration/matrix_w0_projection_input.sv",
@@ -236,7 +248,7 @@ def w0_sources():
         "scripts/verification/run_m8_prefill_decode_w0_baseline.py",
         "scripts/benchmark/matrix_job_baseline.py",
     ]
-    return {p: hashlib.sha256((ROOT / p).read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+    return {p: hashlib.sha256(source_bytes(p, archived).replace(b"\r\n", b"\n")).hexdigest()
             for p in inputs}
 
 
@@ -253,7 +265,8 @@ def compute(raw):
     # K-word count, its largest K wins. Aligned endpoints increase with K.
     best = max((shape(m, n, 2432) for m in (16, 32) for n in range(16, 193, 16)),
                key=lambda r: r["mac"] / r["cycles"])
-    pd = check_pd(raw, cuts)
+    archived = raw.resolve() == (REPORT / "evidence").resolve()
+    pd = check_pd(raw, cuts, archived)
     simulations = {}
     for test in ("base", "read2", "free"):
         jobs = check_w0(raw / f"w0-{test}.log", cuts)
@@ -268,7 +281,7 @@ def compute(raw):
              for pct in (65, 80, 100)}
     report = dict(deployable=False, scope="behavioral W0 MMIO and local shared, separate windows",
                   model_sha256=fixture["model_sha256"], history_checks=history,
-                  w0_source_sha256_lf=w0_sources(), w0_defines=["MATRIX_PRIVATE_C", "MATRIX_MMIO"],
+                  w0_source_sha256_lf=w0_sources(archived), w0_defines=["MATRIX_PRIVATE_C", "MATRIX_MMIO"],
                   max_local_shared=best, pair=bounds, peak_pct_goals=goals,
                   w0_mmio=simulations, shared_ffn3=pd)
     out = io.StringIO()

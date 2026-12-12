@@ -15,7 +15,8 @@ wire c_ready,cv,wv,wl,sr,job_done,c_offline;
 wire [71:0] cw;
 wire [63:0] wd;
 wire [7:0] wk;
-integer write_addr,remaining,delay_b,writes,short_cmds,write_bytes;
+integer write_addr,remaining,delay_b,writes,short_cmds,write_bytes,status_count,result_inflight_overlap,result_write_samebeat,nextrow_write_samebeat,result_stalls;
+bit c_dma_inflight;
 logic [31:0] private_c[6144];
 bit seen[6144];
 bit w0_write_free=0;
@@ -24,9 +25,9 @@ wire data_accept=w0_write_free || cycles%7!=0;
  `ifdef MATRIX_MMIO
 `include "matrix_mmio_driver.svh"
 wire mm_ffn,mm_cancel;
-matrix_w0_mmio full_path(.ffn3(mm_ffn),.cancel(mm_cancel),
+matrix_w0_mmio #(.PREFETCH_B(TEST_PREFETCH_B),.QUEUE_C(TEST_QUEUE_C)) full_path(.ffn3(mm_ffn),.cancel(mm_cancel),
 `else
-matrix_w0_projection full_path(.c_base(C_BASE),
+matrix_w0_projection #(.PREFETCH_B(TEST_PREFETCH_B),.QUEUE_C(TEST_QUEUE_C)) full_path(.c_base(C_BASE),
 `endif
 .input_done(done),.input_offline(offline),
     .result_ready(c_ready),.result_value(value),.result_row(rr),.result_col(cc),
@@ -36,14 +37,15 @@ matrix_w0_projection full_path(.c_base(C_BASE),
     .done(job_done),.offline(c_offline),.*);
 always @(posedge clk) begin
     if(!rstn || start) begin
-        remaining<=0;delay_b<=0;writes<=0;short_cmds<=0;write_bytes<=0;
+        remaining<=0;delay_b<=0;writes<=0;short_cmds<=0;write_bytes<=0;status_count<=0;
+        result_inflight_overlap<=0;result_write_samebeat<=0;nextrow_write_samebeat<=0;result_stalls<=0;c_dma_inflight<=0;
         for(integer i=0;i<6144;i++) seen[i]=0;
     end else begin
         if(cv) begin
-            if(remaining || delay_b || cw[71:64]!=6 || cw[31:23]!=9'h081 ||
+            if(c_dma_inflight || remaining || delay_b || cw[71:64]!=6 || cw[31:23]!=9'h081 ||
                !cw[22:0] || cw[22:0]>64 || cw[22:0]+cw[43:32]>4096 ||
                cw[63:32]<C_BASE || cw[63:32]-C_BASE+cw[22:0]>24576) $fatal(1,"C command");
-            write_addr<=cw[63:32]-C_BASE;remaining<=cw[22:0];writes<=writes+1;
+            write_addr<=cw[63:32]-C_BASE;remaining<=cw[22:0];writes<=writes+1;c_dma_inflight<=1;
             if(cw[22:0]<64) short_cmds<=short_cmds+1;
         end
         if(wv && data_accept) begin
@@ -54,6 +56,14 @@ always @(posedge clk) begin
             if(wl) delay_b<=write_bytes==24568 ? 32 : 2;
         end
         if(delay_b>1 || (delay_b==1 && sr)) delay_b<=delay_b-1;
+        if(delay_b==1 && sr) begin status_count<=status_count+1;c_dma_inflight<=0;end
+        if(result_valid && !c_ready) result_stalls<=result_stalls+1;
+        if(result_valid && c_ready && c_dma_inflight) begin
+            result_inflight_overlap<=result_inflight_overlap+1;
+            if(wv && data_accept) result_write_samebeat<=result_write_samebeat+1;
+            if(wv && data_accept && (((result_tag[0]*16)+rr)!=(write_addr/768)))
+                nextrow_write_samebeat<=nextrow_write_samebeat+1;
+        end
         if(job_done && (delay_b || write_bytes!=24576 || !done)) $fatal(1,"early completion");
     end
 end

@@ -14,6 +14,11 @@ module tb_m8_prefill_decode;
     localparam integer MAX_OUTPUT_BEATS = 3072;
     localparam bit ENABLE_PD = `PD_ENABLE_VALUE;
     localparam bit DECODE_IMPL = `PD_DECODE_VALUE;
+    `ifdef PD_OVERLAP
+    localparam bit ENABLE_PD2 = 1'b1;
+    `else
+    localparam bit ENABLE_PD2 = 1'b0;
+    `endif
     logic clk = 1'b0;
     always #5 clk = ~clk;
 
@@ -36,7 +41,7 @@ module tb_m8_prefill_decode;
     wire m_last;
     wire busy, done, error, irq;
 
-    m8_prefill_decode_top #(.ENABLE_PD(ENABLE_PD), .DECODE_IMPL(DECODE_IMPL)) dut (.*);
+    m8_prefill_decode_top #(.ENABLE_PD(ENABLE_PD), .DECODE_IMPL(DECODE_IMPL), .ENABLE_PD2(ENABLE_PD2)) dut (.*);
 
     logic [63:0] input_words [0:MAX_INPUT_BEATS-1];
     integer cycle_count = 0;
@@ -44,6 +49,8 @@ module tb_m8_prefill_decode;
     integer input_count = 0;
     integer input_a_count = 0, input_b_count = 0;
     integer tile_accept_count = 0;
+    integer prefetch_mac = 0, c_full_cycles = 0, max_pairs = 0, pairs_live = 0;
+    integer queued_stall = 0;
     integer input_stall_count = 0, input_a_stall_count = 0, input_b_stall_count = 0;
     integer output_stall_count = 0;
     integer output_count = 0;
@@ -95,6 +102,19 @@ module tb_m8_prefill_decode;
                 pace_lfsr <= {pace_lfsr[30:0], pace_lfsr[31] ^ pace_lfsr[21] ^ pace_lfsr[1] ^ pace_lfsr[0]};
             if (cmd_valid && cmd_ready) begin
                 cmd_cycle = cycle_count;
+                prefetch_mac = 0; c_full_cycles = 0; max_pairs = 0; queued_stall = 0;
+            end
+            if (ENABLE_PD2 && dut.overlap && busy) begin
+                if (dut.input_fire && dut.receive_b && dut.rx_panel_q > dut.panel_q &&
+                    dut.mac_valid && dut.mac_ready) prefetch_mac = prefetch_mac + 1;
+                if (dut.queue_full) c_full_cycles = c_full_cycles + 1;
+                if (!dut.queue_empty && !m_ready) queued_stall = queued_stall + 1;
+                if (dut.single_row) begin
+                    pairs_live = (dut.pair_wr_q - dut.pair_rd_q) & 127;
+                    if (pairs_live > 64) $fatal(1, "PD_DECODE_RING_OVERFLOW");
+                    if (pairs_live > max_pairs) max_pairs = pairs_live;
+                end else if (dut.receive_b && dut.input_fire && dut.rx_panel_q > dut.panel_q + 1)
+                    $fatal(1, "PD_BANK_OVERWRITE");
             end
             if (cmd_valid && !cmd_ready) cmd_reject_count = cmd_reject_count + 1;
             if (busy && cmd_ready) $fatal(1, "PD_CMD_READY_WHILE_BUSY cycle=%0d", cycle_count);
@@ -115,7 +135,8 @@ module tb_m8_prefill_decode;
                 if (input_count < a_beats) input_a_stall_count = input_a_stall_count + 1;
                 else input_b_stall_count = input_b_stall_count + 1;
             end
-            if (stalled_out_q && (!m_valid || {m_data,m_keep,m_last} !== stalled_payload_q))
+            // A malformed frame invalidates its entire local transaction (PD-01 §3).
+            if (stalled_out_q && !(ENABLE_PD2 && error && fault_mode == 3) && (!m_valid || {m_data,m_keep,m_last} !== stalled_payload_q))
                 $fatal(1, "PD_STABILITY_FAIL cycle=%0d", cycle_count);
             stalled_out_q = m_valid && !m_ready;
             if (stalled_out_q) begin
@@ -378,6 +399,23 @@ module tb_m8_prefill_decode;
                     cmd_cycle, first_a_cycle, last_a_cycle, first_b_cycle, last_b_cycle, first_c_cycle, last_c_cycle, done_cycle, error_cycle,
                     first_c_cycle-cmd_cycle, last_c_cycle-cmd_cycle, done_cycle-cmd_cycle,
                     last_ack_cycle, ack_to_e0, last_mode, mode_switch);
+                if (ENABLE_PD2 && mode_in > 0) begin
+                    $display("PD_OVERLAP_METRIC case=%0s prefetch_mac=%0d c_full=%0d max_pairs=%0d queued_stall=%0d",
+                             case_label, prefetch_mac, c_full_cycles, max_pairs, queued_stall);
+                    if (expect_error_in == 0) begin
+                        if (done_cycle <= last_c_cycle || m_valid || !dut.queue_empty)
+                            fail("completion did not wait for final C handshake");
+                        if (mode_in == 2 && n_in == 192 && k_in >= 640 && pace_in == 0 &&
+                            (first_b_cycle != last_a_cycle + 1 || last_b_cycle - first_b_cycle + 1 != input_b_count))
+                            fail("gap in continuous decode weights");
+                        if (mode_in == 1 && m_in == 32 && n_in == 192 && k_in >= 640 && prefetch_mac == 0)
+                            fail("no next-panel prefetch during MAC");
+                        if (pace_in == 6 && m_in == 32 && c_full_cycles == 0)
+                            fail("C backpressure test never filled the FIFO");
+                    end
+                    if (case_label == "late_bad_last_queued_c" && queued_stall == 0)
+                        fail("malformed frame did not overlap stalled C");
+                end
                 if (ack) fail("ACK unexpectedly high");
                 @(negedge clk); ack = 1'b1;
                 @(posedge clk); #1; ack = 1'b0;
