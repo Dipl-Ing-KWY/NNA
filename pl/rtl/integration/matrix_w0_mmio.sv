@@ -1,7 +1,9 @@
 // Independent experimental AXI-Lite slave. Decode the full GP address; no high-address aliases.
 module matrix_w0_mmio #(
     parameter bit PREFETCH_B = 1'b0,
-    parameter bit QUEUE_C = 1'b0
+    parameter bit QUEUE_C = 1'b0,
+    parameter bit DUAL_HP = 1'b0,
+    parameter bit OVERLAP_A = 1'b0
 ) (
     input logic clk,rstn, input logic m8_fault, output logic irq,
     output logic ffn3, output logic cancel,
@@ -24,10 +26,17 @@ module matrix_w0_mmio #(
     output logic [1:0]  s_axi_rresp,
     output logic        s_axi_rvalid,
     input wire logic        s_axi_rready,
-    output logic cmd_valid,input logic cmd_ready,output logic [71:0] cmd,
-    input logic rd_valid,rd_last,input logic [7:0] rd_keep,input logic [63:0] rd_data,
-    output logic rd_ready,input logic sts_valid,sts_last,sts_keep,input logic [7:0] sts,
-    output logic sts_ready,vec_valid,input logic vec_ready,output logic [127:0] avec,bvec,
+    // One lane by default. In the W3 build each read field packs {HP2,HP0}.
+    output logic [DUAL_HP:0] cmd_valid,input logic [DUAL_HP:0] cmd_ready,
+    output logic [72*(1+DUAL_HP)-1:0] cmd,
+    input logic [DUAL_HP:0] rd_valid,rd_last,
+    input logic [8*(1+DUAL_HP)-1:0] rd_keep,
+    input logic [64*(1+DUAL_HP)-1:0] rd_data,
+    output logic [DUAL_HP:0] rd_ready,
+    input logic [DUAL_HP:0] sts_valid,sts_last,sts_keep,
+    input logic [8*(1+DUAL_HP)-1:0] sts,
+    output logic [DUAL_HP:0] sts_ready,
+    output logic vec_valid,input logic vec_ready,output logic [127:0] avec,bvec,
     output logic [11:0] vec_k,output logic m_tile,output logic [3:0] panel,
     output logic [63:0] active_generation,output logic [7:0] active_za,
     input logic tile_retire,output logic input_done,input_offline,
@@ -72,20 +81,42 @@ module matrix_w0_mmio #(
     wire [1:0] wr_resp=(shadow_write || start || abort_req || ack || clear_irq) ? 0 : 2;
     axil_frontend bus(.wr_addr(aw_latched),.rd_addr(ar_sample),.wr_data(reg_wdata),.rd_data(reg_rdata),.clk_compute(clk),.rst_compute(!rstn),.*);
 
-    wire rd_status=sts_valid && sts_ready;
+    // Zero-extend the legacy interface before examining a second lane.
+    wire [1:0] issues=cmd_valid & cmd_ready;
+    wire [1:0] statuses=sts_valid & sts_ready;
+    wire [1:0] reads=rd_valid & rd_ready;
+    wire [1:0] waiting=rd_valid & ~rd_ready;
+    wire [15:0] keeps=rd_keep;
+    wire [15:0] rd_sts=sts;
+    wire [1:0] status_frame=sts_last & sts_keep;
     wire wr_status=c_sts_valid && c_sts_ready;
-    wire bad_status=(rd_status && (!sts_last || !sts_keep || sts!=8'h85)) ||
+    wire bad_status=(statuses[0] && (!status_frame[0] || rd_sts[7:0]!=8'h85)) ||
+                    (statuses[1] && (!status_frame[1] || rd_sts[15:8]!=8'h85)) ||
                     (wr_status && (!c_sts_last || !c_sts_keep || c_sts!=8'h86));
     assign cancel=abort_req || m8_fault || state==ISOLATED || (state==BUSY && error_code!=0);
-    matrix_w0_projection #(.PREFETCH_B(PREFETCH_B),.QUEUE_C(QUEUE_C)) path(.*);
+    matrix_w0_projection #(.PREFETCH_B(PREFETCH_B),.QUEUE_C(QUEUE_C),
+        .DUAL_HP(DUAL_HP),.OVERLAP_A(OVERLAP_A)) path(.*);
 
     logic [31:0] count[10];
     // Capture the accepted beat before the 32-bit saturating accumulator.
-    logic [3:0] rd_step,wr_step;
+    logic [4:0] rd_step,wr_step;
+    // STS and the last R beat can retire in either order. The original
+    // single-port counter remains a command-to-status counter.
+    logic [1:0] needs_data,needs_status;
+    wire [1:0] last_beats=reads & rd_last;
+    wire [1:0] next_data=(needs_data | issues) & ~(last_beats & {2{!input_offline}});
+    wire [1:0] good_sts={status_frame[1] && rd_sts[15:8]==8'h85,
+                         status_frame[0] && rd_sts[7:0]==8'h85};
+    wire [1:0] next_status=(needs_status | issues) & ~(statuses & good_sts);
+    wire [1:0] next_pending=next_data | next_status;
+    function automatic [4:0] valid_bytes(input [7:0] mask);
+        valid_bytes=0;
+        for(integer b=0;b<8;b++) valid_bytes=valid_bytes+{4'b0,mask[b]};
+    endfunction
     logic flushing,snapshot_ready;
     wire sampling=state==BUSY && !flushing && !snapshot_ready;
-    wire rd_issue=cmd_valid && cmd_ready,wr_issue=c_cmd_valid && c_cmd_ready;
-    function automatic [31:0] advance(input [31:0] v,input [3:0] step);
+    wire wr_issue=c_cmd_valid && c_cmd_ready;
+    function automatic [31:0] advance(input [31:0] v,input [4:0] step);
         logic [32:0] sum;
         sum={1'b0,v}+step;
         advance=sum[32] ? 32'hffffffff : sum[31:0];
@@ -115,7 +146,7 @@ module matrix_w0_mmio #(
     always_ff @(posedge clk) begin
         if(!rstn) begin
             state<=READY;irq<=0;error_code<=0;last_gen<=0;
-            rd_step<=0;wr_step<=0;flushing<=0;snapshot_ready<=0;
+            needs_data<=0;needs_status<=0;rd_step<=0;wr_step<=0;flushing<=0;snapshot_ready<=0;
             node<=0;generation<=0;a_base<=0;b_base<=0;c_base<=0;za_word<=0;
             for(integer i=0;i<10;i++) count[i]<=0;
         end else begin
@@ -131,20 +162,26 @@ module matrix_w0_mmio #(
             endcase
             if(attempt) begin
                 if(descriptor_ok) begin
-                    state<=BUSY;last_gen<=generation;
+                    state<=BUSY;last_gen<=generation;needs_data<=0;needs_status<=0;
                     for(integer i=0;i<10;i++) count[i]<=0;
                 end else begin state<=ISOLATED;irq<=1;error_code<=1;end
             end else if(state==BUSY) begin
                 if(sampling) begin
-                    count[0]<=advance(count[0],rd_issue);count[1]<=advance(count[1],wr_issue);
-                    if(rd_issue!=rd_status) count[4]<=rd_issue;
+                    count[0]<=advance(count[0],5'(issues[0])+5'(issues[1]));
+                    count[1]<=advance(count[1],wr_issue);
+                    if (DUAL_HP) begin
+                        needs_data<=next_data;
+                        needs_status<=next_status;
+                        count[4]<={31'd0,next_pending[0]}+{31'd0,next_pending[1]};
+                    end else if(issues[0]!=statuses[0]) count[4]<=issues[0];
                     if(wr_issue!=wr_status) count[5]<=wr_issue;
                     count[6]<=advance(count[6],vec_valid && vec_ready);
                     count[7]<=advance(count[7],1);
-                    count[8]<=advance(count[8],rd_valid && !rd_ready);
+                    count[8]<=advance(count[8],5'(waiting[0])+5'(waiting[1]));
                     count[9]<=advance(count[9],wr_valid && !wr_ready);
-                    rd_step<=rd_valid && rd_ready ? 4'($countones(rd_keep)) : 0;
-                    wr_step<=wr_valid && wr_ready ? 4'($countones(wr_keep)) : 0;
+                    rd_step<=(reads[0] ? valid_bytes(keeps[7:0]) : 5'd0) +
+                             (reads[1] ? valid_bytes(keeps[15:8]) : 5'd0);
+                    wr_step<=wr_valid && wr_ready ? valid_bytes(wr_keep) : 0;
                 end else begin
                     rd_step<=0;wr_step<=0;
                 end

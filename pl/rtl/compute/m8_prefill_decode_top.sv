@@ -2,7 +2,8 @@
 module m8_prefill_decode_top #(
     parameter bit ENABLE_PD = 1'b0,
     parameter bit DECODE_IMPL = 1'b0,
-    parameter bit ENABLE_PD2 = 1'b0
+    parameter bit ENABLE_PD2 = 1'b0,
+    parameter bit WIDE_B = 1'b0
 ) (
     input wire logic clk, rstn, input wire logic ack,
     input wire logic cmd_valid, output logic cmd_ready,
@@ -10,7 +11,7 @@ module m8_prefill_decode_top #(
     input wire logic [7:0] cmd_n, input wire logic [11:0] cmd_k,
     input wire logic [7:0] cmd_za,
     input wire logic s_valid, output logic s_ready,
-    input wire logic [63:0] s_data, input wire logic s_last,
+    input wire logic [64*(1+WIDE_B)-1:0] s_data, input wire logic s_last,
     output logic m_valid, input wire logic m_ready,
     output logic [63:0] m_data, output logic [7:0] m_keep, output logic m_last,
     output logic busy, done, error, irq
@@ -32,6 +33,11 @@ module m8_prefill_decode_top #(
     logic stream_half_q;
     logic [7:0] gemv_a_q;
     localparam bit HAS_OVERLAP = ENABLE_PD2 && ENABLE_PD && !DECODE_IMPL;
+    // The widened input is only used for a complete B vector. A and
+    // all original formats still occupy the low 64 bits.
+    localparam bit DIRECT_PAIR = HAS_OVERLAP && WIDE_B;
+    wire [127:0] input_pair = s_data;
+    wire pair_complete = DIRECT_PAIR || b_half_q;
     localparam integer B_WORDS = HAS_OVERLAP ? 2*MAX_K : MAX_K;
     logic [63:0] b0_q [0:B_WORDS-1], b1_q [0:B_WORDS-1];
     logic [7:0] rx_panel_q;
@@ -123,7 +129,7 @@ module m8_prefill_decode_top #(
     assign receive_b = overlap && (phase == RUN_START || phase == RUN_FEED || phase == RUN_WAIT);
     assign bad_input = input_fire &&
         ((phase == LOAD_A && s_last) ||
-         (receive_b && (s_last != (rx_panel_q == last_panel_q && b_k_q == last_k_q && b_half_q))) ||
+         (receive_b && (s_last != (rx_panel_q == last_panel_q && b_k_q == last_k_q && pair_complete))) ||
          ((phase == LOAD_B || phase == STREAM_B) &&
           (s_last != (panel_q == last_panel_q && b_k_q == last_k_q && b_half_q))));
     assign os_fault_live = rstn && compute_fault && os_active &&
@@ -135,10 +141,10 @@ module m8_prefill_decode_top #(
     assign a_rd_addr = phase == STREAM_B ? b_k_q[11:3] : issue_k_q[11:3];
 
     m7_a_panel_cache #(.M_ROWS(16), .PANEL_WORDS(A_WORDS)) a_low (
-        .clk(clk), .wr_en(a_wr_en && !a_row_q[4]), .wr_row(a_wr_row), .wr_addr(a_wr_addr), .wr_data(s_data),
+        .clk(clk), .wr_en(a_wr_en && !a_row_q[4]), .wr_row(a_wr_row), .wr_addr(a_wr_addr), .wr_data(s_data[63:0]),
         .rd_en(a_rd_en && !tile_q), .rd_addr(a_rd_addr), .rd_rows(a_rd_low));
     m7_a_panel_cache #(.M_ROWS(16), .PANEL_WORDS(A_WORDS)) a_high (
-        .clk(clk), .wr_en(a_wr_en && a_row_q[4]), .wr_row(a_wr_row), .wr_addr(a_wr_addr), .wr_data(s_data),
+        .clk(clk), .wr_en(a_wr_en && a_row_q[4]), .wr_row(a_wr_row), .wr_addr(a_wr_addr), .wr_data(s_data[63:0]),
         .rd_en(a_rd_en && tile_q), .rd_addr(a_rd_addr), .rd_rows(a_rd_high));
     // Two alternating panel regions for prefill. The decode ring reuses
     // the same storage and can run ahead across any number of short panels.
@@ -148,7 +154,7 @@ module m8_prefill_decode_top #(
         ({1'b0,issue_k_q} + ((overlap && panel_q[0]) ? 13'd2432 : 13'd0));
     assign pair_stored = single_row ? pair_wr_q != pair_rd_q :
         (rx_panel_q > panel_q || (rx_panel_q == panel_q && b_k_q > issue_k_q));
-    assign pair_arriving = receive_b && input_fire && b_half_q && !bad_input &&
+    assign pair_arriving = receive_b && input_fire && pair_complete && !bad_input &&
         !pair_stored && (single_row || (rx_panel_q == panel_q && b_k_q == issue_k_q));
     always_ff @(posedge clk) begin
         if (b_rd_en && !pair_arriving) begin
@@ -270,12 +276,13 @@ module m8_prefill_decode_top #(
             // Never infer a read-during-write value: when issuing the
             // just-completed pair, forward both halves alongside the A read.
             if (receive_b && input_fire && !bad_input) begin
-                b_half_q <= !b_half_q;
-                if (!b_half_q) begin
-                    stream_b_q <= s_data;
-                    b0_q[b_wr_addr] <= s_data;
-                end else begin
-                    b1_q[b_wr_addr] <= s_data;
+                b_half_q <= !pair_complete;
+                if (DIRECT_PAIR || !b_half_q) begin
+                    stream_b_q <= s_data[63:0];
+                    b0_q[b_wr_addr] <= s_data[63:0];
+                end
+                if (pair_complete) begin
+                    b1_q[b_wr_addr] <= DIRECT_PAIR ? input_pair[127:64] : s_data[63:0];
                     if (single_row) pair_wr_q <= pair_wr_q + 1'b1;
                     if (b_k_q == last_k_q) begin
                         b_k_q <= '0;
@@ -287,8 +294,8 @@ module m8_prefill_decode_top #(
                 if (single_row) pair_rd_q <= pair_rd_q + 1'b1;
                 forward_q <= pair_arriving;
                 if (pair_arriving) begin
-                    b_pair0_q <= stream_b_q;
-                    b_pair1_q <= s_data;
+                    b_pair0_q <= DIRECT_PAIR ? input_pair[63:0] : stream_b_q;
+                    b_pair1_q <= DIRECT_PAIR ? input_pair[127:64] : s_data[63:0];
                 end
             end
             if (phase == STREAM_B && input_fire && !bad_input) begin
@@ -297,19 +304,19 @@ module m8_prefill_decode_top #(
                     // half is accepted; this preserves an older pending pair.
                     if (stream_os) begin
                         b_pair0_q <= stream_b_q;
-                        b_pair1_q <= s_data;
+                        b_pair1_q <= s_data[63:0];
                     end
                     stream_pending_q <= 1'b1;
-                    stream_b_q <= s_data; stream_half_q <= 1'b1;
+                    stream_b_q <= s_data[63:0]; stream_half_q <= 1'b1;
                     stream_k_q <= b_k_q;
                     if (gemv_active) gemv_a_q <= a_rd_low[b_k_q[2:0]*8 +: 8];
                 end else begin
-                    stream_b_q <= s_data; stream_half_q <= 1'b0;
+                    stream_b_q <= s_data[63:0]; stream_half_q <= 1'b0;
                     if (gemv_active) begin stream_pending_q <= 1'b1; stream_k_q <= b_k_q; end
                 end
                 if ((mode_q == 1 && m_q > 16)) begin
-                    if (!b_half_q) b0_q[b_wr_addr] <= s_data;
-                    else b1_q[b_wr_addr] <= s_data;
+                    if (!b_half_q) b0_q[b_wr_addr] <= s_data[63:0];
+                    else b1_q[b_wr_addr] <= s_data[63:0];
                 end
             end
             if (mac_valid && mac_ready) begin
@@ -345,9 +352,9 @@ module m8_prefill_decode_top #(
                     end else a_word_q <= a_word_q + 1'b1;
                 end
                 LOAD_B: if (input_fire && !bad_input) begin
-                    if (!b_half_q) begin b0_q[b_wr_addr] <= s_data; b_half_q <= 1'b1; end
+                    if (!b_half_q) begin b0_q[b_wr_addr] <= s_data[63:0]; b_half_q <= 1'b1; end
                     else begin
-                        b1_q[b_wr_addr] <= s_data; b_half_q <= 1'b0;
+                        b1_q[b_wr_addr] <= s_data[63:0]; b_half_q <= 1'b0;
                         if (b_k_q + 1 >= k_q) begin
                             b_k_q <= '0;
                             phase <= RUN_START; tile_q <= 1'b0;

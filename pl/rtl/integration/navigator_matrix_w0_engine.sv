@@ -1,7 +1,9 @@
 // Experimental compute island in the joint FCLK0 domain.
 module navigator_matrix_w0_engine #(
     parameter bit PREFETCH_B = 1'b0,
-    parameter bit QUEUE_C = 1'b0
+    parameter bit QUEUE_C = 1'b0,
+    parameter bit DUAL_HP = 1'b0,
+    parameter bit OVERLAP_A = 1'b0
 ) (
     input logic clk,rstn,mover_fault, output logic irq,
     input wire logic [31:0] s_axi_awaddr,
@@ -23,10 +25,17 @@ module navigator_matrix_w0_engine #(
     output logic [1:0]  s_axi_rresp,
     output logic        s_axi_rvalid,
     input wire logic        s_axi_rready,
-    output logic cmd_valid,input logic cmd_ready,output logic [71:0] cmd,
-    input logic rd_valid,rd_last,input logic [7:0] rd_keep,input logic [63:0] rd_data,
-    output logic rd_ready,input logic sts_valid,sts_last,sts_keep,input logic [7:0] sts,
-    output logic sts_ready,c_cmd_valid,input logic c_cmd_ready,output logic [71:0] c_cmd,
+    // One lane by default. In the W3 build each read field packs {HP2,HP0}.
+    output logic [DUAL_HP:0] cmd_valid,input logic [DUAL_HP:0] cmd_ready,
+    output logic [72*(1+DUAL_HP)-1:0] cmd,
+    input logic [DUAL_HP:0] rd_valid,rd_last,
+    input logic [8*(1+DUAL_HP)-1:0] rd_keep,
+    input logic [64*(1+DUAL_HP)-1:0] rd_data,
+    output logic [DUAL_HP:0] rd_ready,
+    input logic [DUAL_HP:0] sts_valid,sts_last,sts_keep,
+    input logic [8*(1+DUAL_HP)-1:0] sts,
+    output logic [DUAL_HP:0] sts_ready,
+    output logic c_cmd_valid,input logic c_cmd_ready,output logic [71:0] c_cmd,
     output logic wr_valid,input logic wr_ready,output logic [63:0] wr_data,
     output logic wr_last,output logic [7:0] wr_keep,
     input logic c_sts_valid,c_sts_keep,c_sts_last,input logic [7:0] c_sts,output logic c_sts_ready
@@ -39,7 +48,8 @@ module navigator_matrix_w0_engine #(
     wire [31:0] result_tag,result_value;
     wire [31:0] tag={27'd0,panel,m_tile};
     wire [15:0] result_row,result_col;
-    matrix_w0_mmio #(.PREFETCH_B(PREFETCH_B),.QUEUE_C(QUEUE_C)) control(
+    matrix_w0_mmio #(.PREFETCH_B(PREFETCH_B),.QUEUE_C(QUEUE_C),
+        .DUAL_HP(DUAL_HP),.OVERLAP_A(OVERLAP_A)) control(
         .m8_fault(compute_fault || mover_fault),.active_generation(),
         .input_done(),.input_offline(),.done(),.offline(),.*);
     compute_engine_top #(.M_ROWS(16),.N_COLS(16),.MAX_SLICE_K(4096),.MAX_TOTAL_K(4096),
