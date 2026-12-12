@@ -190,15 +190,42 @@ struct FixedProjectionKernel {
                                       projection==hal::Projection::ffn3 ? 2 : 0;
                 if (!node || !bound_shape_ || shape!=bound_shape_)
                     throw InputError("asr.fixed/invalid_input: unbound matrix projection");
-                auto values=matrix->run(node,input.a,input.a_bytes,input.za,*borrow.run_);
+                hal::MatrixJobTiming matrix_timing;
+                auto values=matrix->run(node,input.a,input.a_bytes,input.za,*borrow.run_,
+                                        profile_ ? &matrix_timing : nullptr);
                 auto output=ctx.GetOutput(0,std::vector<std::int64_t>(std::begin(shape->y),std::end(shape->y)));
                 if (!output.IsTensor() || output.GetTensorMemoryInfo().GetDeviceType()!=OrtMemoryInfoDeviceType_CPU ||
                     output.GetTensorTypeAndShapeInfo().GetElementCount()!=values.size())
                     throw std::runtime_error("asr.fixed/resource: matrix output");
                 auto* dst=output.GetTensorMutableData<std::int32_t>();
-                std::lock_guard<std::mutex> commit(borrow.run_->commit_mutex_);
-                if (borrow.run_->cancelled()) throw std::runtime_error("asr.fixed/cancelled");
-                std::memcpy(dst,values.data(),values.size()*sizeof(values[0]));
+                std::uint64_t c_copy_ns=0;
+                {
+                    std::lock_guard<std::mutex> commit(borrow.run_->commit_mutex_);
+                    if (borrow.run_->cancelled()) throw std::runtime_error("asr.fixed/cancelled");
+                    const auto c_copy_begin=ProfileNow();
+                    std::memcpy(dst,values.data(),values.size()*sizeof(values[0]));
+                    const auto c_copy_end=ProfileNow();
+                    if (profile_) c_copy_ns=c_copy_end-c_copy_begin;
+                }
+                if (profile_) {
+                    std::fprintf(stderr,
+                        "ASR_MATRIX_CUSTOM_OP_PROFILE scope=matrix_port chunk=%llu invocation=%llu generation=%llu node=%s total_ns=%llu stage_a_copy_sync_ns=%llu a_bytes=%llu descriptor_ns=%llu submit_to_terminal_ns=%llu terminal_validate_ns=%llu private_c_read_ns=%llu submit_to_c_readable_ns=%llu private_c_copy_bytes=%llu ort_c_copy_ns=%llu ort_c_copy_bytes=%llu\n",
+                        static_cast<unsigned long long>(borrow.id_.run.chunk_sequence),
+                        static_cast<unsigned long long>(borrow.id_.invocation_sequence),
+                        static_cast<unsigned long long>(matrix_timing.generation),
+                        shape->node ? shape->node : "unknown",
+                        static_cast<unsigned long long>(ProfileNow()-start),
+                        static_cast<unsigned long long>(matrix_timing.stage_a_copy_sync_ns),
+                        static_cast<unsigned long long>(matrix_timing.a_copy_bytes),
+                        static_cast<unsigned long long>(matrix_timing.descriptor_ns),
+                        static_cast<unsigned long long>(matrix_timing.submit_to_terminal_ns),
+                        static_cast<unsigned long long>(matrix_timing.terminal_validate_ns),
+                        static_cast<unsigned long long>(matrix_timing.private_c_read_ns),
+                        static_cast<unsigned long long>(matrix_timing.submit_to_c_readable_ns),
+                        static_cast<unsigned long long>(matrix_timing.private_c_copy_bytes),
+                        static_cast<unsigned long long>(c_copy_ns),
+                        static_cast<unsigned long long>(values.size()*sizeof(values[0])));
+                }
                 return nullptr;
             }
 #endif
@@ -469,6 +496,7 @@ struct FixedProjectionOp : Ort::CustomOpBase<FixedProjectionOp,FixedProjectionKe
         try {
 #ifdef ASR_MATRIX_HOST_DEV
             if (auto* matrix=dynamic_cast<hal::MatrixJobBackend*>(state_->backend.get())) {
+                const bool profile=std::getenv("ASR_PROFILE_PROJECTION")!=nullptr;
                 if (kind_!=ProjectionOpKind::legacy)
                     throw InputError("asr.fixed/invalid_input: unsupported matrix op");
                 int is_constant=0;
@@ -486,7 +514,16 @@ struct FixedProjectionOp : Ort::CustomOpBase<FixedProjectionOp,FixedProjectionKe
                         bound_shape=&candidate;
                 }
                 if (!bound_shape) throw InputError("asr.fixed/invalid_input: matrix node missing");
-                matrix->bind_constant(node,weights.GetTensorData<std::int8_t>(),meta.GetElementCount());
+                hal::MatrixBindTiming bind_timing;
+                matrix->bind_constant(node,weights.GetTensorData<std::int8_t>(),meta.GetElementCount(),
+                                      profile ? &bind_timing : nullptr);
+                if (profile && bind_timing.installed) {
+                    std::fprintf(stderr,
+                        "ASR_MATRIX_B_INIT_PROFILE node=%s installs=1 bytes=%llu total_ns=%llu scope=validate_pack_layout_install\n",
+                        bound_shape->node ? bound_shape->node : "unknown",
+                        static_cast<unsigned long long>(bind_timing.b_bytes),
+                        static_cast<unsigned long long>(bind_timing.prepare_install_ns));
+                }
             }
 #endif
             *kernel=new FixedProjectionKernel(api,state_,kind_,bound_shape); return nullptr;

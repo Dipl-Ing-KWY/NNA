@@ -1,6 +1,11 @@
 #include "audio_types.h"
 #include "asr_warm_ipc.h"
 #include "host_projection_backend.h"
+#ifdef ASR_ENABLE_W0_FFN3_MODE
+#include "matrix_job_backend.h"
+#include "linux_ffn3_matrix_port.h"
+#include "fixed_projection_sha256.h"
+#endif
 #include "inference_worker.h"
 #include "sherpa_adapter.h"
 #include "wave_queue.h"
@@ -20,6 +25,7 @@
 #include <exception>
 #include <fstream>
 #include <iostream>
+#include <iterator>
 #include <limits>
 #include <memory>
 #include <string>
@@ -44,6 +50,20 @@
 #endif
 
 namespace {
+
+#ifdef ASR_ENABLE_W0_FFN3_MODE
+constexpr char kW0Ffn3ModelSha[] = "206097c02794c8a597ef325aab332589485692e88a397abd5c3eb46a6a264bf4";
+constexpr char kPinnedTokensSha[] = "6fed8c6c248516f38e7faa19404b57413e8ce259f1cbc1fa4aebc86eac32fdfd";
+
+bool MatchesFileSha256(const std::string& path, const char* expected) {
+  std::ifstream input(path, std::ios::binary);
+  if (!input) return false;
+  std::vector<std::uint8_t> bytes((std::istreambuf_iterator<char>(input)),
+                                  std::istreambuf_iterator<char>());
+  if (input.bad()) return false;
+  return asr::fixed::Sha256Hex(bytes.data(), bytes.size()) == expected;
+}
+#endif
 
 const std::size_t kBlockSamples = 4096;
 const std::size_t kReadBytes = 16 * 1024;
@@ -586,6 +606,24 @@ bool Run(const std::string& mode, const std::string& model,
   std::shared_ptr<asr::fixed::Backend> projection_backend;
   if (mode == "OFFLINE_FIXED")
     projection_backend = asr::hal::make_host_projection_backend();
+#ifdef ASR_ENABLE_W0_FFN3_MODE
+  std::shared_ptr<asr::hal::MatrixJobBackend> w0_backend;
+  if (mode == "W0_FFN3") {
+    if (!MatchesFileSha256(model, kW0Ffn3ModelSha) ||
+        !MatchesFileSha256(tokens, kPinnedTokensSha)) {
+      std::cerr << "W0_FFN3 model or tokens identity mismatch\n";
+      return false;
+    }
+    try {
+      w0_backend = std::make_shared<asr::hal::MatrixJobBackend>(
+          asr::hal::make_linux_ffn3_fd_port(true));
+    } catch (const std::exception& error) {
+      std::cerr << "W0_FFN3 transport unavailable: " << error.what() << '\n';
+      return false;
+    }
+    projection_backend = w0_backend;
+  }
+#endif
 #ifdef ASR_LINUX_PROJECTION_EXEC
   if (mode == "HYBRID") {
     const bool dual_model = MatchesSha256(model, "82328cc4f12a4c19752b44ea1c466558b0bc209ba8d1aa7c078078ad4d71eca6");
@@ -724,6 +762,20 @@ bool Run(const std::string& mode, const std::string& model,
                               : "inference worker did not publish final\n");
     return false;
   }
+#ifdef ASR_ENABLE_W0_FFN3_MODE
+  if (mode == "W0_FFN3") {
+    const auto counts = w0_backend->counters();
+    if (counts.b_loads != 1 || counts.submits == 0 || counts.submits != *decode_calls ||
+        counts.irq_retired != counts.submits ||
+        counts.c_bytes != counts.submits * 32u * 192u * sizeof(std::int32_t)) {
+      std::cerr << "W0_FFN3 graph did not produce only fully retired FFN3 jobs\n";
+      return false;
+    }
+    std::cerr << "ASR_W0_FFN3 b_loads=" << counts.b_loads
+              << " jobs=" << counts.submits << " irq_retired=" << counts.irq_retired
+              << " c_bytes=" << counts.c_bytes << '\n';
+  }
+#endif
   return true;
 }
 
@@ -743,11 +795,20 @@ int main(int argc, char** argv) {
 #ifdef ASR_LINUX_PROJECTION_EXEC
       && mode != "HYBRID"
 #endif
+#ifdef ASR_ENABLE_W0_FFN3_MODE
+      && mode != "W0_FFN3"
+#endif
   ) {
     std::cerr << "unsupported mode\n";
     return 2;
   }
   const bool from_stdin = std::string(argv[4]) == "-";
+#ifdef ASR_ENABLE_W0_FFN3_MODE
+  if (mode == "W0_FFN3" && from_stdin) {
+    std::cerr << "W0_FFN3 requires file input so retirement is checked before success output\n";
+    return 2;
+  }
+#endif
   std::string transcript;
   std::uint64_t decode_calls = 0;
   try {

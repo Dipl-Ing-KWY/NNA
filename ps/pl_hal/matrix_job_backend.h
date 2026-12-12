@@ -13,6 +13,24 @@ struct MatrixCompletion {
     std::size_t bytes;
     bool irq_retired;
 };
+// Optional per-invocation timing for the fixed FFN3 Custom Op path. Timings are
+// populated only when the caller explicitly requests profiling.
+struct MatrixJobTiming {
+    std::uint64_t stage_a_copy_sync_ns=0;
+    std::uint64_t descriptor_ns=0;
+    std::uint64_t submit_to_terminal_ns=0;
+    std::uint64_t terminal_validate_ns=0;
+    std::uint64_t private_c_read_ns=0;
+    std::uint64_t submit_to_c_readable_ns=0;
+    std::uint64_t generation=0;
+    std::size_t a_copy_bytes=0;
+    std::size_t private_c_copy_bytes=0;
+};
+struct MatrixBindTiming {
+    std::uint64_t prepare_install_ns=0;
+    std::size_t b_bytes=0;
+    bool installed=false;
+};
 // Single-owner port. install() atomically provisions whole A, sealed B and private C.
 // stage_a() copies and synchronizes for device. read_c() synchronizes for CPU.
 // quarantine() pins device-owned backing even after this session is destroyed.
@@ -33,9 +51,11 @@ struct MatrixCounters {
 class MatrixJobBackend final : public fixed::Backend {
 public:
     explicit MatrixJobBackend(std::unique_ptr<MatrixPort> port);
-    void bind_constant(unsigned node,const std::int8_t* raw,std::size_t bytes);
+    void bind_constant(unsigned node,const std::int8_t* raw,std::size_t bytes,
+                       MatrixBindTiming* timing=nullptr);
     std::vector<std::int32_t> run(unsigned node,const std::uint8_t* a,std::size_t bytes,
-                                  std::uint8_t za,const fixed::RunContext&);
+                                  std::uint8_t za,const fixed::RunContext&,
+                                  MatrixJobTiming* timing=nullptr);
     MatrixCounters counters() const;
     fixed::BackendResult execute(const PreparedJob&,const fixed::CallIdentity&,
                                  const fixed::RunContext&) override;

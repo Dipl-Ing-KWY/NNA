@@ -21,6 +21,7 @@ WINDOWS_PATCH = ROOT / "third_party/patches/sherpa-onnx-v1.12.40-mingw.patch"
 FIXED_PATCH = ROOT / "third_party/patches/sherpa-onnx-v1.12.40-fixed-ort-decode.patch"
 FIXED_CMAKE = ROOT / "scripts/build/m4_sherpa_fixed_decode.cmake"
 FIXED_TABLES = ROOT / "scripts/model_preparation/generate_hal_projection_tables.py"
+MATRIX_JOB_TABLE = ROOT / "scripts/model_preparation/render_matrix_job_v1.py"
 FIXED_BUNDLE = ROOT / "model/prepared/20261123-navigator-8x8-reference"
 OP = ROOT / "ps/ort_custom_op"
 ARM_FLAGS = "-mcpu=cortex-a9 -mfpu=neon -mfloat-abi=hard"
@@ -113,10 +114,15 @@ def windows_dependencies(cache, lock, run):
 
 def build(args, run, record):
     lock = json.loads(LOCK.read_text(encoding="utf-8"))
+    w0_ffn3_enabled = any(value in ("-DASR_ENABLE_W0_FFN3=ON",
+                                    "-DASR_ENABLE_W0_FFN3:BOOL=ON")
+                          for value in args.cmake_arg)
     record["source_lock_sha256"] = digest(LOCK)
     sources = [Path(__file__).resolve()]
     if args.fixed_ort:
         sources.extend((FIXED_PATCH, FIXED_CMAKE, FIXED_TABLES, FIXED_BUNDLE / "manifest.json"))
+        if w0_ffn3_enabled:
+            sources.append(MATRIX_JOB_TABLE)
         for rel in ("ps/include/asr_fixed_projection_backend.h", "ps/include/asr_warm_ipc.h", "ps/include/audio_types.h",
                     "ps/pl_hal/job_planner.h", "ps/pl_hal/job_planner.cc",
                     "ps/pl_hal/host_projection_backend.h", "ps/pl_hal/host_projection_backend.cc",
@@ -129,6 +135,12 @@ def build(args, run, record):
                     "docs/spec/implementation/M4_STDIN_STREAMING.md",
                     "docs/spec/implementation/M4_SHERPA_FIXED_DECODE.md"):
             sources.append(ROOT / rel)
+        if w0_ffn3_enabled:
+            for rel in ("ps/pl_hal/matrix_job_backend.h", "ps/pl_hal/matrix_job_backend.cc",
+                        "ps/pl_hal/linux_ffn3_matrix_port.h", "ps/pl_hal/linux_ffn3_matrix_port.cc",
+                        "ps/pl_hal/linux_ffn3_fd.cc", "scripts/model_preparation/derive_ffn3_only_model.py",
+                        "reports/P7-003/20261204-v06-08-ffn3-fixed-audio/evidence.json"):
+                sources.append(ROOT / rel)
     else:
         sources.extend((PATCH, OP / "pl_custom_op.cc", OP / "pl_custom_op.h"))
     record["source_sha256"] = {p.relative_to(ROOT).as_posix(): digest(p) for p in sources}
@@ -185,6 +197,13 @@ def build(args, run, record):
                     "--bundle", FIXED_BUNDLE, *mode, "--output", generated / name)
         record["generated"] = {path.name: digest(path) for path in generated.iterdir()}
         configure.append(f"-DASR_FIXED_GENERATED_DIR={generated.as_posix()}")
+        if w0_ffn3_enabled:
+            matrix_jobs = run / "matrix-job-generated"
+            matrix_jobs.mkdir()
+            execute("generate_matrix_job_nodes", sys.executable, MATRIX_JOB_TABLE,
+                    matrix_jobs / "matrix_job_nodes.inc")
+            record["generated"]["matrix_job_nodes.inc"] = digest(matrix_jobs / "matrix_job_nodes.inc")
+            configure.append(f"-DASR_MATRIX_JOB_GENERATED_DIR={matrix_jobs.as_posix()}")
     else:
         configure.append(f"-DASR_POC_CUSTOM_OP_DIR={OP.as_posix()}")
     if windows:
