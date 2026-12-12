@@ -55,6 +55,30 @@ if(ASR_ENABLE_W0_FFN3)
   target_include_directories(asr-sherpa-file PRIVATE
     "${ASR_OP}" "${ASR_ROOT}/ps/driver")
 endif()
+option(ASR_ENABLE_W3_FFN3 "Enable the explicitly requested Linux W3 FFN3 file-inference mode" OFF)
+if(ASR_ENABLE_W3_FFN3)
+  if(NOT CMAKE_SYSTEM_NAME STREQUAL "Linux")
+    message(FATAL_ERROR "W3 FFN3 runtime requires a Linux target")
+  endif()
+  if(ASR_ENABLE_W0_FFN3 OR ASR_ENABLE_NAVIGATOR_HYBRID)
+    message(FATAL_ERROR "W3 FFN3, W0 FFN3, and legacy Navigator HYBRID require separate builds")
+  endif()
+  if(NOT ASR_MATRIX_JOB_GENERATED_DIR OR
+     NOT EXISTS "${ASR_MATRIX_JOB_GENERATED_DIR}/matrix_job_nodes.inc")
+    message(FATAL_ERROR "W3 FFN3 requires generated matrix_job_nodes.inc")
+  endif()
+  target_compile_definitions(sherpa-onnx-core PRIVATE ASR_MATRIX_HOST_DEV)
+  target_include_directories(sherpa-onnx-core PRIVATE
+    "${ASR_HAL}" "${ASR_ROOT}/ps/driver" "${ASR_ROOT}/ps/include"
+    "${ASR_OP}" "${ASR_MATRIX_JOB_GENERATED_DIR}")
+  target_sources(sherpa-onnx-core PRIVATE
+    "${ASR_HAL}/matrix_job_backend.cc"
+    "${ASR_HAL}/linux_ffn3_matrix_port.cc"
+    "${ASR_HAL}/linux_w3_ffn3_fd.cc")
+  target_compile_definitions(asr-sherpa-file PRIVATE ASR_ENABLE_W3_FFN3_MODE)
+  target_include_directories(asr-sherpa-file PRIVATE
+    "${ASR_HAL}" "${ASR_OP}" "${ASR_ROOT}/ps/driver" "${ASR_ROOT}/ps/include")
+endif()
 option(ASR_ENABLE_NAVIGATOR_HYBRID "Enable the Navigator Linux projection executor" OFF)
 if(ASR_ENABLE_NAVIGATOR_HYBRID)
   if(NOT CMAKE_SYSTEM_NAME STREQUAL "Linux")

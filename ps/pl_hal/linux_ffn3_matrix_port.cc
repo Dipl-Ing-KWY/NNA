@@ -1,5 +1,6 @@
 #include "linux_ffn3_matrix_port.h"
 
+#include "asr_w3_ffn3_uapi.h"
 #include "../ort_custom_op/fixed_projection_sha256.h"
 
 #include <algorithm>
@@ -27,10 +28,13 @@ std::uint64_t generation(const asr_matrix_job_v1& descriptor)
            descriptor.generation_lo;
 }
 
-bool valid_attestation(const W0KernelAttestation& value)
+bool valid_attestation(const W0KernelAttestation& value, bool w3)
 {
     return value.contract_version == kContractVersion &&
-           asr_w0_irq_source_identity_ok(value.identity, value.build, value.config, value.abi) &&
+           (w3 ? (value.identity == ASR_W3_FFN3_ID && value.build == ASR_W3_FFN3_BUILD &&
+                  value.config == ASR_W3_FFN3_CONFIG && value.abi == ASR_W3_FFN3_ABI) :
+                 asr_w0_irq_source_identity_ok(value.identity, value.build,
+                                               value.config, value.abi)) &&
            asr_w0_clock_nominal_hz(&value.clock) == 99999999u &&
            value.exclusive_irq && value.owner_idle && value.irq_disabled &&
            value.permanently_owned_backing &&
@@ -40,12 +44,12 @@ bool valid_attestation(const W0KernelAttestation& value)
 
 class LinuxFfn3MatrixPort final : public MatrixPort {
 public:
-    explicit LinuxFfn3MatrixPort(std::unique_ptr<W0KernelSession> session)
-        : session_(std::move(session))
+    LinuxFfn3MatrixPort(std::unique_ptr<W0KernelSession> session, bool w3)
+        : session_(std::move(session)), w3_(w3)
     {
         require(static_cast<bool>(session_), "missing kernel FFN3 session");
         W0KernelAttestation attestation{};
-        require(session_->query(&attestation) && valid_attestation(attestation),
+        require(session_->query(&attestation) && valid_attestation(attestation, w3_),
                 "kernel FFN3 capability, clock or identity attestation failed");
     }
 
@@ -190,7 +194,7 @@ private:
     {
         W0KernelAttestation attestation{};
         try {
-            require(session_->query(&attestation) && valid_attestation(attestation),
+            require(session_->query(&attestation) && valid_attestation(attestation, w3_),
                     "kernel FFN3 live capability, clock or identity changed");
         } catch (...) {
             fail_closed();
@@ -235,6 +239,7 @@ private:
     bool staged_ = false;
     bool c_readable_ = false;
     bool offline_ = false;
+    bool w3_ = false;
 };
 
 } // namespace
@@ -244,7 +249,15 @@ std::unique_ptr<MatrixPort> make_linux_ffn3_matrix_port(
 {
     if (!explicit_enable)
         throw std::runtime_error("FFN3 kernel transport is disabled");
-    return std::unique_ptr<MatrixPort>(new LinuxFfn3MatrixPort(std::move(session)));
+    return std::unique_ptr<MatrixPort>(new LinuxFfn3MatrixPort(std::move(session), false));
+}
+
+std::unique_ptr<MatrixPort> make_linux_w3_ffn3_matrix_port(
+    std::unique_ptr<W3KernelSession> session, bool explicit_enable)
+{
+    if (!explicit_enable)
+        throw std::runtime_error("W3 FFN3 kernel transport is disabled");
+    return std::unique_ptr<MatrixPort>(new LinuxFfn3MatrixPort(std::move(session), true));
 }
 
 } // namespace hal

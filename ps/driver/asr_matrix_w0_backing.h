@@ -51,6 +51,12 @@ struct asr_matrix_w0_backing_witness {
 	__u64 map_phys;
 	__u64 map_dma;
 	__u64 map_bytes;
+	/* Independent HP2 translation for W3. W0 leaves it unused. */
+	__u64 hp2_dma_start;
+	__u64 hp2_dma_bytes;
+	__u64 hp2_map_phys;
+	__u64 hp2_map_dma;
+	__u64 hp2_map_bytes;
 	/* Pinned bitmap has pageno zero at pool base; require this to be zero. */
 	__u64 pool_bitmap_offset;
 	__u32 page_bytes;

@@ -11,16 +11,25 @@
 
 #include "asr_matrix_w0_linux_owner.h"
 #include "asr_w0_clock_linux.h"
+#include "asr_w3_ffn3_profile.h"
 #include "asr_w0_ffn3_session.h"
 #include "asr_w0_linux_sha256.h"
 
 #ifdef MODULE
-#error "W0 FFN3 requires built-in boot-lifetime state"
+#error "FFN3 owner requires built-in boot-lifetime state"
 #endif
 
 /* Deliberately absent from the repository. The opt-in reviewer may supply
  * this header from an independent exact-boot attestation. */
-#ifdef ASR_W0_HAVE_BOOT_ATTESTATION
+#ifdef ASR_W3_P1_LINUX
+#ifdef ASR_W3_HAVE_BOOT_ATTESTATION
+#include "asr_w3_boot_attestation.h"
+#else
+#define ASR_W3_BOARD_CONFIG { 0 }
+#define ASR_W3_BOARD_NODE_PATH ""
+#define ASR_W3_BOARD_POOL_PATH ""
+#endif
+#elif defined(ASR_W0_HAVE_BOOT_ATTESTATION)
 #include "asr_w0_boot_attestation.h"
 #else
 #define ASR_W0_BOARD_CONFIG { 0 }
@@ -29,9 +38,9 @@
 #endif
 
 static_assert(sizeof(struct asr_matrix_job_v1) == 32);
-static_assert(sizeof(struct asr_w0_ffn3_caps_v1) == 60);
-static_assert(sizeof(struct asr_w0_ffn3_handles_v1) == 12);
-static_assert(sizeof(struct asr_w0_ffn3_completion_v1) == 72);
+static_assert(sizeof(struct asr_profile_ffn3_caps_v1) == 60);
+static_assert(sizeof(struct asr_profile_ffn3_handles_v1) == 12);
+static_assert(sizeof(struct asr_profile_ffn3_completion_v1) == 72);
 
 struct asr_w0_endpoint {
 	struct asr_matrix_w0_linux_owner owner;
@@ -64,12 +73,12 @@ static int w0_pin(void *ctx, const struct asr_matrix_job_v1 *req,
 	unsigned int i;
 
 	if (!asr_w0_ffn3_can_submit(&ep->session) ||
-	    req->a_handle != ASR_W0_FFN3_A_HANDLE ||
-	    req->b_handle != ASR_W0_FFN3_B_HANDLE ||
-	    req->c_handle != ASR_W0_FFN3_C_HANDLE)
+	    req->a_handle != ASR_MATRIX_PROFILE_A_HANDLE ||
+	    req->b_handle != ASR_MATRIX_PROFILE_B_HANDLE ||
+	    req->c_handle != ASR_MATRIX_PROFILE_C_HANDLE)
 		return 0;
 	for (i = 0; i < 3; ++i) {
-		spans[i].handle = ASR_W0_FFN3_A_HANDLE + i;
+		spans[i].handle = ASR_MATRIX_PROFILE_A_HANDLE + i;
 		spans[i].dma = lease->spans[i].dma;
 		spans[i].capacity = lease->spans[i].bytes;
 		refs->opaque[i] = lease->allocation.slot[i];
@@ -86,9 +95,9 @@ static int w0_tokens(void *ctx, const struct asr_matrix_job_v1 *req,
 	return asr_w0_ffn3_can_submit(&ep->session) &&
 		core->owner.state == ASR_MATRIX_BUSY &&
 		job->generation == core->owner.last_generation &&
-		req->a_handle == ASR_W0_FFN3_A_HANDLE &&
-		req->b_handle == ASR_W0_FFN3_B_HANDLE &&
-		req->c_handle == ASR_W0_FFN3_C_HANDLE &&
+		req->a_handle == ASR_MATRIX_PROFILE_A_HANDLE &&
+		req->b_handle == ASR_MATRIX_PROFILE_B_HANDLE &&
+		req->c_handle == ASR_MATRIX_PROFILE_C_HANDLE &&
 		slots_pinned(ep, &core->refs);
 }
 
@@ -108,8 +117,8 @@ static int w0_drained(void *ctx, const struct asr_matrix_dma_job *job,
 	return slots_pinned(ep, &ep->owner.core.refs) &&
 		terminal->generation == job->generation &&
 		terminal->status == ASR_W0_STATUS_COMPLETE && !terminal->error &&
-		terminal->rd_bytes == ASR_W0_FFN3_A_SIZE + ASR_W0_FFN3_B_SIZE &&
-		terminal->wr_bytes == ASR_W0_FFN3_C_SIZE &&
+	    terminal->rd_bytes == ASR_MATRIX_PROFILE_A_SIZE + ASR_MATRIX_PROFILE_B_SIZE &&
+	    terminal->wr_bytes == ASR_MATRIX_PROFILE_C_SIZE &&
 		!terminal->rd_pending && !terminal->wr_pending;
 }
 
@@ -211,8 +220,8 @@ static ssize_t w0_write(struct file *file, const char __user *data,
 		ret = -EFAULT;
 		goto quarantine;
 	}
-	if (slot == ASR_W0_FFN3_B_HANDLE) {
-		asr_w0_linux_sha256(destination, ASR_W0_FFN3_B_SIZE, digest);
+	if (slot == ASR_MATRIX_PROFILE_B_HANDLE) {
+		asr_w0_linux_sha256(destination, ASR_MATRIX_PROFILE_B_SIZE, digest);
 		if (memcmp(digest, expected_b, sizeof(digest))) {
 			ret = -EINVAL;
 			goto quarantine;
@@ -263,7 +272,7 @@ out:
 
 static int w0_query(void __user *arg)
 {
-	struct asr_w0_ffn3_caps_v1 q = { 0 };
+	struct asr_profile_ffn3_caps_v1 q = { 0 };
 	struct asr_w0_clock_snapshot clock;
 	void __iomem *mmio = w0.owner.mmio;
 
@@ -276,16 +285,17 @@ static int w0_query(void __user *arg)
 	q.build = readl(mmio + ASR_W0_REG_BUILD);
 	q.config = readl(mmio + ASR_W0_REG_CONFIG);
 	q.abi = readl(mmio + ASR_W0_REG_ABI);
-	if (!asr_w0_irq_source_identity_ok(q.id, q.build, q.config, q.abi) ||
+	if (!asr_matrix_profile_identity_ok(q.id, q.build, q.config, q.abi) ||
 	    readl(mmio + ASR_W0_REG_STATUS) != ASR_W0_STATUS_READY ||
 	    readl(mmio + ASR_W0_REG_ERROR) ||
 	    readl(mmio + ASR_W0_REG_RD_PENDING) || readl(mmio + ASR_W0_REG_WR_PENDING) ||
 	    asr_w0_irq_source_level(readl(mmio + ASR_W0_REG_IRQ_SOURCE)) != 0)
 		return -ENODEV;
-	q.version = ASR_W0_FFN3_CONTRACT;
-	q.flags = ASR_W0_CAP_EXCLUSIVE_IRQ | ASR_W0_CAP_IDLE | ASR_W0_CAP_IRQ_DISABLED |
-		ASR_W0_CAP_PERMANENT | ASR_W0_CAP_NO_MMAP | ASR_W0_CAP_NO_CLOSE_FREE |
-		ASR_W0_CAP_NO_UNBIND | ASR_W0_CAP_FIXED_POOL;
+	q.version = ASR_MATRIX_PROFILE_CONTRACT;
+	q.flags = ASR_MATRIX_PROFILE_CAP_EXCLUSIVE_IRQ | ASR_MATRIX_PROFILE_CAP_IDLE |
+		ASR_MATRIX_PROFILE_CAP_IRQ_DISABLED | ASR_MATRIX_PROFILE_CAP_PERMANENT |
+		ASR_MATRIX_PROFILE_CAP_NO_MMAP | ASR_MATRIX_PROFILE_CAP_NO_CLOSE_FREE |
+		ASR_MATRIX_PROFILE_CAP_NO_UNBIND | ASR_MATRIX_PROFILE_CAP_FIXED_POOL;
 	q.fclk0_ctrl = clock.fclk0_ctrl;
 	q.fclk0_gate = clock.fclk0_gate;
 	q.iopll_ctrl = clock.iopll_ctrl;
@@ -301,7 +311,7 @@ static int w0_query(void __user *arg)
 static int w0_completion(void __user *arg)
 {
 	const struct asr_w0_terminal *t = &w0.done.terminal;
-	struct asr_w0_ffn3_completion_v1 result = { 0 };
+	struct asr_profile_ffn3_completion_v1 result = { 0 };
 
 	if (!w0.owner.core.c_unread || !w0.done.generation ||
 	    w0.done.generation != w0.owner.core.unread_c_generation)
@@ -316,14 +326,15 @@ static int w0_completion(void __user *arg)
 	result.wr_bytes = t->wr_bytes;
 	result.rd_pending = t->rd_pending;
 	result.wr_pending = t->wr_pending;
-	result.flags = ASR_W0_DONE_IRQ_QUIESCED | ASR_W0_DONE_CPU_ACQUIRED;
+	result.flags = ASR_MATRIX_PROFILE_DONE_IRQ_QUIESCED |
+		ASR_MATRIX_PROFILE_DONE_CPU_ACQUIRED;
 	return copy_to_user(arg, &result, sizeof(result)) ? -EFAULT : 0;
 }
 
 static long w0_ioctl(struct file *file, unsigned int cmd, unsigned long value)
 {
-	const struct asr_w0_ffn3_handles_v1 handles = {
-		ASR_W0_FFN3_A_HANDLE, ASR_W0_FFN3_B_HANDLE, ASR_W0_FFN3_C_HANDLE,
+	const struct asr_profile_ffn3_handles_v1 handles = {
+		ASR_MATRIX_PROFILE_A_HANDLE, ASR_MATRIX_PROFILE_B_HANDLE, ASR_MATRIX_PROFILE_C_HANDLE,
 	};
 	struct asr_matrix_job_v1 request;
 	void __user *arg = (void __user *)value;
@@ -334,10 +345,10 @@ static long w0_ioctl(struct file *file, unsigned int cmd, unsigned long value)
 	if (!w0.session.opened || w0.session.offline)
 		goto out;
 	switch (cmd) {
-	case ASR_W0_FFN3_QUERY:
+	case ASR_MATRIX_PROFILE_QUERY:
 		ret = w0_query(arg);
 		break;
-	case ASR_W0_FFN3_ALLOC:
+	case ASR_MATRIX_PROFILE_ALLOC:
 		if (w0.session.handles_issued) {
 			ret = -EBUSY;
 		} else if (copy_to_user(arg, &handles, sizeof(handles))) {
@@ -347,7 +358,7 @@ static long w0_ioctl(struct file *file, unsigned int cmd, unsigned long value)
 			ret = 0;
 		}
 		break;
-	case ASR_W0_FFN3_DISCARD_A:
+	case ASR_MATRIX_PROFILE_DISCARD_A:
 		ret = -EINVAL;
 		if (w0.session.a_staged && w0.owner.core.owner.state == ASR_MATRIX_IDLE &&
 		    !w0.owner.core.c_unread) {
@@ -368,7 +379,8 @@ static long w0_ioctl(struct file *file, unsigned int cmd, unsigned long value)
 
 				/* Dispatch returned only after ACK, IRQ synchronization,
 				 * coherent CPU acquire and publication of this generation. */
-				pr_info("ASR_W0_JOB_RETIRED gen=%llu node=%u status=%u error=%u rd=%u wr=%u rd_pending=%u wr_pending=%u irq_quiesced=1 cpu_acquired=1\n",
+				pr_info("ASR_%s_JOB_RETIRED gen=%llu node=%u status=%u error=%u rd=%u wr=%u rd_pending=%u wr_pending=%u irq_quiesced=1 cpu_acquired=1\n",
+					ASR_MATRIX_PROFILE_LABEL,
 					(unsigned long long)t->generation, t->node, t->status, t->error,
 					t->rd_bytes, t->wr_bytes, t->rd_pending, t->wr_pending);
 			}
@@ -376,10 +388,10 @@ static long w0_ioctl(struct file *file, unsigned int cmd, unsigned long value)
 			w0.session.a_staged = 0;
 		}
 		break;
-	case ASR_W0_FFN3_COMPLETION:
+	case ASR_MATRIX_PROFILE_COMPLETION:
 		ret = w0_completion(arg);
 		break;
-	case ASR_W0_FFN3_QUARANTINE:
+	case ASR_MATRIX_PROFILE_QUARANTINE:
 		asr_matrix_w0_linux_owner_quarantine(&w0.owner);
 		ret = 0;
 		break;
@@ -400,7 +412,7 @@ static const struct file_operations w0_fops = {
 };
 
 static struct miscdevice w0_misc = {
-	.minor = MISC_DYNAMIC_MINOR, .name = "asr-w0-ffn3",
+	.minor = MISC_DYNAMIC_MINOR, .name = ASR_MATRIX_PROFILE_MISC_NAME,
 	.fops = &w0_fops, .mode = 0600,
 };
 
@@ -411,7 +423,8 @@ bool asr_matrix_w0_linux_overlays_enabled(void)
 	return IS_ENABLED(CONFIG_OF_OVERLAY);
 }
 
-static struct asr_matrix_w0_linux_config w0_boot_config __initdata = ASR_W0_BOARD_CONFIG;
+static struct asr_matrix_w0_linux_config w0_boot_config __initdata =
+	ASR_MATRIX_PROFILE_BOARD_CONFIG;
 
 static int __init w0_boot_init(void)
 {
@@ -423,8 +436,8 @@ static int __init w0_boot_init(void)
 	if (READ_ONCE(w0_boot_config.experimental_enable) != 1)
 		return 0;
 	cfg = w0_boot_config;
-	cfg.w0_node = of_find_node_by_path(ASR_W0_BOARD_NODE_PATH);
-	cfg.pool_node = of_find_node_by_path(ASR_W0_BOARD_POOL_PATH);
+	cfg.w0_node = of_find_node_by_path(ASR_MATRIX_PROFILE_BOARD_NODE_PATH);
+	cfg.pool_node = of_find_node_by_path(ASR_MATRIX_PROFILE_BOARD_POOL_PATH);
 	ret = asr_matrix_w0_linux_owner_init(&w0.owner, &cfg, &handles_ops, &w0);
 	of_node_put(cfg.pool_node);
 	of_node_put(cfg.w0_node);
@@ -434,7 +447,8 @@ static int __init w0_boot_init(void)
 	if (ret)
 		asr_matrix_w0_linux_owner_quarantine(&w0.owner);
 	else
-		pr_info("ASR_W0_OWNER_READY fdt=%*phN virq=%d hwirq=63 pool_phys=%llx alloc=%llu dma_a=%llx dma_b=%llx dma_c=%llx\n",
+		pr_info("ASR_%s_OWNER_READY fdt=%*phN virq=%d hwirq=63 pool_phys=%llx alloc=%llu dma_a=%llx dma_b=%llx dma_c=%llx\n",
+			ASR_MATRIX_PROFILE_LABEL,
 			32, cfg.expected_fdt_sha256, w0.owner.irq,
 			(unsigned long long)w0.owner.lease.allocation.phys,
 			(unsigned long long)w0.owner.lease.allocation.allocated_bytes,

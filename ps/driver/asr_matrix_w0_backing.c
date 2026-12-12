@@ -1,5 +1,8 @@
 /* SPDX-License-Identifier: GPL-2.0 */
 #include "asr_matrix_w0_backing.h"
+#ifdef ASR_W3_P1_LINUX
+#include "asr_w3_ffn3_profile.h"
+#endif
 
 #define ASR_MATRIX_W0_A_BYTES 20480u
 #define ASR_MATRIX_W0_B_BYTES 122880u
@@ -59,6 +62,26 @@ static int asr_matrix_w0_witness_valid(
 {
 	__u64 pool_end, map_end, map_dma_end, map_offset, translated_dma;
 
+#ifdef ASR_W3_P1_LINUX
+	if (w) {
+		const struct asr_w3_mapping_proof proof = {
+			.ddr_start = w->ddr_start, .ddr_bytes = w->ddr_bytes,
+			.pool_phys = w->pool_phys, .pool_dma = w->pool_dma,
+			.pool_bytes = w->pool_bytes,
+			.hp0_dma_start = w->hp0_dma_start,
+			.hp0_dma_bytes = w->hp0_dma_bytes,
+			.hp0_map_phys = w->map_phys, .hp0_map_dma = w->map_dma,
+			.hp0_map_bytes = w->map_bytes,
+			.hp2_dma_start = w->hp2_dma_start,
+			.hp2_dma_bytes = w->hp2_dma_bytes,
+			.hp2_map_phys = w->hp2_map_phys,
+			.hp2_map_dma = w->hp2_map_dma,
+			.hp2_map_bytes = w->hp2_map_bytes,
+		};
+		if (!asr_w3_hp_maps_same_pool(&proof))
+			return 0;
+	}
+#endif
 	if (!w || !w->resolved_node || !w->pool_identity ||
 		(!w->pool_cpu_base && w->fresh_private_pool != 1) ||
 		w->resolved != 1 || w->enabled != 1 || w->exclusive != 1 ||

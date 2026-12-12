@@ -8,6 +8,8 @@
 #include <cstddef>
 #include <cstdint>
 #include <memory>
+#include <sys/stat.h>
+#include <sys/types.h>
 
 namespace asr {
 namespace hal {
@@ -78,6 +80,23 @@ public:
     virtual void quarantine_permanently() noexcept = 0;
 };
 
+class W3KernelSession : public W0KernelSession {
+public:
+    ~W3KernelSession() override = default;
+};
+
+// Injectable syscall boundary used by the independent HOST transport tests.
+// Production passes no ops and uses libc/POSIX directly.
+struct W3TransportOps {
+    void* context = nullptr;
+    int (*open_device)(void*, const char*, int) = nullptr;
+    int (*stat_fd)(void*, int, struct stat*) = nullptr;
+    int (*ioctl_call)(void*, int, unsigned long, void*) = nullptr;
+    ssize_t (*write_bytes)(void*, int, const void*, std::size_t) = nullptr;
+    ssize_t (*read_bytes)(void*, int, void*, std::size_t) = nullptr;
+    int (*close_fd)(void*, int) = nullptr;
+};
+
 // Explicit opt-in factory. No default runtime path calls this. The feature gate
 // must be true and the kernel endpoint must attest every required property.
 std::unique_ptr<MatrixPort> make_linux_ffn3_matrix_port(
@@ -86,6 +105,14 @@ std::unique_ptr<MatrixPort> make_linux_ffn3_matrix_port(
 // Linux-only implementation in linux_ffn3_fd.cc. Opens the dedicated device
 // only after explicit enablement. Legacy/runtime factories do not call it.
 std::unique_ptr<MatrixPort> make_linux_ffn3_fd_port(bool explicit_enable = false);
+
+// W3 has its own device endpoint and exact four-field identity. It reuses the
+// same fixed FFN3 lease and retirement contract as W0.
+std::unique_ptr<MatrixPort> make_linux_w3_ffn3_matrix_port(
+    std::unique_ptr<W3KernelSession> session, bool explicit_enable = false);
+std::unique_ptr<MatrixPort> make_linux_w3_ffn3_fd_port(bool explicit_enable = false);
+std::unique_ptr<MatrixPort> make_linux_w3_ffn3_fd_port_with_ops(
+    bool explicit_enable, const W3TransportOps& ops);
 
 } // namespace hal
 } // namespace asr

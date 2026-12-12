@@ -1,7 +1,7 @@
 #include "audio_types.h"
 #include "asr_warm_ipc.h"
 #include "host_projection_backend.h"
-#ifdef ASR_ENABLE_W0_FFN3_MODE
+#if defined(ASR_ENABLE_W0_FFN3_MODE) || defined(ASR_ENABLE_W3_FFN3_MODE)
 #include "matrix_job_backend.h"
 #include "linux_ffn3_matrix_port.h"
 #include "fixed_projection_sha256.h"
@@ -51,8 +51,8 @@
 
 namespace {
 
-#ifdef ASR_ENABLE_W0_FFN3_MODE
-constexpr char kW0Ffn3ModelSha[] = "206097c02794c8a597ef325aab332589485692e88a397abd5c3eb46a6a264bf4";
+#if defined(ASR_ENABLE_W0_FFN3_MODE) || defined(ASR_ENABLE_W3_FFN3_MODE)
+constexpr char kFfn3ModelSha[] = "206097c02794c8a597ef325aab332589485692e88a397abd5c3eb46a6a264bf4";
 constexpr char kPinnedTokensSha[] = "6fed8c6c248516f38e7faa19404b57413e8ce259f1cbc1fa4aebc86eac32fdfd";
 
 bool MatchesFileSha256(const std::string& path, const char* expected) {
@@ -609,7 +609,7 @@ bool Run(const std::string& mode, const std::string& model,
 #ifdef ASR_ENABLE_W0_FFN3_MODE
   std::shared_ptr<asr::hal::MatrixJobBackend> w0_backend;
   if (mode == "W0_FFN3") {
-    if (!MatchesFileSha256(model, kW0Ffn3ModelSha) ||
+    if (!MatchesFileSha256(model, kFfn3ModelSha) ||
         !MatchesFileSha256(tokens, kPinnedTokensSha)) {
       std::cerr << "W0_FFN3 model or tokens identity mismatch\n";
       return false;
@@ -622,6 +622,24 @@ bool Run(const std::string& mode, const std::string& model,
       return false;
     }
     projection_backend = w0_backend;
+  }
+#endif
+#ifdef ASR_ENABLE_W3_FFN3_MODE
+  std::shared_ptr<asr::hal::MatrixJobBackend> w3_backend;
+  if (mode == "W3_FFN3") {
+    if (!MatchesFileSha256(model, kFfn3ModelSha) ||
+        !MatchesFileSha256(tokens, kPinnedTokensSha)) {
+      std::cerr << "W3_FFN3 model or tokens identity mismatch\n";
+      return false;
+    }
+    try {
+      w3_backend = std::make_shared<asr::hal::MatrixJobBackend>(
+          asr::hal::make_linux_w3_ffn3_fd_port(true));
+    } catch (const std::exception& error) {
+      std::cerr << "W3_FFN3 transport unavailable: " << error.what() << '\n';
+      return false;
+    }
+    projection_backend = w3_backend;
   }
 #endif
 #ifdef ASR_LINUX_PROJECTION_EXEC
@@ -776,6 +794,21 @@ bool Run(const std::string& mode, const std::string& model,
               << " c_bytes=" << counts.c_bytes << '\n';
   }
 #endif
+#ifdef ASR_ENABLE_W3_FFN3_MODE
+  if (mode == "W3_FFN3") {
+    const auto counts = w3_backend->counters();
+    const std::uint64_t expected_c_bytes =
+        counts.submits * 32u * 192u * sizeof(std::int32_t);
+    if (counts.b_loads != 1 || !counts.submits || counts.submits != *decode_calls ||
+        counts.irq_retired != counts.submits || counts.c_bytes != expected_c_bytes) {
+      std::cerr << "W3_FFN3 graph did not produce fully retired FFN3 jobs\n";
+      return false;
+    }
+    std::cerr << "ASR_W3_FFN3 b_loads=" << counts.b_loads
+              << " jobs=" << counts.submits << " irq_retired=" << counts.irq_retired
+              << " c_bytes=" << counts.c_bytes << '\n';
+  }
+#endif
   return true;
 }
 
@@ -798,6 +831,9 @@ int main(int argc, char** argv) {
 #ifdef ASR_ENABLE_W0_FFN3_MODE
       && mode != "W0_FFN3"
 #endif
+#ifdef ASR_ENABLE_W3_FFN3_MODE
+      && mode != "W3_FFN3"
+#endif
   ) {
     std::cerr << "unsupported mode\n";
     return 2;
@@ -806,6 +842,12 @@ int main(int argc, char** argv) {
 #ifdef ASR_ENABLE_W0_FFN3_MODE
   if (mode == "W0_FFN3" && from_stdin) {
     std::cerr << "W0_FFN3 requires file input so retirement is checked before success output\n";
+    return 2;
+  }
+#endif
+#ifdef ASR_ENABLE_W3_FFN3_MODE
+  if (mode == "W3_FFN3" && from_stdin) {
+    std::cerr << "W3_FFN3 requires file input so retirement is checked before success output\n";
     return 2;
   }
 #endif

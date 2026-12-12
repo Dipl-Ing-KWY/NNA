@@ -27,6 +27,7 @@
 #include "asr_matrix_w0_linux_owner.h"
 #include "asr_matrix_w0_regmap.h"
 #include "asr_w0_clock_linux.h"
+#include "asr_w3_ffn3_profile.h"
 #include "asr_w0_linux_sha256.h"
 
 #define ASR_W0_IRQ_WAIT_MS 5000
@@ -97,7 +98,7 @@ static int asr_w0_pool_node_ok(const struct asr_matrix_w0_linux_config *cfg)
 	if (!cfg->w0_node || !cfg->pool_node || !cfg->pool_name[0] ||
 	    !of_device_is_available(cfg->w0_node) ||
 	    !of_device_is_available(cfg->pool_node) ||
-	    !of_device_is_compatible(cfg->w0_node, "asr,matrix-job-v1") ||
+	    !of_device_is_compatible(cfg->w0_node, ASR_MATRIX_PROFILE_COMPATIBLE) ||
 	    !of_device_is_compatible(cfg->pool_node, "shared-dma-pool") ||
 	    of_property_read_bool(cfg->pool_node, "reusable") ||
 	    of_property_read_bool(cfg->pool_node, "linux,dma-default") ||
@@ -228,6 +229,30 @@ static int asr_w0_boot_config_ok(struct asr_matrix_w0_linux_owner *owner,
 	 * kernel cannot satisfy this owner's immutable-tree admission. */
 	if (asr_matrix_w0_linux_overlays_enabled())
 		return -EOPNOTSUPP;
+#ifdef ASR_W3_P1_LINUX
+	if (!cfg || !asr_w3_gp0_window_ok(cfg->regs_phys, cfg->regs_bytes) ||
+	    !asr_w3_completion_bound_ok(cfg->gp0_completion_bound_attested,
+		cfg->gp0_completion_upper_bound_ns))
+		return -EACCES;
+	{
+		const struct asr_w3_mapping_proof proof = {
+			.ddr_start = cfg->ddr_start, .ddr_bytes = cfg->ddr_bytes,
+			.pool_phys = cfg->pool_phys, .pool_dma = cfg->pool_dma,
+			.pool_bytes = cfg->pool_bytes,
+			.hp0_dma_start = cfg->hp0_dma_start,
+			.hp0_dma_bytes = cfg->hp0_dma_bytes,
+			.hp0_map_phys = cfg->map_phys, .hp0_map_dma = cfg->map_dma,
+			.hp0_map_bytes = cfg->map_bytes,
+			.hp2_dma_start = cfg->hp2_dma_start,
+			.hp2_dma_bytes = cfg->hp2_dma_bytes,
+			.hp2_map_phys = cfg->hp2_map_phys,
+			.hp2_map_dma = cfg->hp2_map_dma,
+			.hp2_map_bytes = cfg->hp2_map_bytes,
+		};
+		if (!asr_w3_hp_maps_same_pool(&proof))
+			return -EACCES;
+	}
+#endif
 	if (!cfg || cfg->experimental_enable != 1 ||
 	    cfg->boot_identity_attested != 1 || cfg->placement_attested != 1 ||
 	    cfg->exclusive_irq_attested != 1 || cfg->no_iommu_attested != 1 ||
@@ -581,6 +606,11 @@ static int asr_w0_backing_resolve(void *ctx,
 	w->map_phys = c->map_phys;
 	w->map_dma = c->map_dma;
 	w->map_bytes = c->map_bytes;
+	w->hp2_dma_start = c->hp2_dma_start;
+	w->hp2_dma_bytes = c->hp2_dma_bytes;
+	w->hp2_map_phys = c->hp2_map_phys;
+	w->hp2_map_dma = c->hp2_map_dma;
+	w->hp2_map_bytes = c->hp2_map_bytes;
 	w->page_bytes = ASR_MATRIX_W0_PAGE_BYTES;
 	w->allocation_order = ASR_MATRIX_W0_ALLOC_ORDER;
 	w->pool_bitmap_offset = 0;
@@ -712,13 +742,13 @@ int asr_matrix_w0_linux_owner_init(struct asr_matrix_w0_linux_owner *owner,
 
 	/* Everything below is permanent owner state; failure leaves it reserved. */
 	if (!request_mem_region(owner->mmio_resource.start,
-			resource_size(&owner->mmio_resource), "asr-w0-owner"))
+			resource_size(&owner->mmio_resource), ASR_MATRIX_PROFILE_OWNER_NAME))
 		return -EBUSY;
 	owner->mmio = ioremap(owner->mmio_resource.start,
 			      resource_size(&owner->mmio_resource));
 	if (!owner->mmio)
 		return -ENOMEM;
-	if (!asr_w0_irq_source_identity_ok(readl(owner->mmio + ASR_W0_REG_ID),
+	if (!asr_matrix_profile_identity_ok(readl(owner->mmio + ASR_W0_REG_ID),
 				readl(owner->mmio + ASR_W0_REG_BUILD),
 				readl(owner->mmio + ASR_W0_REG_CONFIG),
 				readl(owner->mmio + ASR_W0_REG_ABI)) ||
@@ -753,9 +783,10 @@ int asr_matrix_w0_linux_owner_init(struct asr_matrix_w0_linux_owner *owner,
 	    asr_w0_irq_source_level(readl(owner->mmio + ASR_W0_REG_IRQ_SOURCE)) != 0)
 		return -EBUSY;
 	ret = asr_w0_live_identity(owner, &id, &build, &config_id, &abi, &clock);
-	if (ret || !asr_w0_irq_source_identity_ok(id, build, config_id, abi))
+	if (ret || !asr_matrix_profile_identity_ok(id, build, config_id, abi))
 		return ret ? ret : -ENODEV;
-	pr_info("ASR_W0_OWNER_CLOCK nominal_hz=%u ccf_hz=%lu id=%08x build=%08x config=%08x abi=%u\n",
+	pr_info("ASR_%s_OWNER_CLOCK nominal_hz=%u ccf_hz=%lu id=%08x build=%08x config=%08x abi=%u\n",
+		ASR_MATRIX_PROFILE_LABEL,
 		asr_w0_clock_nominal_hz(&clock), (unsigned long)clock.ccf_hz,
 		id, build, config_id, abi);
 	owner->core.bound_ops = &asr_w0_submit_ops;

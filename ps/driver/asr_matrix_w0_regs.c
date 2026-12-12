@@ -1,5 +1,6 @@
 /* SPDX-License-Identifier: GPL-2.0 */
 #include "asr_matrix_w0_regs.h"
+#include "asr_w3_ffn3_profile.h"
 
 #include <linux/errno.h>
 
@@ -42,7 +43,7 @@ static int asr_matrix_w0_regs_identity(struct asr_matrix_w0_regs *p)
 		p->io.read32(p->io.ctx, ASR_W0_REG_BUILD, &build) ||
 		p->io.read32(p->io.ctx, ASR_W0_REG_CONFIG, &config) ||
 		p->io.read32(p->io.ctx, ASR_W0_REG_ABI, &abi) ||
-		!asr_w0_irq_source_identity_ok(id, build, config, abi))
+		!asr_matrix_profile_identity_ok(id, build, config, abi))
 		return 0;
 	return 1;
 }
@@ -198,6 +199,12 @@ int asr_matrix_w0_regs_wait_terminal(void *ctx,
 			p->state = ASR_W0_REGS_FAULT;
 		return -EIO;
 	}
+	/* On IRQ wake, sample clock and exact identity before touching IRQ_SOURCE. */
+	if (!asr_matrix_w0_regs_clock_ok(p) ||
+		!asr_matrix_w0_regs_identity(p)) {
+		p->state = ASR_W0_REGS_FAULT;
+		return -EIO;
+	}
 	irq = asr_matrix_w0_regs_irq_level(p);
 	if (irq != 1 || !asr_matrix_w0_regs_terminal_read(p, &t) ||
 		t.generation != job->generation || t.node != 2 || t.error ||
@@ -225,7 +232,9 @@ static int asr_matrix_w0_regs_post_ack_ready(struct asr_matrix_w0_regs *p)
 {
 	__u32 status, error, rd_pending, wr_pending;
 
-	return !p->io.read32(p->io.ctx, ASR_W0_REG_STATUS, &status) &&
+	return asr_matrix_w0_regs_clock_ok(p) &&
+		asr_matrix_w0_regs_identity(p) &&
+		!p->io.read32(p->io.ctx, ASR_W0_REG_STATUS, &status) &&
 		!p->io.read32(p->io.ctx, ASR_W0_REG_ERROR, &error) &&
 		!p->io.read32(p->io.ctx, ASR_W0_REG_RD_PENDING, &rd_pending) &&
 		!p->io.read32(p->io.ctx, ASR_W0_REG_WR_PENDING, &wr_pending) &&
@@ -239,6 +248,8 @@ int asr_matrix_w0_regs_ack_and_quiesce_irq(void *ctx)
 	struct asr_w0_terminal current = { 0 };
 
 	if (!p || p->state != ASR_W0_REGS_TERMINAL ||
+		!asr_matrix_w0_regs_clock_ok(p) ||
+		!asr_matrix_w0_regs_identity(p) ||
 		asr_matrix_w0_regs_irq_level(p) != 1 ||
 		!asr_matrix_w0_regs_terminal_read(p, &current) ||
 		!asr_matrix_w0_regs_same_terminal(&current, &p->terminal) ||

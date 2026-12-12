@@ -45,6 +45,12 @@ static inline int asr_w0_finish(struct asr_matrix_owner *owner,
 		const struct asr_matrix_dma_job *job, const struct asr_w0_terminal *irq,
 		const struct asr_w0_retire_ops *ops, void *ctx)
 {
+	if (!owner || !job || !ops || !ops->ack_and_quiesce_irq ||
+	    !ops->acquire_private_c_for_cpu || !ops->publish_and_drop_job_refs) {
+		if (owner)
+			owner->state = ASR_MATRIX_OFFLINE;
+		return 0;
+	}
 	if (owner->state != ASR_MATRIX_BUSY)
 		return 0;
 	if (!irq || (job->node != 1 && job->node != 2) ||

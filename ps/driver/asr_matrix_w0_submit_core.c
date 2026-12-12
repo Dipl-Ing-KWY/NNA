@@ -1,5 +1,6 @@
 /* SPDX-License-Identifier: GPL-2.0 */
 #include "asr_matrix_w0_submit_core.h"
+#include "asr_w3_ffn3_profile.h"
 
 #include <linux/errno.h>
 #include <linux/ioctl.h>
@@ -34,7 +35,7 @@ static int asr_matrix_w0_live_ok(const struct asr_matrix_w0_submit_ops *ops,
 
 	if (ops->live_clock_identity(ctx, &id, &build, &config, &abi, &clock))
 		return 0;
-	return asr_w0_irq_source_identity_ok(id, build, config, abi) &&
+	return asr_matrix_profile_identity_ok(id, build, config, abi) &&
 		asr_w0_clock_nominal_hz(&clock) == 99999999u;
 }
 
@@ -51,8 +52,9 @@ static int asr_matrix_w0_finish_ack(void *opaque)
 static int asr_matrix_w0_finish_acquire(void *opaque)
 {
 	struct asr_matrix_w0_finish_context *finish = opaque;
-
-	return finish->ops->acquire_private_c_for_cpu(finish->ctx) == 1;
+	/* Revalidate after CPU acquire and before asr_w0_finish can publish C. */
+	return finish->ops->acquire_private_c_for_cpu(finish->ctx) == 1 &&
+		asr_matrix_w0_live_ok(finish->ops, finish->ctx);
 }
 
 static void asr_matrix_w0_finish_publish(void *opaque)

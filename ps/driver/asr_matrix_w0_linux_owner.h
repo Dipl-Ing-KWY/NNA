@@ -27,6 +27,9 @@ struct asr_matrix_w0_linux_config {
 	int placement_attested;
 	int exclusive_irq_attested;
 	int no_iommu_attested;
+	/* W3-only attestation. W0 leaves these fields unused. */
+	int gp0_completion_bound_attested;
+	u64 gp0_completion_upper_bound_ns;
 	struct device_node *w0_node;
 	struct device_node *pool_node;
 	char pool_name[ASR_MATRIX_W0_POOL_NAME_BYTES];
@@ -43,6 +46,11 @@ struct asr_matrix_w0_linux_config {
 	u64 map_phys;
 	u64 map_dma;
 	u64 map_bytes;
+	u64 hp2_dma_start;
+	u64 hp2_dma_bytes;
+	u64 hp2_map_phys;
+	u64 hp2_map_dma;
+	u64 hp2_map_bytes;
 };
 
 /*
