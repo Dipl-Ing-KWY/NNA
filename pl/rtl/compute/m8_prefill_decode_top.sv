@@ -22,6 +22,8 @@ module m8_prefill_decode_top #(
     logic [5:0] m_q, a_row_q;
     logic [7:0] n_q, za_q, panel_q;
     logic [11:0] k_q, b_k_q, issue_k_q, feed_k_q, stream_k_q;
+    logic [7:0] last_panel_q;
+    logic [11:0] last_k_q;
     logic [8:0] a_word_q;
     logic [1:0] mode_q;
     logic tile_q, b_half_q, feed_pending_q, stream_pending_q;
@@ -36,38 +38,36 @@ module m8_prefill_decode_top #(
     logic [1023:0] a_rd_low, a_rd_high;
     logic tile_req_valid, tile_req_ready, mac_valid, mac_ready;
     logic [127:0] mac_a, mac_b;
-    logic result_valid, result_ready, result_last;
+    logic result_valid, result_ready;
     logic [15:0] result_row, result_col;
     logic signed [31:0] result_value;
-    logic slice_rsp_valid, slice_rsp_ready, compute_fault, quiescent;
-    logic [31:0] result_tag, slice_rsp_tag;
-    logic [15:0] slice_rsp_slice_id;
+    logic slice_rsp_valid, slice_rsp_ready, compute_fault;
     logic gemv_in_valid, gemv_out_valid, gemv_done, gemv_clear;
     logic [7:0] gemv_out_col, gemv_out_keep;
     logic [63:0] gemv_out_data;
     logic gemv_panel_done_q;
     logic [7:0] panel_n;
-    logic [5:0] tile_m, live_row;
+    logic [5:0] tile_m;
     logic [7:0] live_col, tile_n;
     logic [7:0] panel_count;
     logic [5:0] tile_count;
     logic [15:0] a_words_per_row;
     logic input_fire, stream_os, gemv_active, os_active;
     logic stream_mac_active;
-    logic [31:0] pack_lo_q, out_data_q;
+    logic bad_input, os_fault_live, out_fire;
+    logic [31:0] pack_lo_q;
     logic [63:0] out_data_64_q;
     logic [7:0] out_keep_q;
     logic out_valid_q, out_last_q, pack_half_q;
     logic scalar_valid, scalar_ready, scalar_last, scalar_row_end, scalar_flush;
     logic [7:0] scalar_col;
-    logic [5:0] scalar_row;
     logic signed [31:0] scalar_value;
     logic output_slot;
 
-    assign busy = phase != IDLE && phase != TERMINAL && phase != ERROR_STATE;
-    assign done = phase == TERMINAL;
-    assign error = phase == ERROR_STATE;
-    assign irq = done || error;
+    assign busy = rstn && phase != IDLE && phase != TERMINAL && phase != ERROR_STATE;
+    assign done = rstn && phase == TERMINAL;
+    assign error = rstn && phase == ERROR_STATE;
+    assign irq = rstn && (phase == TERMINAL || phase == ERROR_STATE);
     assign cmd_ready = rstn && phase == IDLE;
     assign m_valid = out_valid_q && rstn && phase != ERROR_STATE;
     assign m_data = out_data_64_q;
@@ -79,14 +79,21 @@ module m8_prefill_decode_top #(
     assign panel_n = (n_q - {panel_q[3:0],4'b0} >= 16) ? 8'd16 : (n_q - {panel_q[3:0],4'b0});
     assign tile_m = tile_q ? m_q - 6'd16 : ((m_q > 16) ? 6'd16 : m_q);
     assign tile_n = panel_n;
-    assign live_row = tile_q ? 6'd16 + result_row[5:0] : result_row[5:0];
     assign live_col = {panel_q[3:0],4'b0} + result_col[7:0];
     assign stream_os = ENABLE_PD && (mode_q == 1 || (mode_q == 2 && !DECODE_IMPL)) && !tile_q;
     assign gemv_active = ENABLE_PD && mode_q == 2 && DECODE_IMPL;
     assign os_active = !gemv_active;
-    assign stream_mac_active = stream_os && stream_pending_q && (phase == STREAM_B || phase == RUN_WAIT);
+    assign stream_mac_active = rstn && stream_os && stream_pending_q &&
+                               (phase == STREAM_B || phase == RUN_WAIT);
     assign input_fire = s_valid && s_ready;
-    assign a_wr_en = phase == LOAD_A && input_fire;
+    assign bad_input = input_fire &&
+        ((phase == LOAD_A && s_last) ||
+         ((phase == LOAD_B || phase == STREAM_B) &&
+          (s_last != (panel_q == last_panel_q && b_k_q == last_k_q && b_half_q))));
+    assign os_fault_live = rstn && compute_fault && os_active &&
+        (phase == RUN_START || phase == RUN_FEED || phase == STREAM_B || phase == RUN_WAIT);
+    assign out_fire = out_valid_q && m_ready && rstn;
+    assign a_wr_en = phase == LOAD_A && input_fire && !bad_input;
     assign a_wr_row = a_row_q[3:0];
     assign a_wr_addr = a_word_q;
     assign a_rd_addr = phase == STREAM_B ? b_k_q[11:3] : issue_k_q[11:3];
@@ -103,7 +110,8 @@ module m8_prefill_decode_top #(
     end
 
     assign tile_req_valid = phase == RUN_START && os_active;
-    assign mac_valid = os_active && ((phase == RUN_FEED && feed_pending_q) || stream_mac_active);
+    assign mac_valid = rstn && os_active &&
+                       ((phase == RUN_FEED && feed_pending_q) || stream_mac_active);
     always_comb begin
         mac_a = '0;
         mac_b = '0;
@@ -118,7 +126,7 @@ module m8_prefill_decode_top #(
     end
     assign a_rd_en = phase == RUN_FEED ?
         ((!feed_pending_q || (mac_valid && mac_ready)) && issue_k_q < k_q) :
-        (phase == STREAM_B && input_fire && (gemv_active ? !b_half_q : b_half_q));
+        (phase == STREAM_B && input_fire && !bad_input && (gemv_active ? !b_half_q : b_half_q));
     assign b_rd_en = phase == RUN_FEED && a_rd_en;
     assign b_rd_addr = issue_k_q;
 
@@ -134,14 +142,16 @@ module m8_prefill_decode_top #(
         .tile_req_a_signed(1'b0), .tile_req_b_signed(1'b1), .tile_req_za(za_q), .tile_req_zb(8'd0),
         .mac_valid(mac_valid), .mac_ready(mac_ready), .mac_tag({23'd0,panel_q,tile_q}), .mac_slice_id(16'd0),
         .mac_q({4'd0,(stream_mac_active ? stream_k_q : feed_k_q)}), .mac_a(mac_a), .mac_b(mac_b),
-        .result_valid(result_valid), .result_ready(result_ready), .result_tag(result_tag),
-        .result_row(result_row), .result_col(result_col), .result_value(result_value), .result_last(result_last),
-        .slice_rsp_valid(slice_rsp_valid), .slice_rsp_ready(slice_rsp_ready), .slice_rsp_tag(slice_rsp_tag),
-        .slice_rsp_slice_id(slice_rsp_slice_id), .slice_rsp_last_k(), .fault(compute_fault), .quiescent(quiescent),
+        .result_valid(result_valid), .result_ready(result_ready), .result_tag(),
+        .result_row(result_row), .result_col(result_col), .result_value(result_value), .result_last(),
+        .slice_rsp_valid(slice_rsp_valid), .slice_rsp_ready(slice_rsp_ready), .slice_rsp_tag(),
+        .slice_rsp_slice_id(), .slice_rsp_last_k(), .fault(compute_fault), .quiescent(),
         .accepted_count(), .committed_count());
 
-    assign gemv_clear = phase == RUN_START && gemv_active;
-    assign gemv_in_valid = gemv_active && stream_pending_q;
+    assign gemv_clear = (phase == RUN_START && gemv_active) || phase == TERMINAL ||
+                        phase == ERROR_STATE || bad_input;
+    assign gemv_in_valid = rstn && !bad_input && gemv_active && stream_pending_q &&
+                            (phase == STREAM_B || phase == GEMV_WAIT);
     m8_pd_gemv gemv (
         .clk(clk), .rstn(rstn), .clear(gemv_clear), .in_valid(gemv_in_valid), .in_half(stream_half_q),
         .in_a(stream_half_q ? gemv_a_q : a_rd_low[stream_k_q[2:0]*8 +: 8]),
@@ -149,9 +159,8 @@ module m8_prefill_decode_top #(
         .finish(phase == GEMV_WAIT && !stream_pending_q), .out_valid(gemv_out_valid), .out_ready(output_slot),
         .out_col(gemv_out_col), .out_data(gemv_out_data), .out_keep(gemv_out_keep), .done(gemv_done));
 
-    assign scalar_valid = !gemv_active && result_valid;
+    assign scalar_valid = rstn && !bad_input && !gemv_active && result_valid;
     assign scalar_col = live_col;
-    assign scalar_row = live_row;
     assign scalar_value = result_value;
     assign scalar_row_end = result_col + 1'b1 >= tile_n;
     assign scalar_last = result_row + 1'b1 >= tile_m && result_col + 1'b1 >= tile_n &&
@@ -159,8 +168,8 @@ module m8_prefill_decode_top #(
     assign scalar_flush = scalar_row_end && !scalar_col[0];
     assign output_slot = !out_valid_q || m_ready;
     assign scalar_ready = (scalar_col[0] || scalar_flush) ? output_slot : 1'b1;
-    assign result_ready = scalar_ready;
-    assign slice_rsp_ready = !out_valid_q && !pack_half_q;
+    assign result_ready = scalar_ready && !bad_input;
+    assign slice_rsp_ready = !bad_input && !out_valid_q && !pack_half_q;
 
     always_comb begin
         s_ready = 1'b0;
@@ -175,6 +184,7 @@ module m8_prefill_decode_top #(
         if (!rstn) begin
             phase <= IDLE; m_q <= '0; n_q <= '0; k_q <= '0; za_q <= '0; mode_q <= '0;
             a_row_q <= '0; a_word_q <= '0; panel_q <= '0; b_k_q <= '0; b_half_q <= 1'b0;
+            last_panel_q <= '0; last_k_q <= '0;
             tile_q <= 1'b0; issue_k_q <= '0; feed_k_q <= '0; stream_k_q <= '0; feed_pending_q <= 1'b0;
             stream_pending_q <= 1'b0; stream_b_q <= '0; stream_half_q <= 1'b0; gemv_a_q <= '0;
             b_pair0_q <= '0; b_pair1_q <= '0; out_valid_q <= 1'b0; out_data_64_q <= '0;
@@ -182,7 +192,7 @@ module m8_prefill_decode_top #(
             gemv_panel_done_q <= 1'b0;
         end else begin
             if (out_valid_q && m_ready) out_valid_q <= 1'b0;
-            if (gemv_active && gemv_out_valid && output_slot) begin
+            if (gemv_active && gemv_out_valid && output_slot && !bad_input) begin
                 out_valid_q <= 1'b1;
                 out_data_64_q <= gemv_out_data;
                 out_keep_q <= gemv_out_keep;
@@ -198,7 +208,7 @@ module m8_prefill_decode_top #(
                 end
             end
             if (compute_fault) phase <= ERROR_STATE;
-            if (phase == STREAM_B && input_fire) begin
+            if (phase == STREAM_B && input_fire && !bad_input) begin
                 if (b_half_q) begin
                     b_pair1_q <= s_data; stream_pending_q <= 1'b1;
                     stream_b_q <= s_data; stream_half_q <= 1'b1;
@@ -228,13 +238,14 @@ module m8_prefill_decode_top #(
                         (cmd_mode == 2 && (!ENABLE_PD || cmd_m != 1))) phase <= ERROR_STATE;
                     else begin
                         m_q <= cmd_m; n_q <= cmd_n; k_q <= cmd_k; za_q <= cmd_za; mode_q <= cmd_mode;
+                        last_panel_q <= (cmd_n - 1'b1) >> 4;
+                        last_k_q <= cmd_k - 1'b1;
                         a_row_q <= '0; a_word_q <= '0; panel_q <= '0; b_k_q <= '0; b_half_q <= 1'b0;
                         tile_q <= 1'b0; phase <= LOAD_A;
                     end
                 end
-                LOAD_A: if (input_fire) begin
-                    if (s_last) phase <= ERROR_STATE;
-                    else if (a_row_q + 1 >= m_q && a_word_q + 1 >= a_words_per_row) begin
+                LOAD_A: if (input_fire && !bad_input) begin
+                    if (a_row_q + 1 >= m_q && a_word_q + 1 >= a_words_per_row) begin
                         a_row_q <= '0; a_word_q <= '0;
                         if (gemv_active) phase <= RUN_START;
                         else if (stream_os) phase <= RUN_START;
@@ -243,8 +254,7 @@ module m8_prefill_decode_top #(
                         a_word_q <= '0; a_row_q <= a_row_q + 1'b1;
                     end else a_word_q <= a_word_q + 1'b1;
                 end
-                LOAD_B: if (input_fire) begin
-                    if (s_last != (panel_q + 1 >= panel_count && b_k_q + 1 >= k_q && b_half_q)) phase <= ERROR_STATE;
+                LOAD_B: if (input_fire && !bad_input) begin
                     if (!b_half_q) begin b0_q[b_k_q] <= s_data; b_half_q <= 1'b1; end
                     else begin
                         b1_q[b_k_q] <= s_data; b_half_q <= 1'b0;
@@ -261,7 +271,7 @@ module m8_prefill_decode_top #(
                 end else if (gemv_active) begin
                     b_k_q <= '0; b_half_q <= 1'b0; stream_pending_q <= 1'b0; gemv_panel_done_q <= 1'b0; phase <= STREAM_B;
                 end
-                STREAM_B: if (input_fire) begin
+                STREAM_B: if (input_fire && !bad_input) begin
                     if (!b_half_q) b_half_q <= 1'b1;
                     else begin
                         b_half_q <= 1'b0;
@@ -270,8 +280,6 @@ module m8_prefill_decode_top #(
                             phase <= gemv_active ? GEMV_WAIT : RUN_WAIT;
                         end else b_k_q <= b_k_q + 1'b1;
                     end
-                    if (s_last != (panel_q + 1 >= panel_count && b_k_q + 1 >= k_q && b_half_q))
-                        phase <= ERROR_STATE;
                 end
                 RUN_FEED: begin
                     if (issue_k_q >= k_q && !feed_pending_q && !mac_valid) phase <= RUN_WAIT;
@@ -285,20 +293,25 @@ module m8_prefill_decode_top #(
                 end
                 GEMV_WAIT: begin
                     if (gemv_done) gemv_panel_done_q <= 1'b1;
-                    if ((gemv_done || gemv_panel_done_q) && !out_valid_q) begin
+                    if ((gemv_done || gemv_panel_done_q) && (!out_valid_q || out_fire)) begin
                         if (panel_q + 1 < panel_count) begin panel_q <= panel_q + 1'b1; b_k_q <= '0; b_half_q <= 1'b0; phase <= RUN_START; end
-                        else if (!out_valid_q && !pack_half_q) phase <= TERMINAL;
+                        else if (!pack_half_q && (!out_valid_q || out_fire)) phase <= TERMINAL;
                     end
                 end
                 TERMINAL, ERROR_STATE: if (ack) begin phase <= IDLE; out_valid_q <= 1'b0; pack_half_q <= 1'b0; end
                 default: phase <= ERROR_STATE;
             endcase
             if (gemv_active && gemv_in_valid && !input_fire) stream_pending_q <= 1'b0;
-            if (input_fire && phase == LOAD_A && s_last) phase <= ERROR_STATE;
-            if (input_fire && (phase == LOAD_B || phase == STREAM_B) &&
-                (s_last != (panel_q + 1 >= panel_count && b_k_q + 1 >= k_q && b_half_q)))
+            if (bad_input || os_fault_live) begin
                 phase <= ERROR_STATE;
-            if (compute_fault) phase <= ERROR_STATE;
+                feed_pending_q <= 1'b0;
+                stream_pending_q <= 1'b0;
+                b_half_q <= 1'b0;
+                out_valid_q <= 1'b0;
+                pack_half_q <= 1'b0;
+                out_last_q <= 1'b0;
+                gemv_panel_done_q <= 1'b0;
+            end
         end
     end
 endmodule
