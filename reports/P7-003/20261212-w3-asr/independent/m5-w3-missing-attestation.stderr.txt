@@ -1,0 +1,1 @@
+ps/driver/Makefile:17: *** ASR_W3_P1_LINUX requires ASR_W3_ATTEST_DIR containing asr_w3_boot_attestation.h.  Stop.

@@ -1,0 +1,121 @@
+{
+  "scope": "Windows HOST. Real CLI, ORT, model, HAL, FD. Injected kernel and INT8 arithmetic.",
+  "board_tested": false,
+  "deployable": false,
+  "historical_dispatches": "6d929d8bbc1d5553cb3a673c7c43f94e7423766e8110e499145e2978d2064ed8",
+  "default_sha256": "35bc241feb00d1884129420cad1c0c0f3db8cef90f2f9ec900d02b0038bdc9f2",
+  "mock_sha256": "720e44a4aaf15ff02e7e2e73e72a6fb4040b8ed6456046a3061007d894637979",
+  "cases": {
+    "default-cpu": {
+      "exit": 0,
+      "host_process_ns": 1750000000,
+      "opened_fixture": false,
+      "stdout_sha256": "a321c94037a2d3253267ba12eb1b8da839679e269a1563e87ffa83f03bf6afde",
+      "stderr_sha256": "ad0539614c2f2989bbcfb054d067b5b6fe414b7dbb98be812f8cedb9fed554fd"
+    },
+    "default-refuse": {
+      "exit": 2,
+      "host_process_ns": 47000000,
+      "opened_fixture": false,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "4effd65e3e58518cab7fea99d9eb71fdee9ee6038302d57d424fe48eaa6980d4"
+    },
+    "selectable-cpu": {
+      "exit": 0,
+      "host_process_ns": 2640000000,
+      "opened_fixture": false,
+      "stdout_sha256": "a321c94037a2d3253267ba12eb1b8da839679e269a1563e87ffa83f03bf6afde",
+      "stderr_sha256": "ad0539614c2f2989bbcfb054d067b5b6fe414b7dbb98be812f8cedb9fed554fd"
+    },
+    "w3": {
+      "exit": 0,
+      "host_process_ns": 2032000000,
+      "opened_fixture": true,
+      "stdout_sha256": "a321c94037a2d3253267ba12eb1b8da839679e269a1563e87ffa83f03bf6afde",
+      "stderr_sha256": "2dfd102e303592baf84410bd0dbfe298218eb1aed45ee5412e315c3e5b3c2039"
+    },
+    "w3-trace": {
+      "exit": 0,
+      "host_process_ns": 2031000000,
+      "opened_fixture": true,
+      "stdout_sha256": "a321c94037a2d3253267ba12eb1b8da839679e269a1563e87ffa83f03bf6afde",
+      "stderr_sha256": "868ededd52b6146def4f3a8c7845be897336c77151e9db8e239218c9ffb308a3"
+    },
+    "legacy-selector": {
+      "exit": 2,
+      "host_process_ns": 32000000,
+      "opened_fixture": false,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "4effd65e3e58518cab7fea99d9eb71fdee9ee6038302d57d424fe48eaa6980d4"
+    },
+    "bad-graph": {
+      "exit": 1,
+      "host_process_ns": 312000000,
+      "opened_fixture": false,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "cb15635e2e471ef9f306d437ffc0b533cd34f9bd83904c1e4b1748583492cf23"
+    },
+    "bad-tokens": {
+      "exit": 1,
+      "host_process_ns": 344000000,
+      "opened_fixture": false,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "cb15635e2e471ef9f306d437ffc0b533cd34f9bd83904c1e4b1748583492cf23"
+    },
+    "stdin": {
+      "exit": 2,
+      "host_process_ns": 31000000,
+      "opened_fixture": false,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "02162e9a72b59f65b82babebfe126bdcbcd05158f7fff10cf7f4b126b24355a8"
+    },
+    "fail-open": {
+      "exit": 1,
+      "host_process_ns": 328000000,
+      "opened_fixture": true,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "bf3b2e95db01f03d5a867dd314a9de80272c98d9b3e75367a097665bb838e0aa"
+    },
+    "fail-identity": {
+      "exit": 1,
+      "host_process_ns": 344000000,
+      "opened_fixture": true,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "9db1facf1dc8252c02ab535717a447f59b5e5788e6231158200385426b98990b"
+    },
+    "fail-timeout": {
+      "exit": 1,
+      "host_process_ns": 2203000000,
+      "opened_fixture": true,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "a7d085c49a467e3f1272ce55f8cf449230277115525563b38cbd977582ed9277"
+    },
+    "fail-status": {
+      "exit": 1,
+      "host_process_ns": 2109000000,
+      "opened_fixture": true,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "93cddaaa3dd07c7975da688944f8afb794c7bd2e7a2195545ce50b972ce593f9"
+    },
+    "fail-irq": {
+      "exit": 1,
+      "host_process_ns": 1531000000,
+      "opened_fixture": true,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "01aec248f7002ed84c02ea38e6cc57e8427d72733d401b809e3da5fbef99a679"
+    },
+    "fail-short": {
+      "exit": 1,
+      "host_process_ns": 1516000000,
+      "opened_fixture": true,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "10a41aa3637d62f2ca1b9f1c6d068e86e620b06beb5bd4f74823eed33a53b79f"
+    }
+  },
+  "short_audio_decodes": 4,
+  "result": "PASS",
+  "transcript": "重点呢想谈三个问题首先呢就是这一轮全球金融动荡的表现",
+  "calls": 8,
+  "all_dispatch_sha256_matched": true,
+  "golden_cases": 4
+}

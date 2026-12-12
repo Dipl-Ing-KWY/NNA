@@ -1,0 +1,180 @@
+{
+  "profile": "W3-P1-cold-observation-only",
+  "deployable": false,
+  "board_tested": false,
+  "owner_admitted": false,
+  "only_delta": "BOOT.BIN PL payload and PL image basename byte at offset 2386",
+  "previous_boot": {
+    "same_boot_id": "c6ecfdcf-cf54-44a2-ae31-02fc3a22644f",
+    "kernel": "6.12.40-xilinx-g31626ef92ff1",
+    "effective_fdt_sha256": "7a1c28dc1f4b50650d963741ad121f98f6fcd9c9078022640512b6cc6587fa22",
+    "boot_source": "MMC0 SD via stock boot.scr",
+    "uboot_console_version": "2025.01-g5e0d8abc7e09-dirty"
+  },
+  "previous_receipts_sha256": [
+    "77a725462c59a40bdff4a8345e30a8f553f6e8094a969a90bf4c6c44ef9046b8",
+    "472a6adf637b28c5c60c18b02b24b05773647011ed6520f39ca73fb95cfb0ddf",
+    "dcc20579bc8637166edf9a60399045818a2368be9a111dc42ff1ddf5115e9ffa"
+  ],
+  "platform": {
+    "xsa_sha256": "29ff9332e5561e1e8ab3d45c145f445d987ae08c724d7906e9eed387744e5d7d",
+    "members": {
+      "navigator_ps.hwh": "c6e54f03283d80962fba748db466edca00e95dcf40bc80ead1343845773bc4e1",
+      "ps7_init.c": "de789ae3b9cdbb49b4f01c5ae413517699a8925f4a757837a6e6d8919d414c48",
+      "ps7_init.tcl": "276638a18ce40796c1a2a7fdc45a0eb00f59cf1be7ba9ad1611d3aa2c97ddc65"
+    },
+    "version": "2025.2",
+    "clock_mhz_configured": 100,
+    "ddr_windows": {
+      "hp2_mover": [
+        [
+          "M_AXI_MM2S",
+          "S_AXI_HP2",
+          0,
+          1073741823
+        ]
+      ],
+      "w0_mover": [
+        [
+          "M_AXI_MM2S",
+          "S_AXI_HP0",
+          0,
+          1073741823
+        ],
+        [
+          "M_AXI_S2MM",
+          "S_AXI_HP0",
+          0,
+          1073741823
+        ]
+      ],
+      "audio_dma": [
+        [
+          "M_AXI_S2MM",
+          "S_AXI_HP1",
+          0,
+          1073741823
+        ],
+        [
+          "M_AXI_SG",
+          "S_AXI_HP1",
+          0,
+          1073741823
+        ]
+      ],
+      "tx_dma": [
+        [
+          "M_AXI_MM2S",
+          "S_AXI_HP1",
+          0,
+          1073741823
+        ],
+        [
+          "M_AXI_SG",
+          "S_AXI_HP1",
+          0,
+          1073741823
+        ]
+      ]
+    },
+    "gp_windows": [
+      [
+        "M_AXI_GP0",
+        "M6_AXI",
+        1136918528,
+        1136984063
+      ],
+      [
+        "M_AXI_GP0",
+        "S_AXI",
+        1136721920,
+        1136787455
+      ],
+      [
+        "M_AXI_GP0",
+        "S_AXI",
+        1136787456,
+        1136852991
+      ],
+      [
+        "M_AXI_GP0",
+        "S_AXI",
+        1136852992,
+        1136918527
+      ],
+      [
+        "M_AXI_GP0",
+        "S_AXI_LITE",
+        1078001664,
+        1078067199
+      ],
+      [
+        "M_AXI_GP0",
+        "S_AXI_LITE",
+        1078067200,
+        1078132735
+      ]
+    ],
+    "scope": "generated platform only",
+    "board_tested": false,
+    "deployable": false
+  },
+  "binding": {
+    "files_matched": [
+      "w3_100mhz.xsa",
+      "navigator_w3_p1.bit",
+      "w3_routed.dcp"
+    ],
+    "manifest_sha256": "44cb5b6b9ad3cd16a5e8dd77c6cdd4d197f4942b0e64c0032efe18980fd62eb8"
+  },
+  "boot_partitions": [
+    {
+      "attrs": 16,
+      "load": 0,
+      "entry": 0,
+      "bytes": 98320,
+      "sha256": "ef0e6787a07067b79736da5d68d9f33b38f4bab3580b7603e100dac087dca3ef"
+    },
+    {
+      "attrs": 32,
+      "load": 0,
+      "entry": 0,
+      "bytes": 4045568,
+      "sha256": "60acf37b90d03a2885af5151541b8d8e53e6c2ca48fdf1c91124796aed16b75a"
+    },
+    {
+      "attrs": 16,
+      "load": 67108864,
+      "entry": 67108864,
+      "bytes": 1059784,
+      "sha256": "1d326ab19efb41e803fee234d99d74b64dc21cf318475cc7ddef8482708f4403"
+    },
+    {
+      "attrs": 19,
+      "load": 1048576,
+      "entry": 0,
+      "bytes": 18032,
+      "sha256": "2701f9c1e14453115f0f9a5f5694b50d76e403b05e4b0ebef13f884366e3dcfd"
+    }
+  ],
+  "fit_sha256": {
+    "kernel": "5eaa8867f7daa729e3944821ffe6e270efdbc5ab7fbfd2a72d93e58709885bb1",
+    "fdt": "b9fd5576c98146f38d40aed5075876d8f02642dee945e3d6a196e2f06f42c450",
+    "ramdisk": "98868fd2a03a714f28057aa12e7c5518d5121f07e876f67a110241dd66e2a395"
+  },
+  "files_sha256": {
+    "boot.bif": "a89ecb23f1f4d942c67a926a7aa957ad25253d67af70a39d959973d507790f58",
+    "bootgen.log": "479d3c2ac2718b64db5e6606738ab3f58b0662d3ca6715f8568e7dba66476f51",
+    "fat/BOOT.BIN": "dcb10cbfc5fa4381d521ef0056bb858cc4cf0d1e6ce1be7344855636693a0e5d",
+    "fat/boot.scr": "4c7ed60cad10872084bf727b2c9ab0eca9eab992635cf3abf67dfe7ed9cc7807",
+    "fat/image.ub": "d1a9094765992820d0eaff97ee9a446d337c3c1fe6087db4beb567abffbeb43b",
+    "inputs/fsbl.elf": "a507af4e2ee974594cac4dfa940ce522c18c2180867d4eadfe02cfc3dced1e1f",
+    "inputs/system.dtb": "a8bd2ea0d8544926b361704385583845ec97adb1243b934918005d3cb1fe6c40",
+    "inputs/u-boot.elf": "41ae8804ccac659bb615b98d48459248ede626c3ed05b3c43991b6276e55df82",
+    "inputs/w3.bit": "4ddf144542ba5bdfa251ba91586ad0b6b7e77ff9d6a78d72618bf4f1ad070a7d",
+    "optional/asr_stock_ccf_observer.ko": "ccfdf9fce43bdc0d8447ff2abae4d141bd6bf468924c48da5a2a2e3f70f24a66",
+    "rollback/BOOT.BIN": "098eb883b51a82c3353b0214c771bc4fb2b2bd6bd0ab44ae3607d5449d0c9649",
+    "rollback/boot.scr": "4c7ed60cad10872084bf727b2c9ab0eca9eab992635cf3abf67dfe7ed9cc7807",
+    "rollback/image.ub": "d1a9094765992820d0eaff97ee9a446d337c3c1fe6087db4beb567abffbeb43b"
+  }
+}

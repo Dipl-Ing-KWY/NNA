@@ -1,0 +1,87 @@
+{
+  "task": "P7-003/V06-08 W3-P1 host FD transport independent verification",
+  "scope": "real shared Linux W3 FD transport and MatrixPort with injected host syscalls; no kernel, physical DMA, board or ASR audio",
+  "run_id": "host-fd-009",
+  "spec_sha256": "5faa05f34492e6a32ee645510a24a7127166f03dfef9c55107f7e131b2c120e2",
+  "criteria_sha256": "4e99978a1329963a576fad3ec1950182b784d7877f94db3b3e66984a6f79edf5",
+  "checked_in_criteria_sha256": "4e99978a1329963a576fad3ec1950182b784d7877f94db3b3e66984a6f79edf5",
+  "fixture_sha256": {
+    "p2.a.bin": "0bf74a4774196a8363057e8e89e73da4f7582cf82a2aa1ebf35b906b993c8a0c",
+    "p2.b.bin": "3666fad16d5093df478272dabbde67d0745824bea90d5e17b090327bc1c8b8e3"
+  },
+  "source_sha256": {
+    "ps/pl_hal/linux_ffn3_matrix_port.cc": "65b466ec929c105a58c53ffa2bdfdbbfdc5b7259c94821941ba9f7662fe6be96",
+    "ps/pl_hal/linux_w3_ffn3_fd.cc": "9454ebca60fc0c98a557a134895cf9bde0da4bc7b5872342eaf8f5c394c2db6b",
+    "ps/pl_hal/matrix_job_backend.cc": "a1dae82822f5d6f538f3de8e641a59e007d6a8325ebe22e2c3dc41624381e698",
+    "tests/ps_only/runtime/custom_op/test_w3_ffn3_fd_port.cc": "00203f58392f798bd3b49bb65b1000a3ab8a80d4e153995463ac74aad2f910e2",
+    "tests/ps_only/runtime/custom_op/w3_fd_fixture.h": "cde7b78c0ff0961c7ba175cd493b7e936d89085a8e3943aaf502248ce7e32ed9",
+    "tests/ps_only/runtime/custom_op/test_w3_m5_profile_identity.cc": "84eaf0e14109e0a73432b26a8fc30ea31b4cfdf4a32b9df1e8f10ee6caa3793b",
+    "tests/ps_only/runtime/custom_op/test_w3_m5_admission.cc": "8014ded8530a2774880f6d9c1116a246b3b33c908e7472c460a8bed0ab900603",
+    "tests/ps_only/runtime/custom_op/test_w3_m5_regs_order.cc": "9ce47258b0df3cee04c8455d56d4734701a92dd3a6df4aba8ee130536d7f89f4",
+    "tests/ps_only/runtime/custom_op/w3_verification_criteria.md": "4e99978a1329963a576fad3ec1950182b784d7877f94db3b3e66984a6f79edf5"
+  },
+  "m5_profile_sha256": {
+    "ps/driver/asr_w3_ffn3_profile.h": "0b2b29bd74dbb7f6588fc7ad21a9294b8279eb3faa63d86d4b46972b3c27f6d2",
+    "ps/driver/asr_w3_admission.h": "432927934b1617be29a39e0d3d2f4c3c8bc007c6315bf13256148c68c75fdb39",
+    "ps/driver/Makefile": "fd2adb94e5d5e78f20b34f33ce8eb0b7290d82f6a21af5f77b244af759159280",
+    "ps/driver/asr_w0_ffn3_linux.c": "33a2857649029ea64222ceb721e6035ea9f475bbdad15f0ee1c243bbff613917",
+    "ps/driver/asr_matrix_w0_linux_owner.c": "c7b7333e07343568e1725aa4bea3a34612c1d8af88a1a5a9a88aa8eebf3a64a8",
+    "ps/driver/asr_matrix_w0_regs.c": "676cb62b897c2b2bf814faaf82a95971bd9342e21207da27bcf066423f755b00",
+    "ps/driver/asr_matrix_w0_submit_core.c": "014f1a933a9840c49334089d9b1273dcdc745d653fb1ee956edf45b5b396002b"
+  },
+  "m5_kbuild_gate_results": {
+    "m5-w3-w0-conflict": {
+      "exit_code": 2,
+      "expected_error": "cannot be enabled with ASR_W0_LINUX"
+    },
+    "m5-w3-review-conflict": {
+      "exit_code": 2,
+      "expected_error": "cannot be enabled with ASR_W0_LINUX or ASR_W0_REVIEW"
+    },
+    "m5-w3-external-module": {
+      "exit_code": 2,
+      "expected_error": "requires boot-lifetime built-in state"
+    },
+    "m5-w3-missing-attestation": {
+      "exit_code": 2,
+      "expected_error": "requires ASR_W3_ATTEST_DIR containing asr_w3_boot_attestation.h"
+    }
+  },
+  "m5_register_submit_identity_callsite_counts": {
+    "ps/driver/asr_w3_ffn3_profile.h": {
+      "sha256": "0b2b29bd74dbb7f6588fc7ad21a9294b8279eb3faa63d86d4b46972b3c27f6d2",
+      "identity_predicate_calls": 2
+    },
+    "ps/driver/asr_w3_admission.h": {
+      "sha256": "432927934b1617be29a39e0d3d2f4c3c8bc007c6315bf13256148c68c75fdb39",
+      "identity_predicate_calls": 0
+    },
+    "ps/driver/Makefile": {
+      "sha256": "fd2adb94e5d5e78f20b34f33ce8eb0b7290d82f6a21af5f77b244af759159280",
+      "identity_predicate_calls": 0
+    },
+    "ps/driver/asr_w0_ffn3_linux.c": {
+      "sha256": "33a2857649029ea64222ceb721e6035ea9f475bbdad15f0ee1c243bbff613917",
+      "identity_predicate_calls": 1
+    },
+    "ps/driver/asr_matrix_w0_linux_owner.c": {
+      "sha256": "c7b7333e07343568e1725aa4bea3a34612c1d8af88a1a5a9a88aa8eebf3a64a8",
+      "identity_predicate_calls": 2
+    },
+    "ps/driver/asr_matrix_w0_regs.c": {
+      "sha256": "676cb62b897c2b2bf814faaf82a95971bd9342e21207da27bcf066423f755b00",
+      "identity_predicate_calls": 1
+    },
+    "ps/driver/asr_matrix_w0_submit_core.c": {
+      "sha256": "014f1a933a9840c49334089d9b1273dcdc745d653fb1ee956edf45b5b396002b",
+      "identity_predicate_calls": 1
+    }
+  },
+  "trusted_w3_boot_attestation": "absent in repository; full W3 M5 build not attempted",
+  "compiler": "clang version 22.1.8 (https://github.com/llvm/llvm-project.git ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)",
+  "compiler_path": "D:\\Github_Project\\ASR_Accelerator\\build\\host\\llvm-mingw-20260616\\llvm-mingw-20260616-ucrt-x86_64\\bin\\clang++.exe",
+  "binary_sha256": "0aee8565183ebc447dc25436b318ee8616c51b025f61483d70302ae3b14dab7e",
+  "exit_code": 0,
+  "result": "PASS W3 FD transport host: explicit endpoint, W0/W3 selector rejection, FFN3 INT32 oracle, completion and fail-closed faults; physical DMA=0",
+  "physical_dma": false
+}

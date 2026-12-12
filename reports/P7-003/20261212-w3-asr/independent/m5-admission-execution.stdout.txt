@@ -1,0 +1,1 @@
+PASS W3 M5 GP0/HP admission pure predicates

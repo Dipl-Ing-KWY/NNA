@@ -1,0 +1,1 @@
+ASR_ORT_CONFIG intra_op_threads=2 fixed_backend=0

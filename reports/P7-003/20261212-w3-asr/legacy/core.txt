@@ -1,0 +1,1 @@
+PASS W0 FFN3 submit core HOST: 2 clean generations, exact 32-byte dispatch, live clock/ABI guard before START, 27 transaction fault cases plus consume failure, ordered drain/IRQ/cache barriers, persistent quarantine and no retry

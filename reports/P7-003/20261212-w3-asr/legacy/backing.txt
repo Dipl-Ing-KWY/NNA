@@ -1,0 +1,1 @@
+PASS W0 fixed backing HOST: synthetic dedicated pool provision and real submit-core transaction; 13 fail-closed provider cases including fresh-pool offset; no fallback operation exists, no START or C publication on reject

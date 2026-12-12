@@ -1,0 +1,1 @@
+W3_FFN3 requires file input so retirement is checked before success output

@@ -1,0 +1,5 @@
+HOST_ONLY_INJECTED_FD
+ASR_ORT_CONFIG intra_op_threads=2 fixed_backend=1
+[1;31m2026-12-13 00:09:08.1616092 [E:onnxruntime:, sequential_executor.cc:572 onnxruntime::ExecuteKernel] Non-zero status code returned while running FixedMatMulInteger node. Name:'/feed_forward3/out_proj/MatMul_quant' Status Message: asr.fixed/protocol: matrix completion[m
+inference result read failed
+sherpa file inference failed

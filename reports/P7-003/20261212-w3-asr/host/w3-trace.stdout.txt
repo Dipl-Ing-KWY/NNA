@@ -1,0 +1,3 @@
+transcript=重点呢想谈三个问题首先呢就是这一轮全球金融动荡的表现
+decode_calls=8
+PASS sherpa file

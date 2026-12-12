@@ -1,0 +1,1 @@
+PASS W3 FD transport host: explicit endpoint, W0/W3 selector rejection, FFN3 INT32 oracle, completion and fail-closed faults; physical DMA=0

@@ -1,0 +1,1 @@
+PASS W0 register HOST: ordered IRQ source samples and separate delivery/handler exit; 15 fail-closed cases; no physical backend

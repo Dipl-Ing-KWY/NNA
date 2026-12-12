@@ -1,0 +1,6 @@
+{
+  "default": "observed all modes disabled",
+  "non_linux": "requires a Linux target",
+  "legacy_conflict": "require separate builds",
+  "hybrid_conflict": "require separate builds"
+}

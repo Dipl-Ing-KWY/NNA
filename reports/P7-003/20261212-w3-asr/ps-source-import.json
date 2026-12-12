@@ -1,0 +1,12 @@
+{
+  "base": "d0ce674ac5716e1953dcd8b0632fddaa850af567",
+  "trace": "20261211-asr-custom-op-phase-profile",
+  "files_sha256_lf": {
+    "ps/app/runtime/sherpa_file_main.cc": "be2664275b26c935c606d4d0e4b132b2b45a62ddba962bf048aab72383095160",
+    "scripts/build/m4_sherpa_fixed_decode.cmake": "bd4194ce3e01cd151c21afa02c03df967d8b308e1c3334ff40837b82ae880dad",
+    "scripts/build/build_p1_003_sherpa.py": "83d88869891886db478239e910d9ae098e2ee04ab19505da825d8f1369b30239",
+    "ps/ort_custom_op/fixed_projection_op.cc": "7037cce46125fc68d30596245c7676c53eb20303bd6a5077dad06f7f14403273",
+    "ps/pl_hal/matrix_job_backend.cc": "a1dae82822f5d6f538f3de8e641a59e007d6a8325ebe22e2c3dc41624381e698",
+    "ps/pl_hal/matrix_job_backend.h": "9f9685704f3a12b55263f983061465facebedc21902f0857f82c77333a9b03bb"
+  }
+}

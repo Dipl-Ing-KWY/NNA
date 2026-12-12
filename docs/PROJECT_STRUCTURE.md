@@ -359,3 +359,10 @@ P0-002 的目录、文件归属、入口说明及忽略规则子项已建立。P
 | 运行证据 | `reports/P9-Txx/<run_id>/` | 命令、版本/hash、原始结果、指标与未决项 |
 
 `docs/spec/09B_SPEECH_MODE_CONTROL.md`、`10_TTS_RUNTIME.md`、`11_AUDIO_PLAYBACK.md` 为行为权威，`docs/TTS_DEVELOPMENT_PLAN.md` 为任务入口。跨模块公共头、BD/DT/XDC 和 codec 配置仍由单一整合者合入；不以增加新模块为由复制共享类型或绕过原 M4/M5 所有权。
+
+
+## 领航者 W3-P1 与 ASR v0.6 离线交接
+
+[接入规格](spec/implementation/NAVIGATOR_W3_ASR_PREFLIGHT.md)与[上板指南](../reports/P7-003/20261212-w3-asr/board-guide.md)定义原生 SD 冷启观察、CPU 对照与 W3 作业边界。入口与原有文件识别程序共用 `ps/app/runtime/sherpa_file_main.cc`。专用传输在 `ps/pl_hal/linux_w3_ffn3_fd.cc`，UAPI 在 `ps/include/asr_w3_ffn3_uapi.h`，M5 编译期选择和映射门在 `ps/driver/asr_w3_ffn3_profile.h`、`asr_w3_admission.h`。默认关闭。
+
+[离线复建](../reports/P7-003/20261212-w3-asr/reproduce.md)使用 `scripts/build/build_w3_asr_offline.py`、`scripts/verification/*w3_asr*.py`、`run_w3_ffn3_fd_port.py` 和 `scripts/run_w3_asr.sh.in`。板侧辅助程序与主机替身放在 `tests/ps_only/runtime/` 及其 `custom_op/`。中间件在 `build/w3-asr/`，离线交付放在 `artifacts/local/W3-ASR-<commit>/`，证据见[运行记录](../reports/P7-003/20261212-w3-asr/summary.md)。

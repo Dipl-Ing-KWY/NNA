@@ -1,0 +1,5 @@
+{
+  "sherpa-source-d795ccd164bd2360ffda6c3431b1316e2c898be2.tar.gz": "0a8b66618c337116154fc1d5b0e8edda13e262c93d4fe5ffdccc55d866b7f0f8",
+  "libonnxruntime.so": "33961681750ef47caf94aeb877a28891de0feefa36857d7ce299aeec6999f4b2",
+  "sherpa-onnx-v1.12.40-fixed-ort-decode.patch": "78d0dc5a365a90500501aec824e2c36882ef6642365ece76fd4c859157a5baa8"
+}

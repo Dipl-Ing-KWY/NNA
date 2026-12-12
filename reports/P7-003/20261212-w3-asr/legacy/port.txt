@@ -1,0 +1,1 @@
+PASS FFN3 Linux MatrixPort HOST contract: opt-in and attestation fail-closed; fixed B reused; 2 exact INT32 host-oracle jobs; terminal/read failure matrix quarantined; clock/identity revalidated before submit; no retry or invalid output

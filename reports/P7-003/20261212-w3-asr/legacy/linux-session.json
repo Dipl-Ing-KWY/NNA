@@ -1,0 +1,14 @@
+{
+  "scope": "same C core with injected HOST backend, no Linux device or hardware",
+  "host_compiler": "clang version 22.1.8 (https://github.com/llvm/llvm-project.git ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)",
+  "arm_core": {
+    "compiler": "arm-amd-linux-gnueabi-gcc.exe (GCC) 13.4.0",
+    "sha256": "ee1430059b5a7405a7dd75b3471769d6f6849bda720731539f17ca63309a9c10",
+    "scope": "freestanding C with installed Linux UAPI headers, no configured kernel build"
+  },
+  "arm_sha256": {
+    "compiler": "arm-amd-linux-gnueabi-gcc.exe (GCC) 13.4.0",
+    "sha256": "23f378c372958604108a531656f7bbe8275faa08b1b28379c8b154ae248ec677",
+    "scope": "freestanding C with installed Linux UAPI headers, no configured kernel build"
+  }
+}
