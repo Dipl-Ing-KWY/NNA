@@ -43,6 +43,7 @@ module tb_m8_prefill_decode;
     integer exp_fd = 0;
     integer input_count = 0;
     integer input_a_count = 0, input_b_count = 0;
+    integer tile_accept_count = 0;
     integer input_stall_count = 0, input_a_stall_count = 0, input_b_stall_count = 0;
     integer output_stall_count = 0;
     integer output_count = 0;
@@ -88,6 +89,7 @@ module tb_m8_prefill_decode;
             pace_lfsr <= 32'h1ace0001;
         end else begin
             cycle_count = cycle_count + 1;
+            if (dut.tile_req_valid && dut.tile_req_ready) tile_accept_count = tile_accept_count + 1;
             if (run_active && run_pace == 2)
                 pace_lfsr <= {pace_lfsr[30:0], pace_lfsr[31] ^ pace_lfsr[21] ^ pace_lfsr[1] ^ pace_lfsr[0]};
             if (cmd_valid && cmd_ready) begin
@@ -135,6 +137,7 @@ module tb_m8_prefill_decode;
             if (error && error_cycle < 0) error_cycle = cycle_count;
             if (ack && (done || error)) last_ack_cycle = cycle_count;
             if (done && error) $fatal(1, "PD_TERMINAL_NOT_MUTUALLY_EXCLUSIVE");
+            if (dut.bad_input && dut.mac_valid) $fatal(1, "PD_BAD_INPUT_MAC_NOT_SUPPRESSED");
         end
     end
 
@@ -188,11 +191,21 @@ module tb_m8_prefill_decode;
             @(negedge clk);
             $display("PD_RESET_PRE case=%0s busy=%0d done=%0d error=%0d irq=%0d m_valid=%0d s_ready=%0d", label_arg,
                      busy, done, error, irq, m_valid, s_ready);
-            rstn = 1'b0; s_valid = 1'b0; s_last = 1'b0; ack = 1'b0;
-            repeat (2) @(posedge clk);
+            rstn = 1'b0; s_valid = 1'b0; s_last = 1'b0; ack = 1'b0; cmd_valid = 1'b0;
             #1;
-            if (busy || done || error || irq || m_valid || s_ready)
+            $display("PD_RESET_ASSERTED case=%0s busy=%0d done=%0d error=%0d irq=%0d cmd_ready=%0d m_valid=%0d s_ready=%0d", label_arg,
+                     busy, done, error, irq, cmd_ready, m_valid, s_ready);
+            if (busy || done || error || irq || cmd_ready || m_valid || s_ready)
+                fail("reset did not immediately suppress handshakes and notifications");
+            @(posedge clk); #1;
+            $display("PD_RESET_FIRST_SAMPLE case=%0s busy=%0d done=%0d error=%0d irq=%0d cmd_ready=%0d m_valid=%0d s_ready=%0d", label_arg,
+                     busy, done, error, irq, cmd_ready, m_valid, s_ready);
+            if (busy || done || error || irq || cmd_ready || m_valid || s_ready)
+                fail("reset did not suppress state, handshakes, and notifications on first sampled edge");
+            @(posedge clk); #1;
+            if (busy || done || error || irq || cmd_ready || m_valid || s_ready)
                 fail("reset did not clear local state and notifications");
+            last_ack_cycle = -1; last_mode = -1;
             @(negedge clk); rstn = 1'b1;
             repeat (2) @(posedge clk);
             #1;
@@ -206,6 +219,7 @@ module tb_m8_prefill_decode;
         input string input_path, output_path
     );
         integer idx, cycles_start, exp_extra, guard, ack_to_e0, mode_switch;
+        integer fault_terminal_cycle, fault_ack_cycle;
         integer rc;
         begin
             label_arg = case_label;
@@ -222,6 +236,7 @@ module tb_m8_prefill_decode;
             total_beats = a_beats + 2 * ((n_in + 15) / 16) * k_in;
             expected_outputs = m_in * ((n_in + 1) / 2);
             input_count = 0; input_a_count = 0; input_b_count = 0;
+            tile_accept_count = 0;
             input_stall_count = 0; output_stall_count = 0; output_count = 0;
             input_a_stall_count = 0; input_b_stall_count = 0;
             cmd_cycle = -1; first_a_cycle = -1; last_a_cycle = -1;
@@ -270,17 +285,36 @@ module tb_m8_prefill_decode;
                 end
             end
             if (busy_probe_in == 7) begin
-                send_word(0);
-                @(negedge clk); force dut.compute_fault = 1'b1;
-                @(posedge clk); #1; release dut.compute_fault;
-                if (!error || done || output_count != 0) fail("OS fault did not enter clean error terminal");
+                // Let the OS consume the entire A/B panel and accept the tile before injecting fault.
+                for (idx = 0; idx < total_beats; idx = idx + 1) send_word(idx);
+                guard = 0;
+                while (tile_accept_count == 0 && guard < 1000) begin
+                    @(negedge clk); guard = guard + 1;
+                end
+                if (tile_accept_count == 0 || !busy || done || error) fail("fault injection did not reach active OS after tile acceptance");
+                guard = 0;
+                while (!(dut.os_engine.mac_valid && dut.os_engine.mac_ready) && guard < 500000) begin
+                    @(negedge clk); guard = guard + 1;
+                end
+                if (!(dut.os_engine.mac_valid && dut.os_engine.mac_ready)) fail("OS MAC fault injection trigger watchdog expired");
+                force dut.os_engine.mac_q = 16'hffff;
+                @(posedge clk); #1; release dut.os_engine.mac_q;
+                if (!dut.os_engine.fault) fail("illegal MAC index did not set internal OS sticky fault");
+                guard = 0;
+                while (!error && guard < 16) begin @(posedge clk); #1; guard = guard + 1; end
+                fault_terminal_cycle = cycle_count;
+                if (!error || done || output_count != 0 || m_valid) fail("OS fault did not enter clean error terminal");
                 if (cmd_ready || !irq) fail("OS error terminal READY/IRQ mismatch");
-                // ACK at the first edge on which terminal ACK is legal.
+                // After observing ERROR at posedge #1, drive ACK at the next negedge for the first legal sample edge.
                 @(negedge clk); ack = 1'b1;
-                @(posedge clk); #1; ack = 1'b0;
-                if (!cmd_ready || busy || done || error || irq) fail("first-edge ACK did not clear OS sticky fault");
+                @(posedge clk); #1; fault_ack_cycle = cycle_count; ack = 1'b0;
+                if (fault_ack_cycle - fault_terminal_cycle != 1)
+                    fail("OS terminal-to-ACK sample interval was not one edge");
+                if (!cmd_ready || busy || done || error || irq || dut.os_engine.fault || dut.os_engine.commit_pipe !== '0)
+                    fail("first-edge ACK did not clear OS sticky fault and commit pipe");
                 run_active = 1'b0;
-                $display("PD_FAULT_PASS case=%0s fault_sample_to_ack=1", case_label);
+                last_mode = mode_in;
+                $display("PD_FAULT_PASS case=%0s tile_accept_count=%0d terminal_cycle=%0d ack_cycle=%0d terminal_to_ack=%0d retry_next_edge=1", case_label, tile_accept_count, fault_terminal_cycle, fault_ack_cycle, fault_ack_cycle-fault_terminal_cycle);
             end
             s_valid = 1'b0;
             guard = 0;
@@ -320,6 +354,9 @@ module tb_m8_prefill_decode;
                 run_active = 1'b0;
                 if (expect_error_in != 0) begin
                     if (!error || done) fail("expected error terminal");
+                    if (ENABLE_PD && !DECODE_IMPL && dut.os_engine.commit_pipe !== '0)
+                        fail("OS commit pipeline not empty in error terminal");
+                    if (output_count != 0 || m_valid) fail("error terminal leaked output");
                     if (expect_error_in == 1 && output_count != 0) fail("invalid command produced output");
                 end else begin
                     if (!done || error) fail("missing successful terminal");
