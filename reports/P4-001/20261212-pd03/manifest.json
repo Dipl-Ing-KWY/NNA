@@ -4,16 +4,16 @@
   "scope": "XSim RTL only",
   "base": "57325abcba90cef281f632982cae3f5ee8ad53b9",
   "rtl": "b1cddbf3f41fbc3fa6bb6417a4b4628c1fba55b3",
-  "tests": "de765e949b178cf9f857e993d0825a70890b5aef",
+  "tests": "2ff54361fcb865189ee852bfb311296a7b644b78",
   "runs": {
     "guards": {
-      "source": "build/pd03/guards",
+      "source": "build/pd03/control-replay/guards",
       "sha256": {
-        "result.json": "310b083691b49221ef2a04a71cb40f0efb3de134bb6791f8d9557e99d1ec9ac3",
+        "result.json": "cda991bc492aa2498374f7810d323fc31b80d70c8a03ddbd8e5bb051f7c2be88",
         "xelab-console.log": "c5c385aa6d9b1e79cd0e02cda67ef61dd2bddfe43ffa431112a6f0be08eaa9df",
         "xelab.log": "5382ddb86a48247e37f9abfca204014b02ad6ad8b5fe69b69bf699eeda8c27d1",
-        "xsim-console.log": "2120ca06b9d6e0b81b71bd5418c095c37408d8bfd967aade7e82d37fd10abce3",
-        "xsim.log": "5070675abe9d7f0863a812cad8639b15f34a64d735164aa83595f0acbae33cd3",
+        "xsim-console.log": "3920791b8fa7c6d2c7d5f9b080909b22ef2f08731388e345e52c1c6cf0eba800",
+        "xsim.log": "6c34a82a699e7f1d8c1da1775060abe549357fbe3dbd681516b61e36fe69c057",
         "xvlog-console.log": "2643280fb248afc5753fa5d47dffcc436072e55010a865dcb276cc9a8e88a95d",
         "xvlog.log": "95a3fdb38db1568308d5bfec270f34b809ecadc87af021d293cd7dcaeecb1d67"
       }
@@ -61,80 +61,80 @@
       }
     },
     "w3-single-fast": {
-      "source": "build/pd03/w3-single-fast",
+      "source": "build/pd03/w3-single-fast-v2",
       "sha256": {
         "baseline.log": "d922be57109ed16716dcc5857301099d69a772dcd5829ffda3000f18a30f90c0",
         "baseline_manifest.json": "5279afb7dd908d6ee3cdf52d3d73d9580c9177c6abdd7e40b9bccdfd7e19ae9c",
-        "result.json": "b10adbd7ab6c50dbae1eb3ca87eadec18cf31a77fe0791d6be49b83a9b305963",
-        "snapshot_before.json": "fab37273b8d8bc4f9bd2140651ee77bfcd880f269be8f1fa1b6f110d52a75027",
-        "stages.json": "07d3cc372469d90327e1c57da882e26eaa9c770900496d604cc9a2be79b3759f",
+        "result.json": "fee816b880c5a81c7e89ce004b5b7d3d25ec5e226d8c1857248d3cbf6a8ad4f5",
+        "snapshot_before.json": "6d833b838c82c11fd6d85567e21cf27fdfcaedc7517c2274cd552815772c6350",
+        "stages.json": "eeea4bbb0c749a7f03e9d4c32851a0cfc9ada2b937f691b449d42393ec19711f",
         "xelab.log": "a34360c2744092e02bcd3276590176336f2d07260a0cc4ff6954ae78266f1a80",
-        "xsim.log": "1128077bfc1d3c9b0c1f36bfb6acf34839a4778ec86d438f9bc0895de9d1423a",
+        "xsim.log": "30a64647e0d138100805b3bbb88bc23ab1ec0ca66ac0407e6c5030944fd40164",
         "xvlog.log": "5b74def8d8918affb3ad803aa6499bf1cef0d45bc8cf43fbf24b9f557e458acd"
       }
     },
     "w3-p0-fast": {
-      "source": "build/pd03/w3-p0-fast",
+      "source": "build/pd03/w3-p0-fast-v2",
       "sha256": {
         "baseline.log": "d922be57109ed16716dcc5857301099d69a772dcd5829ffda3000f18a30f90c0",
         "baseline_manifest.json": "5279afb7dd908d6ee3cdf52d3d73d9580c9177c6abdd7e40b9bccdfd7e19ae9c",
-        "result.json": "947eb967d62e7038b4b3f4a9d20b368f00d2cc1fcc09de96a4cab311b8a63c14",
-        "snapshot_before.json": "e29edad7f3293ea96f52a25e8b37ee17f69d5f1bf7839c1652a8255603cfb6fa",
-        "stages.json": "bfcd3a2cf9937aed42b531214daaa3783ea3288a843935fb9166cb14ce8d2973",
+        "result.json": "8b0bf7f8ceba207922749b64b76ea14f7f1166462bf5d6853e5ab81beb168cdd",
+        "snapshot_before.json": "8472939e3152506c54220f233e52aad74fec29e085e71427a640beb572caa9fd",
+        "stages.json": "85c358f57acf618fa2e6caf65cb2c52d236175cbbdbe23e711af3e24da5e2508",
         "xelab.log": "e25c496a44afbb7eb422547d2d7d996d2cd6f4ab5a919939d347167b47e9ddd8",
-        "xsim.log": "f15a1a1f1e31db0e5b4cb6dc0ddccae9ed3d5dd506a7d55e7cffd7c8d1282564",
+        "xsim.log": "66c3bfe306cc718fb84c32096ca525dfc165f78093b025eed5939822e59ce8fa",
         "xvlog.log": "5b74def8d8918affb3ad803aa6499bf1cef0d45bc8cf43fbf24b9f557e458acd"
       }
     },
     "w3-p1-fast": {
-      "source": "build/pd03/w3-p1-fast",
+      "source": "build/pd03/w3-p1-fast-v2",
       "sha256": {
         "baseline.log": "d922be57109ed16716dcc5857301099d69a772dcd5829ffda3000f18a30f90c0",
         "baseline_manifest.json": "5279afb7dd908d6ee3cdf52d3d73d9580c9177c6abdd7e40b9bccdfd7e19ae9c",
-        "result.json": "68c91cdac2dea0d0440352df8dbb1d6a17a48cbf56b054d0347d158b51fc6fb8",
-        "snapshot_before.json": "97276b4f9e013d244ecc2bccb10497689684265713712de4a45d4afd5ce8792f",
-        "stages.json": "76f59acb148b5193275588517176fad9b6e5e3df740535cb7b3c601b0cd4b3b2",
+        "result.json": "9dbeee19b968cc2bb598c29f807dd084ad88ce4c0df5d5fd9b77ecf3429d40db",
+        "snapshot_before.json": "a4858e362bce8ded87bec7c133b7d95e2b26bfc105455d5174c15ea8d5f6834a",
+        "stages.json": "60645115722143dc792e7fedb12fc53cd2e716e3f7db8c50863eab30ca846bcf",
         "xelab.log": "cd207e5138f6438981073eacecb1962301c125f18f3ad6ac00cbd0f09d11360d",
-        "xsim.log": "7159565e3729761050a052a0c11110d96b33290ae2b78f6fdce554e1dd4dcf11",
+        "xsim.log": "6ca697058872abc85a43dbb59db1a98f6c6b83e53e2eeeb85a0aeb384e325172",
         "xvlog.log": "5b74def8d8918affb3ad803aa6499bf1cef0d45bc8cf43fbf24b9f557e458acd"
       }
     },
     "w3-single-half": {
-      "source": "build/pd03/w3-single-half",
+      "source": "build/pd03/w3-single-half-v2",
       "sha256": {
         "baseline.log": "d922be57109ed16716dcc5857301099d69a772dcd5829ffda3000f18a30f90c0",
         "baseline_manifest.json": "5279afb7dd908d6ee3cdf52d3d73d9580c9177c6abdd7e40b9bccdfd7e19ae9c",
-        "result.json": "38db45a590ba6f9c2d02bbcb5b52c54223d99efb8c6b7ccc2a261080054e4cd6",
-        "snapshot_before.json": "fab37273b8d8bc4f9bd2140651ee77bfcd880f269be8f1fa1b6f110d52a75027",
-        "stages.json": "b3459ec52b54791a130c569194be3f9e2f55041c0236a6d83c19e9e2a723b88e",
+        "result.json": "83003be4f3dcc799ff67c5a4b8c1a7204c85b654431f5ed0f316066c4eeb3372",
+        "snapshot_before.json": "6d833b838c82c11fd6d85567e21cf27fdfcaedc7517c2274cd552815772c6350",
+        "stages.json": "3278e280a0f7a12031033e31a097f8092fdb13b3d1fbbc1ef66cc36f8716a904",
         "xelab.log": "a34360c2744092e02bcd3276590176336f2d07260a0cc4ff6954ae78266f1a80",
-        "xsim.log": "8b187fa9cd18f80664313224dcca6ee04a127803f32e85e8a4b980254ffbbeae",
+        "xsim.log": "218fbe78d2b4d4ed8f8fddf4227e04703436856e7351a81f82fcb67cb8dec7b5",
         "xvlog.log": "5b74def8d8918affb3ad803aa6499bf1cef0d45bc8cf43fbf24b9f557e458acd"
       }
     },
     "w3-p0-half": {
-      "source": "build/pd03/w3-p0-half",
+      "source": "build/pd03/w3-p0-half-v2",
       "sha256": {
         "baseline.log": "d922be57109ed16716dcc5857301099d69a772dcd5829ffda3000f18a30f90c0",
         "baseline_manifest.json": "5279afb7dd908d6ee3cdf52d3d73d9580c9177c6abdd7e40b9bccdfd7e19ae9c",
-        "result.json": "1f4c1013b0796aa5f5aa3ef8922a8d3030234b2db47007f6f28fd54fca58e1c1",
-        "snapshot_before.json": "e29edad7f3293ea96f52a25e8b37ee17f69d5f1bf7839c1652a8255603cfb6fa",
-        "stages.json": "f60a7a0c95b81fc3960a6b8ed053d05e0edc3a9ae2b164262d5e6d7716a8adfb",
+        "result.json": "e4fde3adcc50af42010a0dc8a9ab546e5e456b1bc443db6a686601de23e7de50",
+        "snapshot_before.json": "8472939e3152506c54220f233e52aad74fec29e085e71427a640beb572caa9fd",
+        "stages.json": "49e93dac950fd75dfdfd5f101e6f974fdef8c108eb89fab1b585508cce2281ee",
         "xelab.log": "e25c496a44afbb7eb422547d2d7d996d2cd6f4ab5a919939d347167b47e9ddd8",
-        "xsim.log": "b95d59d33e3eeab5909ac733821eaaf048127cac30c6338bf86312af8179bc46",
+        "xsim.log": "8d712ee4a609b4cc83570c036d6d8e2cd817104dc11457c31514ef227bcb7465",
         "xvlog.log": "5b74def8d8918affb3ad803aa6499bf1cef0d45bc8cf43fbf24b9f557e458acd"
       }
     },
     "w3-p1-half": {
-      "source": "build/pd03/w3-p1-half",
+      "source": "build/pd03/w3-p1-half-v2",
       "sha256": {
         "baseline.log": "d922be57109ed16716dcc5857301099d69a772dcd5829ffda3000f18a30f90c0",
         "baseline_manifest.json": "5279afb7dd908d6ee3cdf52d3d73d9580c9177c6abdd7e40b9bccdfd7e19ae9c",
-        "result.json": "fbc971b07048ebcb49258d9bd04d00ef473198916dd7095e2e072f1c86513afa",
-        "snapshot_before.json": "97276b4f9e013d244ecc2bccb10497689684265713712de4a45d4afd5ce8792f",
-        "stages.json": "78c0fc5c3807864c1109c23165e2f2a49332bb9231f0ae90f3a273640175254b",
+        "result.json": "1aa8b3e7fe7adfc416b0d1281f5fd1fd0f9bdae30744b1b1fee53bfbe395e825",
+        "snapshot_before.json": "a4858e362bce8ded87bec7c133b7d95e2b26bfc105455d5174c15ea8d5f6834a",
+        "stages.json": "d51705bfa6c56ef52792fdb1e85ec230f5af8e788e49673696e0b05df65692f8",
         "xelab.log": "cd207e5138f6438981073eacecb1962301c125f18f3ad6ac00cbd0f09d11360d",
-        "xsim.log": "f000201ab8dd0e1d45e4f8f4c35d954fb5631db8d1e66d94bfc11ece9f725f46",
+        "xsim.log": "b677e71fdb550eeaa2f5773335d57343dd2ede059abb7666af71af6a799384c0",
         "xvlog.log": "5b74def8d8918affb3ad803aa6499bf1cef0d45bc8cf43fbf24b9f557e458acd"
       }
     },
@@ -221,9 +221,9 @@
     "pl/tb/dataflow/matrix_mmio_driver.svh": "81b6a40a2816f70d2149c48859403be4f2e32882c913458e4ffda31ab1751ce6",
     "pl/tb/dataflow/matrix_private_c_transport.svh": "da1fd94d1899a1a3631235dd1da13d960f0897eb38e53730fd917b338fde916f",
     "pl/tb/dataflow/tb_matrix_raw_loader.sv": "668a045da3398c4c86f3a1e3f640ca3fe516b0ae19971942bd561d5b0e865131",
-    "pl/tb/dataflow/tb_matrix_w3_engine.sv": "55177533ae94a7f69c8ef30727985c866ddd97951e6bcfd1e257216a7f35f5d0",
+    "pl/tb/dataflow/tb_matrix_w3_engine.sv": "341f441fec53e9191571ea88ee817910ed7380ea29605099472232ee7a8554a2",
     "pl/tb/dataflow/tb_matrix_w3_faults.sv": "a5224a25c710a7873a3e84eae8983169c064c14d075cefcf178727c5cd74218d",
-    "scripts/benchmark/m8_dual_hp.py": "f3eb36957ed71f703d7c1a8087eab7d2bfc90b4e519982df9335eb83ea2a9492",
+    "scripts/benchmark/m8_dual_hp.py": "032f923eaee28f661e291c918ae5fc0dda231f7616af6a4e41e87f6ea82d66d2",
     "scripts/benchmark/matrix_job_baseline.py": "40e77b7072ad9f94b9b6e4a78df14f343c898cf6f64b8068308d460b984c9472",
     "scripts/verification/run_m8_pd_hp.py": "477a680f818aa4640f7d09b38931ed4605daf8b1856e57196db1ce696e14a9b6",
     "scripts/verification/run_m8_prefill_decode.py": "d7be6f6d6e6dfddeb26fc49182c5e15e91621507cd40f623ba50745d87e30fc7",
@@ -242,14 +242,14 @@
     "evidence/pipe-a.log": "93c30f45e3b744bd99cbc0c53ac5000f418733c344874a9d1c5d0f2fdd8f9cca",
     "evidence/w0-00.log": "c27cd38799fd2897cbdfe38a155a70b05c125d018e60593025559c504d793ab9",
     "evidence/w0-11.log": "062c7bcd3e7e43b839cb2a352a22bdaab5ca4199d322dd86ab2bf386ef7a7446",
-    "evidence/w3-p0-fast.log": "46198be73d250f7441562dba64ff8057f1f24e433449747df3fd15e2e7a6b18e",
-    "evidence/w3-p0-half.log": "d8816fd80fbf54691eeccc537c927499454ac6e72e3d27fe215f49cceb996fdc",
-    "evidence/w3-p1-fast.log": "1d5e778af6be407e695beb262254d416613c3b0f1a4c6bb13c05e69c47ce9e0a",
-    "evidence/w3-p1-half.log": "75a0e4c8ca271421767c440e60cb82d9832a8d59235de5783449d6c49c141f2f",
-    "evidence/w3-single-fast.log": "65e7aaba405274ea74d2959cbbeafb967cc0eecef1543603c44062a15f3fae2a",
-    "evidence/w3-single-half.log": "3d241b3405f7850dea5c7fabff5d92313012b63a47d8403e0964e5f8f36c11fb",
+    "evidence/w3-p0-fast.log": "3e47a376f8e0cfc962bcfddc140c31212f2bc25bb4db80e56b5db7694b977513",
+    "evidence/w3-p0-half.log": "761f1c6057086e20c03d3b26f407f1d5fc6d94b032f8e1f30d6837b96e61bfa2",
+    "evidence/w3-p1-fast.log": "f2f7b6eeee8bc1b6a43d8b2e0827fc12cfdedac8efb8cefeecbedbd5b56d4874",
+    "evidence/w3-p1-half.log": "01018c57e00cf0d4bc903b0682ae7723ed787a2780ff09b2d7907c7e2dddad0b",
+    "evidence/w3-single-fast.log": "aefe1e1ff97add51011915c4c977710f7039367d550383fed026390793124204",
+    "evidence/w3-single-half.log": "3f2186614d7c3526efdbefdaf5fdeb22bebde1a9ebf35d5688396915af8bab3f",
     "pairs.csv": "545f4447813ede71c97340450bfcde60d57f201488d57b58c0ea772d1456f58e",
     "projections.csv": "b1346842e4709f2455c2542b3ba7ec1dd61b0d4a38e0a5834b36455aba53c1ca",
-    "summary.md": "6d11b55184bb8a24465998a6c4e5390a239527738e69595cc5bd502db901314c"
+    "summary.md": "afd7972eefba32ebd742201afaf8747aa22f55f52875e75dc49ee15747180544"
   }
 }
