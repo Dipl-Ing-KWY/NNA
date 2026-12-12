@@ -1,0 +1,105 @@
+#!/bin/sh
+# Use from a verified, private, fresh directory on a RAM filesystem only.
+# No board authorization is conveyed by a command-line option or this digest.
+set -eu
+PATH=/usr/bin:/bin
+export PATH
+umask 077
+die() { printf '%s\n' "$*" >&2; exit 1; }
+[ "$#" = 1 ] || die 'select one explicit action, no default'
+case "$1" in
+  --observe-only) name=observe ;;
+  --cpu-only) name=cpu ;;
+  --one-approved-ffn3) name=single ;;
+  --approved-pair) name=pair ;;
+  --approved-trace-pair) name=trace ;;
+  *) die 'unknown action' ;;
+esac
+# This stock FIT is a passive observation candidate, regardless of device files.
+case "$name" in
+  single|pair|trace) die 'owner-off package: hardware jobs are disabled' ;;
+esac
+[ "$(uname -m)" = armv7l ] || die 'requires the ARMv7 Linux target'
+[ "$(uname -r)" = '6.12.40-xilinx-g31626ef92ff1' ] || die 'unreviewed kernel'
+[ -z "${LD_PRELOAD-}${LD_AUDIT-}${ASR_WARM_SOCKET-}" ] || die 'unexpected runtime environment'
+where=$(pwd -P)
+case "$where" in *[!A-Za-z0-9_./-]*) die 'unexpected path' ;; esac
+# Use the most specific covering mount. No writes before checking the filesystem.
+cover=0
+kind=unknown
+while read -r dev mount fs opts rest; do
+  case "$where/" in
+    "$mount/"*) if [ "${#mount}" -gt "$cover" ]; then cover=${#mount}; kind=$fs; fi ;;
+  esac
+done < /proc/mounts
+[ "$kind" = tmpfs ] || die 'stage in a private tmpfs directory'
+manifest=$(sha256sum RAM.SHA256SUMS)
+[ "${manifest%% *}" = '@MANIFEST@' ] || die 'RAM manifest mismatch'
+sha256sum -c RAM.SHA256SUMS || die 'RAM file mismatch'
+[ "$(cat /sys/devices/system/cpu/online)" = 0-1 ] || die 'dual-core gate'
+id=$(cat /proc/sys/kernel/random/boot_id)
+[ -n "$id" ] && [ "$id" != c6ecfdcf-cf54-44a2-ae31-02fc3a22644f ] || die 'missing or stale boot ID'
+if [ "$name" = observe ]; then
+  mkdir observe
+  printf '%s\n' "$id" > observe/boot_id
+  uname -r > observe/release
+  cat /sys/devices/system/cpu/online > observe/online
+  cat /proc/cmdline > observe/cmdline
+  cat /sys/firmware/fdt > observe/effective.dtb
+  cat /proc/iomem > observe/iomem
+  cat /proc/interrupts > observe/interrupts
+  env -i PATH=/usr/bin:/bin ./w3-check-cores --check-both-cpus > observe/affinity
+  [ "$(cat /proc/sys/kernel/random/boot_id)" = "$id" ] || die 'boot changed'
+  cmp expected.affinity observe/affinity || die 'affinity samples'
+  [ -s observe/effective.dtb ] && [ -s observe/iomem ] && [ -s observe/interrupts ] || die 'empty capture'
+  sha256sum observe/*
+  printf '%s\n' "$id" > observe/complete
+  printf '%s\n' 'Metadata only. No clock module loaded. No PL register access.'
+  exit 0
+fi
+[ "$(cat observe/complete)" = "$id" ] && [ "$(cat observe/boot_id)" = "$id" ] &&
+  cmp expected.affinity observe/affinity || die 'collect complete same-boot observation first'
+if [ "$name" != cpu ]; then
+  [ -c /dev/asr-w3-ffn3 ] && [ ! -e /dev/asr-w0-ffn3 ] || die 'no exclusive W3 endpoint'
+  mkdir owner-attempted || die 'prior attempt, refuse reuse'
+fi
+mkdir "$name"
+printf '%s\n' "$id" > "$name/boot_id"
+stamp() { read -r up rest < /proc/uptime; printf '%s\n' "$up"; }
+if [ "$name" = single ]; then
+  rc=0
+  env -i PATH=/usr/bin:/bin LD_LIBRARY_PATH="$where" ./w3-ffn3-golden --one-authorized-ffn3-job \
+    > single/FFN3.c.i32le 2> single/session.log || rc=$?
+  printf '%s\n' "$rc" > single/exit
+  [ "$rc" = 0 ] || die 'single FFN3 failed, do not retry'
+  cmp golden/FFN3.c.i32le single/FFN3.c.i32le || die 'C mismatch'
+  exit 0
+fi
+run_one() {
+  stem=$1; mode=$2; model=$3; expected=$4
+  shift 4
+  rc=0
+  stamp > "$name/$stem.start"
+  env -i PATH=/usr/bin:/bin LD_LIBRARY_PATH="$where" ASR_CPU_BENCH_THREADS=2 "$@" \
+    ./asr-sherpa-file "$mode" "$model" ./tokens.txt ./1.f32le \
+    > "$name/$stem.stdout" 2> "$name/$stem.stderr" || rc=$?
+  stamp > "$name/$stem.end"
+  printf '%s\n' "$rc" > "$name/$stem.exit"
+  [ "$rc" = 0 ] || die "$mode failed, stop"
+  cmp expected.stdout "$name/$stem.stdout" || die "$mode transcript or Decode count"
+  grep -Fx "ASR_ORT_CONFIG intra_op_threads=2 fixed_backend=$expected" "$name/$stem.stderr" >/dev/null ||
+    die "$mode ORT configuration"
+  if [ "$expected" = 1 ]; then
+    grep -Fx 'ASR_W3_FFN3 b_loads=1 jobs=8 irq_retired=8 c_bytes=196608' "$name/$stem.stderr" >/dev/null ||
+      die 'invalid retirement'
+  elif grep -E 'ASR_W[03]_FFN3' "$name/$stem.stderr" >/dev/null; then
+    die 'unexpected CPU-side hardware activity'
+  fi
+}
+run_one CPU CPU_ONLY ./model.int8.onnx 0
+case "$name" in
+  pair) run_one W3 W3_FFN3 ./model.ffn3-only-custom-op.onnx 1 ;;
+  trace) run_one W3 W3_FFN3 ./model.ffn3-only-custom-op.onnx 1 ASR_PROFILE_PROJECTION=1 ASR_PROFILE_STREAM=1 ;;
+esac
+[ "$(cat /proc/sys/kernel/random/boot_id)" = "$id" ] || die 'boot changed'
+printf '%s\n' 'Process logs captured. Review physical evidence separately.'
