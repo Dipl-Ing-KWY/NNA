@@ -96,12 +96,48 @@ def inspect(xsa: Path):
             "scope": "generated platform only", "board_tested": False, "deployable": False}
 
 
+FILES = ("w3_100mhz.xsa", "navigator_w3_p1.bit", "w3_routed.dcp")
+# Read-only, 32-bit cold observations. CTRL (+0x10) is intentionally absent.
+COLD = {0x43C40000: 0x4D4A5631, 0x43C40004: 0xF6060003, 0x43C40008: 0xF6064301,
+        0x43C4000C: 1, 0x43C40014: 0, 0x43C40018: 0, 0x43C40060: 0x00010000}
+
+
+def check_cold_capture(text: str):
+    """Compare a separately recorded text dump. This cannot attest to its origin."""
+    actual = {}
+    for line in text.splitlines():
+        require(re.fullmatch(r"0x[0-9A-Fa-f]{8}\s+0x[0-9A-Fa-f]{8}", line), "readback format")
+        address, value = (int(word, 16) for word in line.split())
+        require(address in COLD and address not in actual, f"unexpected/duplicate word {address:#x}")
+        require(value == COLD[address], f"readback mismatch at {address:#x}")
+        actual[address] = value
+    require(actual == COLD, "incomplete cold snapshot")
+    return {"words_matched": len(actual), "scope": "provided text only"}
+
+
+def check_bundle(xsa: Path, manifest: Path):
+    """Bind the three co-located files to an independently selected report."""
+    receipt = json.loads(manifest.read_bytes())
+    require(receipt["profile"] == "NAVIGATOR_W3_P1" and receipt["deployable"] is False
+            and receipt["board_tested"] is False and xsa.name == FILES[0], "artifact profile")
+    for name in FILES:
+        require(sha((xsa.parent / name).read_bytes()) == receipt["files_sha256"][name], name)
+    return {"files_matched": list(FILES), "manifest_sha256": sha(manifest.read_bytes())}
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("xsa", type=Path)
     parser.add_argument("--out", type=Path, help="new JSON report path")
+    parser.add_argument("--manifest", type=Path, help="trusted report with sibling bit/DCP/XSA hashes")
+    parser.add_argument("--cold-readback", type=Path, help="previously recorded 0xADDRESS 0xVALUE pairs")
     args = parser.parse_args()
-    summary = json.dumps(inspect(args.xsa), indent=2) + "\n"
+    result = inspect(args.xsa)
+    if args.manifest:
+        result["bundle"] = check_bundle(args.xsa, args.manifest)
+    if args.cold_readback:
+        result["capture"] = check_cold_capture(args.cold_readback.read_text(encoding="ascii"))
+    summary = json.dumps(result, indent=2) + "\n"
     if args.out:
         with args.out.open("x", encoding="utf-8", newline="\n") as report:
             report.write(summary)
