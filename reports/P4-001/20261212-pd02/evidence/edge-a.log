@@ -1,0 +1,136 @@
+# xsim.log
+PD_METRIC case=edge_m1_n1_k1_extreme enable=1 decode_impl=0 mode=2 M=1 N=1 K=1 ZA=255 pace=0 pace_seed=00000000 A_fire=1 B_fire=2 C_fire=1 A_stall=0 B_stall=0 C_stall=0 E0=3 first_A=4 last_A=4 first_B=5 last_B=6 first_C=39 last_C=39 DONE=41 ERROR=-1 cmd_to_first_C=36 cmd_to_last_C=36 cmd_to_done=38 ACK_PREV=-1 ACK_TO_E0=-1 PREV_MODE=-1 MODE_SWITCH=0
+PD_OVERLAP_METRIC case=edge_m1_n1_k1_extreme prefetch_mac=0 c_full=0 max_pairs=0 queued_stall=0
+PD_CASE_PASS case=edge_m1_n1_k1_extreme
+PD_METRIC case=edge_m2_n7_k7 enable=1 decode_impl=0 mode=1 M=2 N=7 K=7 ZA=0 pace=2 pace_seed=1ace0002 A_fire=2 B_fire=14 C_fire=8 A_stall=0 B_stall=0 C_stall=4 E0=43 first_A=44 last_A=45 first_B=46 last_B=62 first_C=96 last_C=108 DONE=110 ERROR=-1 cmd_to_first_C=53 cmd_to_last_C=65 cmd_to_done=67 ACK_PREV=42 ACK_TO_E0=1 PREV_MODE=2 MODE_SWITCH=1
+PD_OVERLAP_METRIC case=edge_m2_n7_k7 prefetch_mac=0 c_full=0 max_pairs=0 queued_stall=2
+PD_CASE_PASS case=edge_m2_n7_k7
+PD_METRIC case=edge_m16_n8_k8_extreme enable=1 decode_impl=0 mode=1 M=16 N=8 K=8 ZA=255 pace=0 pace_seed=00000000 A_fire=16 B_fire=16 C_fire=64 A_stall=0 B_stall=0 C_stall=0 E0=112 first_A=113 last_A=128 first_B=129 last_B=144 first_C=178 last_C=304 DONE=306 ERROR=-1 cmd_to_first_C=66 cmd_to_last_C=192 cmd_to_done=194 ACK_PREV=111 ACK_TO_E0=1 PREV_MODE=1 MODE_SWITCH=0
+PD_OVERLAP_METRIC case=edge_m16_n8_k8_extreme prefetch_mac=0 c_full=0 max_pairs=0 queued_stall=0
+PD_CASE_PASS case=edge_m16_n8_k8_extreme
+PD_METRIC case=edge_m17_n9_k9 enable=1 decode_impl=0 mode=1 M=17 N=9 K=9 ZA=0 pace=2 pace_seed=1ace0004 A_fire=34 B_fire=18 C_fire=85 A_stall=0 B_stall=0 C_stall=33 E0=308 first_A=309 last_A=359 first_B=360 last_B=382 first_C=416 last_C=609 DONE=611 ERROR=-1 cmd_to_first_C=108 cmd_to_last_C=301 cmd_to_done=303 ACK_PREV=307 ACK_TO_E0=1 PREV_MODE=1 MODE_SWITCH=0
+PD_OVERLAP_METRIC case=edge_m17_n9_k9 prefetch_mac=0 c_full=0 max_pairs=0 queued_stall=20
+PD_CASE_PASS case=edge_m17_n9_k9
+PD_METRIC case=edge_m32_n15_k1 enable=1 decode_impl=0 mode=1 M=32 N=15 K=1 ZA=255 pace=0 pace_seed=00000000 A_fire=32 B_fire=2 C_fire=256 A_stall=0 B_stall=0 C_stall=0 E0=613 first_A=614 last_A=645 first_B=646 last_B=647 first_C=681 last_C=1193 DONE=1195 ERROR=-1 cmd_to_first_C=68 cmd_to_last_C=580 cmd_to_done=582 ACK_PREV=612 ACK_TO_E0=1 PREV_MODE=1 MODE_SWITCH=0
+PD_OVERLAP_METRIC case=edge_m32_n15_k1 prefetch_mac=0 c_full=0 max_pairs=0 queued_stall=0
+PD_CASE_PASS case=edge_m32_n15_k1
+PD_METRIC case=edge_m2_n16_k640 enable=1 decode_impl=0 mode=1 M=2 N=16 K=640 ZA=0 pace=2 pace_seed=1ace0006 A_fire=160 B_fire=1280 C_fire=16 A_stall=0 B_stall=0 C_stall=4 E0=1197 first_A=1198 last_A=1397 first_B=1399 last_B=3062 first_C=3097 last_C=3126 DONE=3128 ERROR=-1 cmd_to_first_C=1900 cmd_to_last_C=1929 cmd_to_done=1931 ACK_PREV=1196 ACK_TO_E0=1 PREV_MODE=1 MODE_SWITCH=0
+PD_OVERLAP_METRIC case=edge_m2_n16_k640 prefetch_mac=0 c_full=0 max_pairs=0 queued_stall=1
+PD_CASE_PASS case=edge_m2_n16_k640
+PD_METRIC case=edge_m2_n17_k2432 enable=1 decode_impl=0 mode=1 M=2 N=17 K=2432 ZA=255 pace=2 pace_seed=1ace0007 A_fire=608 B_fire=9728 C_fire=18 A_stall=0 B_stall=0 C_stall=9 E0=3130 first_A=3131 last_A=3925 first_B=3926 last_B=16922 first_C=10478 last_C=16958 DONE=16960 ERROR=-1 cmd_to_first_C=7348 cmd_to_last_C=13828 cmd_to_done=13830 ACK_PREV=3129 ACK_TO_E0=1 PREV_MODE=1 MODE_SWITCH=0
+PD_OVERLAP_METRIC case=edge_m2_n17_k2432 prefetch_mac=1 c_full=0 max_pairs=0 queued_stall=3
+PD_CASE_PASS case=edge_m2_n17_k2432
+PD_METRIC case=edge_m32_n192_k7 enable=1 decode_impl=0 mode=1 M=32 N=192 K=7 ZA=0 pace=0 pace_seed=00000000 A_fire=32 B_fire=168 C_fire=3072 A_stall=0 B_stall=5772 C_stall=0 E0=16962 first_A=16963 last_A=16994 first_B=16995 last_B=22934 first_C=17042 last_C=24104 DONE=24106 ERROR=-1 cmd_to_first_C=80 cmd_to_last_C=7142 cmd_to_done=7144 ACK_PREV=16961 ACK_TO_E0=1 PREV_MODE=1 MODE_SWITCH=0
+PD_OVERLAP_METRIC case=edge_m32_n192_k7 prefetch_mac=71 c_full=0 max_pairs=0 queued_stall=0
+PD_CASE_PASS case=edge_m32_n192_k7
+PD_METRIC case=invalid_mode3 enable=1 decode_impl=0 mode=3 M=1 N=1 K=1 ZA=0 pace=0 pace_seed=00000000 A_fire=0 B_fire=0 C_fire=0 A_stall=0 B_stall=0 C_stall=0 E0=24108 first_A=-1 last_A=-1 first_B=-1 last_B=-1 first_C=-1 last_C=-1 DONE=-1 ERROR=24109 cmd_to_first_C=-24109 cmd_to_last_C=-24109 cmd_to_done=-24109 ACK_PREV=24107 ACK_TO_E0=1 PREV_MODE=1 MODE_SWITCH=1
+PD_OVERLAP_METRIC case=invalid_mode3 prefetch_mac=0 c_full=0 max_pairs=0 queued_stall=0
+PD_CASE_PASS case=invalid_mode3
+PD_METRIC case=invalid_prefill_m1 enable=1 decode_impl=0 mode=1 M=1 N=16 K=9 ZA=0 pace=0 pace_seed=00000000 A_fire=0 B_fire=0 C_fire=0 A_stall=0 B_stall=0 C_stall=0 E0=24111 first_A=-1 last_A=-1 first_B=-1 last_B=-1 first_C=-1 last_C=-1 DONE=-1 ERROR=24112 cmd_to_first_C=-24112 cmd_to_last_C=-24112 cmd_to_done=-24112 ACK_PREV=24110 ACK_TO_E0=1 PREV_MODE=3 MODE_SWITCH=1
+PD_OVERLAP_METRIC case=invalid_prefill_m1 prefetch_mac=0 c_full=0 max_pairs=0 queued_stall=0
+PD_CASE_PASS case=invalid_prefill_m1
+PD_METRIC case=invalid_zero_dimension enable=1 decode_impl=0 mode=0 M=0 N=16 K=9 ZA=0 pace=0 pace_seed=00000000 A_fire=0 B_fire=0 C_fire=0 A_stall=0 B_stall=0 C_stall=0 E0=24114 first_A=-1 last_A=-1 first_B=-1 last_B=-1 first_C=-1 last_C=-1 DONE=-1 ERROR=24115 cmd_to_first_C=-24115 cmd_to_last_C=-24115 cmd_to_done=-24115 ACK_PREV=24113 ACK_TO_E0=1 PREV_MODE=1 MODE_SWITCH=1
+PD_CASE_PASS case=invalid_zero_dimension
+PD_METRIC case=invalid_m33 enable=1 decode_impl=0 mode=0 M=33 N=1 K=1 ZA=0 pace=0 pace_seed=00000000 A_fire=0 B_fire=0 C_fire=0 A_stall=0 B_stall=0 C_stall=0 E0=24117 first_A=-1 last_A=-1 first_B=-1 last_B=-1 first_C=-1 last_C=-1 DONE=-1 ERROR=24118 cmd_to_first_C=-24118 cmd_to_last_C=-24118 cmd_to_done=-24118 ACK_PREV=24116 ACK_TO_E0=1 PREV_MODE=0 MODE_SWITCH=0
+PD_CASE_PASS case=invalid_m33
+PD_METRIC case=invalid_n193 enable=1 decode_impl=0 mode=0 M=1 N=193 K=1 ZA=0 pace=0 pace_seed=00000000 A_fire=0 B_fire=0 C_fire=0 A_stall=0 B_stall=0 C_stall=0 E0=24120 first_A=-1 last_A=-1 first_B=-1 last_B=-1 first_C=-1 last_C=-1 DONE=-1 ERROR=24121 cmd_to_first_C=-24121 cmd_to_last_C=-24121 cmd_to_done=-24121 ACK_PREV=24119 ACK_TO_E0=1 PREV_MODE=0 MODE_SWITCH=0
+PD_CASE_PASS case=invalid_n193
+PD_METRIC case=invalid_k2433 enable=1 decode_impl=0 mode=0 M=1 N=1 K=2433 ZA=0 pace=0 pace_seed=00000000 A_fire=0 B_fire=0 C_fire=0 A_stall=0 B_stall=0 C_stall=0 E0=24123 first_A=-1 last_A=-1 first_B=-1 last_B=-1 first_C=-1 last_C=-1 DONE=-1 ERROR=24124 cmd_to_first_C=-24124 cmd_to_last_C=-24124 cmd_to_done=-24124 ACK_PREV=24122 ACK_TO_E0=1 PREV_MODE=0 MODE_SWITCH=0
+PD_CASE_PASS case=invalid_k2433
+PD_METRIC case=invalid_n0 enable=1 decode_impl=0 mode=0 M=1 N=0 K=1 ZA=0 pace=0 pace_seed=00000000 A_fire=0 B_fire=0 C_fire=0 A_stall=0 B_stall=0 C_stall=0 E0=24126 first_A=-1 last_A=-1 first_B=-1 last_B=-1 first_C=-1 last_C=-1 DONE=-1 ERROR=24127 cmd_to_first_C=-24127 cmd_to_last_C=-24127 cmd_to_done=-24127 ACK_PREV=24125 ACK_TO_E0=1 PREV_MODE=0 MODE_SWITCH=0
+PD_CASE_PASS case=invalid_n0
+PD_METRIC case=invalid_decode_m2 enable=1 decode_impl=0 mode=2 M=2 N=1 K=1 ZA=0 pace=0 pace_seed=00000000 A_fire=0 B_fire=0 C_fire=0 A_stall=0 B_stall=0 C_stall=0 E0=24129 first_A=-1 last_A=-1 first_B=-1 last_B=-1 first_C=-1 last_C=-1 DONE=-1 ERROR=24130 cmd_to_first_C=-24130 cmd_to_last_C=-24130 cmd_to_done=-24130 ACK_PREV=24128 ACK_TO_E0=1 PREV_MODE=0 MODE_SWITCH=1
+PD_OVERLAP_METRIC case=invalid_decode_m2 prefetch_mac=0 c_full=0 max_pairs=0 queued_stall=0
+PD_CASE_PASS case=invalid_decode_m2
+PD_METRIC case=invalid_zero_k enable=1 decode_impl=0 mode=0 M=1 N=16 K=0 ZA=0 pace=0 pace_seed=00000000 A_fire=0 B_fire=0 C_fire=0 A_stall=0 B_stall=0 C_stall=0 E0=24132 first_A=-1 last_A=-1 first_B=-1 last_B=-1 first_C=-1 last_C=-1 DONE=-1 ERROR=24133 cmd_to_first_C=-24133 cmd_to_last_C=-24133 cmd_to_done=-24133 ACK_PREV=24131 ACK_TO_E0=1 PREV_MODE=2 MODE_SWITCH=1
+PD_CASE_PASS case=invalid_zero_k
+PD_METRIC case=early_s_last enable=1 decode_impl=0 mode=1 M=2 N=9 K=9 ZA=0 pace=0 pace_seed=00000000 A_fire=1 B_fire=0 C_fire=0 A_stall=0 B_stall=0 C_stall=0 E0=24135 first_A=24136 last_A=24136 first_B=-1 last_B=-1 first_C=-1 last_C=-1 DONE=-1 ERROR=24137 cmd_to_first_C=-24136 cmd_to_last_C=-24136 cmd_to_done=-24136 ACK_PREV=24134 ACK_TO_E0=1 PREV_MODE=0 MODE_SWITCH=1
+PD_OVERLAP_METRIC case=early_s_last prefetch_mac=0 c_full=0 max_pairs=0 queued_stall=0
+PD_CASE_PASS case=early_s_last
+PD_METRIC case=missing_s_last enable=1 decode_impl=0 mode=1 M=2 N=16 K=9 ZA=255 pace=0 pace_seed=00000000 A_fire=4 B_fire=18 C_fire=0 A_stall=0 B_stall=0 C_stall=0 E0=24139 first_A=24140 last_A=24143 first_B=24144 last_B=24161 first_C=-1 last_C=-1 DONE=-1 ERROR=24162 cmd_to_first_C=-24140 cmd_to_last_C=-24140 cmd_to_done=-24140 ACK_PREV=24138 ACK_TO_E0=1 PREV_MODE=1 MODE_SWITCH=0
+PD_OVERLAP_METRIC case=missing_s_last prefetch_mac=0 c_full=0 max_pairs=0 queued_stall=0
+PD_CASE_PASS case=missing_s_last
+PD_METRIC case=gemv_extremes_za255_k2432_n17 enable=1 decode_impl=0 mode=2 M=1 N=17 K=2432 ZA=255 pace=0 pace_seed=00000000 A_fire=304 B_fire=9728 C_fire=9 A_stall=0 B_stall=0 C_stall=0 E0=24164 first_A=24165 last_A=24468 first_B=24469 last_B=34196 first_C=29366 last_C=34229 DONE=34231 ERROR=-1 cmd_to_first_C=5202 cmd_to_last_C=10065 cmd_to_done=10067 ACK_PREV=24163 ACK_TO_E0=1 PREV_MODE=1 MODE_SWITCH=1
+PD_OVERLAP_METRIC case=gemv_extremes_za255_k2432_n17 prefetch_mac=1 c_full=0 max_pairs=24 queued_stall=0
+PD_CASE_PASS case=gemv_extremes_za255_k2432_n17
+PD_METRIC case=gemv_bad_last_1x1_k1 enable=1 decode_impl=0 mode=2 M=1 N=1 K=1 ZA=255 pace=0 pace_seed=00000000 A_fire=1 B_fire=2 C_fire=0 A_stall=0 B_stall=0 C_stall=0 E0=34233 first_A=34234 last_A=34234 first_B=34235 last_B=34236 first_C=-1 last_C=-1 DONE=-1 ERROR=34237 cmd_to_first_C=-34234 cmd_to_last_C=-34234 cmd_to_done=-34234 ACK_PREV=34232 ACK_TO_E0=1 PREV_MODE=2 MODE_SWITCH=0
+PD_OVERLAP_METRIC case=gemv_bad_last_1x1_k1 prefetch_mac=0 c_full=0 max_pairs=0 queued_stall=0
+PD_CASE_PASS case=gemv_bad_last_1x1_k1
+PD_METRIC case=gemv_retry_after_bad_last enable=1 decode_impl=0 mode=2 M=1 N=1 K=1 ZA=255 pace=0 pace_seed=00000000 A_fire=1 B_fire=2 C_fire=1 A_stall=0 B_stall=0 C_stall=0 E0=34239 first_A=34240 last_A=34240 first_B=34241 last_B=34242 first_C=34275 last_C=34275 DONE=34277 ERROR=-1 cmd_to_first_C=36 cmd_to_last_C=36 cmd_to_done=38 ACK_PREV=34238 ACK_TO_E0=1 PREV_MODE=2 MODE_SWITCH=0
+PD_OVERLAP_METRIC case=gemv_retry_after_bad_last prefetch_mac=0 c_full=0 max_pairs=0 queued_stall=0
+PD_CASE_PASS case=gemv_retry_after_bad_last
+PD_METRIC case=shared_bad_last_1x1_k1 enable=1 decode_impl=0 mode=1 M=2 N=1 K=1 ZA=0 pace=0 pace_seed=00000000 A_fire=2 B_fire=2 C_fire=0 A_stall=0 B_stall=0 C_stall=0 E0=34279 first_A=34280 last_A=34281 first_B=34282 last_B=34283 first_C=-1 last_C=-1 DONE=-1 ERROR=34284 cmd_to_first_C=-34280 cmd_to_last_C=-34280 cmd_to_done=-34280 ACK_PREV=34278 ACK_TO_E0=1 PREV_MODE=2 MODE_SWITCH=1
+PD_OVERLAP_METRIC case=shared_bad_last_1x1_k1 prefetch_mac=0 c_full=0 max_pairs=0 queued_stall=0
+PD_CASE_PASS case=shared_bad_last_1x1_k1
+PD_METRIC case=shared_retry_after_bad_last enable=1 decode_impl=0 mode=1 M=2 N=1 K=1 ZA=0 pace=0 pace_seed=00000000 A_fire=2 B_fire=2 C_fire=2 A_stall=0 B_stall=0 C_stall=0 E0=34286 first_A=34287 last_A=34288 first_B=34289 last_B=34290 first_C=34323 last_C=34324 DONE=34326 ERROR=-1 cmd_to_first_C=37 cmd_to_last_C=38 cmd_to_done=40 ACK_PREV=34285 ACK_TO_E0=1 PREV_MODE=1 MODE_SWITCH=0
+PD_OVERLAP_METRIC case=shared_retry_after_bad_last prefetch_mac=0 c_full=0 max_pairs=0 queued_stall=0
+PD_CASE_PASS case=shared_retry_after_bad_last
+PD_METRIC case=gemv_bad_last_mid_k1 enable=1 decode_impl=0 mode=2 M=1 N=1 K=2 ZA=255 pace=0 pace_seed=00000000 A_fire=1 B_fire=3 C_fire=0 A_stall=0 B_stall=0 C_stall=0 E0=34328 first_A=34329 last_A=34329 first_B=34330 last_B=34332 first_C=-1 last_C=-1 DONE=-1 ERROR=34333 cmd_to_first_C=-34329 cmd_to_last_C=-34329 cmd_to_done=-34329 ACK_PREV=34327 ACK_TO_E0=1 PREV_MODE=1 MODE_SWITCH=1
+PD_OVERLAP_METRIC case=gemv_bad_last_mid_k1 prefetch_mac=0 c_full=0 max_pairs=0 queued_stall=0
+PD_CASE_PASS case=gemv_bad_last_mid_k1
+PD_METRIC case=gemv_retry_after_mid_bad_last enable=1 decode_impl=0 mode=2 M=1 N=1 K=2 ZA=255 pace=0 pace_seed=00000000 A_fire=1 B_fire=4 C_fire=1 A_stall=0 B_stall=0 C_stall=0 E0=34335 first_A=34336 last_A=34336 first_B=34337 last_B=34340 first_C=34373 last_C=34373 DONE=34375 ERROR=-1 cmd_to_first_C=38 cmd_to_last_C=38 cmd_to_done=40 ACK_PREV=34334 ACK_TO_E0=1 PREV_MODE=2 MODE_SWITCH=0
+PD_OVERLAP_METRIC case=gemv_retry_after_mid_bad_last prefetch_mac=0 c_full=0 max_pairs=0 queued_stall=0
+PD_CASE_PASS case=gemv_retry_after_mid_bad_last
+PD_METRIC case=shared_bad_last_mid_k1 enable=1 decode_impl=0 mode=1 M=2 N=1 K=2 ZA=0 pace=0 pace_seed=00000000 A_fire=2 B_fire=3 C_fire=0 A_stall=0 B_stall=0 C_stall=0 E0=34377 first_A=34378 last_A=34379 first_B=34380 last_B=34382 first_C=-1 last_C=-1 DONE=-1 ERROR=34383 cmd_to_first_C=-34378 cmd_to_last_C=-34378 cmd_to_done=-34378 ACK_PREV=34376 ACK_TO_E0=1 PREV_MODE=2 MODE_SWITCH=1
+PD_OVERLAP_METRIC case=shared_bad_last_mid_k1 prefetch_mac=0 c_full=0 max_pairs=0 queued_stall=0
+PD_CASE_PASS case=shared_bad_last_mid_k1
+PD_METRIC case=shared_retry_after_mid_bad_last enable=1 decode_impl=0 mode=1 M=2 N=1 K=2 ZA=0 pace=0 pace_seed=00000000 A_fire=2 B_fire=4 C_fire=2 A_stall=0 B_stall=0 C_stall=0 E0=34385 first_A=34386 last_A=34387 first_B=34388 last_B=34391 first_C=34424 last_C=34425 DONE=34427 ERROR=-1 cmd_to_first_C=39 cmd_to_last_C=40 cmd_to_done=42 ACK_PREV=34384 ACK_TO_E0=1 PREV_MODE=1 MODE_SWITCH=0
+PD_OVERLAP_METRIC case=shared_retry_after_mid_bad_last prefetch_mac=0 c_full=0 max_pairs=0 queued_stall=0
+PD_CASE_PASS case=shared_retry_after_mid_bad_last
+PD_METRIC case=ack_busy_ignored enable=1 decode_impl=0 mode=1 M=2 N=9 K=9 ZA=0 pace=0 pace_seed=00000000 A_fire=4 B_fire=18 C_fire=10 A_stall=0 B_stall=0 C_stall=0 E0=34429 first_A=34430 last_A=34433 first_B=34434 last_B=34451 first_C=34485 last_C=34501 DONE=34503 ERROR=-1 cmd_to_first_C=56 cmd_to_last_C=72 cmd_to_done=74 ACK_PREV=34428 ACK_TO_E0=1 PREV_MODE=1 MODE_SWITCH=0
+PD_OVERLAP_METRIC case=ack_busy_ignored prefetch_mac=0 c_full=0 max_pairs=0 queued_stall=0
+PD_CASE_PASS case=ack_busy_ignored
+PD_FAULT_PASS case=os_sticky_fault_immediate_ack tile_accept_count=1 terminal_cycle=34515 ack_cycle=34516 terminal_to_ack=1 retry_next_edge=1
+PD_CASE_PASS case=os_sticky_fault_immediate_ack
+PD_METRIC case=retry_after_os_fault_mode_switch enable=1 decode_impl=0 mode=2 M=1 N=1 K=1 ZA=255 pace=0 pace_seed=00000000 A_fire=1 B_fire=2 C_fire=1 A_stall=0 B_stall=0 C_stall=0 E0=34517 first_A=34518 last_A=34518 first_B=34519 last_B=34520 first_C=34553 last_C=34553 DONE=34555 ERROR=-1 cmd_to_first_C=36 cmd_to_last_C=36 cmd_to_done=38 ACK_PREV=34516 ACK_TO_E0=1 PREV_MODE=0 MODE_SWITCH=1
+PD_OVERLAP_METRIC case=retry_after_os_fault_mode_switch prefetch_mac=0 c_full=0 max_pairs=0 queued_stall=0
+PD_CASE_PASS case=retry_after_os_fault_mode_switch
+PD_RESET_PRE case=reset_active_a busy=1 done=0 error=0 irq=0 m_valid=0 s_ready=1
+PD_RESET_ASSERTED case=reset_active_a busy=0 done=0 error=0 irq=0 cmd_ready=0 m_valid=0 s_ready=0
+PD_RESET_FIRST_SAMPLE case=reset_active_a busy=0 done=0 error=0 irq=0 cmd_ready=0 m_valid=0 s_ready=0
+PD_RESET_PASS case=reset_active_a reset_kind=5 A_fire=1 B_fire=0
+PD_CASE_PASS case=reset_active_a
+PD_RESET_PRE case=reset_active_b_half busy=1 done=0 error=0 irq=0 m_valid=0 s_ready=1
+PD_RESET_ASSERTED case=reset_active_b_half busy=0 done=0 error=0 irq=0 cmd_ready=0 m_valid=0 s_ready=0
+PD_RESET_FIRST_SAMPLE case=reset_active_b_half busy=0 done=0 error=0 irq=0 cmd_ready=0 m_valid=0 s_ready=0
+PD_RESET_PASS case=reset_active_b_half reset_kind=6 A_fire=1 B_fire=1
+PD_CASE_PASS case=reset_active_b_half
+PD_RESET_PRE case=reset_stalled_result busy=1 done=0 error=0 irq=0 m_valid=1 s_ready=0
+PD_RESET_ASSERTED case=reset_stalled_result busy=0 done=0 error=0 irq=0 cmd_ready=0 m_valid=0 s_ready=0
+PD_RESET_FIRST_SAMPLE case=reset_stalled_result busy=0 done=0 error=0 irq=0 cmd_ready=0 m_valid=0 s_ready=0
+PD_RESET_PASS case=reset_stalled_result reset_kind=4 A_fire=1 B_fire=2
+PD_CASE_PASS case=reset_stalled_result
+PD_RESET_PRE case=reset_from_success_terminal busy=0 done=1 error=0 irq=1 m_valid=0 s_ready=0
+PD_RESET_ASSERTED case=reset_from_success_terminal busy=0 done=0 error=0 irq=0 cmd_ready=0 m_valid=0 s_ready=0
+PD_RESET_FIRST_SAMPLE case=reset_from_success_terminal busy=0 done=0 error=0 irq=0 cmd_ready=0 m_valid=0 s_ready=0
+PD_RESET_PASS case=reset_from_success_terminal reset_kind=2 A_fire=1 B_fire=2
+PD_CASE_PASS case=reset_from_success_terminal
+PD_RESET_PRE case=reset_from_error_terminal busy=0 done=0 error=1 irq=1 m_valid=0 s_ready=0
+PD_RESET_ASSERTED case=reset_from_error_terminal busy=0 done=0 error=0 irq=0 cmd_ready=0 m_valid=0 s_ready=0
+PD_RESET_FIRST_SAMPLE case=reset_from_error_terminal busy=0 done=0 error=0 irq=0 cmd_ready=0 m_valid=0 s_ready=0
+PD_RESET_PASS case=reset_from_error_terminal reset_kind=3 A_fire=0 B_fire=0
+PD_CASE_PASS case=reset_from_error_terminal
+PD_METRIC case=retry_after_reset enable=1 decode_impl=0 mode=2 M=1 N=1 K=1 ZA=0 pace=0 pace_seed=00000000 A_fire=1 B_fire=2 C_fire=1 A_stall=0 B_stall=0 C_stall=0 E0=3 first_A=4 last_A=4 first_B=5 last_B=6 first_C=39 last_C=39 DONE=41 ERROR=-1 cmd_to_first_C=36 cmd_to_last_C=36 cmd_to_done=38 ACK_PREV=-1 ACK_TO_E0=-1 PREV_MODE=3 MODE_SWITCH=1
+PD_OVERLAP_METRIC case=retry_after_reset prefetch_mac=0 c_full=0 max_pairs=0 queued_stall=0
+PD_CASE_PASS case=retry_after_reset
+PD_METRIC case=ring_wrap_tail enable=1 decode_impl=0 mode=2 M=1 N=191 K=137 ZA=255 pace=2 pace_seed=1ace0010 A_fire=18 B_fire=3288 C_fire=96 A_stall=0 B_stall=0 C_stall=58 E0=43 first_A=46 last_A=74 first_B=76 last_B=4472 first_C=473 last_C=4524 DONE=4526 ERROR=-1 cmd_to_first_C=430 cmd_to_last_C=4481 cmd_to_done=4483 ACK_PREV=42 ACK_TO_E0=1 PREV_MODE=2 MODE_SWITCH=0
+PD_OVERLAP_METRIC case=ring_wrap_tail prefetch_mac=9 c_full=0 max_pairs=19 queued_stall=34
+PD_CASE_PASS case=ring_wrap_tail
+PD_METRIC case=three_panel_tail enable=1 decode_impl=0 mode=1 M=17 N=49 K=13 ZA=37 pace=2 pace_seed=1ace0011 A_fire=34 B_fire=104 C_fire=425 A_stall=0 B_stall=646 C_stall=169 E0=4528 first_A=4529 last_A=4581 first_B=4582 last_B=5364 first_C=4653 last_C=5809 DONE=5811 ERROR=-1 cmd_to_first_C=125 cmd_to_last_C=1281 cmd_to_done=1283 ACK_PREV=4527 ACK_TO_E0=1 PREV_MODE=2 MODE_SWITCH=1
+PD_OVERLAP_METRIC case=three_panel_tail prefetch_mac=23 c_full=0 max_pairs=0 queued_stall=77
+PD_CASE_PASS case=three_panel_tail
+PD_METRIC case=late_bad_last_queued_c enable=1 decode_impl=0 mode=2 M=1 N=32 K=48 ZA=1 pace=3 pace_seed=00000000 A_fire=6 B_fire=192 C_fire=0 A_stall=0 B_stall=0 C_stall=63 E0=5813 first_A=5814 last_A=5819 first_B=5820 last_B=6011 first_C=-1 last_C=-1 DONE=-1 ERROR=6012 cmd_to_first_C=-5814 cmd_to_last_C=-5814 cmd_to_done=-5814 ACK_PREV=5812 ACK_TO_E0=1 PREV_MODE=1 MODE_SWITCH=1
+PD_OVERLAP_METRIC case=late_bad_last_queued_c prefetch_mac=1 c_full=0 max_pairs=24 queued_stall=62
+PD_CASE_PASS case=late_bad_last_queued_c
+PD_METRIC case=recover_queued_error enable=1 decode_impl=0 mode=1 M=32 N=35 K=7 ZA=127 pace=6 pace_seed=00000000 A_fire=32 B_fire=42 C_fire=576 A_stall=0 B_stall=977 C_stall=1724 E0=6014 first_A=6015 last_A=6046 first_B=6047 last_B=7065 first_C=6094 last_C=8394 DONE=8396 ERROR=-1 cmd_to_first_C=80 cmd_to_last_C=2380 cmd_to_done=2382 ACK_PREV=6013 ACK_TO_E0=1 PREV_MODE=2 MODE_SWITCH=1
+PD_OVERLAP_METRIC case=recover_queued_error prefetch_mac=8 c_full=1376 max_pairs=0 queued_stall=1723
+PD_CASE_PASS case=recover_queued_error
+PD_RESET_PRE case=reset_queued_c busy=1 done=0 error=0 irq=0 m_valid=1 s_ready=0
+PD_RESET_ASSERTED case=reset_queued_c busy=0 done=0 error=0 irq=0 cmd_ready=0 m_valid=0 s_ready=0
+PD_RESET_FIRST_SAMPLE case=reset_queued_c busy=0 done=0 error=0 irq=0 cmd_ready=0 m_valid=0 s_ready=0
+PD_RESET_PASS case=reset_queued_c reset_kind=4 A_fire=32 B_fire=28
+PD_CASE_PASS case=reset_queued_c
+PD_METRIC case=recover_queued_reset enable=1 decode_impl=0 mode=2 M=1 N=192 K=7 ZA=0 pace=0 pace_seed=00000000 A_fire=1 B_fire=168 C_fire=96 A_stall=0 B_stall=0 C_stall=0 E0=3 first_A=4 last_A=4 first_B=5 last_B=172 first_C=52 last_C=682 DONE=684 ERROR=-1 cmd_to_first_C=49 cmd_to_last_C=679 cmd_to_done=681 ACK_PREV=-1 ACK_TO_E0=-1 PREV_MODE=1 MODE_SWITCH=1
+PD_OVERLAP_METRIC case=recover_queued_reset prefetch_mac=15 c_full=0 max_pairs=63 queued_stall=0
+PD_CASE_PASS case=recover_queued_reset
+PD_ALL_CASES_PASS count=43 enable=1 decode_impl=0

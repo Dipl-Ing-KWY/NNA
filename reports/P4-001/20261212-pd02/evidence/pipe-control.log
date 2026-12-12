@@ -1,0 +1,18 @@
+# xsim.log
+PD_METRIC case=real_ffn3_m1_mode2_pace0 enable=1 decode_impl=0 mode=2 M=1 N=192 K=640 ZA=1 pace=0 pace_seed=00000000 A_fire=80 B_fire=15360 C_fire=96 A_stall=0 B_stall=551 C_stall=0 E0=3 first_A=4 last_A=83 first_B=85 last_B=15994 first_C=1398 last_C=16042 DONE=16044 ERROR=-1 cmd_to_first_C=1395 cmd_to_last_C=16039 cmd_to_done=16041 ACK_PREV=-1 ACK_TO_E0=-1 PREV_MODE=-1 MODE_SWITCH=0
+PD_CASE_PASS case=real_ffn3_m1_mode2_pace0
+PD_METRIC case=real_ffn3_m16_mode1_pace0 enable=1 decode_impl=0 mode=1 M=16 N=192 K=640 ZA=1 pace=0 pace_seed=00000000 A_fire=1280 B_fire=15360 C_fire=1536 A_stall=0 B_stall=3191 C_stall=0 E0=16046 first_A=16047 last_A=17326 first_B=17328 last_B=35877 first_C=18641 last_C=36165 DONE=36167 ERROR=-1 cmd_to_first_C=2595 cmd_to_last_C=20119 cmd_to_done=20121 ACK_PREV=16045 ACK_TO_E0=1 PREV_MODE=2 MODE_SWITCH=1
+PD_CASE_PASS case=real_ffn3_m16_mode1_pace0
+PD_METRIC case=real_ffn3_m17_mode1_pace0 enable=1 decode_impl=0 mode=1 M=17 N=192 K=640 ZA=1 pace=0 pace_seed=00000000 A_fire=1360 B_fire=15360 C_fire=1632 A_stall=0 B_stall=10781 C_stall=0 E0=36169 first_A=36170 last_A=37529 first_B=37531 last_B=63670 first_C=38844 last_C=64648 DONE=64650 ERROR=-1 cmd_to_first_C=2675 cmd_to_last_C=28479 cmd_to_done=28481 ACK_PREV=36168 ACK_TO_E0=1 PREV_MODE=1 MODE_SWITCH=0
+PD_CASE_PASS case=real_ffn3_m17_mode1_pace0
+PD_METRIC case=real_ffn3_m32_mode1_pace0 enable=1 decode_impl=0 mode=1 M=32 N=192 K=640 ZA=1 pace=0 pace_seed=00000000 A_fire=2560 B_fire=15360 C_fire=3072 A_stall=0 B_stall=13421 C_stall=0 E0=64652 first_A=64653 last_A=67212 first_B=67214 last_B=95993 first_C=68527 last_C=97211 DONE=97213 ERROR=-1 cmd_to_first_C=3875 cmd_to_last_C=32559 cmd_to_done=32561 ACK_PREV=64651 ACK_TO_E0=1 PREV_MODE=1 MODE_SWITCH=0
+PD_CASE_PASS case=real_ffn3_m32_mode1_pace0
+PD_METRIC case=real_out_m1_mode2_pace0 enable=1 decode_impl=0 mode=2 M=1 N=192 K=2432 ZA=114 pace=0 pace_seed=00000000 A_fire=304 B_fire=58368 C_fire=96 A_stall=0 B_stall=551 C_stall=0 E0=97215 first_A=97216 last_A=97519 first_B=97521 last_B=156438 first_C=102418 last_C=156486 DONE=156488 ERROR=-1 cmd_to_first_C=5203 cmd_to_last_C=59271 cmd_to_done=59273 ACK_PREV=97214 ACK_TO_E0=1 PREV_MODE=1 MODE_SWITCH=1
+PD_CASE_PASS case=real_out_m1_mode2_pace0
+PD_METRIC case=real_out_m16_mode1_pace0 enable=1 decode_impl=0 mode=1 M=16 N=192 K=2432 ZA=114 pace=0 pace_seed=00000000 A_fire=4864 B_fire=58368 C_fire=1536 A_stall=0 B_stall=3191 C_stall=0 E0=156490 first_A=156491 last_A=161354 first_B=161356 last_B=222913 first_C=166253 last_C=223201 DONE=223203 ERROR=-1 cmd_to_first_C=9763 cmd_to_last_C=66711 cmd_to_done=66713 ACK_PREV=156489 ACK_TO_E0=1 PREV_MODE=2 MODE_SWITCH=1
+PD_CASE_PASS case=real_out_m16_mode1_pace0
+PD_METRIC case=real_out_m17_mode1_pace0 enable=1 decode_impl=0 mode=1 M=17 N=192 K=2432 ZA=114 pace=0 pace_seed=00000000 A_fire=5168 B_fire=58368 C_fire=1632 A_stall=0 B_stall=30493 C_stall=0 E0=223205 first_A=223206 last_A=228373 first_B=228375 last_B=317234 first_C=233272 last_C=320004 DONE=320006 ERROR=-1 cmd_to_first_C=10067 cmd_to_last_C=96799 cmd_to_done=96801 ACK_PREV=223204 ACK_TO_E0=1 PREV_MODE=1 MODE_SWITCH=0
+PD_CASE_PASS case=real_out_m17_mode1_pace0
+PD_METRIC case=real_out_m32_mode1_pace0 enable=1 decode_impl=0 mode=1 M=32 N=192 K=2432 ZA=114 pace=0 pace_seed=00000000 A_fire=9728 B_fire=58368 C_fire=3072 A_stall=0 B_stall=33133 C_stall=0 E0=320008 first_A=320009 last_A=329736 first_B=329738 last_B=421237 first_C=334635 last_C=424247 DONE=424249 ERROR=-1 cmd_to_first_C=14627 cmd_to_last_C=104239 cmd_to_done=104241 ACK_PREV=320007 ACK_TO_E0=1 PREV_MODE=1 MODE_SWITCH=0
+PD_CASE_PASS case=real_out_m32_mode1_pace0
+PD_ALL_CASES_PASS count=8 enable=1 decode_impl=0

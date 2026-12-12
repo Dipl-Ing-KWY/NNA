@@ -1,0 +1,29 @@
+# xsim.log
+PD_METRIC case=throughput_ffn3_m1_mode2_none enable=1 decode_impl=0 mode=2 M=1 N=192 K=640 ZA=1 pace=0 pace_seed=00000000 A_fire=80 B_fire=15360 C_fire=96 A_stall=0 B_stall=0 C_stall=0 E0=3 first_A=4 last_A=83 first_B=84 last_B=15443 first_C=1397 last_C=15491 DONE=15493 ERROR=-1 cmd_to_first_C=1394 cmd_to_last_C=15488 cmd_to_done=15490 ACK_PREV=-1 ACK_TO_E0=-1 PREV_MODE=-1 MODE_SWITCH=0
+PD_OVERLAP_METRIC case=throughput_ffn3_m1_mode2_none prefetch_mac=11 c_full=0 max_pairs=24 queued_stall=0
+PD_CASE_PASS case=throughput_ffn3_m1_mode2_none
+PD_METRIC case=throughput_ffn3_m1_mode2_combined enable=1 decode_impl=0 mode=2 M=1 N=192 K=640 ZA=1 pace=1 pace_seed=00000000 A_fire=80 B_fire=15360 C_fire=96 A_stall=0 B_stall=0 C_stall=42 E0=15495 first_A=15496 last_A=15607 first_B=15612 last_B=37795 first_C=17493 last_C=37843 DONE=37845 ERROR=-1 cmd_to_first_C=1998 cmd_to_last_C=22348 cmd_to_done=22350 ACK_PREV=15494 ACK_TO_E0=1 PREV_MODE=2 MODE_SWITCH=0
+PD_OVERLAP_METRIC case=throughput_ffn3_m1_mode2_combined prefetch_mac=10 c_full=0 max_pairs=17 queued_stall=30
+PD_CASE_PASS case=throughput_ffn3_m1_mode2_combined
+PD_METRIC case=throughput_ffn3_m1_mode2_input_only enable=1 decode_impl=0 mode=2 M=1 N=192 K=640 ZA=1 pace=4 pace_seed=00000000 A_fire=80 B_fire=15360 C_fire=96 A_stall=0 B_stall=0 C_stall=0 E0=37847 first_A=37848 last_A=37959 first_B=37964 last_B=60147 first_C=39845 last_C=60195 DONE=60197 ERROR=-1 cmd_to_first_C=1998 cmd_to_last_C=22348 cmd_to_done=22350 ACK_PREV=37846 ACK_TO_E0=1 PREV_MODE=2 MODE_SWITCH=0
+PD_OVERLAP_METRIC case=throughput_ffn3_m1_mode2_input_only prefetch_mac=10 c_full=0 max_pairs=17 queued_stall=0
+PD_CASE_PASS case=throughput_ffn3_m1_mode2_input_only
+PD_METRIC case=throughput_ffn3_m1_mode2_sink_only enable=1 decode_impl=0 mode=2 M=1 N=192 K=640 ZA=1 pace=5 pace_seed=00000000 A_fire=80 B_fire=15360 C_fire=96 A_stall=0 B_stall=0 C_stall=43 E0=60199 first_A=60200 last_A=60279 first_B=60280 last_B=75639 first_C=61597 last_C=75690 DONE=75692 ERROR=-1 cmd_to_first_C=1398 cmd_to_last_C=15491 cmd_to_done=15493 ACK_PREV=60198 ACK_TO_E0=1 PREV_MODE=2 MODE_SWITCH=0
+PD_OVERLAP_METRIC case=throughput_ffn3_m1_mode2_sink_only prefetch_mac=11 c_full=0 max_pairs=24 queued_stall=30
+PD_CASE_PASS case=throughput_ffn3_m1_mode2_sink_only
+PD_METRIC case=throughput_ffn3_m32_mode1_none enable=1 decode_impl=0 mode=1 M=32 N=192 K=640 ZA=1 pace=0 pace_seed=00000000 A_fire=2560 B_fire=15360 C_fire=3072 A_stall=0 B_stall=5139 C_stall=0 E0=75694 first_A=75695 last_A=78254 first_B=78255 last_B=98753 first_C=79568 last_C=101189 DONE=101191 ERROR=-1 cmd_to_first_C=3874 cmd_to_last_C=25495 cmd_to_done=25497 ACK_PREV=75693 ACK_TO_E0=1 PREV_MODE=2 MODE_SWITCH=1
+PD_OVERLAP_METRIC case=throughput_ffn3_m32_mode1_none prefetch_mac=10533 c_full=0 max_pairs=0 queued_stall=0
+PD_CASE_PASS case=throughput_ffn3_m32_mode1_none
+PD_METRIC case=throughput_ffn3_m32_mode1_combined enable=1 decode_impl=0 mode=1 M=32 N=192 K=640 ZA=1 pace=1 pace_seed=00000000 A_fire=2560 B_fire=15360 C_fire=3072 A_stall=0 B_stall=0 C_stall=1272 E0=101193 first_A=101194 last_A=104889 first_B=104890 last_B=127077 first_C=106773 last_C=128392 DONE=128394 ERROR=-1 cmd_to_first_C=5580 cmd_to_last_C=27199 cmd_to_done=27201 ACK_PREV=101192 ACK_TO_E0=1 PREV_MODE=1 MODE_SWITCH=0
+PD_OVERLAP_METRIC case=throughput_ffn3_m32_mode1_combined prefetch_mac=5217 c_full=0 max_pairs=0 queued_stall=907
+PD_CASE_PASS case=throughput_ffn3_m32_mode1_combined
+PD_METRIC case=throughput_ffn3_m32_mode1_input_only enable=1 decode_impl=0 mode=1 M=32 N=192 K=640 ZA=1 pace=4 pace_seed=00000000 A_fire=2560 B_fire=15360 C_fire=3072 A_stall=0 B_stall=0 C_stall=0 E0=128396 first_A=128397 last_A=132092 first_B=132093 last_B=154280 first_C=133974 last_C=155595 DONE=155597 ERROR=-1 cmd_to_first_C=5578 cmd_to_last_C=27199 cmd_to_done=27201 ACK_PREV=128395 ACK_TO_E0=1 PREV_MODE=1 MODE_SWITCH=0
+PD_OVERLAP_METRIC case=throughput_ffn3_m32_mode1_input_only prefetch_mac=5217 c_full=0 max_pairs=0 queued_stall=0
+PD_CASE_PASS case=throughput_ffn3_m32_mode1_input_only
+PD_METRIC case=throughput_ffn3_m32_mode1_sink_only enable=1 decode_impl=0 mode=1 M=32 N=192 K=640 ZA=1 pace=5 pace_seed=00000000 A_fire=2560 B_fire=15360 C_fire=3072 A_stall=0 B_stall=5139 C_stall=1270 E0=155599 first_A=155600 last_A=158159 first_B=158160 last_B=178658 first_C=159473 last_C=181094 DONE=181096 ERROR=-1 cmd_to_first_C=3874 cmd_to_last_C=25495 cmd_to_done=25497 ACK_PREV=155598 ACK_TO_E0=1 PREV_MODE=1 MODE_SWITCH=0
+PD_OVERLAP_METRIC case=throughput_ffn3_m32_mode1_sink_only prefetch_mac=10533 c_full=0 max_pairs=0 queued_stall=905
+PD_CASE_PASS case=throughput_ffn3_m32_mode1_sink_only
+PD_METRIC case=throughput_ffn3_m32_mode1_sink_1of4 enable=1 decode_impl=0 mode=1 M=32 N=192 K=640 ZA=1 pace=6 pace_seed=00000000 A_fire=2560 B_fire=15360 C_fire=3072 A_stall=0 B_stall=8961 C_stall=9123 E0=181098 first_A=181099 last_A=183658 first_B=183659 last_B=207979 first_C=184974 last_C=211242 DONE=211244 ERROR=-1 cmd_to_first_C=3876 cmd_to_last_C=30144 cmd_to_done=30146 ACK_PREV=181097 ACK_TO_E0=1 PREV_MODE=1 MODE_SWITCH=0
+PD_OVERLAP_METRIC case=throughput_ffn3_m32_mode1_sink_1of4 prefetch_mac=8621 c_full=6963 max_pairs=0 queued_stall=9099
+PD_CASE_PASS case=throughput_ffn3_m32_mode1_sink_1of4
+PD_ALL_CASES_PASS count=9 enable=1 decode_impl=0

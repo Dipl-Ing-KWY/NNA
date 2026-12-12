@@ -1,0 +1,4 @@
+# xsim.log
+PD_METRIC case=real_ffn3_m32_mode0_pace0 enable=1 decode_impl=0 mode=0 M=32 N=192 K=640 ZA=1 pace=0 pace_seed=00000000 A_fire=2560 B_fire=15360 C_fire=3072 A_stall=0 B_stall=20460 C_stall=0 E0=3 first_A=4 last_A=2563 first_B=2564 last_B=38383 first_C=4518 last_C=40242 DONE=40244 ERROR=-1 cmd_to_first_C=4515 cmd_to_last_C=40239 cmd_to_done=40241 ACK_PREV=-1 ACK_TO_E0=-1 PREV_MODE=-1 MODE_SWITCH=0
+PD_CASE_PASS case=real_ffn3_m32_mode0_pace0
+PD_ALL_CASES_PASS count=1 enable=1 decode_impl=0

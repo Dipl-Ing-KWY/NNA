@@ -1,0 +1,8 @@
+# xsim.log
+PD_METRIC case=real_ffn3_m1_mode0_pace0 enable=0 decode_impl=1 mode=0 M=1 N=192 K=640 ZA=1 pace=0 pace_seed=00000000 A_fire=80 B_fire=15360 C_fire=96 A_stall=0 B_stall=7590 C_stall=0 E0=3 first_A=4 last_A=83 first_B=84 last_B=23033 first_C=2038 last_C=23722 DONE=23724 ERROR=-1 cmd_to_first_C=2035 cmd_to_last_C=23719 cmd_to_done=23721 ACK_PREV=-1 ACK_TO_E0=-1 PREV_MODE=-1 MODE_SWITCH=0
+PD_CASE_PASS case=real_ffn3_m1_mode0_pace0
+PD_METRIC case=mode1_disabled enable=0 decode_impl=1 mode=1 M=2 N=1 K=1 ZA=0 pace=0 pace_seed=00000000 A_fire=0 B_fire=0 C_fire=0 A_stall=0 B_stall=0 C_stall=0 E0=23726 first_A=-1 last_A=-1 first_B=-1 last_B=-1 first_C=-1 last_C=-1 DONE=-1 ERROR=23727 cmd_to_first_C=-23727 cmd_to_last_C=-23727 cmd_to_done=-23727 ACK_PREV=23725 ACK_TO_E0=1 PREV_MODE=0 MODE_SWITCH=1
+PD_CASE_PASS case=mode1_disabled
+PD_METRIC case=mode2_disabled enable=0 decode_impl=1 mode=2 M=1 N=1 K=1 ZA=0 pace=0 pace_seed=00000000 A_fire=0 B_fire=0 C_fire=0 A_stall=0 B_stall=0 C_stall=0 E0=23729 first_A=-1 last_A=-1 first_B=-1 last_B=-1 first_C=-1 last_C=-1 DONE=-1 ERROR=23730 cmd_to_first_C=-23730 cmd_to_last_C=-23730 cmd_to_done=-23730 ACK_PREV=23728 ACK_TO_E0=1 PREV_MODE=1 MODE_SWITCH=1
+PD_CASE_PASS case=mode2_disabled
+PD_ALL_CASES_PASS count=3 enable=0 decode_impl=1

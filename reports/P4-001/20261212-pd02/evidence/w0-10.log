@@ -1,0 +1,13 @@
+# xsim.log
+node=1 cycles=84352 requests=13 cmds=146 bytes=544768 vectors=58368 stalls=26 M8_results=6144
+W0_READ_WAIT node=1 period=1 cycles=0
+W0_OVERLAP node=1 read_mac=48355 c_overlap=0 result_inflight=0 result_write_samebeat=0 nextrow_write_samebeat=0 result_stalls=4341 c_statuses=390
+private C node=1 commands=390 short=12 bytes=24576 cycles=84393 delayed_final=32
+W0_EVENTS node=1 sampled=84393 bins_000_to_111=4679,1605,9993,20,18399,1342,48250,105 stalls_R_M_W=0,26,387 status_wait=420
+node=2 cycles=30552 requests=13 cmds=48 bytes=143360 vectors=15360 stalls=26 M8_results=6144
+W0_READ_WAIT node=2 period=1 cycles=0
+W0_OVERLAP node=2 read_mac=8930 c_overlap=0 result_inflight=0 result_write_samebeat=0 nextrow_write_samebeat=0 result_stalls=4343 c_statuses=390
+private C node=2 commands=390 short=12 bytes=24576 cycles=30593 delayed_final=32
+W0_EVENTS node=2 sampled=30593 bins_000_to_111=4625,1618,6410,20,7661,1329,8825,105 stalls_R_M_W=0,26,389 status_wait=420
+MMIO_LAST_ACCEPTED included bytes=80 on in-stream ABORT
+MMIO_W0 two IRQ/ACK jobs, generation replay, overlapping C and timeout isolated

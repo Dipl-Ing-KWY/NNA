@@ -1,0 +1,51 @@
+{
+  "deployable": false,
+  "unit": "one useful MAC",
+  "conditional_frequency_mhz": 100,
+  "mac": 18874368,
+  "totals": {
+    "local_before": {
+      "cycles": 136802,
+      "mac_per_cycle": 137.968509,
+      "gmac_s_if_100mhz": 13.796851,
+      "peak_pct": 53.89395
+    },
+    "local_cycles": {
+      "cycles": 102962,
+      "mac_per_cycle": 183.313922,
+      "gmac_s_if_100mhz": 18.331392,
+      "peak_pct": 71.607
+    },
+    "w0_00": {
+      "cycles": 182900,
+      "mac_per_cycle": 103.195014,
+      "gmac_s_if_100mhz": 10.319501,
+      "peak_pct": 40.31055
+    },
+    "w0_10": {
+      "cycles": 114986,
+      "mac_per_cycle": 164.144922,
+      "gmac_s_if_100mhz": 16.414492,
+      "peak_pct": 64.11911
+    },
+    "w0_01": {
+      "cycles": 174212,
+      "mac_per_cycle": 108.341377,
+      "gmac_s_if_100mhz": 10.834138,
+      "peak_pct": 42.32085
+    },
+    "w0_11": {
+      "cycles": 106304,
+      "mac_per_cycle": 177.550873,
+      "gmac_s_if_100mhz": 17.755087,
+      "peak_pct": 69.35581
+    },
+    "w0_11_read_half": {
+      "cycles": 179756,
+      "mac_per_cycle": 104.999933,
+      "gmac_s_if_100mhz": 10.499993,
+      "peak_pct": 41.0156
+    }
+  },
+  "w0_gain": 1.7205373269114992
+}

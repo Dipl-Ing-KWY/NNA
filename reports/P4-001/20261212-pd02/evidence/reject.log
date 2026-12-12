@@ -1,0 +1,10 @@
+# xsim.log
+PD02_PASS read_error_inhibits_new_write_and_vector
+PD02_PASS bad_read_frame_preserves_old_write
+PD02_PASS write_error_inhibits_new_read_and_preserves_old_read
+PD02_REJECT_PASS
+# iverilog.log
+PD02_PASS read_error_inhibits_new_write_and_vector
+PD02_PASS bad_read_frame_preserves_old_write
+PD02_PASS write_error_inhibits_new_read_and_preserves_old_read
+PD02_REJECT_PASS
