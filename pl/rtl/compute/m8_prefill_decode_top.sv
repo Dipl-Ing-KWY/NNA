@@ -110,7 +110,7 @@ module m8_prefill_decode_top #(
     end
 
     assign tile_req_valid = phase == RUN_START && os_active;
-    assign mac_valid = rstn && os_active &&
+    assign mac_valid = rstn && !bad_input && os_active &&
                        ((phase == RUN_FEED && feed_pending_q) || stream_mac_active);
     always_comb begin
         mac_a = '0;
@@ -133,7 +133,8 @@ module m8_prefill_decode_top #(
     compute_engine_top #(.M_ROWS(16), .N_COLS(16), .MAX_SLICE_K(4096), .MAX_TOTAL_K(4096),
         .ACC_WIDTH(32), .DSP_MAPPING("yes"), .DSP_ROWS(12), .MAC_PIPELINE(1'b0),
         .BROADCAST_OPERANDS(1'b0), .WEIGHT_MODE(0)) os_engine (
-        .clk_compute(clk), .rst_compute(!rstn || phase == TERMINAL || phase == ERROR_STATE), .cancel(phase == ERROR_STATE),
+        .clk_compute(clk), .rst_compute(!rstn || phase == TERMINAL || phase == ERROR_STATE),
+        .cancel(phase == ERROR_STATE || bad_input),
         .tile_req_valid(tile_req_valid), .tile_req_ready(tile_req_ready), .tile_req_tag({23'd0,panel_q,tile_q}),
         .tile_req_slice_id(16'd0), .tile_req_first_k(1'b1), .tile_req_last_k(1'b1),
         .tile_req_m_valid({10'd0,tile_m}), .tile_req_n_valid({8'd0,tile_n}), .tile_req_k_valid({4'd0,k_q}),
@@ -175,7 +176,10 @@ module m8_prefill_decode_top #(
         s_ready = 1'b0;
         case (phase)
             LOAD_A, LOAD_B: s_ready = rstn;
-            STREAM_B: s_ready = rstn && (gemv_active || !b_half_q || !stream_pending_q || mac_ready);
+            // Low-half capture may overlap the previous vector's final consume;
+            // high-half capture waits until the single pending vector retires.
+            // This keeps ready independent of M8 mac_ready and its cancel path.
+            STREAM_B: s_ready = rstn && (gemv_active || !stream_pending_q || !b_half_q);
             default: s_ready = 1'b0;
         endcase
     end
@@ -207,15 +211,20 @@ module m8_prefill_decode_top #(
                     pack_half_q <= 1'b0;
                 end
             end
-            if (compute_fault) phase <= ERROR_STATE;
             if (phase == STREAM_B && input_fire && !bad_input) begin
                 if (b_half_q) begin
-                    b_pair1_q <= s_data; stream_pending_q <= 1'b1;
+                    // The low half stays in stream_b_q until the matching high
+                    // half is accepted; this preserves an older pending pair.
+                    if (stream_os) begin
+                        b_pair0_q <= stream_b_q;
+                        b_pair1_q <= s_data;
+                    end
+                    stream_pending_q <= 1'b1;
                     stream_b_q <= s_data; stream_half_q <= 1'b1;
                     stream_k_q <= b_k_q;
                     if (gemv_active) gemv_a_q <= a_rd_low[b_k_q[2:0]*8 +: 8];
                 end else begin
-                    b_pair0_q <= s_data; stream_b_q <= s_data; stream_half_q <= 1'b0;
+                    stream_b_q <= s_data; stream_half_q <= 1'b0;
                     if (gemv_active) begin stream_pending_q <= 1'b1; stream_k_q <= b_k_q; end
                 end
                 if ((mode_q == 1 && m_q > 16)) begin
