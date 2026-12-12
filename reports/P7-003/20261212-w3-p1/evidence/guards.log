@@ -1,0 +1,36 @@
+#-----------------------------------------------------------
+# xsim v2025.2 (64-bit)
+# SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
+# IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+# SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+# Start of session at: Sat Dec 12 22:46:30 2026
+# Process ID         : 17168
+# Current directory  : D:/Github_Project/NNA-PD/build/pd03/board04-r03/guards
+# Command line       : xsim.exe -mode tcl -source {xsim.dir/guard/xsim_script.tcl}
+# Log file           : D:/Github_Project/NNA-PD/build/pd03/board04-r03/guards/xsim.log
+# Journal file       : D:/Github_Project/NNA-PD/build/pd03/board04-r03/guards\xsim.jou
+# Running On         : wujie14
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 26300
+# Processor Detail   : 13th Gen Intel(R) Core(TM) i5-13500H
+# CPU Frequency      : 3187 MHz
+# CPU Physical cores : 12
+# CPU Logical cores  : 16
+# Host memory        : 16890 MB
+# Swap memory        : 8071 MB
+# Total Virtual      : 24961 MB
+# Available Virtual  : 1215 MB
+#-----------------------------------------------------------
+source xsim.dir/guard/xsim_script.tcl
+# xsim {guard} -autoloadwcfg -runall -onerror quit
+Time resolution is 1 ps
+run -all
+W3_GUARD_PASS early_status_pending_and_dual_count_abort
+W3_GUARD_PASS hp2_error_preserves_hp0_command
+W3_GUARD_PASS hp0_error_suppresses_write_and_peer
+W3_GUARD_PASS failed_write_blocks_both_reads
+W3_GUARD_PASS bad_hp2_keep
+W3_GUARDS_PASS
+$finish called at time : 3380 ns : File "D:/Github_Project/NNA-PD/pl/tb/dataflow/tb_matrix_w3_faults.sv" Line 110
+exit
+INFO: [Common 17-206] Exiting xsim at Sat Dec 12 22:46:32 2026...

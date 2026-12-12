@@ -1,0 +1,10 @@
+{
+  "test": "W0 identity helpers extracted verbatim",
+  "w0_irq_accepted": true,
+  "w3_rejected_both": true,
+  "sha256": {
+    "ps/driver/asr_matrix_w0_review.h": "3709e320711394581a20da4895ab27a7f4f4955e26222964a20b5934ed3508ba",
+    "ps/driver/asr_matrix_w0_regmap.h": "1221d88b951edce2fcacd423298088eb900597163bc41d31d1dd8caf0ef7f92c",
+    "build/pd04/id_gate/identity.c": "bdf20065300602b31c5027a77f84f849b99faf616692f0af593a1e637a7faa16"
+  }
+}

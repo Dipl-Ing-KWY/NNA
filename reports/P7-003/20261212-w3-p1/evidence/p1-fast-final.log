@@ -1,0 +1,25 @@
+****** xsim v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Sat Dec 12 22:43:49 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/w3_p1/xsim_script.tcl
+# xsim {w3_p1} -autoloadwcfg -runall -onerror quit
+Time resolution is 1 ps
+run -all
+W3_IDENTITY board_p1=0 magic=4d4a5631 build=f6060002 config=f6064001 abi=1
+W3_DIAG state=2 error=0 counts=157,390,544768,24576,0,0
+W3_METRIC node=1 cfg=1 overlap_a=1 pace=0 cycles=75133 pre_program=28 start=59 start_issue=56 irq=75192 first_read=61 last_read_sts=66705 first_c_cmd=12312 first_c_data=12314 last_c_data=75155 last_c_sts=75187 done=75189 read_bytes=544768 lane_cmds=86,71 lane_beats=36480,31616 lane_sts=86,71 lane_short=24,24 lane_gaps=0,0 read_pairs=31486 a_b_simul=4844 p1_a_b0=4844 c_cmds=390 c_bytes=24576 c_sts=390 c_stalls=498 c_overlap=2880 c_nextrow_overlap=2880
+W3_RESULT node=1 checked_int32=6144 all_match=1
+W3_DIAG state=2 error=0 counts=59,390,143360,24576,0,0
+W3_METRIC node=2 cfg=1 overlap_a=1 pace=0 cycles=24930 pre_program=75220 start=75251 start_issue=75248 irq=100181 first_read=75253 last_read_sts=97061 first_c_cmd=78516 first_c_data=78517 last_c_data=100144 last_c_sts=100176 done=100178 read_bytes=143360 lane_cmds=33,26 lane_beats=9600,8320 lane_sts=33,26 lane_short=24,24 lane_gaps=0,0 read_pairs=8282 a_b_simul=1274 p1_a_b0=1274 c_cmds=390 c_bytes=24576 c_sts=390 c_stalls=497 c_overlap=2880 c_nextrow_overlap=2880
+W3_RESULT node=2 checked_int32=6144 all_match=1
+W3_PASS cfg=1 overlap_a=1 board_p1=0 nodes=2 private_c_words=12288
+$finish called at time : 1002090 ns : File "D:/Github_Project/NNA-PD/pl/tb/dataflow/tb_matrix_w3_engine.sv" Line 294
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:00:48 . Memory (MB): peak = 223.652 ; gain = 0.000
+exit
+INFO: xsimkernel Simulation Memory Usage: 16680 KB (Peak: 16680 KB), Simulation CPU Usage: 46905 ms
+INFO: [Common 17-206] Exiting xsim at Sat Dec 12 22:44:38 2026...

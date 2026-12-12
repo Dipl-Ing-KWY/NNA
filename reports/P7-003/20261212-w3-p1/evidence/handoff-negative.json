@@ -1,0 +1,18 @@
+{
+  "test": "synthetic_capture_offline_fixture",
+  "valid_cold": 1,
+  "bad_cold_rejected": 8,
+  "cli_good": true,
+  "cli_old_build_blocked": true,
+  "cli_bad_hash_rejected": [
+    "w3_100mhz.xsa",
+    "w3_routed.dcp",
+    "navigator_w3_p1.bit"
+  ],
+  "files_sha256": {
+    "w3_100mhz.xsa": "29ff9332e5561e1e8ab3d45c145f445d987ae08c724d7906e9eed387744e5d7d",
+    "w3_routed.dcp": "e8c1f4406c621591ce79d6df08781ea895e73c7c63984d18b81aad6ed28e463c",
+    "navigator_w3_p1.bit": "4ddf144542ba5bdfa251ba91586ad0b6b7e77ff9d6a78d72618bf4f1ad070a7d"
+  },
+  "board_tested": false
+}

@@ -1,0 +1,353 @@
+{
+  "fifo_behavioral_model_sha256": "1cbf7574e82f6db0e618a22ae496955d24caad1e1df38ff6361ed23e5f9ce640",
+  "related_issues": [
+    27,
+    3,
+    20,
+    26
+  ],
+  "profile": "NAVIGATOR_W3_P1",
+  "part": "xc7z020clg400-2",
+  "clock_constraint_mhz": 100,
+  "tool": "Vivado 2025.2",
+  "remote_base": "27840b84c5abc05e86f1616f97fe3bc1de21c0d3",
+  "rtl_revision": "f57964c7c992bda87fd35dddde003e3e40ac975c",
+  "deployable": false,
+  "board_tested": false,
+  "bit_header": {
+    "a": "navigator_audio_mic_top;UserID=0XFFFFFFFF;Version=2025.2;SW_CRC=62e3ba41",
+    "b": "7z020clg400",
+    "c": "2026/12/12",
+    "d": "23:04:07",
+    "payload_bytes": 4045564
+  },
+  "files_sha256": {
+    "w3_100mhz.xsa": "29ff9332e5561e1e8ab3d45c145f445d987ae08c724d7906e9eed387744e5d7d",
+    "navigator_w3_p1.bit": "4ddf144542ba5bdfa251ba91586ad0b6b7e77ff9d6a78d72618bf4f1ad070a7d",
+    "w3_routed.dcp": "e8c1f4406c621591ce79d6df08781ea895e73c7c63984d18b81aad6ed28e463c"
+  },
+  "build_inputs_raw_sha256": {
+    "scripts/build/build_navigator_w0.tcl": "bfed6c2bb58bd016e0f14e2f5da0e29b85f967a4dd62f48183bcdc654e28cbeb",
+    "scripts/build/navigator_w3_hp2.tcl": "f717dd1cbc9eb8dceaa545576742a9165ec5a2538117f2d017f022cb29ea984f",
+    "scripts/build/route_navigator_w3.tcl": "a6331ff570c800b5723244bed826a17367b5c1b5192a35b98c5565e08170e8dc",
+    "scripts/verification/check_navigator_w0.py": "334de824a2c8772895930ed3aa746d67543cbf80ff8b7e0110e2b6be48de64db",
+    "reports/P9-T04/20261128-navigator-playback/hardware/validated_audio_mic_bd.tcl": "7e339e7a5192fae20746e5738a2ebc4780c336a6b605d9635fd9e678be6d5c88",
+    "docs/spec/implementation/NAVIGATOR_W3_P1.md": "8d1bdfccd172019a2f46460d9fbe964e93ef5a1395d8829e3cc8eb6c9a60d82b",
+    "build/pd04/input/matrix_mover.xci": "6737f63d335455875062b01c5d5f47ebb4e955fb55204311dad88ae7120589ce",
+    "pl/rtl/integration/navigator_matrix_w0_engine.sv": "ca8af28a381d7458e6a28958413cd63df18454f6a2832725d03f50f34c63494b",
+    "pl/rtl/integration/matrix_w0_mmio.sv": "3f341c03ada370f3ff9767e86d66ef378ed248dac91e26621dd5f1102a349c0b",
+    "pl/rtl/integration/matrix_w0_projection.sv": "8ef4ff4da2cd0fa0b4f38e540140636e45cedb325b8932520f6bcfc9960904bc",
+    "pl/rtl/integration/matrix_w0_projection_input.sv": "795b10e25c53b920f8bc2b3083cc536eb1d4b1bd9ef0dd2a10e8f27aa867f10f",
+    "pl/rtl/control/axil_frontend.sv": "7491c30d37741acca1e99a9b8273ccba102bf8a7233b81d0b3286f089d84708c",
+    "pl/rtl/control/matrix_w0_panel_read.sv": "d4c59467744e343b628a6953bb8d0fa028e68c5e7b89bca4bff664f5ec83becf",
+    "pl/rtl/dataflow/matrix_private_c_writer.sv": "84d62883a24477bf026ecda5d07c020093c3260ba1f9848f09d62d6d804fb4f0",
+    "pl/rtl/dataflow/matrix_raw_loader.sv": "87927535ee01cc31af16fbd83a509861784456d36fd0e637be50dbb952594402",
+    "pl/rtl/dataflow/m7_a_panel_cache.sv": "d8d27f0324636b54e6578ffe46d61405f5d89188b3c88d70b06f55aa29c9efc5",
+    "pl/rtl/compute/compute_engine_top.sv": "d52c14034f077771780d22772e3bd2b9d8f8ef801989fa9f0c605b76de73e3f7",
+    "pl/rtl/compute/systolic_array.sv": "ebb44bb184aa349969ba95ad5e13ddb3922199812eab0ee889a814c49c0a6eae",
+    "pl/rtl/compute/m8_w4_broadcast_array.sv": "9a60b3e459da2ac4713a9f1f08dc7f5dbf1b3e3923c70c2c6feef7723d58fa1d",
+    "pl/rtl/integration/navigator_audio_mic_source.sv": "1d8861cfc5575723f0252f9e3990504188f1a2ecf0b2320a9a699eacbb7e196f",
+    "pl/rtl/integration/navigator_audio_mic_top.v": "321f907eaf249693cb57421a7e3e0f55cc8a0b40e422110b8fb32e061e9f4e95",
+    "pl/rtl/audio/audio_cdc_fifo.sv": "a8f1ba43bf5657d09daf947f286c9758fe59d4f017af03f4aeb0e71dd12e1ef9",
+    "pl/rtl/audio/audio_finite_capture.sv": "76fecc3897874f72376ed66f450d24b15b7862943c71c8a898a4e180fb4ffbcd",
+    "pl/rtl/audio/es8388_capture_init.sv": "ee8caea9ec300abea0637f092a36f623b8252aeb1674adaa55589e5dc8d232b6",
+    "pl/rtl/audio/i2s_rx.sv": "3218d90589b05a08552730974d2f803c6662662de53c217e4c9c199ff695adad",
+    "pl/rtl/audio/pcm_packetizer.sv": "50b5fdb3b1af017c060fc6dadac2f96831944e737648b04f241bf3d0fd1b9645",
+    "pl/rtl/audio/i2s_tx_serializer.sv": "ebf8446763639ce82e0000adad86f88a7350df668d9ec52ee3dbe38f12193541",
+    "pl/rtl/audio/navigator_audio_tx.sv": "1f79f5ce7861c109cad6a89e504d72c9a5bd0b1191fd8dc1ca9821e9c3b1cb17",
+    "pl/rtl/integration/matrix_w3_projection_input.sv": "401fe586f023b53582f381dad1592dc33a6daef584b3bb57c9426455fc640b7b",
+    "pl/constraints/navigator_audio_mic.xdc": "75cb65803e0835b0a8802eba84d265fa65bb0e884a06d3bac5b75d8a126bc6ae",
+    "pl/constraints/navigator_audio_tx.xdc": "bb3c4db62564ceff12048809081338a05cde3583c425ecb9a768f1ffc9d62dce",
+    "pl/constraints/navigator_audio_tx_cdc.xdc": "64d0aaafa0bc41a3e7748ad2501ab56ec9f2d02e1e74ffe62ba318bade0da680"
+  },
+  "hardware_and_test_sha256_lf": {
+    "scripts/build/build_navigator_w0.tcl": "bfed6c2bb58bd016e0f14e2f5da0e29b85f967a4dd62f48183bcdc654e28cbeb",
+    "scripts/build/navigator_w3_hp2.tcl": "f717dd1cbc9eb8dceaa545576742a9165ec5a2538117f2d017f022cb29ea984f",
+    "scripts/build/route_navigator_w3.tcl": "a6331ff570c800b5723244bed826a17367b5c1b5192a35b98c5565e08170e8dc",
+    "scripts/verification/check_navigator_w0.py": "e9372d1648be5db50ea6404cd3793808c323abea0b7ac728fa4c6283113efde3",
+    "reports/P9-T04/20261128-navigator-playback/hardware/validated_audio_mic_bd.tcl": "d5fc3b81310cafaa8a003bedf39e96158e5da1fb4fa170c2bb3be5e90c5f1922",
+    "docs/spec/implementation/NAVIGATOR_W3_P1.md": "8d1bdfccd172019a2f46460d9fbe964e93ef5a1395d8829e3cc8eb6c9a60d82b",
+    "pl/rtl/integration/navigator_matrix_w0_engine.sv": "ca8af28a381d7458e6a28958413cd63df18454f6a2832725d03f50f34c63494b",
+    "pl/rtl/integration/matrix_w0_mmio.sv": "3f341c03ada370f3ff9767e86d66ef378ed248dac91e26621dd5f1102a349c0b",
+    "pl/rtl/integration/matrix_w0_projection.sv": "8ef4ff4da2cd0fa0b4f38e540140636e45cedb325b8932520f6bcfc9960904bc",
+    "pl/rtl/integration/matrix_w0_projection_input.sv": "795b10e25c53b920f8bc2b3083cc536eb1d4b1bd9ef0dd2a10e8f27aa867f10f",
+    "pl/rtl/control/axil_frontend.sv": "dc4c028126c594ed72547be03260b687b01b0af44faa3b4ea378173c2278708d",
+    "pl/rtl/control/matrix_w0_panel_read.sv": "d4c59467744e343b628a6953bb8d0fa028e68c5e7b89bca4bff664f5ec83becf",
+    "pl/rtl/dataflow/matrix_private_c_writer.sv": "84d62883a24477bf026ecda5d07c020093c3260ba1f9848f09d62d6d804fb4f0",
+    "pl/rtl/dataflow/matrix_raw_loader.sv": "87927535ee01cc31af16fbd83a509861784456d36fd0e637be50dbb952594402",
+    "pl/rtl/dataflow/m7_a_panel_cache.sv": "b044ea8cc6d5c77300db6b87464f28acfc094250a1b3369975b7976346f8e25a",
+    "pl/rtl/compute/compute_engine_top.sv": "6666b64ff127d6a9670380f887bd21dfa1543da1c80e91bc8ae82c4be18883d5",
+    "pl/rtl/compute/systolic_array.sv": "c9d576fd77143263dbb85bf5d0436b2f4355997ca16b2dfa570afda793c40a45",
+    "pl/rtl/compute/m8_w4_broadcast_array.sv": "185722b2cc6a93fdabdef44f10d609c39f7b952b2beb8a1967b53a2725fab1bb",
+    "pl/rtl/integration/navigator_audio_mic_source.sv": "5906df8cd335a3f753fa5411bb71ed9be566ccf66bd538085b606645a0541e96",
+    "pl/rtl/integration/navigator_audio_mic_top.v": "321f907eaf249693cb57421a7e3e0f55cc8a0b40e422110b8fb32e061e9f4e95",
+    "pl/rtl/audio/audio_cdc_fifo.sv": "3698b49eeb4e9f459fca37d60d14860462e0c174b574d429e04346da05c6eec0",
+    "pl/rtl/audio/audio_finite_capture.sv": "6293262d01b40b5a0d1d5ab146c9c23d1766764774c800a5a13aa966eaf021a6",
+    "pl/rtl/audio/es8388_capture_init.sv": "d9d54ff6659d5866bd26c9f852a3be0ebafe1977e897dfab4dada0bd5061fb35",
+    "pl/rtl/audio/i2s_rx.sv": "4339bb95f6879ae65cec52b35fbc6335208e0539dca27e9d24966fdf317b0f98",
+    "pl/rtl/audio/pcm_packetizer.sv": "06b1afb260e5890bad9cdd9c9421dd3ea93b132428f2b79b26653cdfc3b62f83",
+    "pl/rtl/audio/i2s_tx_serializer.sv": "de2be252909f016881cec681c4fec76bc836dcd5df8ea88b1ec0414153b6b783",
+    "pl/rtl/audio/navigator_audio_tx.sv": "aceb479c7eec5f88235739f03662e843b7c2f3a886891b9b34c202cdea6216a6",
+    "pl/rtl/integration/matrix_w3_projection_input.sv": "401fe586f023b53582f381dad1592dc33a6daef584b3bb57c9426455fc640b7b",
+    "pl/constraints/navigator_audio_mic.xdc": "a61475a7a676479f01702a422276f8692e37d0d85153b013f9eccdabe9774afa",
+    "pl/constraints/navigator_audio_tx.xdc": "dd0333cad013a5b89dc509830424e1a104371720494e61089185e15430e4744c",
+    "pl/constraints/navigator_audio_tx_cdc.xdc": "3945f07ae645476bbac6c2162d7eab13b549d8929ade637693130fdadfbd34c2",
+    "scripts/build/export_navigator_w3_bit.tcl": "1574d6b08f73704f96a8fca7cd6b44d1e67188e12e08b06dae7a957370f4da3f",
+    "scripts/verification/check_navigator_w3.py": "25dd7b97d984625dedcd2b50a9cb46d97af1880e9c839893637e0c2aba0242e9",
+    "scripts/verification/run_navigator_w3_hp2.py": "c22cd1f20c11d05f82778d2d0013665b0d7d3d9c1eb738fb67912c85f8fd5ba1",
+    "pl/tb/control/tb_matrix_panel_predecode.sv": "01447fc6852e15841bfdd36646b56d3d96e67e41451a26618e28f40c627ac878",
+    "pl/tb/dataflow/tb_navigator_w3_hp2.sv": "fa95cb8721d0f47d4dacfb3eacf897b02860488563f2746fb84b9b77e2e8ab08",
+    "pl/tb/dataflow/tb_navigator_w3_hp2.md": "5147ebae12f7de2c5a5aded848b087f3dd1bb10390e507236c30827e32e5a866"
+  },
+  "evidence_sha256_lf": {
+    "board-p1-fast-final.log": "39aaa3d05b03727b485888682359a9778bebfb34bd822e0700a549ffafa495ba",
+    "board-p1-half-final.log": "2a39adca1764ab8970a94623dba1a959239cf9f61c35be05ddfd8a9273511020",
+    "bus_skew.rpt": "6b8cc428b1705f2a0e569754386fbd23358ed5c3cf570456fb999f8d3efdd3a8",
+    "cdc.rpt": "d501821f2c54c2aa0410a4eb8792310964c3596d17a16f7d278f08d6ba360757",
+    "check_timing.rpt": "a0719e26e508152292bfd53477a6d34ea585c49e24cf77fd39ca5f1b5386ecc6",
+    "clocks.rpt": "87bd15936e672d04f65cb0d8749b99b67568d26d697e297c5ef67ac5cb43c44a",
+    "drc.rpt": "6ae6daccd2f0d2153ed44e568606d68d149b7bce6aaef759d7c701b67aceedab",
+    "endpoints.txt": "82fdfad30a44d84eb9b2f09ff6a56f3c606bc84a6a4a9b0f458bc38fcaf67445",
+    "guards.log": "c23723c3c5edb3cb3c31d05b9481e7848e73c9dc9430fc48209aba3088f36042",
+    "handoff-negative.json": "c85368a7d1dddb07e197869ff2258845e956123a1078c28ce17a097e2d0a4bbe",
+    "handoff.json": "8bbf85d35e5eda73d2dab93c470a800ad2a0e4720aaa1632c1818e800e32840d",
+    "hp2-bridge-error.log": "ff10eb8238d83315750731a569dd9bda01a96c8d9277d0db1ebacee03a437ab0",
+    "hp2-bridge-flow.log": "cba50ea696b9069651fb8e40abd276fddafbea5055519dde9431613ce513c978",
+    "hp2-bridge-strict.log": "739ca7891bfb8e93d9216faab39b7dfb9374b0390b58cc595cae54dd9a466a4d",
+    "hp2-error.log": "5065781b332386114a018d07e4df2a517b8c50e9286f66b9392dbc01d5f45382",
+    "hp2-flow.log": "a16c071b3318ef77f8f63b6d461ab140dfced03cf7553a8e1424555c8d25b38f",
+    "hp2-strict.log": "5eafba43da612dff13a7dfe1e0543eaa4c170226ebd9364f0e9552d9ab01b8a8",
+    "identity.json": "452925f4e0e47953cccfc3f72e51999ff59c1bf586930e448ea75d0d627e9e4c",
+    "p0-fast-final.log": "13c0314733be0beea0519e5774109a6b5b91a145b8cd98f2921e1f5005cae585",
+    "p1-fast-final.log": "4e792cf30124353203ab5a7f1d31c7c740a2064e2487c7ad265da52a14362b76",
+    "reader.log": "c6538901ab187f64ef3f4ac0fe7488714c9d3b241fd67e9320852cb2ab5bd59c",
+    "route.rpt": "31cc52469d1c34bfcd6f5ce5f345f21f79922f631aa3277913d1d39eb65f7d37",
+    "single-fast-final.log": "5d1af6322e7fb0dfdaa3ac6cc69031c00fe29679c6a000d74ae02e7428a2d25c",
+    "timing.rpt": "69352596d22f12ebc61a3020ee50cf285af6f26f45553d62e4ade8089cc51e51",
+    "utilization.rpt": "d1c7192af25f0c2209ea3f4e72e02fe87da3413ef9badf1ea575678dc4cedb48"
+  },
+  "full_reports_raw_sha256": {
+    "build/pd04/bit03/bus_skew.rpt": "8daeacdd0614b85a8da3a211bba5f62fc54957f3177351ad9547b1bbab09ee63",
+    "build/pd04/bit03/cdc.rpt": "dd1ebbc30dc13c80610f35d9d6b85d31b0fb97a7d3d2dac8bd99a8eef2161257",
+    "build/pd04/bit03/check_timing.rpt": "b36552e03b2b0c8e89e92346990a54b7b063637fefd5c178ab4fcbf1d8580bdc",
+    "build/pd04/bit03/clocks.rpt": "356f80166e38cc2676936d94df3be6497431067354a93d5b0c9237cf6b9b6c2b",
+    "build/pd04/bit03/drc.rpt": "090a3e32bd97ce4662186b4215d0e35285683209441cd89a323d833d6ae97a1e",
+    "build/pd04/bit03/hierarchy.rpt": "b53133a0b94ce7100d5b37aaa574fce48fe634701b93e8376923023bfa1cca81",
+    "build/pd04/bit03/route.rpt": "5b37a2459aab0f4dd05bf414610195caf82b22ca1b3e5f34c398859f660ea60b",
+    "build/pd04/bit03/timing.rpt": "96552f3c2622594e4029266a96737c8c53bf0ab3469bcd6a562c1367b6841dae",
+    "build/pd04/bit03/utilization.rpt": "ca9000be05a99f48250e33aeaa38257d7321b8ae1ce64b5229d2e05342423240",
+    "build/pd04/check03/bus_skew.rpt": "2117166707f75aef8651d245544bfc65d2c1808fb5667d5038ad82a9a3d7eeba",
+    "build/pd04/check03/cdc.rpt": "bf68fcbe623f6104ef1611f816626acd6bc15ab8b82904f728938d9d96fe286b",
+    "build/pd04/check03/check_timing.rpt": "12238bbd9dea3ff22b112e3ca9e5c8c2d9b52c44de811bd61dd7788c09bad9eb",
+    "build/pd04/check03/clocks.rpt": "9e5d182794c067325d01a28475f01507ecf14d691b48beec637f7114e840b5a8",
+    "build/pd04/check03/drc.rpt": "a8c6247682a564fccf716fa1ce9f0c586d04f2ef7342f230bb21b988e5ae09f2",
+    "build/pd04/check03/hierarchy.rpt": "c5ee3cddd5f4da15914fd614c1ca8e49d2735a0acbed17a13e944b5ef73e7ea7",
+    "build/pd04/check03/route.rpt": "5b37a2459aab0f4dd05bf414610195caf82b22ca1b3e5f34c398859f660ea60b",
+    "build/pd04/check03/timing.rpt": "42d3253a86291653425c49d92dc710be0c51697f1f349d876a081c85730e32d4",
+    "build/pd04/check03/utilization.rpt": "34cd6a286680af0dffa7e980eb69ec3af9fc03e9ef47fb4006d020373c5be8da",
+    "build/pd04/r03/bus_skew.rpt": "49b0d98a84f4c6e3923b5df86ddc6efcc3f1daae3f78dc6fe713187f0388d2df",
+    "build/pd04/r03/cdc.rpt": "c9bcfaceefc7d94c506b9c8f4a00c52b8882affacde5ba613af01d16c3d8ad9c",
+    "build/pd04/r03/check_timing.rpt": "0d9db3762df958144a8fa21497e22bccd5e5d5bcddd837ccee90ca8fc4b13bb2",
+    "build/pd04/r03/clocks.rpt": "bfa5681e03c4ae14d2a3948a61b5ef9e11e4d7529fa9f4543acc573f9fa1fb25",
+    "build/pd04/r03/critical_paths.rpt": "823e46e9a0ed2121b360e4a28ff964089a750aff290df9a21b8ece3a64ccaba0",
+    "build/pd04/r03/drc.rpt": "fd8574aa447e5b871dfce5050fe4ab4126401a0bb3e2fd08be6fcb8e916d858f",
+    "build/pd04/r03/hierarchy.rpt": "4bcbcc4c6059d030d2409d69cb529fe4d518223533f02b6525dedf0330d336cf",
+    "build/pd04/r03/placed_timing.rpt": "aeea92df79a9792fc7a3da662e2f0423991841f3e2515ef3511983797ecab077",
+    "build/pd04/r03/route.rpt": "5b37a2459aab0f4dd05bf414610195caf82b22ca1b3e5f34c398859f660ea60b",
+    "build/pd04/r03/synth_timing.rpt": "a8b47f271286dee2e8955c39821fdd9d6f4fc27778b3d372041fe393a2aeb040",
+    "build/pd04/r03/synth_utilization.rpt": "20f3654e978617cb6a615d8b9c603c22e2f4553c929a1ffeb2c03309fab88638",
+    "build/pd04/r03/timing.rpt": "f7489094a04653ec658920e6b88dcba4966ed88bcd7c38a88717ffe89ac4ad61",
+    "build/pd04/r03/utilization.rpt": "b4105490397e4a2fa0f58d74370243d8c45be8506b3ab9b6154341061eff03dd",
+    "build/pd04/bit03.log": "a8910e5ea94433de61c2b90beefef19e12071a6c650eb9cdbb73ff4773d4558e",
+    "build/pd04/check03.log": "5d575167377a320f7aad8f249d142a3f67682ec494a742f5ea0c792527d22a51",
+    "build/pd04/r03.log": "9a29ccda8d7e4bf53aceedb883c43bf995aa3f6c0606ce9aa3a3e3cc0e88ab22"
+  },
+  "post_route": {
+    "wns_ns": 0.113,
+    "tns_ns": 0.0,
+    "whs_ns": 0.054,
+    "ths_ns": 0.0,
+    "wpws_ns": 3.87,
+    "tpws_ns": 0.0,
+    "routable": 50731,
+    "routed": 50731,
+    "route_errors": 0,
+    "bus_skew_slack_ns": [
+      9.184,
+      9.379,
+      9.291,
+      9.327,
+      9.096
+    ]
+  },
+  "area": {
+    "luts": 21621,
+    "logic_luts": 20843,
+    "lutram": 38,
+    "srl": 740,
+    "ff": 20897,
+    "ramb36": 66,
+    "ramb18": 10,
+    "dsp": 192
+  },
+  "drc_warning_summary": {
+    "CHECK-3": 2,
+    "DPIP-1": 2,
+    "DPOP-2": 191,
+    "PDCN-1569": 13,
+    "PLCK-12": 1,
+    "REQP-1839": 20,
+    "REQP-1840": 20,
+    "RTSTAT-10": 1
+  },
+  "crossings": {
+    "CDC-3": 19,
+    "CDC-6": 2,
+    "CDC-10": 2,
+    "CDC-15": 230
+  },
+  "external_delay_gaps": [
+    "aud_scl",
+    "aud_sda"
+  ],
+  "simulation": [
+    {
+      "case": "single-fast-final",
+      "cycles_out_ffn3": [
+        80022,
+        26221
+      ],
+      "golden_int32": 12288,
+      "identity": "W3_IDENTITY board_p1=0 magic=4d4a5631 build=f6060002 config=f6064001 abi=1"
+    },
+    {
+      "case": "p0-fast-final",
+      "cycles_out_ffn3": [
+        77579,
+        25578
+      ],
+      "golden_int32": 12288,
+      "identity": "W3_IDENTITY board_p1=0 magic=4d4a5631 build=f6060002 config=f6064001 abi=1"
+    },
+    {
+      "case": "p1-fast-final",
+      "cycles_out_ffn3": [
+        75133,
+        24930
+      ],
+      "golden_int32": 12288,
+      "identity": "W3_IDENTITY board_p1=0 magic=4d4a5631 build=f6060002 config=f6064001 abi=1"
+    },
+    {
+      "case": "board-p1-fast-final",
+      "cycles_out_ffn3": [
+        75133,
+        24930
+      ],
+      "golden_int32": 12288,
+      "identity": "W3_IDENTITY board_p1=1 magic=4d4a5631 build=f6060003 config=f6064301 abi=1"
+    },
+    {
+      "case": "board-p1-half-final",
+      "cycles_out_ffn3": [
+        84841,
+        27483
+      ],
+      "golden_int32": 12288,
+      "identity": "W3_IDENTITY board_p1=1 magic=4d4a5631 build=f6060003 config=f6064301 abi=1"
+    }
+  ],
+  "generated_ip": {
+    "flow": {
+      "status": "PASS",
+      "witness": "HP2_IP_PASS cmd=3 sts=3 payload=520 bytes=4160 ar=34 rstall=0 tstall=2275 window=2000 war=8 wr=128 wstall=0 quiet=1723 last_ar=244 last_r=277 cycles=2908 strict_rstall=0",
+      "xsim_log": "build/pd04/ip-test-native-direct-flow/xsim.log",
+      "source_sha256": {
+        "pl/tb/dataflow/tb_navigator_w3_hp2.sv": "fa95cb8721d0f47d4dacfb3eacf897b02860488563f2746fb84b9b77e2e8ab08",
+        "pl/rtl/control/matrix_w0_panel_read.sv": "d4c59467744e343b628a6953bb8d0fa028e68c5e7b89bca4bff664f5ec83becf",
+        "pl/tb/dataflow/tb_navigator_w3_hp2.md": "5147ebae12f7de2c5a5aded848b087f3dd1bb10390e507236c30827e32e5a866",
+        "docs/spec/implementation/NAVIGATOR_W3_P1.md": "8d1bdfccd172019a2f46460d9fbe964e93ef5a1395d8829e3cc8eb6c9a60d82b",
+        "docs/spec/implementation/M8_DUAL_HP_V03.md": "f94f9a822ed21a4b6d1139f8e01c9a89d5594c243d532d7bb10ff2b6853c98e7",
+        "scripts/verification/run_navigator_w3_hp2.py": "c22cd1f20c11d05f82778d2d0013665b0d7d3d9c1eb738fb67912c85f8fd5ba1",
+        "build/pd04/r03/project/w0.gen/sources_1/bd/navigator_ps/ip/navigator_ps_hp2_mover_0/sim/navigator_ps_hp2_mover_0.vhd": "ffbc10fa85a225492b9907ce61c76f40dee6df76fa07bfd5b0529f7680414081"
+      }
+    },
+    "strict": {
+      "status": "FAIL",
+      "witness": null,
+      "xsim_log": "build/pd04/ip-test-native-direct-strict/xsim.log",
+      "source_sha256": {
+        "pl/tb/dataflow/tb_navigator_w3_hp2.sv": "fa95cb8721d0f47d4dacfb3eacf897b02860488563f2746fb84b9b77e2e8ab08",
+        "pl/rtl/control/matrix_w0_panel_read.sv": "d4c59467744e343b628a6953bb8d0fa028e68c5e7b89bca4bff664f5ec83becf",
+        "pl/tb/dataflow/tb_navigator_w3_hp2.md": "5147ebae12f7de2c5a5aded848b087f3dd1bb10390e507236c30827e32e5a866",
+        "docs/spec/implementation/NAVIGATOR_W3_P1.md": "8d1bdfccd172019a2f46460d9fbe964e93ef5a1395d8829e3cc8eb6c9a60d82b",
+        "docs/spec/implementation/M8_DUAL_HP_V03.md": "f94f9a822ed21a4b6d1139f8e01c9a89d5594c243d532d7bb10ff2b6853c98e7",
+        "scripts/verification/run_navigator_w3_hp2.py": "c22cd1f20c11d05f82778d2d0013665b0d7d3d9c1eb738fb67912c85f8fd5ba1",
+        "build/pd04/r03/project/w0.gen/sources_1/bd/navigator_ps/ip/navigator_ps_hp2_mover_0/sim/navigator_ps_hp2_mover_0.vhd": "ffbc10fa85a225492b9907ce61c76f40dee6df76fa07bfd5b0529f7680414081"
+      }
+    },
+    "error": {
+      "status": "PASS",
+      "witness": "HP2_IP_SLVERR_PASS cmd=1 sts=1 sts_data=45 sts_keep=1 sts_last=1 bad_sts=1 mover_err=0 offline=1 commit=0 slverr_beats=1",
+      "xsim_log": "build/pd04/ip-test-native-direct-error/xsim.log",
+      "source_sha256": {
+        "pl/tb/dataflow/tb_navigator_w3_hp2.sv": "fa95cb8721d0f47d4dacfb3eacf897b02860488563f2746fb84b9b77e2e8ab08",
+        "pl/rtl/control/matrix_w0_panel_read.sv": "d4c59467744e343b628a6953bb8d0fa028e68c5e7b89bca4bff664f5ec83becf",
+        "pl/tb/dataflow/tb_navigator_w3_hp2.md": "5147ebae12f7de2c5a5aded848b087f3dd1bb10390e507236c30827e32e5a866",
+        "docs/spec/implementation/NAVIGATOR_W3_P1.md": "8d1bdfccd172019a2f46460d9fbe964e93ef5a1395d8829e3cc8eb6c9a60d82b",
+        "docs/spec/implementation/M8_DUAL_HP_V03.md": "f94f9a822ed21a4b6d1139f8e01c9a89d5594c243d532d7bb10ff2b6853c98e7",
+        "scripts/verification/run_navigator_w3_hp2.py": "c22cd1f20c11d05f82778d2d0013665b0d7d3d9c1eb738fb67912c85f8fd5ba1",
+        "build/pd04/r03/project/w0.gen/sources_1/bd/navigator_ps/ip/navigator_ps_hp2_mover_0/sim/navigator_ps_hp2_mover_0.vhd": "ffbc10fa85a225492b9907ce61c76f40dee6df76fa07bfd5b0529f7680414081"
+      }
+    },
+    "bridge-flow": {
+      "status": "PASS",
+      "witness": "HP2_IP_PASS cmd=3 sts=3 payload=520 bytes=4160 ar=34 rstall=4 tstall=2271 window=2000 war=8 wr=128 wstall=1 quiet=1720 last_ar=247 last_r=280 cycles=2917 strict_rstall=0",
+      "xsim_log": "build/pd04/ip-test-native-bridge-flow/xsim.log",
+      "source_sha256": {
+        "pl/tb/dataflow/tb_navigator_w3_hp2.sv": "fa95cb8721d0f47d4dacfb3eacf897b02860488563f2746fb84b9b77e2e8ab08",
+        "pl/rtl/control/matrix_w0_panel_read.sv": "d4c59467744e343b628a6953bb8d0fa028e68c5e7b89bca4bff664f5ec83becf",
+        "pl/tb/dataflow/tb_navigator_w3_hp2.md": "5147ebae12f7de2c5a5aded848b087f3dd1bb10390e507236c30827e32e5a866",
+        "docs/spec/implementation/NAVIGATOR_W3_P1.md": "8d1bdfccd172019a2f46460d9fbe964e93ef5a1395d8829e3cc8eb6c9a60d82b",
+        "docs/spec/implementation/M8_DUAL_HP_V03.md": "f94f9a822ed21a4b6d1139f8e01c9a89d5594c243d532d7bb10ff2b6853c98e7",
+        "scripts/verification/run_navigator_w3_hp2.py": "c22cd1f20c11d05f82778d2d0013665b0d7d3d9c1eb738fb67912c85f8fd5ba1",
+        "build/pd04/r03/project/w0.gen/sources_1/bd/navigator_ps/ip/navigator_ps_hp2_mover_0/sim/navigator_ps_hp2_mover_0.vhd": "ffbc10fa85a225492b9907ce61c76f40dee6df76fa07bfd5b0529f7680414081",
+        "build/pd04/r03/project/w0.gen/sources_1/bd/navigator_ps/sim/navigator_ps.v": "d3ff539d1876fe07ca62384a2adc8bedc7b847c79d01f1910e57b305269708c6",
+        "build/pd04/r03/project/w0.gen/sources_1/bd/navigator_ps/ip/navigator_ps_hp2_axi_imp_auto_pc_0/sim/navigator_ps_hp2_axi_imp_auto_pc_0.v": "22f6ce730e11539e98f29d43054c16ec258762383395c586fef25c2001d60d83"
+      }
+    },
+    "bridge-error": {
+      "status": "PASS",
+      "witness": "HP2_IP_SLVERR_PASS cmd=1 sts=1 sts_data=45 sts_keep=1 sts_last=1 bad_sts=1 mover_err=0 offline=1 commit=0 slverr_beats=1",
+      "xsim_log": "build/pd04/ip-test-native-bridge-error/xsim.log",
+      "source_sha256": {
+        "pl/tb/dataflow/tb_navigator_w3_hp2.sv": "fa95cb8721d0f47d4dacfb3eacf897b02860488563f2746fb84b9b77e2e8ab08",
+        "pl/rtl/control/matrix_w0_panel_read.sv": "d4c59467744e343b628a6953bb8d0fa028e68c5e7b89bca4bff664f5ec83becf",
+        "pl/tb/dataflow/tb_navigator_w3_hp2.md": "5147ebae12f7de2c5a5aded848b087f3dd1bb10390e507236c30827e32e5a866",
+        "docs/spec/implementation/NAVIGATOR_W3_P1.md": "8d1bdfccd172019a2f46460d9fbe964e93ef5a1395d8829e3cc8eb6c9a60d82b",
+        "docs/spec/implementation/M8_DUAL_HP_V03.md": "f94f9a822ed21a4b6d1139f8e01c9a89d5594c243d532d7bb10ff2b6853c98e7",
+        "scripts/verification/run_navigator_w3_hp2.py": "c22cd1f20c11d05f82778d2d0013665b0d7d3d9c1eb738fb67912c85f8fd5ba1",
+        "build/pd04/r03/project/w0.gen/sources_1/bd/navigator_ps/ip/navigator_ps_hp2_mover_0/sim/navigator_ps_hp2_mover_0.vhd": "ffbc10fa85a225492b9907ce61c76f40dee6df76fa07bfd5b0529f7680414081",
+        "build/pd04/r03/project/w0.gen/sources_1/bd/navigator_ps/sim/navigator_ps.v": "d3ff539d1876fe07ca62384a2adc8bedc7b847c79d01f1910e57b305269708c6",
+        "build/pd04/r03/project/w0.gen/sources_1/bd/navigator_ps/ip/navigator_ps_hp2_axi_imp_auto_pc_0/sim/navigator_ps_hp2_axi_imp_auto_pc_0.v": "22f6ce730e11539e98f29d43054c16ec258762383395c586fef25c2001d60d83"
+      }
+    },
+    "bridge-strict": {
+      "status": "PASS",
+      "witness": "HP2_IP_PASS cmd=3 sts=3 payload=520 bytes=4160 ar=34 rstall=4 tstall=2271 window=2000 war=8 wr=128 wstall=1 quiet=1720 last_ar=247 last_r=280 cycles=2917 strict_rstall=1",
+      "xsim_log": "build/pd04/ip-test-native-bridge-strict/xsim.log",
+      "source_sha256": {
+        "pl/tb/dataflow/tb_navigator_w3_hp2.sv": "fa95cb8721d0f47d4dacfb3eacf897b02860488563f2746fb84b9b77e2e8ab08",
+        "pl/rtl/control/matrix_w0_panel_read.sv": "d4c59467744e343b628a6953bb8d0fa028e68c5e7b89bca4bff664f5ec83becf",
+        "pl/tb/dataflow/tb_navigator_w3_hp2.md": "5147ebae12f7de2c5a5aded848b087f3dd1bb10390e507236c30827e32e5a866",
+        "docs/spec/implementation/NAVIGATOR_W3_P1.md": "8d1bdfccd172019a2f46460d9fbe964e93ef5a1395d8829e3cc8eb6c9a60d82b",
+        "docs/spec/implementation/M8_DUAL_HP_V03.md": "f94f9a822ed21a4b6d1139f8e01c9a89d5594c243d532d7bb10ff2b6853c98e7",
+        "scripts/verification/run_navigator_w3_hp2.py": "c22cd1f20c11d05f82778d2d0013665b0d7d3d9c1eb738fb67912c85f8fd5ba1",
+        "build/pd04/r03/project/w0.gen/sources_1/bd/navigator_ps/ip/navigator_ps_hp2_mover_0/sim/navigator_ps_hp2_mover_0.vhd": "ffbc10fa85a225492b9907ce61c76f40dee6df76fa07bfd5b0529f7680414081",
+        "build/pd04/r03/project/w0.gen/sources_1/bd/navigator_ps/sim/navigator_ps.v": "d3ff539d1876fe07ca62384a2adc8bedc7b847c79d01f1910e57b305269708c6",
+        "build/pd04/r03/project/w0.gen/sources_1/bd/navigator_ps/ip/navigator_ps_hp2_axi_imp_auto_pc_0/sim/navigator_ps_hp2_axi_imp_auto_pc_0.v": "22f6ce730e11539e98f29d43054c16ec258762383395c586fef25c2001d60d83"
+      }
+    }
+  },
+  "coverage_gap": "The strict RVALID && !RREADY witness is absent on the direct DataMover interface. It is observed on the AXI3 side of the generated converter. No hardware reset or DDR verification."
+}

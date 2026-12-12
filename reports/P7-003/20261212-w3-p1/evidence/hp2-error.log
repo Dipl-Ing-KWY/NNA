@@ -1,0 +1,17 @@
+****** xsim v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Sat Dec 12 23:16:06 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/hp2_ip_test/xsim_script.tcl
+# xsim {hp2_ip_test} -testplusarg SLVERR -autoloadwcfg -runall -onerror quit
+Time resolution is 1 ps
+run -all
+HP2_IP_SLVERR_OBS cmd=1 sts=1 sts_data=45 sts_keep=1 sts_last=1 bad_sts=1 bad_sts_cycle=27 mover_err=0 mover_err_cycle=-1 offline=1 offline_cycle=28 commit=0 slverr_beats=1 payload=2
+HP2_IP_SLVERR_PASS cmd=1 sts=1 sts_data=45 sts_keep=1 sts_last=1 bad_sts=1 mover_err=0 offline=1 commit=0 slverr_beats=1
+$finish called at time : 915 ns : File "D:/Github_Project/NNA-PD/pl/tb/dataflow/tb_navigator_w3_hp2.sv" Line 275
+exit
+INFO: [Common 17-206] Exiting xsim at Sat Dec 12 23:16:09 2026...

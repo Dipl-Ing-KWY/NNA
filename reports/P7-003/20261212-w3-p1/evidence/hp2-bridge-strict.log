@@ -1,0 +1,16 @@
+****** xsim v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Sat Dec 12 23:16:39 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/hp2_ip_test/xsim_script.tcl
+# xsim {hp2_ip_test} -testplusarg REQUIRE_RSTALL -autoloadwcfg -runall -onerror quit
+Time resolution is 1 ps
+run -all
+HP2_IP_PASS cmd=3 sts=3 payload=520 bytes=4160 ar=34 rstall=4 tstall=2271 window=2000 war=8 wr=128 wstall=1 quiet=1720 last_ar=247 last_r=280 cycles=2917 strict_rstall=1
+$finish called at time : 29175 ns : File "D:/Github_Project/NNA-PD/pl/tb/dataflow/tb_navigator_w3_hp2.sv" Line 284
+exit
+INFO: [Common 17-206] Exiting xsim at Sat Dec 12 23:16:41 2026...
