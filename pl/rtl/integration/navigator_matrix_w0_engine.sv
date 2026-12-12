@@ -1,5 +1,8 @@
 // Experimental compute island in the joint FCLK0 domain.
-module navigator_matrix_w0_engine(
+module navigator_matrix_w0_engine #(
+    parameter bit PREFETCH_B = 1'b0,
+    parameter bit QUEUE_C = 1'b0
+) (
     input logic clk,rstn,mover_fault, output logic irq,
     input wire logic [31:0] s_axi_awaddr,
     input wire logic [2:0]  s_axi_awprot,
@@ -36,7 +39,8 @@ module navigator_matrix_w0_engine(
     wire [31:0] result_tag,result_value;
     wire [31:0] tag={27'd0,panel,m_tile};
     wire [15:0] result_row,result_col;
-    matrix_w0_mmio control(.m8_fault(compute_fault || mover_fault),.active_generation(),
+    matrix_w0_mmio #(.PREFETCH_B(PREFETCH_B),.QUEUE_C(QUEUE_C)) control(
+        .m8_fault(compute_fault || mover_fault),.active_generation(),
         .input_done(),.input_offline(),.done(),.offline(),.*);
     compute_engine_top #(.M_ROWS(16),.N_COLS(16),.MAX_SLICE_K(4096),.MAX_TOTAL_K(4096),
         .DSP_MAPPING("yes"),.DSP_ROWS(12)) m8(

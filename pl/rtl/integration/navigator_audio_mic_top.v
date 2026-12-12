@@ -4,7 +4,9 @@ module navigator_audio_mic_top #(
     parameter [31:0] AXIL_BASE_ADDR = 32'h0,
     parameter [31:0] FIXTURE_ID = 32'h4d49434d,
     parameter PROJECTION_REPLAY = 0,
-    parameter [31:0] M6_FIXTURE_ID = PROJECTION_REPLAY ? 32'hf6000500 : 32'h4d494300
+    parameter [31:0] M6_FIXTURE_ID = PROJECTION_REPLAY ? 32'hf6000500 : 32'h4d494300,
+    parameter PREFETCH_B = 0,
+    parameter QUEUE_C = 0
 ) (
     input wire sys_clk,
     input wire aud_bclk,
@@ -112,7 +114,7 @@ module navigator_audio_mic_top #(
 
  `ifdef NAVIGATOR_W0_EXPERIMENT
     assign probe_status=0;
-    navigator_matrix_w0_engine engine(
+    navigator_matrix_w0_engine #(.PREFETCH_B(PREFETCH_B), .QUEUE_C(QUEUE_C)) engine(
         .clk(clk_compute),.rstn(!rst_compute),.irq(irq),.mover_fault(mm2s_err || s2mm_err),
         .s_axi_awaddr(awaddr), .s_axi_awprot(awprot), .s_axi_awvalid(awvalid), .s_axi_awready(awready),
         .s_axi_wdata(wdata), .s_axi_wstrb(wstrb), .s_axi_wvalid(wvalid), .s_axi_wready(wready),

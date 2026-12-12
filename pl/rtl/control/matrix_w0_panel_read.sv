@@ -5,7 +5,8 @@ module matrix_w0_panel_read(
     output logic cmd_valid, input logic cmd_ready, output logic [71:0] cmd,
     input logic rd_valid,rd_last, input logic [7:0] rd_keep, input logic [63:0] rd_data,
     output logic rd_ready, input logic sts_valid,sts_last,sts_keep,input logic [7:0] sts,
-    output logic sts_ready, payload_valid,input logic payload_ready,output logic [63:0] payload
+    output logic sts_ready, payload_valid,input logic payload_ready,output logic [63:0] payload,
+    output logic reject_now
 );
     typedef enum logic [2:0] {IDLE,CMD,DATA,COMMIT,STOP} state_t;
     state_t state;
@@ -23,6 +24,9 @@ module matrix_w0_panel_read(
     assign sts_ready=state==DATA;
     wire bad_status=sts_valid && (status_seen || sts!=8'h85 || !sts_keep || !sts_last);
     wire bad_frame=rd_valid && (received>=size || rd_keep!=8'hff || rd_last!=(received+8==size));
+    // Independent of cancel/ready. Suppress new concurrent work at the
+    // rejecting edge without changing acceptance of this beat.
+    assign reject_now=state==DATA && (bad_status || bad_frame);
     assign payload_valid=state==DATA && !cancel && !offline && rd_valid && !bad_frame && !bad_status;
     assign payload=rd_data;
     assign rd_ready=state==DATA && !offline && !cancel && received<size && payload_ready;

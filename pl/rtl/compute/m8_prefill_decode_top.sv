@@ -1,7 +1,8 @@
 `default_nettype none
 module m8_prefill_decode_top #(
     parameter bit ENABLE_PD = 1'b0,
-    parameter bit DECODE_IMPL = 1'b0
+    parameter bit DECODE_IMPL = 1'b0,
+    parameter bit ENABLE_PD2 = 1'b0
 ) (
     input wire logic clk, rstn, input wire logic ack,
     input wire logic cmd_valid, output logic cmd_ready,
@@ -30,11 +31,21 @@ module m8_prefill_decode_top #(
     logic [63:0] stream_b_q, b_pair0_q, b_pair1_q, b0_rd_q, b1_rd_q;
     logic stream_half_q;
     logic [7:0] gemv_a_q;
-    logic [63:0] b0_q [0:MAX_K-1], b1_q [0:MAX_K-1];
+    localparam bit HAS_OVERLAP = ENABLE_PD2 && ENABLE_PD && !DECODE_IMPL;
+    localparam integer B_WORDS = HAS_OVERLAP ? 2*MAX_K : MAX_K;
+    logic [63:0] b0_q [0:B_WORDS-1], b1_q [0:B_WORDS-1];
+    logic [7:0] rx_panel_q;
+    logic [6:0] pair_wr_q, pair_rd_q;
+    logic [12:0] b_wr_addr;
+    logic overlap, single_row, receive_b, pair_stored, pair_arriving;
+    logic forward_q, queue_full, queue_empty, queue_push, queue_pop;
+    logic [4:0] c_wr_q, c_rd_q;
+    logic [72:0] c_queue [0:15];
+    logic final_tile, take_pack;
     logic a_rd_en, a_wr_en, b_rd_en;
     logic [8:0] a_rd_addr, a_wr_addr;
     logic [3:0] a_wr_row;
-    logic [11:0] b_rd_addr;
+    logic [12:0] b_rd_addr;
     logic [1023:0] a_rd_low, a_rd_high;
     logic tile_req_valid, tile_req_ready, mac_valid, mac_ready;
     logic [127:0] mac_a, mac_b;
@@ -69,10 +80,31 @@ module m8_prefill_decode_top #(
     assign error = rstn && phase == ERROR_STATE;
     assign irq = rstn && (phase == TERMINAL || phase == ERROR_STATE);
     assign cmd_ready = rstn && phase == IDLE;
-    assign m_valid = out_valid_q && rstn && phase != ERROR_STATE;
-    assign m_data = out_data_64_q;
-    assign m_keep = out_keep_q;
-    assign m_last = out_last_q;
+    assign overlap = HAS_OVERLAP && (mode_q == 1 || mode_q == 2);
+    assign single_row = overlap && mode_q == 2;
+
+    // The existing pack register is the fall-through path. Once stalled,
+    // a complete beat (including keep/last) moves to the independent queue.
+    assign queue_empty = !overlap || c_wr_q == c_rd_q;
+    assign queue_full = overlap && (c_wr_q - c_rd_q == 5'd16);
+    assign m_valid = (out_valid_q || !queue_empty) && rstn && phase != ERROR_STATE;
+    assign {m_last,m_keep,m_data} = queue_empty ?
+        {out_last_q,out_keep_q,out_data_64_q} : c_queue[c_rd_q[3:0]];
+    assign take_pack = overlap ? !queue_full : m_ready;
+    assign queue_pop = !queue_empty && m_valid && m_ready;
+    assign queue_push = overlap && out_valid_q && take_pack && (!queue_empty || !m_ready);
+    always_ff @(posedge clk) begin
+        if (!rstn || phase == IDLE || bad_input || os_fault_live) begin
+            c_rd_q <= '0;
+            c_wr_q <= '0;
+        end else begin
+            if (queue_pop) c_rd_q <= c_rd_q + 1'b1;
+            if (queue_push) begin
+                c_queue[c_wr_q[3:0]] <= {out_last_q,out_keep_q,out_data_64_q};
+                c_wr_q <= c_wr_q + 1'b1;
+            end
+        end
+    end
     assign panel_count = (n_q + 8'd15) >> 4;
     assign tile_count = (m_q + 6'd15) >> 4;
     assign a_words_per_row = (k_q + 12'd7) >> 3;
@@ -80,14 +112,18 @@ module m8_prefill_decode_top #(
     assign tile_m = tile_q ? m_q - 6'd16 : ((m_q > 16) ? 6'd16 : m_q);
     assign tile_n = panel_n;
     assign live_col = {panel_q[3:0],4'b0} + result_col[7:0];
-    assign stream_os = ENABLE_PD && (mode_q == 1 || (mode_q == 2 && !DECODE_IMPL)) && !tile_q;
+    assign stream_os = !overlap && ENABLE_PD && (mode_q == 1 || (mode_q == 2 && !DECODE_IMPL)) && !tile_q;
     assign gemv_active = ENABLE_PD && mode_q == 2 && DECODE_IMPL;
     assign os_active = !gemv_active;
     assign stream_mac_active = rstn && stream_os && stream_pending_q &&
                                (phase == STREAM_B || phase == RUN_WAIT);
     assign input_fire = s_valid && s_ready;
+    // In v0.2 RX can run through DRAIN/OUTPUT and into the following panel.
+    // For GEMV, read/write pointers include one wrap bit and count full pairs.
+    assign receive_b = overlap && (phase == RUN_START || phase == RUN_FEED || phase == RUN_WAIT);
     assign bad_input = input_fire &&
         ((phase == LOAD_A && s_last) ||
+         (receive_b && (s_last != (rx_panel_q == last_panel_q && b_k_q == last_k_q && b_half_q))) ||
          ((phase == LOAD_B || phase == STREAM_B) &&
           (s_last != (panel_q == last_panel_q && b_k_q == last_k_q && b_half_q))));
     assign os_fault_live = rstn && compute_fault && os_active &&
@@ -104,9 +140,21 @@ module m8_prefill_decode_top #(
     m7_a_panel_cache #(.M_ROWS(16), .PANEL_WORDS(A_WORDS)) a_high (
         .clk(clk), .wr_en(a_wr_en && a_row_q[4]), .wr_row(a_wr_row), .wr_addr(a_wr_addr), .wr_data(s_data),
         .rd_en(a_rd_en && tile_q), .rd_addr(a_rd_addr), .rd_rows(a_rd_high));
-    always_ff @(posedge clk) if (b_rd_en) begin
-        b0_rd_q <= b0_q[b_rd_addr];
-        b1_rd_q <= b1_q[b_rd_addr];
+    // Two alternating panel regions for prefill. The decode ring reuses
+    // the same storage and can run ahead across any number of short panels.
+    assign b_wr_addr = single_row ? {7'd0,pair_wr_q[5:0]} :
+        ({1'b0,b_k_q} + ((overlap && rx_panel_q[0]) ? 13'd2432 : 13'd0));
+    assign b_rd_addr = single_row ? {7'd0,pair_rd_q[5:0]} :
+        ({1'b0,issue_k_q} + ((overlap && panel_q[0]) ? 13'd2432 : 13'd0));
+    assign pair_stored = single_row ? pair_wr_q != pair_rd_q :
+        (rx_panel_q > panel_q || (rx_panel_q == panel_q && b_k_q > issue_k_q));
+    assign pair_arriving = receive_b && input_fire && b_half_q && !bad_input &&
+        !pair_stored && (single_row || (rx_panel_q == panel_q && b_k_q == issue_k_q));
+    always_ff @(posedge clk) begin
+        if (b_rd_en && !pair_arriving) begin
+            b0_rd_q <= b0_q[b_rd_addr];
+            b1_rd_q <= b1_q[b_rd_addr];
+        end
     end
 
     assign tile_req_valid = phase == RUN_START && os_active;
@@ -121,14 +169,14 @@ module m8_prefill_decode_top #(
             else
                 mac_a[r*8 +: 8] = tile_q ? a_rd_high[r*64+feed_k_q[2:0]*8 +: 8] : a_rd_low[r*64+feed_k_q[2:0]*8 +: 8];
         end
-        if (stream_mac_active) mac_b = {b_pair1_q,b_pair0_q};
+        if (stream_mac_active || (overlap && forward_q)) mac_b = {b_pair1_q,b_pair0_q};
         else mac_b = {b1_rd_q,b0_rd_q};
     end
     assign a_rd_en = phase == RUN_FEED ?
-        ((!feed_pending_q || (mac_valid && mac_ready)) && issue_k_q < k_q) :
+        ((!feed_pending_q || (mac_valid && mac_ready)) && issue_k_q < k_q &&
+         (!overlap || pair_stored || pair_arriving)) :
         (phase == STREAM_B && input_fire && !bad_input && (gemv_active ? !b_half_q : b_half_q));
     assign b_rd_en = phase == RUN_FEED && a_rd_en;
-    assign b_rd_addr = issue_k_q;
 
     compute_engine_top #(.M_ROWS(16), .N_COLS(16), .MAX_SLICE_K(4096), .MAX_TOTAL_K(4096),
         .ACC_WIDTH(32), .DSP_MAPPING("yes"), .DSP_ROWS(12), .MAC_PIPELINE(1'b0),
@@ -167,10 +215,12 @@ module m8_prefill_decode_top #(
     assign scalar_last = result_row + 1'b1 >= tile_m && result_col + 1'b1 >= tile_n &&
          tile_q + 1'b1 >= tile_count && panel_q + 1'b1 >= panel_count;
     assign scalar_flush = scalar_row_end && !scalar_col[0];
-    assign output_slot = !out_valid_q || m_ready;
+    assign output_slot = !out_valid_q || take_pack;
     assign scalar_ready = (scalar_col[0] || scalar_flush) ? output_slot : 1'b1;
     assign result_ready = scalar_ready && !bad_input;
-    assign slice_rsp_ready = !bad_input && !out_valid_q && !pack_half_q;
+    assign final_tile = tile_q + 1'b1 >= tile_count && panel_q == last_panel_q;
+    assign slice_rsp_ready = !bad_input && !pack_half_q &&
+        ((overlap && !final_tile) ? output_slot : (!out_valid_q && queue_empty));
 
     always_comb begin
         s_ready = 1'b0;
@@ -180,12 +230,18 @@ module m8_prefill_decode_top #(
             // high-half capture waits until the single pending vector retires.
             // This keeps ready independent of M8 mac_ready and its cancel path.
             STREAM_B: s_ready = rstn && (gemv_active || !stream_pending_q || !b_half_q);
+            RUN_START, RUN_FEED, RUN_WAIT: if (overlap) begin
+                s_ready = rstn && rx_panel_q < panel_count &&
+                    (single_row ? (pair_wr_q - pair_rd_q < 7'd64) :
+                     (rx_panel_q <= panel_q + 8'd1));
+            end
             default: s_ready = 1'b0;
         endcase
     end
 
     always_ff @(posedge clk) begin
         if (!rstn) begin
+            rx_panel_q <= '0; pair_wr_q <= '0; pair_rd_q <= '0; forward_q <= 1'b0;
             phase <= IDLE; m_q <= '0; n_q <= '0; k_q <= '0; za_q <= '0; mode_q <= '0;
             a_row_q <= '0; a_word_q <= '0; panel_q <= '0; b_k_q <= '0; b_half_q <= 1'b0;
             last_panel_q <= '0; last_k_q <= '0;
@@ -195,7 +251,7 @@ module m8_prefill_decode_top #(
             out_keep_q <= '0; out_last_q <= 1'b0; pack_half_q <= 1'b0; pack_lo_q <= '0;
             gemv_panel_done_q <= 1'b0;
         end else begin
-            if (out_valid_q && m_ready) out_valid_q <= 1'b0;
+            if (out_valid_q && take_pack) out_valid_q <= 1'b0;
             if (gemv_active && gemv_out_valid && output_slot && !bad_input) begin
                 out_valid_q <= 1'b1;
                 out_data_64_q <= gemv_out_data;
@@ -209,6 +265,30 @@ module m8_prefill_decode_top #(
                     if (pack_half_q) begin out_data_64_q <= {scalar_value,pack_lo_q}; out_keep_q <= 8'hff; end
                     else begin out_data_64_q <= {32'd0,scalar_value}; out_keep_q <= 8'h0f; end
                     pack_half_q <= 1'b0;
+                end
+            end
+            // Never infer a read-during-write value: when issuing the
+            // just-completed pair, forward both halves alongside the A read.
+            if (receive_b && input_fire && !bad_input) begin
+                b_half_q <= !b_half_q;
+                if (!b_half_q) begin
+                    stream_b_q <= s_data;
+                    b0_q[b_wr_addr] <= s_data;
+                end else begin
+                    b1_q[b_wr_addr] <= s_data;
+                    if (single_row) pair_wr_q <= pair_wr_q + 1'b1;
+                    if (b_k_q == last_k_q) begin
+                        b_k_q <= '0;
+                        rx_panel_q <= rx_panel_q + 1'b1;
+                    end else b_k_q <= b_k_q + 1'b1;
+                end
+            end
+            if (overlap && b_rd_en) begin
+                if (single_row) pair_rd_q <= pair_rd_q + 1'b1;
+                forward_q <= pair_arriving;
+                if (pair_arriving) begin
+                    b_pair0_q <= stream_b_q;
+                    b_pair1_q <= s_data;
                 end
             end
             if (phase == STREAM_B && input_fire && !bad_input) begin
@@ -228,8 +308,8 @@ module m8_prefill_decode_top #(
                     if (gemv_active) begin stream_pending_q <= 1'b1; stream_k_q <= b_k_q; end
                 end
                 if ((mode_q == 1 && m_q > 16)) begin
-                    if (!b_half_q) b0_q[b_k_q] <= s_data;
-                    else b1_q[b_k_q] <= s_data;
+                    if (!b_half_q) b0_q[b_wr_addr] <= s_data;
+                    else b1_q[b_wr_addr] <= s_data;
                 end
             end
             if (mac_valid && mac_ready) begin
@@ -246,6 +326,7 @@ module m8_prefill_decode_top #(
                         (cmd_mode == 1 && (!ENABLE_PD || cmd_m < 2)) ||
                         (cmd_mode == 2 && (!ENABLE_PD || cmd_m != 1))) phase <= ERROR_STATE;
                     else begin
+                        rx_panel_q <= '0; pair_wr_q <= '0; pair_rd_q <= '0; forward_q <= 1'b0;
                         m_q <= cmd_m; n_q <= cmd_n; k_q <= cmd_k; za_q <= cmd_za; mode_q <= cmd_mode;
                         last_panel_q <= (cmd_n - 1'b1) >> 4;
                         last_k_q <= cmd_k - 1'b1;
@@ -256,7 +337,7 @@ module m8_prefill_decode_top #(
                 LOAD_A: if (input_fire && !bad_input) begin
                     if (a_row_q + 1 >= m_q && a_word_q + 1 >= a_words_per_row) begin
                         a_row_q <= '0; a_word_q <= '0;
-                        if (gemv_active) phase <= RUN_START;
+                        if (overlap || gemv_active) phase <= RUN_START;
                         else if (stream_os) phase <= RUN_START;
                         else phase <= LOAD_B;
                     end else if (a_word_q + 1 >= a_words_per_row) begin
@@ -264,9 +345,9 @@ module m8_prefill_decode_top #(
                     end else a_word_q <= a_word_q + 1'b1;
                 end
                 LOAD_B: if (input_fire && !bad_input) begin
-                    if (!b_half_q) begin b0_q[b_k_q] <= s_data; b_half_q <= 1'b1; end
+                    if (!b_half_q) begin b0_q[b_wr_addr] <= s_data; b_half_q <= 1'b1; end
                     else begin
-                        b1_q[b_k_q] <= s_data; b_half_q <= 1'b0;
+                        b1_q[b_wr_addr] <= s_data; b_half_q <= 1'b0;
                         if (b_k_q + 1 >= k_q) begin
                             b_k_q <= '0;
                             phase <= RUN_START; tile_q <= 1'b0;
@@ -296,7 +377,8 @@ module m8_prefill_decode_top #(
                 RUN_WAIT: if (slice_rsp_valid && slice_rsp_ready) begin
                     if (!tile_q && tile_count > 1) begin tile_q <= 1'b1; phase <= RUN_START; end
                     else if (panel_q + 1 < panel_count) begin
-                        panel_q <= panel_q + 1'b1; tile_q <= 1'b0; b_k_q <= '0; b_half_q <= 1'b0;
+                        panel_q <= panel_q + 1'b1; tile_q <= 1'b0;
+                        if (!overlap) begin b_k_q <= '0; b_half_q <= 1'b0; end
                         if (mode_q == 0) phase <= LOAD_B; else phase <= RUN_START;
                     end else if (!out_valid_q && !pack_half_q) phase <= TERMINAL;
                 end
@@ -313,6 +395,7 @@ module m8_prefill_decode_top #(
             if (gemv_active && gemv_in_valid && !input_fire) stream_pending_q <= 1'b0;
             if (bad_input || os_fault_live) begin
                 phase <= ERROR_STATE;
+                rx_panel_q <= '0; pair_wr_q <= '0; pair_rd_q <= '0; forward_q <= 1'b0;
                 feed_pending_q <= 1'b0;
                 stream_pending_q <= 1'b0;
                 b_half_q <= 1'b0;

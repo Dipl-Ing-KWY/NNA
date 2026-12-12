@@ -1,5 +1,8 @@
 // Experimental fixed projection transport around the existing M8 vector/result ports.
-module matrix_w0_projection(
+module matrix_w0_projection #(
+    parameter bit PREFETCH_B = 1'b0,
+    parameter bit QUEUE_C = 1'b0
+) (
     input logic clk,rstn,start,cancel,ack,ffn3,input logic [31:0] a_base,b_base,
     input logic [63:0] generation,input logic [7:0] za,
     output logic cmd_valid,input logic cmd_ready,output logic [71:0] cmd,
@@ -18,10 +21,14 @@ module matrix_w0_projection(
     output logic c_sts_ready,done,offline
 );
     wire writer_offline;
+    // Do not open a new read range on the edge a private write fails.
+    // Previously offered commands retain their existing handshake contract.
+    wire write_reject=(PREFETCH_B || QUEUE_C) && c_sts_valid && c_sts_ready &&
+                      (!c_sts_keep || !c_sts_last || c_sts!=8'h86);
     assign offline=input_offline || writer_offline;
-    matrix_w0_projection_input input_path(.done(input_done),.offline(input_offline),
-        .start(start && !offline),.ack(ack && done),.cancel(cancel || writer_offline),.*);
-    matrix_private_c_writer writer(.input_fault(input_offline),.offline(writer_offline),
+    matrix_w0_projection_input #(.PREFETCH_B(PREFETCH_B),.EARLY_FAULT(PREFETCH_B || QUEUE_C)) input_path(.done(input_done),.offline(input_offline),
+        .start(start && !offline),.ack(ack && done),.cancel(cancel || writer_offline || write_reject),.*);
+    matrix_private_c_writer #(.QUEUE_C(QUEUE_C)) writer(.input_fault(input_offline),.offline(writer_offline),
         .cmd(c_cmd),.cmd_valid(c_cmd_valid),.cmd_ready(c_cmd_ready),
         .sts_valid(c_sts_valid),.sts_keep(c_sts_keep),.sts_last(c_sts_last),
         .sts(c_sts),.sts_ready(c_sts_ready),.*);

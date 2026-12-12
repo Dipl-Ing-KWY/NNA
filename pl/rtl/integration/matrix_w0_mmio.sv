@@ -1,5 +1,8 @@
 // Independent experimental AXI-Lite slave. Decode the full GP address; no high-address aliases.
-module matrix_w0_mmio(
+module matrix_w0_mmio #(
+    parameter bit PREFETCH_B = 1'b0,
+    parameter bit QUEUE_C = 1'b0
+) (
     input logic clk,rstn, input logic m8_fault, output logic irq,
     output logic ffn3, output logic cancel,
     input wire logic [31:0] s_axi_awaddr,
@@ -74,7 +77,7 @@ module matrix_w0_mmio(
     wire bad_status=(rd_status && (!sts_last || !sts_keep || sts!=8'h85)) ||
                     (wr_status && (!c_sts_last || !c_sts_keep || c_sts!=8'h86));
     assign cancel=abort_req || m8_fault || state==ISOLATED || (state==BUSY && error_code!=0);
-    matrix_w0_projection path(.*);
+    matrix_w0_projection #(.PREFETCH_B(PREFETCH_B),.QUEUE_C(QUEUE_C)) path(.*);
 
     logic [31:0] count[10];
     // Capture the accepted beat before the 32-bit saturating accumulator.
