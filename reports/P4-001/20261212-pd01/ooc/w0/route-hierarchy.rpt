@@ -1,0 +1,37 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (win64) Build 6299465 Fri Nov 14 19:35:11 GMT 2025
+| Date         : Sat Dec 12 19:53:33 2026
+| Host         : wujie14 running 64-bit major release  (build 9200)
+| Command      : report_utilization -hierarchical -hierarchical_depth 3 -file route-hierarchy.rpt
+| Design       : navigator_matrix_w0_engine
+| Device       : xc7z020clg400-2
+| Speed File   : -2
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++---------------------------------+----------------------------+------------+------------+---------+------+------+--------+--------+------------+
+|             Instance            |           Module           | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | DSP Blocks |
++---------------------------------+----------------------------+------------+------------+---------+------+------+--------+--------+------------+
+| navigator_matrix_w0_engine      |                      (top) |      12075 |      11761 |      44 |  270 | 6735 |     46 |      2 |        192 |
+|   (navigator_matrix_w0_engine)  |                      (top) |          0 |          0 |       0 |    0 |    0 |      0 |      0 |          0 |
+|   control                       |             matrix_w0_mmio |       1964 |       1920 |      44 |    0 | 1114 |     46 |      2 |          0 |
+|     (control)                   |             matrix_w0_mmio |         42 |         42 |       0 |    0 |  559 |      0 |      0 |          0 |
+|     bus                         |              axil_frontend |        414 |        414 |       0 |    0 |  106 |      0 |      0 |          0 |
+|     path                        |       matrix_w0_projection |       1509 |       1465 |      44 |    0 |  449 |     46 |      2 |          0 |
+|       input_path                | matrix_w0_projection_input |       1070 |       1070 |       0 |    0 |  292 |     46 |      2 |          0 |
+|       writer                    |    matrix_private_c_writer |        441 |        397 |      44 |    0 |  157 |      0 |      0 |          0 |
+|   m8                            |         compute_engine_top |      10112 |       9842 |       0 |  270 | 5621 |      0 |      0 |        192 |
+|     (m8)                        |         compute_engine_top |         47 |         47 |       0 |    0 |  109 |      0 |      0 |          0 |
+|     standard_weights.array_inst |             systolic_array |      10065 |       9795 |       0 |  270 | 5512 |      0 |      0 |        192 |
++---------------------------------+----------------------------+------------+------------+---------+------+------+--------+--------+------------+
+* Note: The sum of lower-level cells may be larger than their parent cells total, due to cross-hierarchy LUT combining

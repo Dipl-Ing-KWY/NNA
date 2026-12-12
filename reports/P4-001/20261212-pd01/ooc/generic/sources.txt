@@ -1,0 +1,6 @@
+2025.2 xc7z020clg400-2 m8_prefill_decode_top generic -generic {ENABLE_PD=0 DECODE_IMPL=0}
+pl/rtl/compute/systolic_array.sv
+pl/rtl/compute/compute_engine_top.sv
+pl/rtl/dataflow/m7_a_panel_cache.sv
+pl/rtl/compute/m8_pd_gemv.sv
+pl/rtl/compute/m8_prefill_decode_top.sv

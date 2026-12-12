@@ -1,0 +1,5 @@
+create_clock -name compute -period 10.000 [get_ports clk]
+set_input_delay -clock compute -max 1.0 [get_ports -filter {DIRECTION == IN && NAME != clk}]
+set_input_delay -clock compute -min 0.0 [get_ports -filter {DIRECTION == IN && NAME != clk}]
+set_output_delay -clock compute -max 1.0 [all_outputs]
+set_output_delay -clock compute -min 0.0 [all_outputs]

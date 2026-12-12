@@ -1,0 +1,142 @@
+{
+  "version": "2025.2",
+  "part": "xc7z020clg400-2",
+  "top": "m8_prefill_decode_top",
+  "build": "2025.2 xc7z020clg400-2 m8_prefill_decode_top generic -generic {ENABLE_PD=0 DECODE_IMPL=0}",
+  "run": "build/pd01/generic-03",
+  "source_sha256_lf": {
+    "pl/rtl/compute/systolic_array.sv": "c9d576fd77143263dbb85bf5d0436b2f4355997ca16b2dfa570afda793c40a45",
+    "pl/rtl/compute/compute_engine_top.sv": "6666b64ff127d6a9670380f887bd21dfa1543da1c80e91bc8ae82c4be18883d5",
+    "pl/rtl/dataflow/m7_a_panel_cache.sv": "b044ea8cc6d5c77300db6b87464f28acfc094250a1b3369975b7976346f8e25a",
+    "pl/rtl/compute/m8_pd_gemv.sv": "9933b555249f34499ad4c58683a6e17b1a8a704bdcf8b586c6574d8596b63b09",
+    "pl/rtl/compute/m8_prefill_decode_top.sv": "dcb84cfeb0a901cf5267f4e7a7dcb2ece97f177d83aad34a16a4571a14a6f9c9"
+  },
+  "measured": {
+    "synth": {
+      "wns": 1.166,
+      "tns": 0.0,
+      "setup_fail": 0,
+      "setup_n": 32780,
+      "whs": -0.409,
+      "ths": -908.543,
+      "hold_fail": 2253,
+      "hold_n": 32780,
+      "wpws": 4.146,
+      "tpws": 0.0,
+      "pulse_fail": 0,
+      "pulse_n": 7040,
+      "lut": 11984,
+      "ff": 6457,
+      "bram36": 46,
+      "bram18": 2,
+      "dsp": 192,
+      "check_timing": {
+        "no_clock": 0,
+        "constant_clock": 0,
+        "pulse_width_clock": 0,
+        "unconstrained_internal_endpoints": 0,
+        "no_input_delay": 0,
+        "no_output_delay": 0,
+        "multiple_clock": 0,
+        "generated_clocks": 0,
+        "loops": 0,
+        "partial_input_delay": 0,
+        "partial_output_delay": 0,
+        "latch_loops": 0
+      },
+      "worst": [
+        "max 1.166 a_high/row_bank[0].mem_reg/CLKARDCLK -> os_engine/standard_weights.array_inst/matrix_array.rows[0].cols[0].acc_reg[0][0]/A[10]",
+        "min -0.409 s_data[0] -> a_high/row_bank[0].mem_reg/DIADI[0]"
+      ]
+    },
+    "route": {
+      "wns": -0.038,
+      "tns": -0.207,
+      "setup_fail": 6,
+      "setup_n": 32798,
+      "whs": -0.409,
+      "ths": -906.096,
+      "hold_fail": 2251,
+      "hold_n": 32798,
+      "wpws": 4.146,
+      "tpws": 0.0,
+      "pulse_fail": 0,
+      "pulse_n": 7046,
+      "lut": 11728,
+      "ff": 6463,
+      "bram36": 46,
+      "bram18": 2,
+      "dsp": 192,
+      "check_timing": {
+        "no_clock": 0,
+        "constant_clock": 0,
+        "pulse_width_clock": 0,
+        "unconstrained_internal_endpoints": 0,
+        "no_input_delay": 0,
+        "no_output_delay": 0,
+        "multiple_clock": 0,
+        "generated_clocks": 0,
+        "loops": 0,
+        "partial_input_delay": 0,
+        "partial_output_delay": 0,
+        "latch_loops": 0
+      },
+      "worst": [
+        "max -0.038 a_low/row_bank[0].mem_reg/CLKARDCLK -> os_engine/standard_weights.array_inst/matrix_array.rows[0].cols[0].acc_reg[0][0]/A[8]",
+        "min -0.409 s_data[0] -> a_high/row_bank[0].mem_reg/DIADI[0]"
+      ]
+    }
+  },
+  "rtl_commit": "9a92c23b51a6a32958890eea18ca12f120bf688c",
+  "tool_complete": true,
+  "critical_warnings": [],
+  "local_artifact_sha256": {
+    "sources.txt": "9a4d099f01d054cd6399f02882b6dc0cfaa43c67e83630c2d85ff9a1de15c519",
+    "pd_clock.xdc": "73cc87cfee5f125667ce1288df16f833d68c1e4571833c9e27d68ce4dbb4fe90",
+    "vivado.log": "150d6ab85d360ce48e7a5a7a4e00293c4cecc7f7e76247b828ba39c698fd0e3c",
+    "route-status.rpt": "c05b8607d0371c3ab0c7bd83f5c421a71a33282e14d710f1f974f9c5990f0a91",
+    "route-cdc.rpt": "b6748da75a08b64f3417e671680f3634f8134429248aa3aab33ec14693516e01",
+    "route-drc.rpt": "2b600a6839793f72f6d02d0db489db4af7396dca1f98c85398406905ab0d3da5",
+    "routed.dcp": "c056e5714de8fbf5045c5f388fcd51c5327cabe11f8a67451092f66a7de09e78",
+    "synth-check.rpt": "dab6e798fafc2ec4eaeca716290e8ba1673f0abd31547aca3b4561df9243ee36",
+    "synth-timing.rpt": "a07a3a73b3ab08f466375f4474cbb12d5c5078d622f7d05b74c11da4ef319b1d",
+    "synth-util.rpt": "dc9c9120bbb50221834c0ab9e0b2a4de8692702fd05df68349d999cf0abbb830",
+    "synth-hierarchy.rpt": "1c7637c89d52602b6142f850728bad8f4ef7e272ffedd88987d6ee60c4d9a99b",
+    "synth-slack.txt": "de8a445a1c930573da63a9bcb02e375aa1c04caa6599ecdacdb0c1e96cbab2de",
+    "route-check.rpt": "0f7c00bfbee61bf90761abd3d8556882a6b6fe2d48dc58360561ce7da4c1806f",
+    "route-timing.rpt": "a3e837178663e9e606cc5d2bd9765955a673e459a5b4222c0aee9b26844a02fa",
+    "route-util.rpt": "d69c19d5781c594560eacaed2ffd749280a47fe68026dc9589ae6aac0c0b318e",
+    "route-hierarchy.rpt": "8b4cd8023eac1678daebfcc4838da0caff96d390707abbaa08b1f844dd1785e7",
+    "route-slack.txt": "5418cc42a81a92db2c1bffbb7f2092ae6e7697346f7ebc212e006187350bd85e"
+  },
+  "top_level_port_caveats": [
+    "WARNING: [Timing 38-242] The property HD.CLK_SRC of clock port \"clk\" is not set. In out-of-context mode, this prevents timing estimation for clock delay/skew",
+    "WARNING: [Route 35-198] Port \"s_data[31]\" does not have an associated HD.PARTPIN_LOCS, which will prevent the partial routing of the signal \"s_data[31]\". Without this partial route, timing analysis to/from this port will not be accurate, and no routing information for this port can be exported."
+  ],
+  "routing": {
+    "routable nets": 28908,
+    "fully routed nets": 28908,
+    "nets with routing errors": 0
+  },
+  "cdc": "All paths are Safely Timed.",
+  "tcl_hash_lf": {
+    "implement_m8_prefill_decode.tcl": "73491d0a87e5a6120c79ef6ed1247fd1b6f9647c5dd3defe89921aa5e8b65402",
+    "report_m8_pd_internal.tcl": "331f58944e75922294fda9336458dd5a18af306236bca7ea3fbf14c8e6bf1903"
+  },
+  "query_report": "build/pd01/check-pd-03/generic-03-internal.txt",
+  "path_slack_ns": {
+    "overall_max": -0.038,
+    "overall_min": -0.409,
+    "internal_max": -0.038,
+    "internal_min": 0.092,
+    "inputs_max": 1.723,
+    "inputs_min": -0.409,
+    "outputs_max": 3.954,
+    "outputs_min": 0.789,
+    "framing_max": 2.005,
+    "framing_min": 0.471,
+    "framing_to_os_max": 2.005,
+    "framing_to_os_min": 0.544
+  },
+  "timing_met": false
+}

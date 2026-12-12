@@ -1,0 +1,15 @@
+1. REPORT SUMMARY
+-----------------
+            Netlist: m8_prefill_decode_top
+          Floorplan: design_1
+      Design limits: <entire design considered>
+           Ruledeck: default
+             Max checks: <unlimited>
+             Checks found: 194
++--------+----------+------------------------+--------+
+| Rule   | Severity | Description            | Checks |
++--------+----------+------------------------+--------+
+| DPIP-1 | Warning  | Input pipelining       | 2      |
+| DPOP-2 | Warning  | MREG Output pipelining | 191    |
+| ZPS7-1 | Warning  | PS7 block required     | 1      |
++--------+----------+------------------------+--------+

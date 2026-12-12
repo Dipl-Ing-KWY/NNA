@@ -1,0 +1,34 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (win64) Build 6299465 Fri Nov 14 19:35:11 GMT 2025
+| Date         : Sat Dec 12 20:22:24 2026
+| Host         : wujie14 running 64-bit major release  (build 9200)
+| Command      : report_utilization -hierarchical -hierarchical_depth 3 -file route-hierarchy.rpt
+| Design       : m8_prefill_decode_top
+| Device       : xc7z020clg400-2
+| Speed File   : -2
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++---------------------------------+--------------------+------------+------------+---------+------+------+--------+--------+------------+
+|             Instance            |       Module       | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | DSP Blocks |
++---------------------------------+--------------------+------------+------------+---------+------+------+--------+--------+------------+
+| m8_prefill_decode_top           |              (top) |      13248 |      12953 |       0 |  295 | 7310 |     46 |      2 |        192 |
+|   (m8_prefill_decode_top)       |              (top) |         77 |         77 |       0 |    0 |  451 |     14 |      2 |          0 |
+|   a_high                        |   m7_a_panel_cache |        307 |        307 |       0 |    0 |    0 |     16 |      0 |          0 |
+|   a_low                         | m7_a_panel_cache_0 |       1424 |       1424 |       0 |    0 |    0 |     16 |      0 |          0 |
+|   gemv                          |         m8_pd_gemv |        754 |        754 |       0 |    0 |  662 |      0 |      0 |          0 |
+|   os_engine                     | compute_engine_top |      10688 |      10393 |       0 |  295 | 6197 |      0 |      0 |        192 |
+|     (os_engine)                 | compute_engine_top |        260 |        259 |       0 |    1 |  175 |      0 |      0 |          0 |
+|     standard_weights.array_inst |     systolic_array |      10429 |      10135 |       0 |  294 | 6022 |      0 |      0 |        192 |
++---------------------------------+--------------------+------------+------------+---------+------+------+--------+--------+------------+
+* Note: The sum of lower-level cells may be larger than their parent cells total, due to cross-hierarchy LUT combining

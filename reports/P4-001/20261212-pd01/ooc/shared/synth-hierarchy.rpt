@@ -1,0 +1,32 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (win64) Build 6299465 Fri Nov 14 19:35:11 GMT 2025
+| Date         : Sat Dec 12 20:17:41 2026
+| Host         : wujie14 running 64-bit major release  (build 9200)
+| Command      : report_utilization -hierarchical -hierarchical_depth 3 -file synth-hierarchy.rpt
+| Design       : m8_prefill_decode_top
+| Device       : xc7z020clg400-2
+| Speed File   : -2
+| Design State : Synthesized
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++---------------------------------+--------------------+------------+------------+---------+------+------+--------+--------+------------+
+|             Instance            |       Module       | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | DSP Blocks |
++---------------------------------+--------------------+------------+------------+---------+------+------+--------+--------+------------+
+| m8_prefill_decode_top           |              (top) |      12262 |      11967 |       0 |  295 | 6661 |     46 |      2 |        192 |
+|   (m8_prefill_decode_top)       |              (top) |         72 |         72 |       0 |    0 |  443 |     14 |      2 |          0 |
+|   a_high                        |   m7_a_panel_cache |        301 |        301 |       0 |    0 |    0 |     16 |      0 |          0 |
+|   a_low                         | m7_a_panel_cache_0 |        793 |        793 |       0 |    0 |    0 |     16 |      0 |          0 |
+|   os_engine                     | compute_engine_top |      11078 |      10783 |       0 |  295 | 6214 |      0 |      0 |        192 |
+|     (os_engine)                 | compute_engine_top |        262 |        261 |       0 |    1 |  192 |      0 |      0 |          0 |
+|     standard_weights.array_inst |     systolic_array |      10816 |      10522 |       0 |  294 | 6022 |      0 |      0 |        192 |
++---------------------------------+--------------------+------------+------------+---------+------+------+--------+--------+------------+

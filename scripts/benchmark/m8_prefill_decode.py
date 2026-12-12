@@ -46,7 +46,7 @@ def transport(m, n, k, bases):
     return dict(read=rd, scatter_c=wr, contiguous_c=traffic([(c, m * n * 4)]))
 
 
-def project(job, m, a):
+def project(job, m, a, panel):
     n, k = job["n"], job["k"]
     if n % 16 or k % 8 or not 1 <= m <= job["m"]:
         raise ValueError("this transport ledger is for full-width archived cuts only")
@@ -67,6 +67,7 @@ def project(job, m, a):
             raise ValueError("W0 FFN3 command cross-check")
     return dict(node=job["node"], m=m, n=n, k=k, za=job["za"], mac=m*n*k,
                 a_prefix_sha256=digest(a[:m*k]), bpanel_sha256=job["panel_sha256"],
+                input_stream_sha256=digest(a[:m*k] + panel),
                 bytes_abc=[m*k, k*n, 4*m*n], beats_abc=[m*k//8, 2*p*k, write],
                 external_b_copies=1, onchip_replay_vectors_generic=p*t*k,
                 onchip_replay_vectors_streaming=p*(t-1)*k,
@@ -90,7 +91,12 @@ def build():
         if (any(job[key] != value for key, value in desc.items()) or
                 (digest(a), digest(b), za) != (job["a_sha256"], job["b_sha256"], job["za"])):
             raise ValueError(f"unbound projection {i}")
-        cuts.extend(project(job, m, a) for m in (1, 16, 32))
+        n, k = job["n"], job["k"]
+        panel = b"".join(b[r*n + col:r*n + col + 16]
+                         for col in range(0, n, 16) for r in range(k))
+        if digest(panel) != job["panel_sha256"]:
+            raise ValueError(f"Bpanel-v1 mismatch at projection {i}")
+        cuts.extend(project(job, m, a, panel) for m in (1, 16, 32))
     return dict(deployable=False, scope="analytical, no physical DMA or AXI measurement",
                 model_sha256=ident["model_sha256"], input_order="prefix rows of captured A, Bpanel-v1",
                 page_bytes=4096, max_burst_beats=16, base_addresses=BASES,

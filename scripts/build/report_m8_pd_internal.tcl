@@ -21,12 +21,27 @@ foreach item $argv {
     set fd [open $file w]
     puts $fd "[version -short] [current_design] [get_property PART [current_design]]"
     puts $fd "[get_clocks] period_ns=[get_property PERIOD [get_clocks compute]] clocked_cells=[llength $regs]"
-    foreach scope {overall internal} {
+    set inputs [get_ports -filter {DIRECTION == IN && NAME != clk}]
+    set scopes [dict create overall {} internal [list -from $regs -to $regs] \
+        inputs [list -from $inputs] outputs [list -to [all_outputs]]]
+    # The frame checker can invalidate work in flight on the handshake edge.
+    # Inspect the external pins and OS sinks under the same, unmodified XDC.
+    set ctrl [get_ports -quiet {s_last s_valid}]
+    if {[llength $ctrl]} {
+        set os_regs [filter $regs {NAME =~ *os_engine/*}]
+        dict set scopes framing [list -from $ctrl -to $regs]
+        if {[llength $os_regs]} {
+            dict set scopes framing_to_os [list -from $ctrl -to $os_regs]
+        }
+    }
+    dict for {scope args_extra} $scopes {
         foreach kind {max min} {
-            set args_extra {}
-            if {$scope eq "internal"} {set args_extra [list -from $regs -to $regs]}
             set path [get_timing_paths -delay_type $kind -max_paths 1 -nworst 1 {*}$args_extra]
-            if {![llength $path]} {error "missing $scope $kind path"}
+            if {![llength $path]} {
+                if {$scope ne "framing_to_os"} {error "missing $scope $kind path"}
+                puts $fd "$scope $kind NO_TIMED_PATH"
+                continue
+            }
             puts $fd "$scope $kind [get_property SLACK $path] [get_property STARTPOINT_PIN $path] -> [get_property ENDPOINT_PIN $path]"
         }
     }

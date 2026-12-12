@@ -1,0 +1,161 @@
+{
+  "phase": "Superseded second synthesis screen. Use the corrected snapshot for comparisons.",
+  "commit": "347dcf27fb0ee4dff924273b529a528b069cd2e1",
+  "profiles": {
+    "generic": {
+      "sources_sha256": {
+        "pl/rtl/compute/m8_pd_gemv.sv": "9933B555249F34499AD4C58683A6E17B1A8A704BDCF8B586C6574D8596B63B09",
+        "pl/rtl/compute/m8_prefill_decode_top.sv": "BB630B51CC753371D08E7E9FE9E35804F77ED8029D1F015332AD6BE8A5579AAB",
+        "pl/rtl/compute/compute_engine_top.sv": "D52C14034F077771780D22772E3BD2B9D8F8EF801989FA9F0C605B76DE73E3F7",
+        "pl/rtl/compute/systolic_array.sv": "EBB44BB184AA349969BA95AD5E13DDB3922199812EAB0EE889A814C49C0A6EAE",
+        "pl/rtl/dataflow/m7_a_panel_cache.sv": "D8D27F0324636B54E6578FFE46D61405F5D89188B3C88D70B06F55AA29C9EFC5"
+      },
+      "synthesis": "2025.2 xc7z020clg400-2 m8_prefill_decode_top generic -generic {ENABLE_PD=0 DECODE_IMPL=0}",
+      "hierarchy": [
+        "|             Instance            |       Module       | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | DSP Blocks |",
+        "| m8_prefill_decode_top           |              (top) |      11975 |      11680 |       0 |  295 | 6440 |     46 |      2 |        192 |",
+        "|   os_engine                     | compute_engine_top |      11100 |      10805 |       0 |  295 | 6197 |      0 |      0 |        192 |"
+      ],
+      "estimates": [
+        "max 1.166 a_high/row_bank[0].mem_reg/CLKARDCLK -> os_engine/standard_weights.array_inst/matrix_array.rows[0].cols[0].acc_reg[0][0]/A[10]",
+        "min -0.409 s_data[0] -> a_high/row_bank[0].mem_reg/DIADI[0]"
+      ],
+      "route_slack": [
+        "max 0.539 a_low/row_bank[0].mem_reg/CLKARDCLK -> os_engine/standard_weights.array_inst/matrix_array.rows[0].cols[0].acc_reg[0][0]/A[16]",
+        "min -0.419 cmd_n[1] -> n_q_reg[1]/D"
+      ],
+      "route": [
+        "|             Instance            |       Module       | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | DSP Blocks |",
+        "| m8_prefill_decode_top           |              (top) |      11719 |      11424 |       0 |  295 | 6445 |     46 |      2 |        192 |",
+        "|   os_engine                     | compute_engine_top |      10837 |      10542 |       0 |  295 | 6202 |      0 |      0 |        192 |"
+      ],
+      "raw_sha256": {
+        "route-hierarchy.rpt": "5422af6ed59b4e3d4d51f64c82002796a1a2f1050bfa8106881ae329638f70fb",
+        "route-slack.txt": "fcf8e492835b8586ae967fa879b75f6097dfd9ed6974ba0283b621b5fd794b66",
+        "route-timing.rpt": "becc662b37301a296a9900a41ecfb1826bbdd88ca6800487fe12d1c402764eb2",
+        "vivado.log": "66c9460fde343b3aac628ea624575f8eacec6d0d2d85d3882dcf8a5014c9560b",
+        "routed.dcp": "440ef3207bd55c7f0bdadc98d43b7c0be0172a593fd05053a67965d62bf920d1"
+      },
+      "path_checks": [
+        "2025.2 checkpoint_routed xc7z020clg400-2",
+        "compute period_ns=10.000 clocked_cells=6980",
+        "overall max 0.539 a_low/row_bank[0].mem_reg/CLKARDCLK -> os_engine/standard_weights.array_inst/matrix_array.rows[0].cols[0].acc_reg[0][0]/A[16]",
+        "overall min -0.419 cmd_n[1] -> n_q_reg[1]/D",
+        "internal max 0.539 a_low/row_bank[0].mem_reg/CLKARDCLK -> os_engine/standard_weights.array_inst/matrix_array.rows[0].cols[0].acc_reg[0][0]/A[16]",
+        "internal min 0.101 os_engine/commit_pipe_reg_r_33/C -> os_engine/commit_pipe_reg_r_34/D",
+        "inputs max 0.979 rstn -> a_high/row_bank[4].mem_reg/WEBWE[7]",
+        "inputs min -0.419 cmd_n[1] -> n_q_reg[1]/D",
+        "outputs max 3.822 phase_reg[3]/C -> busy",
+        "outputs min 0.789 rstn -> cmd_ready",
+        "framing max 2.075 s_last -> a_high/row_bank[4].mem_reg/WEBWE[7]",
+        "framing min 0.432 s_last -> phase_reg[2]/D",
+        "framing_to_os max 3.498 s_last -> os_engine/col_q_reg[1]_rep__18/R",
+        "framing_to_os min 0.872 s_last -> os_engine/row_q_reg[0]/CE"
+      ]
+    },
+    "shared": {
+      "sources_sha256": {
+        "pl/rtl/compute/m8_pd_gemv.sv": "9933B555249F34499AD4C58683A6E17B1A8A704BDCF8B586C6574D8596B63B09",
+        "pl/rtl/compute/m8_prefill_decode_top.sv": "BB630B51CC753371D08E7E9FE9E35804F77ED8029D1F015332AD6BE8A5579AAB",
+        "pl/rtl/compute/compute_engine_top.sv": "D52C14034F077771780D22772E3BD2B9D8F8EF801989FA9F0C605B76DE73E3F7",
+        "pl/rtl/compute/systolic_array.sv": "EBB44BB184AA349969BA95AD5E13DDB3922199812EAB0EE889A814C49C0A6EAE",
+        "pl/rtl/dataflow/m7_a_panel_cache.sv": "D8D27F0324636B54E6578FFE46D61405F5D89188B3C88D70B06F55AA29C9EFC5"
+      },
+      "synthesis": "2025.2 xc7z020clg400-2 m8_prefill_decode_top shared -generic {ENABLE_PD=1 DECODE_IMPL=0}",
+      "hierarchy": [
+        "|             Instance            |       Module       | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | DSP Blocks |",
+        "| m8_prefill_decode_top           |              (top) |      12255 |      11960 |       0 |  295 | 6579 |     46 |      2 |        192 |",
+        "|   os_engine                     | compute_engine_top |      11120 |      10825 |       0 |  295 | 6197 |      0 |      0 |        192 |"
+      ],
+      "estimates": [
+        "max 0.875 a_low/row_bank[0].mem_reg/CLKARDCLK -> os_engine/standard_weights.array_inst/matrix_array.rows[0].cols[0].acc_reg[0][0]/A[10]",
+        "min -0.409 s_data[0] -> a_high/row_bank[0].mem_reg/DIADI[0]"
+      ],
+      "route_slack": [
+        "max 0.072 a_low/row_bank[0].mem_reg/CLKARDCLK -> os_engine/standard_weights.array_inst/matrix_array.rows[0].cols[0].acc_reg[0][0]/A[8]",
+        "min -0.419 s_data[31] -> b_pair0_q_reg[31]/D"
+      ],
+      "route": [
+        "|             Instance            |       Module       | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | DSP Blocks |",
+        "| m8_prefill_decode_top           |              (top) |      12013 |      11718 |       0 |  295 | 6579 |     46 |      2 |        192 |",
+        "|   os_engine                     | compute_engine_top |      10874 |      10579 |       0 |  295 | 6197 |      0 |      0 |        192 |"
+      ],
+      "raw_sha256": {
+        "route-hierarchy.rpt": "2868d6155ce6d0dec2ade37098cc7f58c012d9a8e5c8f66a21f37b09fbd06dca",
+        "route-slack.txt": "847ab9b2288e606cbb1476cca955e520994f2b6b6d60acfa935c2fd084f85923",
+        "route-timing.rpt": "1ee70750471d0056a5e6494734621ee89f0f3ee9aaf5a2f3685a5ccf6c5bf502",
+        "vivado.log": "8347024854877800ee65c97567703ce1b4562125eec6bea989baa62b41b5cd9e",
+        "routed.dcp": "4658d5ee98c52c0d45e39499dc8a8e0cbc0598a6b55c94734a901fca8e911e88"
+      },
+      "path_checks": [
+        "2025.2 checkpoint_routed xc7z020clg400-2",
+        "compute period_ns=10.000 clocked_cells=7114",
+        "overall max 0.072 a_low/row_bank[0].mem_reg/CLKARDCLK -> os_engine/standard_weights.array_inst/matrix_array.rows[0].cols[0].acc_reg[0][0]/A[8]",
+        "overall min -0.419 s_data[31] -> b_pair0_q_reg[31]/D",
+        "internal max 0.072 a_low/row_bank[0].mem_reg/CLKARDCLK -> os_engine/standard_weights.array_inst/matrix_array.rows[0].cols[0].acc_reg[0][0]/A[8]",
+        "internal min 0.055 os_engine/standard_weights.array_inst/matrix_array.rows[3].cols[5].systolic_links.b_link_reg[3][5][6]/C -> os_engine/standard_weights.array_inst/matrix_array.rows[9].cols[5].systolic_links.b_link_reg[9][5][6]_srl6___os_engine_standard_weights.array_inst_matrix_array.rows_r_4/D",
+        "inputs max 1.309 rstn -> os_engine/standard_weights.array_inst/matrix_array.rows[8].cols[1].acc_reg[8][1]/CEP",
+        "inputs min -0.419 s_data[31] -> b_pair0_q_reg[31]/D",
+        "outputs max 3.342 phase_reg[2]/C -> s_ready",
+        "outputs min 0.789 rstn -> cmd_ready",
+        "framing max 3.435 s_valid -> a_low/row_bank[6].mem_reg/WEBWE[0]",
+        "framing min 0.352 s_valid -> stream_pending_q_reg/D",
+        "framing_to_os max 4.457 s_valid -> os_engine/col_q_reg[1]_rep__0/R",
+        "framing_to_os min 0.676 s_last -> os_engine/col_q_reg[0]/CE"
+      ]
+    },
+    "gemv": {
+      "sources_sha256": {
+        "pl/rtl/compute/m8_pd_gemv.sv": "9933B555249F34499AD4C58683A6E17B1A8A704BDCF8B586C6574D8596B63B09",
+        "pl/rtl/compute/m8_prefill_decode_top.sv": "BB630B51CC753371D08E7E9FE9E35804F77ED8029D1F015332AD6BE8A5579AAB",
+        "pl/rtl/compute/compute_engine_top.sv": "D52C14034F077771780D22772E3BD2B9D8F8EF801989FA9F0C605B76DE73E3F7",
+        "pl/rtl/compute/systolic_array.sv": "EBB44BB184AA349969BA95AD5E13DDB3922199812EAB0EE889A814C49C0A6EAE",
+        "pl/rtl/dataflow/m7_a_panel_cache.sv": "D8D27F0324636B54E6578FFE46D61405F5D89188B3C88D70B06F55AA29C9EFC5"
+      },
+      "synthesis": "2025.2 xc7z020clg400-2 m8_prefill_decode_top gemv -generic {ENABLE_PD=1 DECODE_IMPL=1}",
+      "hierarchy": [
+        "|             Instance            |       Module       | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | DSP Blocks |",
+        "| m8_prefill_decode_top           |              (top) |      13467 |      13172 |       0 |  295 | 7312 |     46 |      2 |        192 |",
+        "|   gemv                          |         m8_pd_gemv |        759 |        759 |       0 |    0 |  662 |      0 |      0 |          0 |",
+        "|   os_engine                     | compute_engine_top |      10980 |      10685 |       0 |  295 | 6197 |      0 |      0 |        192 |"
+      ],
+      "estimates": [
+        "max 0.465 a_high/row_bank[0].mem_reg/CLKARDCLK -> os_engine/standard_weights.array_inst/matrix_array.rows[0].cols[0].acc_reg[0][0]/A[10]",
+        "min -0.409 s_data[0] -> a_high/row_bank[0].mem_reg/DIADI[0]"
+      ],
+      "route_slack": [
+        "max -0.013 a_high/row_bank[0].mem_reg/CLKARDCLK -> os_engine/standard_weights.array_inst/matrix_array.rows[0].cols[0].acc_reg[0][0]/A[16]",
+        "min -0.419 s_data[39] -> b_pair0_q_reg[39]/D"
+      ],
+      "route": [
+        "|             Instance            |       Module       | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | DSP Blocks |",
+        "| m8_prefill_decode_top           |              (top) |      13222 |      12927 |       0 |  295 | 7333 |     46 |      2 |        192 |",
+        "|   gemv                          |         m8_pd_gemv |        753 |        753 |       0 |    0 |  662 |      0 |      0 |          0 |",
+        "|   os_engine                     | compute_engine_top |      10728 |      10433 |       0 |  295 | 6218 |      0 |      0 |        192 |"
+      ],
+      "raw_sha256": {
+        "route-hierarchy.rpt": "3abe4b30ff67489eae3d33821422562cc5269c800133646be9751b02d552fa47",
+        "route-slack.txt": "f43ace09bdeccc8d38278476cdf5824c4e1c61a29c82521000080a5e6c930d82",
+        "route-timing.rpt": "1952015542596a1e8aa4ca22a8ce185c1e0c47b46a1dbb66ec21e0c48d993b95",
+        "vivado.log": "9146360305d49ae7c00f88a672b61d7ec483d42fd638328e3a32ad52d989f2c9",
+        "routed.dcp": "47787530c20640774d05d5237f80e76ee91ea36d63fef13e4073691232a7f3b7"
+      },
+      "path_checks": [
+        "2025.2 checkpoint_routed xc7z020clg400-2",
+        "compute period_ns=10.000 clocked_cells=7868",
+        "overall max -0.013 a_high/row_bank[0].mem_reg/CLKARDCLK -> os_engine/standard_weights.array_inst/matrix_array.rows[0].cols[0].acc_reg[0][0]/A[16]",
+        "overall min -0.419 s_data[39] -> b_pair0_q_reg[39]/D",
+        "internal max -0.013 a_high/row_bank[0].mem_reg/CLKARDCLK -> os_engine/standard_weights.array_inst/matrix_array.rows[0].cols[0].acc_reg[0][0]/A[16]",
+        "internal min 0.098 os_engine/standard_weights.array_inst/matrix_array.rows[5].delay_a[2].a_q_reg[7]/C -> os_engine/standard_weights.array_inst/matrix_array.rows[5].delay_a[3].a_q_reg[7]/D",
+        "inputs max 0.205 rstn -> b_pair0_q_reg[44]/R",
+        "inputs min -0.419 s_data[39] -> b_pair0_q_reg[39]/D",
+        "outputs max 4.337 phase_reg[1]/C -> s_ready",
+        "outputs min 0.787 rstn -> irq",
+        "framing max 2.906 s_valid -> a_high/row_bank[5].mem_reg/WEBWE[4]",
+        "framing min 0.468 s_valid -> stream_pending_q_reg/D",
+        "framing_to_os max 4.035 s_valid -> os_engine/col_q_reg[1]_rep__1/R",
+        "framing_to_os min 0.844 s_last -> os_engine/row_q_reg[0]/CE"
+      ]
+    }
+  }
+}

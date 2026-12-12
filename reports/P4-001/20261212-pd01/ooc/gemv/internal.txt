@@ -1,0 +1,14 @@
+2025.2 checkpoint_routed xc7z020clg400-2
+compute period_ns=10.000 clocked_cells=7845
+overall max -0.161 a_low/row_bank[0].mem_reg/CLKARDCLK -> gemv/product_q_reg[6][16]/D
+overall min -0.419 s_data[31] -> b_pair1_q_reg[31]/D
+internal max -0.161 a_low/row_bank[0].mem_reg/CLKARDCLK -> gemv/product_q_reg[6][16]/D
+internal min 0.107 os_engine/standard_weights.array_inst/matrix_array.col_skew[1].delay_b[1].b_q_reg[4]/C -> os_engine/standard_weights.array_inst/matrix_array.rows[9].cols[1].systolic_links.b_link_reg[9][1][4]_srl10___os_engine_standard_weights.array_inst_matrix_array.rows_r_8/D
+inputs max 1.117 rstn -> os_engine/standard_weights.array_inst/matrix_array.rows[9].cols[13].acc_reg[9][13]/CEP
+inputs min -0.419 s_data[31] -> b_pair1_q_reg[31]/D
+outputs max 3.246 phase_reg[1]/C -> busy
+outputs min 0.789 rstn -> irq
+framing max 2.878 s_last -> os_engine/standard_weights.array_inst/matrix_array.rows[9].cols[13].acc_reg[9][13]/CEP
+framing min 0.515 s_last -> os_engine/standard_weights.array_inst/matrix_array.rows[0].cols[0].systolic_links.bv_link_reg[0][0]/D
+framing_to_os max 2.878 s_last -> os_engine/standard_weights.array_inst/matrix_array.rows[9].cols[13].acc_reg[9][13]/CEP
+framing_to_os min 0.515 s_last -> os_engine/standard_weights.array_inst/matrix_array.rows[0].cols[0].systolic_links.bv_link_reg[0][0]/D

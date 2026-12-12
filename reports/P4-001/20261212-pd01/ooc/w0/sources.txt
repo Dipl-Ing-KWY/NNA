@@ -1,0 +1,12 @@
+2025.2 xc7z020clg400-2 navigator_matrix_w0_engine w0
+pl/rtl/compute/systolic_array.sv
+pl/rtl/compute/compute_engine_top.sv
+pl/rtl/dataflow/m7_a_panel_cache.sv
+pl/rtl/control/axil_frontend.sv
+pl/rtl/control/matrix_w0_panel_read.sv
+pl/rtl/dataflow/matrix_private_c_writer.sv
+pl/rtl/dataflow/matrix_raw_loader.sv
+pl/rtl/integration/matrix_w0_projection_input.sv
+pl/rtl/integration/matrix_w0_projection.sv
+pl/rtl/integration/matrix_w0_mmio.sv
+pl/rtl/integration/navigator_matrix_w0_engine.sv

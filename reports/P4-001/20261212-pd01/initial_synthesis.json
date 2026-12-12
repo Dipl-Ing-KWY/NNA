@@ -1,0 +1,113 @@
+{
+  "phase": "Superseded first synthesis screen. Use the corrected snapshot for comparisons.",
+  "commit": "7e1364ce2dde3abd01a47f9913177cc06caf0534",
+  "profiles": {
+    "generic": {
+      "sources_sha256": {
+        "pl/rtl/compute/m8_pd_gemv.sv": "9933B555249F34499AD4C58683A6E17B1A8A704BDCF8B586C6574D8596B63B09",
+        "pl/rtl/compute/m8_prefill_decode_top.sv": "B34021182E176720DC860C68FCD1D0E37782AAAABF11DB365461D2962646D4EB",
+        "pl/rtl/compute/compute_engine_top.sv": "D52C14034F077771780D22772E3BD2B9D8F8EF801989FA9F0C605B76DE73E3F7",
+        "pl/rtl/compute/systolic_array.sv": "EBB44BB184AA349969BA95AD5E13DDB3922199812EAB0EE889A814C49C0A6EAE",
+        "pl/rtl/dataflow/m7_a_panel_cache.sv": "D8D27F0324636B54E6578FFE46D61405F5D89188B3C88D70B06F55AA29C9EFC5"
+      },
+      "synthesis": "2025.2 xc7z020clg400-2 m8_prefill_decode_top generic -generic {ENABLE_PD=0 DECODE_IMPL=0}",
+      "hierarchy": [
+        "|             Instance            |       Module       | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | DSP Blocks |",
+        "| m8_prefill_decode_top           |              (top) |      11935 |      11640 |       0 |  295 | 6432 |     46 |      2 |        192 |",
+        "|   os_engine                     | compute_engine_top |      11086 |      10791 |       0 |  295 | 6205 |      0 |      0 |        192 |"
+      ],
+      "estimates": [
+        "max 1.166 a_high/row_bank[0].mem_reg/CLKARDCLK -> os_engine/standard_weights.array_inst/matrix_array.rows[0].cols[0].acc_reg[0][0]/A[10]",
+        "min -0.409 s_data[0] -> a_high/row_bank[0].mem_reg/DIADI[0]"
+      ],
+      "route_slack": [
+        "max 0.151 a_high/row_bank[0].mem_reg/CLKARDCLK -> os_engine/standard_weights.array_inst/matrix_array.rows[0].cols[0].acc_reg[0][0]/A[17]",
+        "min -0.409 s_data[0] -> a_high/row_bank[0].mem_reg/DIADI[0]"
+      ],
+      "route": [
+        "|             Instance            |       Module       | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | DSP Blocks |",
+        "| m8_prefill_decode_top           |              (top) |      11683 |      11388 |       0 |  295 | 6438 |     46 |      2 |        192 |",
+        "|   os_engine                     | compute_engine_top |      10825 |      10530 |       0 |  295 | 6211 |      0 |      0 |        192 |"
+      ],
+      "raw_sha256": {
+        "route-hierarchy.rpt": "09a817522f4308bc0d403c237552409fefb43c1ca6647c62167061c3d67b7aa0",
+        "route-slack.txt": "32124d37f7f751490ce8ab2a4ab9e6f4860239c5577ddcec985f291cbc6610f9",
+        "route-timing.rpt": "fe87a8326a024f870c5ff5426fce0cab58de3aad5bd5ee021ad43492cc7ea82a",
+        "vivado.log": "50acda3139cf07404bc8d94d20df341308bb0881cb60673cf13957fb540eb0db",
+        "routed.dcp": "bb0b05b21d8968d7ccc0ab549577f50cb109c0ec63227ad1c41513e5e78fe2c7"
+      }
+    },
+    "shared": {
+      "sources_sha256": {
+        "pl/rtl/compute/m8_pd_gemv.sv": "9933B555249F34499AD4C58683A6E17B1A8A704BDCF8B586C6574D8596B63B09",
+        "pl/rtl/compute/m8_prefill_decode_top.sv": "B34021182E176720DC860C68FCD1D0E37782AAAABF11DB365461D2962646D4EB",
+        "pl/rtl/compute/compute_engine_top.sv": "D52C14034F077771780D22772E3BD2B9D8F8EF801989FA9F0C605B76DE73E3F7",
+        "pl/rtl/compute/systolic_array.sv": "EBB44BB184AA349969BA95AD5E13DDB3922199812EAB0EE889A814C49C0A6EAE",
+        "pl/rtl/dataflow/m7_a_panel_cache.sv": "D8D27F0324636B54E6578FFE46D61405F5D89188B3C88D70B06F55AA29C9EFC5"
+      },
+      "synthesis": "2025.2 xc7z020clg400-2 m8_prefill_decode_top shared -generic {ENABLE_PD=1 DECODE_IMPL=0}",
+      "hierarchy": [
+        "|             Instance            |       Module       | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | DSP Blocks |",
+        "| m8_prefill_decode_top           |              (top) |      12231 |      11936 |       0 |  295 | 6578 |     46 |      2 |        192 |",
+        "|   os_engine                     | compute_engine_top |      11125 |      10830 |       0 |  295 | 6211 |      0 |      0 |        192 |"
+      ],
+      "estimates": [
+        "max 0.875 a_low/row_bank[0].mem_reg/CLKARDCLK -> os_engine/standard_weights.array_inst/matrix_array.rows[0].cols[0].acc_reg[0][0]/A[10]",
+        "min -0.409 s_data[0] -> a_high/row_bank[0].mem_reg/DIADI[0]"
+      ],
+      "route_slack": [
+        "max 0.091 a_low/row_bank[0].mem_reg/CLKARDCLK -> os_engine/standard_weights.array_inst/matrix_array.rows[0].cols[0].acc_reg[0][0]/A[20]",
+        "min -0.409 s_data[0] -> a_high/row_bank[0].mem_reg/DIADI[0]"
+      ],
+      "route": [
+        "|             Instance            |       Module       | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | DSP Blocks |",
+        "| m8_prefill_decode_top           |              (top) |      11958 |      11663 |       0 |  295 | 6578 |     46 |      2 |        192 |",
+        "|   os_engine                     | compute_engine_top |      10849 |      10554 |       0 |  295 | 6211 |      0 |      0 |        192 |"
+      ],
+      "raw_sha256": {
+        "route-hierarchy.rpt": "fafa9f35986a44279fa632113c52f6819f0495ae7aff392046da314b391e274f",
+        "route-slack.txt": "aa0fb81fa6d5dc60b9c9e18866a5dcbb9417229dfa8200ff82539ef48ed33df3",
+        "route-timing.rpt": "5e8b3d251fa329564913b6222484559b1cabf8bcdbd72731911f4f57a35d56f3",
+        "vivado.log": "007fb0e508e3677fad24397489a579fb32e1459305d4a5d9bad53bbeeb3ed76f",
+        "routed.dcp": "b7a7eca09b599eb89eda52ef4a6cc5d7104ffad002c94bbabe96ff18050cf0d9"
+      }
+    },
+    "gemv": {
+      "sources_sha256": {
+        "pl/rtl/compute/m8_pd_gemv.sv": "9933B555249F34499AD4C58683A6E17B1A8A704BDCF8B586C6574D8596B63B09",
+        "pl/rtl/compute/m8_prefill_decode_top.sv": "B34021182E176720DC860C68FCD1D0E37782AAAABF11DB365461D2962646D4EB",
+        "pl/rtl/compute/compute_engine_top.sv": "D52C14034F077771780D22772E3BD2B9D8F8EF801989FA9F0C605B76DE73E3F7",
+        "pl/rtl/compute/systolic_array.sv": "EBB44BB184AA349969BA95AD5E13DDB3922199812EAB0EE889A814C49C0A6EAE",
+        "pl/rtl/dataflow/m7_a_panel_cache.sv": "D8D27F0324636B54E6578FFE46D61405F5D89188B3C88D70B06F55AA29C9EFC5"
+      },
+      "synthesis": "2025.2 xc7z020clg400-2 m8_prefill_decode_top gemv -generic {ENABLE_PD=1 DECODE_IMPL=1}",
+      "hierarchy": [
+        "|             Instance            |       Module       | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | DSP Blocks |",
+        "| m8_prefill_decode_top           |              (top) |      13423 |      13128 |       0 |  295 | 7305 |     46 |      2 |        192 |",
+        "|   gemv                          |         m8_pd_gemv |        756 |        756 |       0 |    0 |  662 |      0 |      0 |          0 |",
+        "|   os_engine                     | compute_engine_top |      10966 |      10671 |       0 |  295 | 6205 |      0 |      0 |        192 |"
+      ],
+      "estimates": [
+        "max 0.666 a_high/row_bank[0].mem_reg/CLKARDCLK -> os_engine/standard_weights.array_inst/matrix_array.rows[0].cols[0].acc_reg[0][0]/A[10]",
+        "min -0.409 s_data[0] -> a_high/row_bank[0].mem_reg/DIADI[0]"
+      ],
+      "route_slack": [
+        "max 0.175 panel_q_reg[0]/C -> os_engine/standard_weights.array_inst/matrix_array.rows[8].cols[13].acc_reg[8][13]/CEP",
+        "min -0.419 s_data[48] -> b_pair0_q_reg[48]/D"
+      ],
+      "route": [
+        "|             Instance            |       Module       | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | DSP Blocks |",
+        "| m8_prefill_decode_top           |              (top) |      13166 |      12871 |       0 |  295 | 7317 |     46 |      2 |        192 |",
+        "|   gemv                          |         m8_pd_gemv |        750 |        750 |       0 |    0 |  662 |      0 |      0 |          0 |",
+        "|   os_engine                     | compute_engine_top |      10706 |      10411 |       0 |  295 | 6217 |      0 |      0 |        192 |"
+      ],
+      "raw_sha256": {
+        "route-hierarchy.rpt": "43a4b14360b837705e8b89fd2810a133d7e60a01fff47240545520aecae8d061",
+        "route-slack.txt": "54a6188b29ed822bc080b9a696b3202e25fd58c1d6f77502b726ca60b0707d02",
+        "route-timing.rpt": "7af21f91b68c2adc8f9d394d8885102c58e6159953a65ad32fbe9ccae8bab916",
+        "vivado.log": "7b9fc822470e5353526098ea0db3526ce0e6dc424bd1e79956c8e606ee09183c",
+        "routed.dcp": "f79cb2d3f51151702d18ba40882c88e5fd01f4fd7889c9e116f94afa9ef65721"
+      }
+    }
+  }
+}
