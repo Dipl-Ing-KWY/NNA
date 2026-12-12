@@ -50,7 +50,11 @@ def verify_register_contract(receipt):
     tb = (ROOT / "pl/tb/dataflow/matrix_mmio_driver.svh").read_text()
     defs = {name: int(number) for name, number in
             re.findall(r"^#define ASR_W0_(\w+)\s+(\d+)u$", header, re.M)}
-    fields = ("32'h4d4a5631", "32'hf6060002", "32'hf6064001", "1",
+    # Validate both pinned identities and the unselected W0 default on the same MMIO.
+    if not re.search(r"\bparameter\s+bit\s+W3_BOARD\s*=\s*1'b0\b", rtl):
+        raise ValueError("matrix default no longer selects W0")
+    fields = ("32'h4d4a5631", "W3_BOARD ? 32'hf6060003 : 32'hf6060002",
+              "W3_BOARD ? 32'hf6064301 : 32'hf6064001", "1",
               "state", "error_code", "node", "generation[31:0]", "generation[63:32]",
               "a_base", "b_base", "c_base", "za_word", "{16'h0001,15'b0,irq}")
     keys = ("ID", "BUILD", "CONFIG", "ABI", "STATUS", "ERROR", "NODE", "GEN_LO",

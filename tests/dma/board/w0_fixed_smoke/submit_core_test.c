@@ -17,7 +17,7 @@ enum fault {
 	PARTIAL_PIN, MISSING_REF, EXTENT, OVERLAP, MISALIGNED, POOL_ESCAPE, ADDRESS_OVERFLOW,
 	PREPARE, WRONG_CLOCK, WRONG_IDENTITY, CLOCK_UNREADABLE, START_UNCERTAIN,
 	WAIT, LATE, WRONG_NODE, NO_DONE, HW_ERROR, READ_BYTES, WRITE_BYTES,
-	READ_PENDING, WRITE_PENDING, NOT_DRAINED, IRQ, IRQ_ERRNO, CACHE, CONSUME
+	READ_PENDING, WRITE_PENDING, NOT_DRAINED, IRQ, IRQ_ERRNO, CACHE, POST_ACQUIRE_ID, POST_ACQUIRE_CLOCK, CONSUME
 };
 
 struct fixture {
@@ -140,6 +140,10 @@ static int live(void *ctx, __u32 *id, __u32 *build, __u32 *config, __u32 *abi,
 		.iopll_ctrl = 0x00036000, .pll_status = 0x3f,
 		.ps_hz = 33333333, .ccf_hz = 99999999, .ccf_enabled = 1
 	};
+	if (f->starts && f->fault == POST_ACQUIRE_ID)
+		*build = 0xf6060003u;
+	if (f->starts && f->fault == POST_ACQUIRE_CLOCK)
+		clock->fclk0_gate = 1;
 	return f->fault == CLOCK_UNREADABLE ? -1 : 0;
 }
 
@@ -308,7 +312,7 @@ static void success_and_reuse(void)
 	check(submit(&f, &req, &result) == 0, "valid job rejected");
 	check(result.generation == gen && result.terminal.generation == gen &&
 	      !memcmp(&result.descriptor, &req, sizeof(req)) &&
-	      !strcmp(f.trace, "LQPBBBDVSTRIACU"), "successful transaction order or result");
+	      !strcmp(f.trace, "LQPBBBDVSTRIAVCU"), "successful transaction order or result");
 	check(submit(&f, &next, &result) != 0 && f.starts == 1 && f.publications == 1,
 	      "unread C did not block a new job");
 	check_invalid_result(&result);
@@ -390,7 +394,8 @@ static void transaction_failures(void)
 		{WRONG_IDENTITY, 'V'}, {CLOCK_UNREADABLE, 'V'}, {START_UNCERTAIN, 'S'},
 		{WAIT, 'T'}, {LATE, 'T'}, {WRONG_NODE, 'T'}, {NO_DONE, 'T'}, {HW_ERROR, 'T'},
 		{READ_BYTES, 'T'}, {WRITE_BYTES, 'T'}, {READ_PENDING, 'T'}, {WRITE_PENDING, 'T'},
-		{NOT_DRAINED, 'R'}, {IRQ, 'I'}, {IRQ_ERRNO, 'I'}, {CACHE, 'A'}
+		{NOT_DRAINED, 'R'}, {IRQ, 'I'}, {IRQ_ERRNO, 'I'}, {CACHE, 'A'},
+		{POST_ACQUIRE_ID, 'V'}, {POST_ACQUIRE_CLOCK, 'V'}
 	};
 	struct fixture f;
 	struct asr_matrix_w0_result result;
@@ -407,6 +412,8 @@ static void transaction_failures(void)
 		check(ret && f.used >= 3 && f.trace[f.used - 3] == cases[i].last_stage &&
 		      f.trace[f.used - 2] == 'X' && f.trace[f.used - 1] == 'U',
 		      "failure passed its retirement/START barrier");
+		if (f.fault == POST_ACQUIRE_ID || f.fault == POST_ACQUIRE_CLOCK)
+			check(strstr(f.trace, "RIAVXU") != NULL, "drift must fail after acquire, before publish");
 		check_invalid_result(&result);
 		check(!f.publications && f.quarantines == 1 &&
 		      held(&f, &f.core.refs), "fault released or published pinned backing");
@@ -434,7 +441,7 @@ int main(void)
 	admission_rejections();
 	transaction_failures();
 	puts("PASS W0 FFN3 submit core HOST: 2 clean generations, exact 32-byte dispatch, "
-	     "live clock/ABI guard before START, 25 transaction fault cases plus consume failure, "
+	     "live clock/ABI guard before START, 27 transaction fault cases plus consume failure, "
 	     "ordered drain/IRQ/cache barriers, persistent quarantine and no retry");
 	return 0;
 }

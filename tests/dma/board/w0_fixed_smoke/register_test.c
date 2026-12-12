@@ -343,7 +343,7 @@ static int wait_terminal(void *ctx, const struct asr_matrix_dma_job *job,
 {
 	struct fixture *f = ctx;
 	static const unsigned int expected[] =
-		{96, 0, 4, 8, 12, 20, 24, 28, 32, 36, 64, 68, 72, 76, 20};
+		{0, 4, 8, 12, 96, 0, 4, 8, 12, 20, 24, 28, 32, 36, 64, 68, 72, 76, 20};
 	unsigned int i;
 	int ret = asr_matrix_w0_regs_wait_terminal(&f->regs, job, terminal);
 	if (!ret) {
