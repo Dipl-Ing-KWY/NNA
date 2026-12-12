@@ -1,0 +1,7 @@
+W3_DIAG state=2 error=0 counts=157,390,544768,24576,0,0
+W3_METRIC node=1 cfg=1 overlap_a=1 pace=1 cycles=84841 pre_program=28 start=59 start_issue=56 irq=84900 first_read=61 last_read_sts=78839 first_c_cmd=22020 first_c_data=22021 last_c_data=84863 last_c_sts=84895 done=84897 read_bytes=544768 lane_cmds=86,71 lane_beats=36480,31616 lane_sts=86,71 lane_short=24,24 read_pairs=24574 a_b_simul=4844 p1_a_b0=4844 c_cmds=390 c_bytes=24576 c_sts=390 c_stalls=493 c_overlap=2880 c_nextrow_overlap=2880
+W3_RESULT node=1 checked_int32=6144 all_match=1
+W3_DIAG state=2 error=0 counts=59,390,143360,24576,0,0
+W3_METRIC node=2 cfg=1 overlap_a=1 pace=1 cycles=27483 pre_program=84928 start=84959 start_issue=84956 irq=112442 first_read=84961 last_read_sts=109961 first_c_cmd=90778 first_c_data=90779 last_c_data=112405 last_c_sts=112437 done=112439 read_bytes=143360 lane_cmds=33,26 lane_beats=9600,8320 lane_sts=33,26 lane_short=24,24 read_pairs=5001 a_b_simul=1274 p1_a_b0=1274 c_cmds=390 c_bytes=24576 c_sts=390 c_stalls=493 c_overlap=2880 c_nextrow_overlap=2880
+W3_RESULT node=2 checked_int32=6144 all_match=1
+W3_PASS cfg=1 overlap_a=1 nodes=2 private_c_words=12288

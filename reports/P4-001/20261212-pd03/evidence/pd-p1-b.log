@@ -1,0 +1,25 @@
+HP_METRIC case=one m=1 n=1 k=1 pace=0 first=39 last=39 sts=5 done=41 cmd0=1 cmd2=1 words0=1 words2=2 both=1 ab=1 stalls=0
+HP_METRIC case=cross_page m=2 n=17 k=33 pace=2 first=124 last=223 sts=102 done=225 cmd0=3 cmd2=3 words0=74 words2=68 both=49 ab=2 stalls=20
+HP_FAULT_PASS case=reject_stalled_c fault=5
+HP_METRIC case=late_success m=1 n=9 k=47 pace=4 first=118 last=125 sts=364 done=366 cmd0=3 cmd2=2 words0=36 words2=64 both=34 ab=4 stalls=0
+HP_FAULT_PASS case=late_failure fault=1
+HP_FAULT_PASS case=bad_frame fault=2
+HP_RESET_PASS case=reset_active
+HP_FAULT_PASS case=bad_range fault=4
+HP_METRIC case=ring_wrap m=1 n=191 k=131 pace=2 first=244 last=2241 sts=2158 done=2243 cmd0=27 cmd2=32 words0=1561 words2=1600 both=1116 ab=7 stalls=120
+HP_METRIC case=odd_tail m=17 n=49 k=37 pace=3 first=166 last=3982 sts=160 done=3984 cmd0=4 cmd2=4 words0=213 words2=168 both=160 ab=81 stalls=3397
+HP_METRIC case=backpressure m=32 n=35 k=29 pace=3 first=203 last=5378 sts=136 done=5380 cmd0=3 cmd2=3 words0=192 words2=110 both=108 ab=108 stalls=4607
+HP_METRIC case=extremes m=1 n=17 k=47 pace=0 first=118 last=213 sts=133 done=215 cmd0=3 cmd2=3 words0=70 words2=124 both=64 ab=4 stalls=0
+HP_METRIC case=real_ffn3_m1_mode2_pace0 m=1 n=192 k=640 pace=0 first=799 last=8392 sts=8245 done=8394 cmd0=122 cmd2=150 words0=7760 words2=7680 both=7234 ab=74 stalls=0
+HP_METRIC case=real_ffn3_m16_mode1_pace0 m=16 n=192 k=640 pace=0 first=2003 last=12476 sts=11192 done=12478 cmd0=124 cmd2=150 words0=8960 words2=7680 both=7039 ab=126 stalls=0
+HP_METRIC case=real_ffn3_m17_mode1_pace0 m=17 n=192 k=640 pace=0 first=2083 last=20824 sts=18162 done=20826 cmd0=124 cmd2=150 words0=9040 words2=7680 both=6957 ab=126 stalls=0
+HP_METRIC case=real_ffn3_m32_mode1_pace0 m=32 n=192 k=640 pace=0 first=3287 last=24908 sts=21766 done=24910 cmd0=126 cmd2=150 words0=10240 words2=7680 both=6957 ab=126 stalls=0
+HP_METRIC case=real_ffn3_m1_mode2_pace1 m=1 n=192 k=640 pace=1 first=1507 last=15931 sts=15883 done=15933 cmd0=122 cmd2=150 words0=7760 words2=7680 both=3734 ab=62 stalls=0
+HP_METRIC case=real_ffn3_m32_mode1_pace1 m=32 n=192 k=640 pace=1 first=6471 last=28092 sts=25454 done=28094 cmd0=126 cmd2=150 words0=10240 words2=7680 both=3752 ab=62 stalls=0
+HP_METRIC case=real_out_m1_mode2_pace0 m=1 n=192 k=2432 pace=0 first=2927 last=31486 sts=31406 done=31488 cmd0=458 cmd2=570 words0=29488 words2=29184 both=27478 ab=126 stalls=0
+HP_METRIC case=real_out_m16_mode1_pace0 m=16 n=192 k=2432 pace=0 first=7505 last=37690 sts=35984 done=37692 cmd0=467 cmd2=570 words0=34048 words2=29184 both=27478 ab=126 stalls=0
+HP_METRIC case=real_out_m17_mode1_pace0 m=17 n=192 k=2432 pace=0 first=7811 last=67768 sts=59842 done=67770 cmd0=468 cmd2=570 words0=34352 words2=29184 both=27117 ab=126 stalls=0
+HP_METRIC case=real_out_m32_mode1_pace0 m=32 n=192 k=2432 pace=0 first=12387 last=75224 sts=66818 done=75226 cmd0=476 cmd2=570 words0=38912 words2=29184 both=27117 ab=126 stalls=0
+HP_METRIC case=real_out_m1_mode2_pace1 m=1 n=192 k=2432 pace=1 first=5623 last=60395 sts=60347 done=60397 cmd0=458 cmd2=570 words0=29488 words2=29184 both=14207 ab=62 stalls=0
+HP_METRIC case=real_out_m32_mode1_pace1 m=32 n=192 k=2432 pace=1 first=24489 last=87326 sts=81188 done=87328 cmd0=476 cmd2=570 words0=38912 words2=29184 both=13984 ab=62 stalls=0
+HP_ALL_PASS cases=24 dual=1 early=1

@@ -1,0 +1,25 @@
+PD_METRIC case=real_ffn3_m1_mode2_pace0 enable=1 decode_impl=0 mode=2 M=1 N=192 K=640 ZA=1 pace=0 pace_seed=00000000 A_fire=80 B_fire=15360 C_fire=96 A_stall=0 B_stall=0 C_stall=0 E0=3 first_A=4 last_A=83 first_B=84 last_B=15443 first_C=1397 last_C=15491 DONE=15493 ERROR=-1 cmd_to_first_C=1394 cmd_to_last_C=15488 cmd_to_done=15490 ACK_PREV=-1 ACK_TO_E0=-1 PREV_MODE=-1 MODE_SWITCH=0
+PD_OVERLAP_METRIC case=real_ffn3_m1_mode2_pace0 prefetch_mac=11 c_full=0 max_pairs=24 queued_stall=0
+PD_CASE_PASS case=real_ffn3_m1_mode2_pace0
+PD_METRIC case=real_ffn3_m16_mode1_pace0 enable=1 decode_impl=0 mode=1 M=16 N=192 K=640 ZA=1 pace=0 pace_seed=00000000 A_fire=1280 B_fire=15360 C_fire=1536 A_stall=0 B_stall=0 C_stall=0 E0=15495 first_A=15496 last_A=16775 first_B=16776 last_B=32135 first_C=18089 last_C=32423 DONE=32425 ERROR=-1 cmd_to_first_C=2594 cmd_to_last_C=16928 cmd_to_done=16930 ACK_PREV=15494 ACK_TO_E0=1 PREV_MODE=2 MODE_SWITCH=1
+PD_OVERLAP_METRIC case=real_ffn3_m16_mode1_pace0 prefetch_mac=11 c_full=0 max_pairs=0 queued_stall=0
+PD_CASE_PASS case=real_ffn3_m16_mode1_pace0
+PD_METRIC case=real_ffn3_m17_mode1_pace0 enable=1 decode_impl=0 mode=1 M=17 N=192 K=640 ZA=1 pace=0 pace_seed=00000000 A_fire=1360 B_fire=15360 C_fire=1632 A_stall=0 B_stall=2739 C_stall=0 E0=32427 first_A=32428 last_A=33787 first_B=33788 last_B=51886 first_C=35101 last_C=53842 DONE=53844 ERROR=-1 cmd_to_first_C=2674 cmd_to_last_C=21415 cmd_to_done=21417 ACK_PREV=32426 ACK_TO_E0=1 PREV_MODE=1 MODE_SWITCH=0
+PD_OVERLAP_METRIC case=real_ffn3_m17_mode1_pace0 prefetch_mac=10521 c_full=0 max_pairs=0 queued_stall=0
+PD_CASE_PASS case=real_ffn3_m17_mode1_pace0
+PD_METRIC case=real_ffn3_m32_mode1_pace0 enable=1 decode_impl=0 mode=1 M=32 N=192 K=640 ZA=1 pace=0 pace_seed=00000000 A_fire=2560 B_fire=15360 C_fire=3072 A_stall=0 B_stall=5139 C_stall=0 E0=53846 first_A=53847 last_A=56406 first_B=56407 last_B=76905 first_C=57720 last_C=79341 DONE=79343 ERROR=-1 cmd_to_first_C=3874 cmd_to_last_C=25495 cmd_to_done=25497 ACK_PREV=53845 ACK_TO_E0=1 PREV_MODE=1 MODE_SWITCH=0
+PD_OVERLAP_METRIC case=real_ffn3_m32_mode1_pace0 prefetch_mac=10533 c_full=0 max_pairs=0 queued_stall=0
+PD_CASE_PASS case=real_ffn3_m32_mode1_pace0
+PD_METRIC case=real_out_m1_mode2_pace0 enable=1 decode_impl=0 mode=2 M=1 N=192 K=2432 ZA=114 pace=0 pace_seed=00000000 A_fire=304 B_fire=58368 C_fire=96 A_stall=0 B_stall=0 C_stall=0 E0=79345 first_A=79346 last_A=79649 first_B=79650 last_B=138017 first_C=84547 last_C=138065 DONE=138067 ERROR=-1 cmd_to_first_C=5202 cmd_to_last_C=58720 cmd_to_done=58722 ACK_PREV=79344 ACK_TO_E0=1 PREV_MODE=1 MODE_SWITCH=1
+PD_OVERLAP_METRIC case=real_out_m1_mode2_pace0 prefetch_mac=11 c_full=0 max_pairs=24 queued_stall=0
+PD_CASE_PASS case=real_out_m1_mode2_pace0
+PD_METRIC case=real_out_m16_mode1_pace0 enable=1 decode_impl=0 mode=1 M=16 N=192 K=2432 ZA=114 pace=0 pace_seed=00000000 A_fire=4864 B_fire=58368 C_fire=1536 A_stall=0 B_stall=0 C_stall=0 E0=138069 first_A=138070 last_A=142933 first_B=142934 last_B=201301 first_C=147831 last_C=201589 DONE=201591 ERROR=-1 cmd_to_first_C=9762 cmd_to_last_C=63520 cmd_to_done=63522 ACK_PREV=138068 ACK_TO_E0=1 PREV_MODE=2 MODE_SWITCH=1
+PD_OVERLAP_METRIC case=real_out_m16_mode1_pace0 prefetch_mac=11 c_full=0 max_pairs=0 queued_stall=0
+PD_CASE_PASS case=real_out_m16_mode1_pace0
+PD_METRIC case=real_out_m17_mode1_pace0 enable=1 decode_impl=0 mode=1 M=17 N=192 K=2432 ZA=114 pace=0 pace_seed=00000000 A_fire=5168 B_fire=58368 C_fire=1632 A_stall=0 B_stall=947 C_stall=0 E0=201593 first_A=201594 last_A=206761 first_B=206762 last_B=266076 first_C=211659 last_C=271616 DONE=271618 ERROR=-1 cmd_to_first_C=10066 cmd_to_last_C=70023 cmd_to_done=70025 ACK_PREV=201592 ACK_TO_E0=1 PREV_MODE=1 MODE_SWITCH=0
+PD_OVERLAP_METRIC case=real_out_m17_mode1_pace0 prefetch_mac=42423 c_full=0 max_pairs=0 queued_stall=0
+PD_CASE_PASS case=real_out_m17_mode1_pace0
+PD_METRIC case=real_out_m32_mode1_pace0 enable=1 decode_impl=0 mode=1 M=32 N=192 K=2432 ZA=114 pace=0 pace_seed=00000000 A_fire=9728 B_fire=58368 C_fire=3072 A_stall=0 B_stall=3347 C_stall=0 E0=271620 first_A=271621 last_A=281348 first_B=281349 last_B=343063 first_C=286246 last_C=349083 DONE=349085 ERROR=-1 cmd_to_first_C=14626 cmd_to_last_C=77463 cmd_to_done=77465 ACK_PREV=271619 ACK_TO_E0=1 PREV_MODE=1 MODE_SWITCH=0
+PD_OVERLAP_METRIC case=real_out_m32_mode1_pace0 prefetch_mac=45213 c_full=0 max_pairs=0 queued_stall=0
+PD_CASE_PASS case=real_out_m32_mode1_pace0
+PD_ALL_CASES_PASS count=8 enable=1 decode_impl=0

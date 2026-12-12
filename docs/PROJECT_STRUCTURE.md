@@ -238,6 +238,8 @@ PD-01 是默认关闭的独立 [prefill 与 decode v0.1 原型](spec/implementat
 
 [PD-02 共享阵列供数及写回合同](spec/implementation/M8_SHARED_OVERLAP_V02.md)在 W0 增加可独立开启的 B 预取和 C 双行写回，在共享 PD 入口增加连续 decode、双区预取和结果队列。两个入口默认行为不变。[双投影实测周期与复跑](../reports/P4-001/20261212-pd02/summary.md) · [一键仿真](../scripts/verification/run_m8_shared_overlap.py) · [对照脚本](../scripts/benchmark/m8_shared_overlap.py) · [队列故障测试](../pl/tb/dataflow/tb_matrix_overlap_faults.sv) · [并发首错测试](../pl/tb/dataflow/tb_matrix_overlap_reject.sv)。
 
+[PD-03 双读口合同](spec/implementation/M8_DUAL_HP_V03.md)沿用同一计算阵列。P0 由 HP0 和 HP2 分担权重，P1 在此基础上重叠 A 与首批 B 的读取。两个参数默认关闭。固定投影使用 [W3 供数](../pl/rtl/integration/matrix_w3_projection_input.sv)、[MMIO 台架](../pl/tb/dataflow/tb_matrix_w3_engine.sv)和[仿真入口](../scripts/verification/run_matrix_w3_engine.py)。可变形状使用 [PD 双路入口](../pl/rtl/integration/m8_pd_hp_top.sv)、[条带台架](../pl/tb/compute/tb_m8_pd_hp.sv)和[仿真入口](../scripts/verification/run_m8_pd_hp.py)。[故障检查](../pl/tb/dataflow/tb_matrix_w3_faults.sv) · [核算脚本](../scripts/benchmark/m8_dual_hp.py) · [周期对照与复跑](../reports/P4-001/20261212-pd03/summary.md)。
+
 [逐拍验证](../pl/tb/compute/tb_m8_prefill_decode.sv) · [验证入口](../scripts/verification/run_m8_prefill_decode.py) · [关闭优先级](../scripts/verification/run_m8_prefill_decode_default_priority.py) · [W0 对照](../scripts/verification/run_m8_prefill_decode_w0_baseline.py) · [周期核算](../scripts/benchmark/summarize_m8_prefill_decode.py) · [开发结果与复跑](../reports/P4-001/20261212-pd01/summary.md)。
 
 [实现规格](spec/implementation/08_COMPUTE_ENGINE_IMPL.md) · 任务：P4-001/002。验证开发位置：`pl/tb/compute/`、`pl/tb/integration/`。

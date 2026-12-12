@@ -1,0 +1,6 @@
+W3_GUARD_PASS early_status_pending_and_dual_count_abort
+W3_GUARD_PASS hp2_error_preserves_hp0_command
+W3_GUARD_PASS hp0_error_suppresses_write_and_peer
+W3_GUARD_PASS failed_write_blocks_both_reads
+W3_GUARD_PASS bad_hp2_keep
+W3_GUARDS_PASS
