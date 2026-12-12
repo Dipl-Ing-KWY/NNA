@@ -234,6 +234,8 @@ P4-005 系统壳复用 `navigator_m6_joint_top.v` 与 `navigator_m6_joint_probe.
 
 PD-01 是默认关闭的独立 [prefill 与 decode v0.1 原型](spec/implementation/M8_PREFILL_DECODE_V01.md)。[局部入口](../pl/rtl/compute/m8_prefill_decode_top.sv) 复用原 OS 阵列，可选[八路 GEMV](../pl/rtl/compute/m8_pd_gemv.sv)。[传输核算](../scripts/benchmark/m8_prefill_decode.py) · [独立参考](../scripts/verification/run_m8_prefill_decode_oracle.py)。现有 W0 顶层、寄存器及 ASR 默认入口保持不变。
 
+本轮选用共享阵列和分离供数调度（`ENABLE_PD=1, DECODE_IMPL=0`）。[整条 PL 路径吞吐审计](../reports/P4-001/20261212-pl-throughput/summary.md)分别核对 W0 作业窗口和共享原型的局部窗口。[周期模型与证据复核](../scripts/benchmark/pl_throughput.py) · [逐形状结果](../reports/P4-001/20261212-pl-throughput/shapes.csv)。
+
 [逐拍验证](../pl/tb/compute/tb_m8_prefill_decode.sv) · [验证入口](../scripts/verification/run_m8_prefill_decode.py) · [关闭优先级](../scripts/verification/run_m8_prefill_decode_default_priority.py) · [W0 对照](../scripts/verification/run_m8_prefill_decode_w0_baseline.py) · [周期核算](../scripts/benchmark/summarize_m8_prefill_decode.py) · [开发结果与复跑](../reports/P4-001/20261212-pd01/summary.md)。
 
 [实现规格](spec/implementation/08_COMPUTE_ENGINE_IMPL.md) · 任务：P4-001/002。验证开发位置：`pl/tb/compute/`、`pl/tb/integration/`。

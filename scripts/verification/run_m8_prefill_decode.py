@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import csv
 import hashlib
 import json
 import re
@@ -129,6 +130,19 @@ def synth_case(case: Case) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
 def build_cases(variant: str, suite: str) -> list[tuple[Case, np.ndarray, np.ndarray, np.ndarray]]:
     result: list[tuple[Case, np.ndarray, np.ndarray, np.ndarray]] = []
     impl_pd = variant != "generic"
+    if suite == "throughput":
+        if variant != "shared":
+            raise ValueError("the throughput audit is defined only for the shared-array build")
+        for m, mode in ((1, 2), (32, 1)):
+            profiles = ((0, "none"), (1, "combined"), (4, "input_only"), (5, "sink_only"))
+            for pace, tag in profiles:
+                case, a, b, c = real_case("FFN3", m, mode, pace)
+                case.label = f"throughput_ffn3_m{m}_mode{mode}_{tag}"
+                result.append((case, a, b, c))
+        case, a, b, c = real_case("FFN3", 32, 1, 6)
+        case.label = "throughput_ffn3_m32_mode1_sink_1of4"
+        result.append((case, a, b, c))
+        return result
     if suite in ("core", "all"):
         for projection in ("OUT", "FFN3"):
             for m in ((1, 16, 32) if variant == "generic" else (32,)):
@@ -282,6 +296,15 @@ def run(args: argparse.Namespace) -> dict:
             raise RuntimeError(f"command failed ({result.returncode}): {' '.join(map(str, command))}; see {log}")
     sim_log = log_paths[-1].read_text(encoding="utf-8", errors="replace")
     metrics = [dict(re.findall(r"(\w+)=([^ ]+)", line)) for line in sim_log.splitlines() if line.startswith("PD_METRIC ")]
+    if args.suite == "throughput":
+        metric_fields = ["case", "mode", "M", "N", "K", "ZA", "pace", "pace_seed",
+                         "E0", "first_C", "last_C", "DONE", "cmd_to_first_C", "cmd_to_last_C", "cmd_to_done",
+                         "A_fire", "B_fire", "C_fire", "A_stall", "B_stall", "C_stall",
+                         "ACK_TO_E0", "PREV_MODE", "MODE_SWITCH"]
+        with (out / "throughput.csv").open("w", newline="", encoding="utf-8") as csv_file:
+            writer = csv.DictWriter(csv_file, fieldnames=metric_fields, extrasaction="ignore")
+            writer.writeheader()
+            writer.writerows(metrics)
     cases_passed = len(re.findall(r"^PD_CASE_PASS case=", sim_log, re.MULTILINE))
     passed = "PD_ALL_CASES_PASS" in sim_log and cases_passed == len(cases)
     source_hashes_after = {str(p.relative_to(ROOT)): sha256(p.read_bytes()) for p in sources}
@@ -294,6 +317,9 @@ def run(args: argparse.Namespace) -> dict:
               "baseline_commit": "4759826ce45eed69122ed3d3dec9eb1292aab926",
               "spec_sha256": spec_hash, "runner_sha256": runner_hash,
               "cases": case_manifest, "metrics": metrics,
+              "pacing_profiles": ({"0":"no throttling", "1":"combined: input (cycle%13)<9 and sink (cycle%17)>=4",
+                                   "4":"input only: (cycle%13)<9", "5":"sink only: (cycle%17)>=4",
+                                   "6":"M32 sink only: ready when cycle%4==0"} if args.suite == "throughput" else {}),
               "source_hashes_before": source_hashes_before, "source_hashes_after": source_hashes_after,
               "source_stable_during_run": source_stable,
               "commands": [[str(x) for x in cmd] for cmd in commands],
@@ -310,7 +336,7 @@ def run(args: argparse.Namespace) -> dict:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--variant", choices=("generic", "shared", "gemv"), required=True)
-    parser.add_argument("--suite", choices=("core", "boundaries", "all"), default="core")
+    parser.add_argument("--suite", choices=("core", "boundaries", "all", "throughput"), default="core")
     parser.add_argument("--sim", choices=("xsim", "iverilog"), default="xsim")
     parser.add_argument("--case-filter", default="", help="run one exact named case for fast replay")
     parser.add_argument("--out", type=Path, required=True)

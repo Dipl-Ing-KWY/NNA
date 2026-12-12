@@ -1,0 +1,13 @@
+# xsim {ffn3_replay} -testplusarg W0_READ_HALF -autoloadwcfg -runall -onerror quit
+node=1 cycles=206054 requests=13 cmds=146 bytes=544768 vectors=58368 stalls=26 M8_results=6144
+W0_READ_WAIT node=1 period=2 cycles=67950
+private C node=1 commands=390 short=12 bytes=24576 cycles=206095 delayed_final=32
+W0_EVENTS node=1 sampled=206095 bins_000_to_111=76663,2968,58296,72,68064,32,0,0 stalls_R_M_W=0,26,396 status_wait=420
+node=2 cycles=62598 requests=13 cmds=48 bytes=143360 vectors=15360 stalls=26 M8_results=6144
+W0_READ_WAIT node=2 period=2 cycles=17872
+private C node=2 commands=390 short=12 bytes=24576 cycles=62639 delayed_final=32
+W0_EVENTS node=2 sampled=62639 bins_000_to_111=26391,2968,15288,72,17888,32,0,0 stalls_R_M_W=0,26,398 status_wait=420
+MMIO_LAST_ACCEPTED included bytes=72 on in-stream ABORT
+MMIO_W0 two IRQ/ACK jobs, generation replay, overlapping C and timeout isolated
+$finish called at time : 2690640 ns : File "D:/Github_Project/NNA-PD/pl/tb/dataflow/tb_matrix_raw_loader.sv" Line 330
+INFO: [Common 17-206] Exiting xsim at Sat Dec 12 21:05:43 2026...

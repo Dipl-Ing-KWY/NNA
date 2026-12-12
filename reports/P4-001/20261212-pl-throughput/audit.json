@@ -1,0 +1,420 @@
+{
+  "deployable": false,
+  "scope": "behavioral W0 MMIO and local shared, separate windows",
+  "model_sha256": "68c9c943840f7d9cf3e8a4970ba50f404feb5277f611fa82b7e72267786fa84a",
+  "history_checks": 12,
+  "w0_source_sha256_lf": {
+    "pl/rtl/integration/matrix_w0_projection_input.sv": "f65a01999723c20bd5b58950d9ed69e9c1535276ee29f4f92fc59a95b75083f0",
+    "pl/rtl/integration/matrix_w0_projection.sv": "39ca351847c2c264b02da5b3032859b810157817a1186076e85b2551188ebcb2",
+    "pl/rtl/integration/matrix_w0_mmio.sv": "c9f4dabf28968b44b0a9828465a4f5197ed00821548ad9de5ceb6b8a9f5d20de",
+    "pl/rtl/control/axil_frontend.sv": "dc4c028126c594ed72547be03260b687b01b0af44faa3b4ea378173c2278708d",
+    "pl/rtl/control/matrix_w0_panel_read.sv": "a4777c14652acd0e86d702f2349d898160866dd6594b43d0e091fb665607ccce",
+    "pl/rtl/dataflow/matrix_raw_loader.sv": "f9f19aab594ad9aba2481e6ff907f9e90a2fd93840e9783c25abb9e4d9e30d7b",
+    "pl/rtl/dataflow/m7_a_panel_cache.sv": "b044ea8cc6d5c77300db6b87464f28acfc094250a1b3369975b7976346f8e25a",
+    "pl/rtl/dataflow/matrix_private_c_writer.sv": "8db0f8809cd97a727ea35e8d7d50a5302405117cf0d011c30476b22ac22dc822",
+    "pl/rtl/compute/systolic_array.sv": "c9d576fd77143263dbb85bf5d0436b2f4355997ca16b2dfa570afda793c40a45",
+    "pl/rtl/compute/compute_engine_top.sv": "6666b64ff127d6a9670380f887bd21dfa1543da1c80e91bc8ae82c4be18883d5",
+    "pl/tb/dataflow/tb_matrix_raw_loader.sv": "82b17a20e1dba03968b7a4f82c82a4bb091c94c8b93c002c1f4810697cb61708",
+    "pl/tb/dataflow/matrix_mmio_driver.svh": "81b6a40a2816f70d2149c48859403be4f2e32882c913458e4ffda31ab1751ce6",
+    "pl/tb/dataflow/matrix_private_c_transport.svh": "1433f0e8d4cdc4dfd95d43893de3e7f823c83a456592491e91666a6b6a7962a5",
+    "scripts/verification/run_matrix_raw_loader.py": "8c41f88c33fca8296d647227c76f97d62314e4cf3a9f4f431c0e68093d180f98",
+    "scripts/verification/run_m8_prefill_decode_w0_baseline.py": "3d19e6d683163dd4ef38e41466c358522396cd00c046a31913b09778887aa9ae",
+    "scripts/benchmark/matrix_job_baseline.py": "40e77b7072ad9f94b9b6e4a78df14f343c898cf6f64b8068308d460b984c9472"
+  },
+  "w0_defines": [
+    "MATRIX_PRIVATE_C",
+    "MATRIX_MMIO"
+  ],
+  "max_local_shared": {
+    "m": 32,
+    "n": 192,
+    "k": 2432,
+    "mac": 14942208,
+    "a_load": 9728,
+    "b_stream": 58368,
+    "replay": 29184,
+    "c_scalar": 6144,
+    "drain": 720,
+    "control": 97,
+    "c_beats": 3072,
+    "first_c": 14627,
+    "generic": 133425,
+    "fully_overlapped_floor": 68096,
+    "model_two_banks": 79921,
+    "cycles": 104241,
+    "mac_per_cycle": 143.342907,
+    "gmac_s_if_100mhz": 14.334291,
+    "peak_pct": 55.99332
+  },
+  "pair": {
+    "array_only": {
+      "cycles": 73728,
+      "mac_per_cycle": 256.0,
+      "gmac_s_if_100mhz": 25.6,
+      "peak_pct": 100.0
+    },
+    "ideal_independent_rw": {
+      "cycles": 86016,
+      "mac_per_cycle": 219.428571,
+      "gmac_s_if_100mhz": 21.942857,
+      "peak_pct": 85.71429
+    },
+    "ideal_one_aggregate_beat": {
+      "cycles": 92160,
+      "mac_per_cycle": 204.8,
+      "gmac_s_if_100mhz": 20.48,
+      "peak_pct": 80.0
+    },
+    "w0_load_then_mac": {
+      "cycles": 159744,
+      "mac_per_cycle": 118.153846,
+      "gmac_s_if_100mhz": 11.815385,
+      "peak_pct": 46.15385
+    },
+    "w0_serial_floor": {
+      "cycles": 180672,
+      "mac_per_cycle": 104.467588,
+      "gmac_s_if_100mhz": 10.446759,
+      "peak_pct": 40.80765
+    },
+    "local_generic": {
+      "cycles": 173666,
+      "mac_per_cycle": 108.681999,
+      "gmac_s_if_100mhz": 10.8682,
+      "peak_pct": 42.45391
+    },
+    "local_shared": {
+      "cycles": 136802,
+      "mac_per_cycle": 137.968509,
+      "gmac_s_if_100mhz": 13.796851,
+      "peak_pct": 53.89395
+    },
+    "hypothesis_two_banks": {
+      "cycles": 106082,
+      "mac_per_cycle": 177.922437,
+      "gmac_s_if_100mhz": 17.792244,
+      "peak_pct": 69.50095
+    },
+    "hypothesis_plus_10_per_nonfinal_row": {
+      "cycles": 113282,
+      "mac_per_cycle": 166.614008,
+      "gmac_s_if_100mhz": 16.661401,
+      "peak_pct": 65.0836
+    },
+    "hypothesis_plus_11_per_nonfinal_row": {
+      "cycles": 114002,
+      "mac_per_cycle": 165.561727,
+      "gmac_s_if_100mhz": 16.556173,
+      "peak_pct": 64.67255
+    }
+  },
+  "peak_pct_goals": {
+    "65": {
+      "max_job_cycles": 113427,
+      "min_input_GB_s_if_100mhz": 0.606667
+    },
+    "80": {
+      "max_job_cycles": 92160,
+      "min_input_GB_s_if_100mhz": 0.746667
+    },
+    "100": {
+      "max_job_cycles": 73728,
+      "min_input_GB_s_if_100mhz": 0.933333
+    }
+  },
+  "w0_mmio": {
+    "base": {
+      "jobs": [
+        {
+          "node": "OUT",
+          "read_cmd": 146,
+          "write_cmd": 390,
+          "input_done": 138098,
+          "read_gaps": 0,
+          "bins_RMW": [
+            8731,
+            2944,
+            58296,
+            72,
+            68040,
+            56,
+            0,
+            0
+          ],
+          "stalls_RMW": [
+            0,
+            26,
+            390
+          ],
+          "status_wait": 420,
+          "cycles": 138139,
+          "mac_per_cycle": 108.167918,
+          "gmac_s_if_100mhz": 10.816792,
+          "peak_pct": 42.25309
+        },
+        {
+          "node": "FFN3",
+          "read_cmd": 48,
+          "write_cmd": 390,
+          "input_done": 44720,
+          "read_gaps": 0,
+          "bins_RMW": [
+            8538,
+            2943,
+            15288,
+            72,
+            17863,
+            57,
+            0,
+            0
+          ],
+          "stalls_RMW": [
+            0,
+            26,
+            392
+          ],
+          "status_wait": 420,
+          "cycles": 44761,
+          "mac_per_cycle": 87.847903,
+          "gmac_s_if_100mhz": 8.78479,
+          "peak_pct": 34.31559
+        }
+      ],
+      "pair": {
+        "cycles": 182900,
+        "mac_per_cycle": 103.195014,
+        "gmac_s_if_100mhz": 10.319501,
+        "peak_pct": 40.31055
+      }
+    },
+    "read2": {
+      "jobs": [
+        {
+          "node": "OUT",
+          "read_cmd": 146,
+          "write_cmd": 390,
+          "input_done": 206054,
+          "read_gaps": 67950,
+          "bins_RMW": [
+            76663,
+            2968,
+            58296,
+            72,
+            68064,
+            32,
+            0,
+            0
+          ],
+          "stalls_RMW": [
+            0,
+            26,
+            396
+          ],
+          "status_wait": 420,
+          "cycles": 206095,
+          "mac_per_cycle": 72.501555,
+          "gmac_s_if_100mhz": 7.250156,
+          "peak_pct": 28.32092
+        },
+        {
+          "node": "FFN3",
+          "read_cmd": 48,
+          "write_cmd": 390,
+          "input_done": 62598,
+          "read_gaps": 17872,
+          "bins_RMW": [
+            26391,
+            2968,
+            15288,
+            72,
+            17888,
+            32,
+            0,
+            0
+          ],
+          "stalls_RMW": [
+            0,
+            26,
+            398
+          ],
+          "status_wait": 420,
+          "cycles": 62639,
+          "mac_per_cycle": 62.774949,
+          "gmac_s_if_100mhz": 6.277495,
+          "peak_pct": 24.52146
+        }
+      ],
+      "pair": {
+        "cycles": 268734,
+        "mac_per_cycle": 70.234388,
+        "gmac_s_if_100mhz": 7.023439,
+        "peak_pct": 27.43531
+      }
+    },
+    "free": {
+      "jobs": [
+        {
+          "node": "OUT",
+          "read_cmd": 146,
+          "write_cmd": 390,
+          "input_done": 137732,
+          "read_gaps": 0,
+          "bins_RMW": [
+            8364,
+            2944,
+            58296,
+            72,
+            68040,
+            56,
+            0,
+            0
+          ],
+          "stalls_RMW": [
+            0,
+            26,
+            0
+          ],
+          "status_wait": 420,
+          "cycles": 137772,
+          "mac_per_cycle": 108.456058,
+          "gmac_s_if_100mhz": 10.845606,
+          "peak_pct": 42.36565
+        },
+        {
+          "node": "FFN3",
+          "read_cmd": 48,
+          "write_cmd": 390,
+          "input_done": 44352,
+          "read_gaps": 0,
+          "bins_RMW": [
+            8168,
+            2944,
+            15288,
+            72,
+            17864,
+            56,
+            0,
+            0
+          ],
+          "stalls_RMW": [
+            0,
+            26,
+            0
+          ],
+          "status_wait": 420,
+          "cycles": 44392,
+          "mac_per_cycle": 88.578122,
+          "gmac_s_if_100mhz": 8.857812,
+          "peak_pct": 34.60083
+        }
+      ],
+      "pair": {
+        "cycles": 182164,
+        "mac_per_cycle": 103.611954,
+        "gmac_s_if_100mhz": 10.361195,
+        "peak_pct": 40.47342
+      }
+    }
+  },
+  "shared_ffn3": [
+    {
+      "m": 1,
+      "pace": 0,
+      "first_c": 1395,
+      "c_stalls": 0,
+      "extra": 0,
+      "cycles": 16041,
+      "mac_per_cycle": 7.66037,
+      "gmac_s_if_100mhz": 0.766037,
+      "peak_pct": 2.99233
+    },
+    {
+      "m": 1,
+      "pace": 1,
+      "first_c": 1998,
+      "c_stalls": 66,
+      "extra": 6915,
+      "cycles": 22956,
+      "mac_per_cycle": 5.352849,
+      "gmac_s_if_100mhz": 0.535285,
+      "peak_pct": 2.09096
+    },
+    {
+      "m": 1,
+      "pace": 4,
+      "first_c": 1998,
+      "c_stalls": 0,
+      "extra": 6851,
+      "cycles": 22892,
+      "mac_per_cycle": 5.367814,
+      "gmac_s_if_100mhz": 0.536781,
+      "peak_pct": 2.0968
+    },
+    {
+      "m": 1,
+      "pace": 5,
+      "first_c": 1398,
+      "c_stalls": 66,
+      "extra": 54,
+      "cycles": 16095,
+      "mac_per_cycle": 7.634669,
+      "gmac_s_if_100mhz": 0.763467,
+      "peak_pct": 2.98229
+    },
+    {
+      "m": 32,
+      "pace": 0,
+      "first_c": 3875,
+      "c_stalls": 0,
+      "extra": 0,
+      "cycles": 32561,
+      "mac_per_cycle": 120.762876,
+      "gmac_s_if_100mhz": 12.076288,
+      "peak_pct": 47.173
+    },
+    {
+      "m": 32,
+      "pace": 1,
+      "first_c": 5580,
+      "c_stalls": 1775,
+      "extra": 9283,
+      "cycles": 41844,
+      "mac_per_cycle": 93.971896,
+      "gmac_s_if_100mhz": 9.39719,
+      "peak_pct": 36.70777
+    },
+    {
+      "m": 32,
+      "pace": 4,
+      "first_c": 5579,
+      "c_stalls": 0,
+      "extra": 7952,
+      "cycles": 40513,
+      "mac_per_cycle": 97.059216,
+      "gmac_s_if_100mhz": 9.705922,
+      "peak_pct": 37.91376
+    },
+    {
+      "m": 32,
+      "pace": 5,
+      "first_c": 3875,
+      "c_stalls": 1759,
+      "extra": 1316,
+      "cycles": 33877,
+      "mac_per_cycle": 116.071671,
+      "gmac_s_if_100mhz": 11.607167,
+      "peak_pct": 45.3405
+    },
+    {
+      "m": 32,
+      "pace": 6,
+      "first_c": 3876,
+      "c_stalls": 9122,
+      "extra": 6097,
+      "cycles": 38658,
+      "mac_per_cycle": 101.716592,
+      "gmac_s_if_100mhz": 10.171659,
+      "peak_pct": 39.73304
+    }
+  ]
+}

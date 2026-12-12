@@ -27,9 +27,19 @@ module tb_matrix_raw_loader;
     localparam fixture_root="";
     bit cmd_ready=1,sts_valid;
     integer left=0,addr;
-    wire rd_valid=left>0,rd_last=left==8,sts_keep=1,sts_last=1;
+    integer read_period=1,rd_cooldown=0,read_wait=0;
+    wire rd_valid=left>0 && rd_cooldown==0,rd_last=left==8,sts_keep=1,sts_last=1;
     wire [7:0] rd_keep=8'hff,sts=8'h85;
     wire [63:0] rd_data=addr>=b_base ? memory_b[(addr-b_base)>>3] : memory_a[(addr-a_base)>>3];
+    initial begin
+        if ($test$plusargs("W0_READ_HALF")) read_period=2;
+    end
+    always @(posedge clk) begin
+        if (!rstn || left==0) rd_cooldown<=0;
+        else if (rd_valid && rd_ready) rd_cooldown<=read_period-1;
+        else if (rd_cooldown>0) rd_cooldown<=rd_cooldown-1;
+        if (rstn && read_period>1 && left>0 && !rd_valid) read_wait<=read_wait+1;
+    end
 `endif
     wire mac_ready,tile_retire,result_valid,m8_fault;
     wire vec_ready=allow_mac && mac_ready;
@@ -166,6 +176,9 @@ module tb_matrix_raw_loader;
         generation=id;ffn3=id==2;za=id==1 ? 114 : 1;
 `endif
         results=0;requests=0;loaded=0;cmds=0;vectors=0;stalls=0;t0=cycles;
+`ifndef MATRIX_ACTUAL_IP
+        read_wait=0;
+`endif
         start=1;allow_mac=1;@(negedge clk);start=0;
 `ifdef MATRIX_MMIO
 `ifdef MATRIX_FFN3_HOST_REPLAY
@@ -190,6 +203,9 @@ module tb_matrix_raw_loader;
         if(requests!=13 || loaded!=224*k || vectors!=24*k || stalls<3 || results!=6144) $fatal(1,"counts");
         $display("node=%0d cycles=%0d requests=%0d cmds=%0d bytes=%0d vectors=%0d stalls=%0d M8_results=%0d",
             id,cycles-t0,requests,cmds,loaded,vectors,stalls,results);
+`ifndef MATRIX_ACTUAL_IP
+        $display("W0_READ_WAIT node=%0d period=%0d cycles=%0d",id,read_period,read_wait);
+`endif
 `ifdef MATRIX_PRIVATE_C
         wait(job_done);@(negedge clk);
 `ifdef MATRIX_PS_BOUNDARY

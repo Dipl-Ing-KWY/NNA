@@ -1,0 +1,62 @@
+{
+  "deployable": false,
+  "dut_commit": "1fe2ddeaafecf0a871c8f7ab52194357c004bd66",
+  "host": "WUJIE14",
+  "sim": "XSim 2025.2",
+  "build_args": [
+    "--sim",
+    "xsim",
+    "--private-c",
+    "--mmio"
+  ],
+  "w0_snapshot_sha256": "a8c3d605079ab5d801aed41e904f264216cb44fa07bd13df083f46577fcdd753",
+  "w0_logs": {
+    "base": {
+      "path": "build/pd01/verify/w0-throughput-01/final_snapshot_default.log",
+      "original_sha256": "48bd5772e95322d44447c1babfeeae4f6afa3781ef5eaeee5722d5057401b6f9"
+    },
+    "read2": {
+      "path": "build/pd01/verify/w0-throughput-01/xsim.log",
+      "original_sha256": "aac6fedc6a9b7d2ff0d4d2b46986d9021c1953f38a4f4d69670c589d64265e40"
+    },
+    "free": {
+      "path": "build/pd01/verify/w0-throughput-free/xsim.log",
+      "original_sha256": "e6f9d6ef1c2dee49ea67261dd82a19fd79aaac31d16184d4c4f8279ec5c2fd65"
+    }
+  },
+  "w0_vector_sha256": {
+    "archived_golden_run": "7d2bb7ada31f5e2c81a3c9f26db6f4b6847b8c64d1999799c115673b7434ae0e",
+    "read2": "7d2bb7ada31f5e2c81a3c9f26db6f4b6847b8c64d1999799c115673b7434ae0e",
+    "free": "7d2bb7ada31f5e2c81a3c9f26db6f4b6847b8c64d1999799c115673b7434ae0e"
+  },
+  "w0_vector_rows": 73728,
+  "w0_fixture_sha256": {
+    "p1.a.hex": "1b6fd75c4e928f76ae2472a4e02c9d54ad303107aca047c1a01bba3e52c26e8d",
+    "p1.b.hex": "5f25a03beb6bacdfe0b54f753fa21eb59ceae97f464ba1cd842b4a8314c6b9ae",
+    "p1.c.hex": "b1226a5fe105ed321680962168e72a9e9db794bce0a3fbabdaa6eefe4a51b9c7",
+    "p2.a.hex": "db3c35ea313ac1acd706145b62daeb47c694ac56131d05b32adf48e79c59975c",
+    "p2.b.hex": "b895bf4602f090dfc029e4ccb60c7aa36d06cf917c7d52d81969f5c340995304",
+    "p2.c.hex": "45886237f73bfddf6b06a8e273f0c13201d41e6479df24c15ab9382804bdfe59"
+  },
+  "w0_default_golden_words": 12288,
+  "pd_args": [
+    "--sim",
+    "xsim",
+    "--variant",
+    "shared",
+    "--suite",
+    "throughput"
+  ],
+  "pd_build": "build/pd01/verify/pd-throughput-01",
+  "evidence_sha256_lf": {
+    "reports/P4-001/20261212-pl-throughput/evidence/result.json": "0d95ddcc2a4ef6c37f18632263bb08630931d9058592ec541d6c8ba7a8a286af",
+    "reports/P4-001/20261212-pl-throughput/evidence/w0-base.log": "11cc12c77613371282364ec5fec01636fad4a80dd0cf609f4e7f66e972513f6b",
+    "reports/P4-001/20261212-pl-throughput/evidence/w0-free.log": "b17dd58544ba036862b92e767a39f733506a4f3bddcf24a81416bb82c573afc2",
+    "reports/P4-001/20261212-pl-throughput/evidence/w0-read2.log": "5f51f9c3029fe342edac0d7c3b6e5045889967ec908f214c42c3faa6810d313d",
+    "reports/P4-001/20261212-pl-throughput/evidence/xsim.log": "c4922bf97a532309640f91656074e9419bb66ae714ca97214a671bf643bde024",
+    "reports/P4-001/20261212-pl-throughput/audit.json": "09fde15a59c6095fdd7730fe8c0eb601906deff685f3cbac1a829616426ade46",
+    "reports/P4-001/20261212-pl-throughput/shapes.csv": "bc23bdcef1035572ffa09746de92134f5a4defc969555d6e423297efc8cc82ab",
+    "reports/P4-001/20261212-pl-throughput/throughput.svg": "8880043a61189a9c59f4e20b4b7c2ea85a76e167556bd33de1e9884f9af3d2d9",
+    "scripts/benchmark/pl_throughput.py": "09b8e3557ca114d99446a17f44495790f6899f8a1ce7b3e318075e334633cdcf"
+  }
+}

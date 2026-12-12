@@ -76,9 +76,10 @@ module tb_m8_prefill_decode;
 
     always @(negedge clk) begin
         if (!rstn || !run_active) m_ready = 1'b0;
-        else if (run_pace == 1) m_ready = (((cycle_count-pace_start_cycle) % 17) >= 4);
+        else if (run_pace == 1 || run_pace == 5) m_ready = (((cycle_count-pace_start_cycle) % 17) >= 4);
         else if (run_pace == 2) m_ready = (pace_lfsr[1:0] != 2'b00);
         else if (run_pace == 3) m_ready = 1'b0;
+        else if (run_pace == 6) m_ready = (((cycle_count-pace_start_cycle) % 4) == 0);
         else m_ready = 1'b1;
     end
 
@@ -144,8 +145,8 @@ module tb_m8_prefill_decode;
     function automatic integer allow_input(input integer pace, input integer cyc);
         begin
             case (pace)
-                0: allow_input = 1;
-                1: allow_input = (((cyc-pace_start_cycle) % 13) < 9);
+                0, 5, 6: allow_input = 1;
+                1, 4: allow_input = (((cyc-pace_start_cycle) % 13) < 9);
                 2: allow_input = pace_lfsr[0] || pace_lfsr[3];
                 default: allow_input = 1;
             endcase

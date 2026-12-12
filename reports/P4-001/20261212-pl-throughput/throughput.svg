@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="460" viewBox="0 0 960 460">
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="15" fill="#24364a">
+<text x="35" y="33" font-size="21" font-weight="600">共享 INT8 阵列的吞吐随行数变化　N = 192</text>
+<text x="35" y="57">有效 MAC / 拍　局部描述符提交至 DONE　连续供数、输出无反压</text>
+<rect x="456" y="76" width="384" height="299" fill="#f3f6fa"/>
+<text x="471" y="120">第 17 行触发第二个行块的权重回放</text>
+<path d="M84 375.0h752" stroke="#d7dee7"/>
+<text x="71" y="380.0" text-anchor="end">0</text>
+<path d="M84 306.2h752" stroke="#d7dee7"/>
+<text x="71" y="311.2" text-anchor="end">40</text>
+<path d="M84 237.4h752" stroke="#d7dee7"/>
+<text x="71" y="242.4" text-anchor="end">80</text>
+<path d="M84 168.6h752" stroke="#d7dee7"/>
+<text x="71" y="173.6" text-anchor="end">120</text>
+<path d="M84 99.80000000000001h752" stroke="#d7dee7"/>
+<text x="71" y="104.80000000000001" text-anchor="end">160</text>
+<path d="M84 88.79199999999997h752" stroke="#996327" stroke-dasharray="6 4"/>
+<text x="846" y="93.79199999999997" fill="#996327">峰值的 65%</text>
+<text x="84" y="399" text-anchor="middle">1</text>
+<text x="156" y="399" text-anchor="middle">4</text>
+<text x="252" y="399" text-anchor="middle">8</text>
+<text x="348" y="399" text-anchor="middle">12</text>
+<text x="444" y="399" text-anchor="middle">16</text>
+<text x="468" y="399" text-anchor="middle">17</text>
+<text x="540" y="399" text-anchor="middle">20</text>
+<text x="636" y="399" text-anchor="middle">24</text>
+<text x="732" y="399" text-anchor="middle">28</text>
+<text x="828" y="399" text-anchor="middle">32</text>
+<polyline points="84,361.45 108,348.13 132,335.02 156,322.13 180,309.44 204,296.97 228,284.69 252,272.60 276,260.70 300,248.99 324,237.46 348,226.11 372,214.93 396,203.91 420,193.07 444,182.38 468,233.95 492,226.42 516,218.96 540,211.58 564,204.27 588,197.03 612,189.86 636,182.77 660,175.75 684,168.79 708,161.90 732,155.08 756,148.33 780,141.64 804,135.01 828,128.45" stroke="#076c68" stroke-width="3" fill="none"/>
+<circle cx="84" cy="361.45" r="5" fill="#076c68"/>
+<circle cx="444" cy="182.38" r="5" fill="#076c68"/>
+<circle cx="828" cy="128.45" r="5" fill="#076c68"/>
+<text x="845" y="133.45" fill="#076c68">OUT 143.3</text>
+<polyline points="84,361.82 108,349.09 132,336.77 156,324.85 180,313.31 204,302.12 228,291.29 252,280.78 276,270.58 300,260.69 324,251.08 348,241.74 372,232.67 396,223.86 420,215.28 444,206.93 468,248.85 492,242.69 516,236.65 540,230.72 564,224.90 588,219.18 612,213.57 636,208.06 660,202.65 684,197.33 708,192.10 732,186.97 756,181.92 780,176.96 804,172.08 828,167.29" stroke="#ac442f" stroke-width="3" fill="none"/>
+<circle cx="84" cy="361.82" r="5" fill="#ac442f"/>
+<circle cx="444" cy="206.93" r="5" fill="#ac442f"/>
+<circle cx="828" cy="167.29" r="5" fill="#ac442f"/>
+<text x="845" y="172.29" fill="#ac442f">FFN3 120.8</text>
+<text x="84" y="437">行数 M</text>
+<text x="288" y="437">折线为周期模型　实心点为 XSim 校验形状（M = 1、16、32）</text>
+</g></svg>

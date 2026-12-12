@@ -18,7 +18,9 @@ wire [7:0] wk;
 integer write_addr,remaining,delay_b,writes,short_cmds,write_bytes;
 logic [31:0] private_c[6144];
 bit seen[6144];
-wire data_accept=cycles%7!=0;
+bit w0_write_free=0;
+initial w0_write_free=$test$plusargs("W0_WRITE_FREE");
+wire data_accept=w0_write_free || cycles%7!=0;
  `ifdef MATRIX_MMIO
 `include "matrix_mmio_driver.svh"
 wire mm_ffn,mm_cancel;
@@ -84,7 +86,7 @@ always @(posedge clk) begin
                activity[2]+activity[3]+activity[6]+activity[7]!=vectors ||
                activity[1]+activity[3]+activity[5]+activity[7]!=write_bytes/8 ||
                activity_total!=sampled || sampled!=cycles-profile_start ||
-               write_stall==0 || status_wait<31 || mac_stall!=stalls) $fatal(1,"event ledger");
+               (!w0_write_free && write_stall==0) || status_wait<31 || mac_stall!=stalls) $fatal(1,"event ledger");
             $display("W0_EVENTS node=%0d sampled=%0d bins_000_to_111=%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d stalls_R_M_W=%0d,%0d,%0d status_wait=%0d",
                 ffn3 ? 2 : 1,sampled,activity[0],activity[1],activity[2],activity[3],
                 activity[4],activity[5],activity[6],activity[7],read_stall,mac_stall,write_stall,status_wait);

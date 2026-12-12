@@ -1,0 +1,37 @@
+
+****** xsim v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Sat Dec 12 20:57:14 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/pd_verify/xsim_script.tcl
+# xsim {pd_verify} -autoloadwcfg -runall -onerror quit
+Time resolution is 1 ps
+run -all
+PD_METRIC case=throughput_ffn3_m1_mode2_none enable=1 decode_impl=0 mode=2 M=1 N=192 K=640 ZA=1 pace=0 pace_seed=00000000 A_fire=80 B_fire=15360 C_fire=96 A_stall=0 B_stall=551 C_stall=0 E0=3 first_A=4 last_A=83 first_B=85 last_B=15994 first_C=1398 last_C=16042 DONE=16044 ERROR=-1 cmd_to_first_C=1395 cmd_to_last_C=16039 cmd_to_done=16041 ACK_PREV=-1 ACK_TO_E0=-1 PREV_MODE=-1 MODE_SWITCH=0
+PD_CASE_PASS case=throughput_ffn3_m1_mode2_none
+PD_METRIC case=throughput_ffn3_m1_mode2_combined enable=1 decode_impl=0 mode=2 M=1 N=192 K=640 ZA=1 pace=1 pace_seed=00000000 A_fire=80 B_fire=15360 C_fire=96 A_stall=0 B_stall=595 C_stall=66 E0=16046 first_A=16047 last_A=16158 first_B=16163 last_B=38946 first_C=18044 last_C=39000 DONE=39002 ERROR=-1 cmd_to_first_C=1998 cmd_to_last_C=22954 cmd_to_done=22956 ACK_PREV=16045 ACK_TO_E0=1 PREV_MODE=2 MODE_SWITCH=0
+PD_CASE_PASS case=throughput_ffn3_m1_mode2_combined
+PD_METRIC case=throughput_ffn3_m1_mode2_input_only enable=1 decode_impl=0 mode=2 M=1 N=192 K=640 ZA=1 pace=4 pace_seed=00000000 A_fire=80 B_fire=15360 C_fire=96 A_stall=0 B_stall=550 C_stall=0 E0=39004 first_A=39005 last_A=39116 first_B=39121 last_B=61846 first_C=41002 last_C=61894 DONE=61896 ERROR=-1 cmd_to_first_C=1998 cmd_to_last_C=22890 cmd_to_done=22892 ACK_PREV=39003 ACK_TO_E0=1 PREV_MODE=2 MODE_SWITCH=0
+PD_CASE_PASS case=throughput_ffn3_m1_mode2_input_only
+PD_METRIC case=throughput_ffn3_m1_mode2_sink_only enable=1 decode_impl=0 mode=2 M=1 N=192 K=640 ZA=1 pace=5 pace_seed=00000000 A_fire=80 B_fire=15360 C_fire=96 A_stall=0 B_stall=602 C_stall=66 E0=61898 first_A=61899 last_A=61978 first_B=61980 last_B=77940 first_C=63296 last_C=77991 DONE=77993 ERROR=-1 cmd_to_first_C=1398 cmd_to_last_C=16093 cmd_to_done=16095 ACK_PREV=61897 ACK_TO_E0=1 PREV_MODE=2 MODE_SWITCH=0
+PD_CASE_PASS case=throughput_ffn3_m1_mode2_sink_only
+PD_METRIC case=throughput_ffn3_m32_mode1_none enable=1 decode_impl=0 mode=1 M=32 N=192 K=640 ZA=1 pace=0 pace_seed=00000000 A_fire=2560 B_fire=15360 C_fire=3072 A_stall=0 B_stall=13421 C_stall=0 E0=77995 first_A=77996 last_A=80555 first_B=80557 last_B=109336 first_C=81870 last_C=110554 DONE=110556 ERROR=-1 cmd_to_first_C=3875 cmd_to_last_C=32559 cmd_to_done=32561 ACK_PREV=77994 ACK_TO_E0=1 PREV_MODE=2 MODE_SWITCH=1
+PD_CASE_PASS case=throughput_ffn3_m32_mode1_none
+PD_METRIC case=throughput_ffn3_m32_mode1_combined enable=1 decode_impl=0 mode=1 M=32 N=192 K=640 ZA=1 pace=1 pace_seed=00000000 A_fire=2560 B_fire=15360 C_fire=3072 A_stall=0 B_stall=14628 C_stall=1775 E0=110558 first_A=110559 last_A=114254 first_B=114256 last_B=151071 first_C=116138 last_C=152400 DONE=152402 ERROR=-1 cmd_to_first_C=5580 cmd_to_last_C=41842 cmd_to_done=41844 ACK_PREV=110557 ACK_TO_E0=1 PREV_MODE=1 MODE_SWITCH=0
+PD_CASE_PASS case=throughput_ffn3_m32_mode1_combined
+PD_METRIC case=throughput_ffn3_m32_mode1_input_only enable=1 decode_impl=0 mode=1 M=32 N=192 K=640 ZA=1 pace=4 pace_seed=00000000 A_fire=2560 B_fire=15360 C_fire=3072 A_stall=0 B_stall=13421 C_stall=0 E0=152404 first_A=152405 last_A=156100 first_B=156102 last_B=191697 first_C=157983 last_C=192915 DONE=192917 ERROR=-1 cmd_to_first_C=5579 cmd_to_last_C=40511 cmd_to_done=40513 ACK_PREV=152403 ACK_TO_E0=1 PREV_MODE=1 MODE_SWITCH=0
+PD_CASE_PASS case=throughput_ffn3_m32_mode1_input_only
+PD_METRIC case=throughput_ffn3_m32_mode1_sink_only enable=1 decode_impl=0 mode=1 M=32 N=192 K=640 ZA=1 pace=5 pace_seed=00000000 A_fire=2560 B_fire=15360 C_fire=3072 A_stall=0 B_stall=14630 C_stall=1759 E0=192919 first_A=192920 last_A=195479 first_B=195481 last_B=225469 first_C=196794 last_C=226794 DONE=226796 ERROR=-1 cmd_to_first_C=3875 cmd_to_last_C=33875 cmd_to_done=33877 ACK_PREV=192918 ACK_TO_E0=1 PREV_MODE=1 MODE_SWITCH=0
+PD_CASE_PASS case=throughput_ffn3_m32_mode1_sink_only
+PD_METRIC case=throughput_ffn3_m32_mode1_sink_1of4 enable=1 decode_impl=0 mode=1 M=32 N=192 K=640 ZA=1 pace=6 pace_seed=00000000 A_fire=2560 B_fire=15360 C_fire=3072 A_stall=0 B_stall=19010 C_stall=9122 E0=226798 first_A=226799 last_A=229358 first_B=229360 last_B=263728 first_C=230674 last_C=265454 DONE=265456 ERROR=-1 cmd_to_first_C=3876 cmd_to_last_C=38656 cmd_to_done=38658 ACK_PREV=226797 ACK_TO_E0=1 PREV_MODE=1 MODE_SWITCH=0
+PD_CASE_PASS case=throughput_ffn3_m32_mode1_sink_1of4
+PD_ALL_CASES_PASS count=9 enable=1 decode_impl=0
+$finish called at time : 2654606 ns : File "D:/Github_Project/NNA-PD/pl/tb/compute/tb_m8_prefill_decode.sv" Line 414
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:02:05 . Memory (MB): peak = 222.910 ; gain = 0.000
+exit
+INFO: xsimkernel Simulation Memory Usage: 17396 KB (Peak: 17396 KB), Simulation CPU Usage: 122312 ms
+INFO: [Common 17-206] Exiting xsim at Sat Dec 12 20:59:22 2026...
