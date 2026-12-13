@@ -370,3 +370,7 @@ P0-002 的目录、文件归属、入口说明及忽略规则子项已建立。P
 ## 领航者 W3-P1 独立矩阵板测
 
 [RAM 单作业规格](spec/implementation/NAVIGATOR_W3_MATRIX_STANDALONE.md)与[放行步骤](../reports/P7-003/20261213-w3-matrix/board-guide.md)限定首个现场停点。控制器、PS-only ARM 平台和独立验证放在 [w3_standalone](../tests/dma/board/w3_standalone/)。[离线构建](../scripts/build/build_w3_matrix.py)、[板级身份 RTL 仿真](../scripts/verification/run_w3_matrix_rtl.py)、[复跑与封装](../reports/P7-003/20261213-w3-matrix/reproduce.md)和[证据](../reports/P7-003/20261213-w3-matrix/summary.md)共同绑定本地候选。中间件位于 `build/w3-matrix/`，旧版故障台架使用 `build/pd03/`，交付位置为 `artifacts/local/W3-MATRIX-<commit>/`。
+
+## 领航者 W3-P1 单次上电分组
+
+[六关组合](spec/implementation/NAVIGATOR_W3_PS_BATCH.md)与[现场范围](spec/implementation/NAVIGATOR_W3_PS_SCOPE.md)分开绑定。当前仅可提请三组身份只读检查，六关留作离线候选。[交接单](../reports/P7-003/20261213-w3-ps-batch/board-guide.md)、[技术复核](../reports/P7-003/20261213-w3-ps-batch/review.md)和[复跑](../reports/P7-003/20261213-w3-ps-batch/reproduce.md)说明两份包、风险和回退。入口由 `scripts/verification/stage_w3_ps_batch.py` 和 `w3_matrix_ps_batch.tcl.in` 生成。同目录 `test_w3_ps_batch.py`、`replay_w3_ps_{batch,identity}.py`、`check_w3_ps_limits.py`、`run_w3_ps_batch.py` 负责核验，`check_w3_ps_batch.py` 与 `package_w3_ps_batch.py` 负责清单和封装。独立判据见 [batch_criteria.md](../tests/dma/board/w3_standalone/verify/batch_criteria.md)。临时目录为 `build/w3-matrix/batch-*`，本地交付为 `artifacts/local/W3-PS-<commit>/`。

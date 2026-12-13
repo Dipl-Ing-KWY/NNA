@@ -1,0 +1,1518 @@
+{
+  "binding": {
+    "baseline": "0bf72cb5120864da3ce4008f3faec5ecc65b79f9",
+    "entry_sha256": "417b6235093c3b6f9727f4dcce21bea0f9297b8864c7256af0c1c01f07b1d5ee",
+    "identity_entry_sha256": "bd29d23ff98421ac7ee43b3544ae1311bb8e605c4c449d022afccca9c9ad5b70",
+    "identity_sidecar_sha256": "2bc504a7973ba336b379f5b9c27885033847336b2f042cf488d5d3fa9f9c55d1",
+    "ps_report_golden_sha256": "c0c5c544ee9ece9b72962caf604e8e6f8b3a40b7b2d22e5e5f0c14494299d18f",
+    "scope_sha256": "8eded7978c32607fb7c0c4aa9ba368e9a603eb28ee10fe8d0f11db0b88333979",
+    "spec_sha256": "d75b445e6daed7e4e22d1b827e601147b18b1b706499d0329a099d61ba6cb0b3",
+    "stage_sha256": "14f83b30a260259ab5c6f819acd99a2de1f846c4bbf76a85be30a70716a6a059",
+    "test_sha256": "4b0bd980975817113b71ffe487c3b3fcf237c34f54de8f7ec6181f44f88b3bc7"
+  },
+  "board_tested": false,
+  "cases": {
+    "all_zero_session": {
+      "connected": false,
+      "status": "PASS"
+    },
+    "bad_clock_register": {
+      "commands_before_stop": 31,
+      "disconnects": 1,
+      "events": 6,
+      "handoffs": 0,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--cold"
+    },
+    "cpu1_reset_failure": {
+      "commands_before_stop": 233,
+      "disconnects": 1,
+      "events": 10,
+      "handoffs": 0,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--hold-cpu1"
+    },
+    "disconnect_failure": {
+      "commands_before_stop": 833,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "disconnect"
+    },
+    "extra_argument": {
+      "connected": false,
+      "status": "PASS"
+    },
+    "first_error_preserved_on_disconnect_failure": {
+      "commands_before_stop": 7,
+      "disconnects": 1,
+      "events": 6,
+      "handoffs": 0,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--cold"
+    },
+    "gate_failure_cold": {
+      "commands_before_stop": 7,
+      "disconnects": 1,
+      "events": 6,
+      "handoffs": 0,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--cold"
+    },
+    "gate_failure_connect": {
+      "commands_before_stop": 1,
+      "disconnects": 1,
+      "events": 4,
+      "handoffs": 0,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--connect"
+    },
+    "gate_failure_fsbl-exit": {
+      "commands_before_stop": 43,
+      "disconnects": 1,
+      "events": 8,
+      "handoffs": 0,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--fsbl-exit"
+    },
+    "gate_failure_hold-cpu1": {
+      "commands_before_stop": 166,
+      "disconnects": 1,
+      "events": 10,
+      "handoffs": 0,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--hold-cpu1"
+    },
+    "gate_failure_observe": {
+      "commands_before_stop": 613,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 0,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "gate_failure_stage": {
+      "commands_before_stop": 463,
+      "disconnects": 1,
+      "events": 14,
+      "handoffs": 0,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--stage"
+    },
+    "gate_failure_tail": {
+      "commands_before_stop": 311,
+      "disconnects": 1,
+      "events": 12,
+      "handoffs": 0,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--tail"
+    },
+    "identity_all_zero": {
+      "commands": 0,
+      "connected": false,
+      "disconnects": 0,
+      "events": 0,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": null
+    },
+    "identity_bad_force_access": {
+      "commands": 6,
+      "connected": true,
+      "disconnects": 1,
+      "events": 6,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--identify"
+    },
+    "identity_configured_eos": {
+      "commands": 8,
+      "connected": true,
+      "disconnects": 1,
+      "events": 6,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--identify"
+    },
+    "identity_connect_timeout": {
+      "commands": 1,
+      "connected": true,
+      "disconnects": 1,
+      "events": 4,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--connect"
+    },
+    "identity_disconnect_failure": {
+      "commands": 10,
+      "connected": true,
+      "disconnects": 1,
+      "events": 6,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "disconnect"
+    },
+    "identity_extra_arg": {
+      "commands": 0,
+      "connected": false,
+      "disconnects": 0,
+      "events": 0,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": null
+    },
+    "identity_foreign_cpu_cable": {
+      "commands": 3,
+      "connected": true,
+      "disconnects": 1,
+      "events": 4,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--connect"
+    },
+    "identity_gate_error": {
+      "commands": 6,
+      "connected": true,
+      "disconnects": 1,
+      "events": 6,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--identify"
+    },
+    "identity_late_ap0_read": {
+      "commands": 10,
+      "connected": true,
+      "disconnects": 1,
+      "events": 6,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--identify"
+    },
+    "identity_malformed_ap0_response": {
+      "commands": 10,
+      "connected": true,
+      "disconnects": 1,
+      "events": 6,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--identify"
+    },
+    "identity_missing_consent": {
+      "commands": 0,
+      "connected": false,
+      "disconnects": 0,
+      "events": 0,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": null
+    },
+    "identity_positive": {
+      "ap0_address": "0xf800025c",
+      "ap0_reads": 1,
+      "ap0_words": 1,
+      "command_count": 10,
+      "connection_count": 1,
+      "disconnects": 1,
+      "entry_sha256": "bd29d23ff98421ac7ee43b3544ae1311bb8e605c4c449d022afccca9c9ad5b70",
+      "event_count": 7,
+      "identify_complete_after_disconnect": true,
+      "no_write_or_execution": true,
+      "sidecar_sha256": "2bc504a7973ba336b379f5b9c27885033847336b2f042cf488d5d3fa9f9c55d1",
+      "status": "PASS"
+    },
+    "identity_rejects_batch_mode": {
+      "commands": 0,
+      "connected": false,
+      "disconnects": 0,
+      "events": 0,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": null
+    },
+    "identity_rejects_old_step": {
+      "commands": 0,
+      "connected": false,
+      "disconnects": 0,
+      "events": 0,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": null
+    },
+    "identity_sidecar_missing": {
+      "commands": 0,
+      "connected": false,
+      "disconnects": 0,
+      "events": 0,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": null
+    },
+    "identity_sidecar_wrong": {
+      "commands": 0,
+      "connected": false,
+      "disconnects": 0,
+      "events": 0,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": null
+    },
+    "identity_uppercase": {
+      "commands": 0,
+      "connected": false,
+      "disconnects": 0,
+      "events": 0,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": null
+    },
+    "identity_wrong_boot_latch": {
+      "commands": 10,
+      "connected": true,
+      "disconnects": 1,
+      "events": 6,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--identify"
+    },
+    "identity_wrong_consent": {
+      "commands": 0,
+      "connected": false,
+      "disconnects": 0,
+      "events": 0,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": null
+    },
+    "identity_wrong_jtag_chain": {
+      "commands": 2,
+      "connected": true,
+      "disconnects": 1,
+      "events": 4,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--connect"
+    },
+    "late_pass_log": {
+      "commands_before_stop": 41,
+      "disconnects": 1,
+      "events": 7,
+      "handoffs": 0,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--cold"
+    },
+    "late_response_after_writes": {
+      "commands_before_stop": 510,
+      "disconnects": 1,
+      "events": 14,
+      "handoffs": 0,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--stage"
+    },
+    "late_response_cold": {
+      "commands_before_stop": 7,
+      "disconnects": 1,
+      "events": 6,
+      "handoffs": 0,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--cold"
+    },
+    "late_response_connect": {
+      "commands_before_stop": 1,
+      "disconnects": 1,
+      "events": 4,
+      "handoffs": 0,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--connect"
+    },
+    "late_response_final_command": {
+      "commands_before_stop": 833,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "legacy_step_in_batch": {
+      "connected": false,
+      "status": "PASS"
+    },
+    "legacy_stepwise_mutual_exclusion": {
+      "connected": false,
+      "status": "PASS"
+    },
+    "lock_transient_then_restored": {
+      "disconnects": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--cold"
+    },
+    "missing_consent": {
+      "connected": false,
+      "status": "PASS"
+    },
+    "pcfg_done_first_sample": {
+      "commands_before_stop": 91,
+      "disconnects": 1,
+      "events": 8,
+      "handoffs": 0,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--fsbl-exit"
+    },
+    "pcfg_done_high": {
+      "commands_before_stop": 39,
+      "disconnects": 1,
+      "events": 6,
+      "handoffs": 0,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--cold"
+    },
+    "positive": {
+      "batch_complete_after_disconnect": true,
+      "connection_count": 1,
+      "disconnects": 1,
+      "event_count": 17,
+      "full_readbacks": 2,
+      "gate_order": [
+        "--cold",
+        "--fsbl-exit",
+        "--hold-cpu1",
+        "--tail",
+        "--stage",
+        "--observe"
+      ],
+      "ps_report_bytes": 464,
+      "ps_report_sha256": "c0c5c544ee9ece9b72962caf604e8e6f8b3a40b7b2d22e5e5f0c14494299d18f",
+      "read_commands": 55,
+      "status": "PASS",
+      "write_chunks": 27,
+      "write_regions": 27
+    },
+    "replay_refused": {
+      "connected": false,
+      "status": "PASS"
+    },
+    "report_word_0": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_1": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_10": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_100": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_101": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_102": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_103": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_104": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_105": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_106": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_107": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_108": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_109": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_11": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_110": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_111": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_112": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_113": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_114": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_115": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_12": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_13": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_14": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_15": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_16": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_17": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_18": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_19": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_2": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_20": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_21": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_22": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_23": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_24": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_25": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_26": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_27": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_28": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_29": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_3": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_30": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_31": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_32": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_33": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_34": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_35": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_36": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_37": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_38": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_39": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_4": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_40": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_41": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_42": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_43": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_44": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_45": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_46": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_47": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_48": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_49": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_5": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_50": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_51": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_52": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_53": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_54": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_55": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_56": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_57": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_58": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_59": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_6": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_60": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_61": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_62": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_63": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_64": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_65": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_66": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_67": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_68": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_69": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_7": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_70": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_71": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_72": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_73": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_74": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_75": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_76": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_77": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_78": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_79": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_8": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_80": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_81": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_82": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_83": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_84": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_85": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_86": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_87": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_88": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_89": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_9": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_90": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_91": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_92": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_93": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_94": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_95": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_96": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_97": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_98": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "report_word_99": {
+      "commands_before_stop": 788,
+      "disconnects": 1,
+      "events": 16,
+      "handoffs": 1,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--observe"
+    },
+    "second_full_readback_corrupt": {
+      "commands_before_stop": 563,
+      "disconnects": 1,
+      "events": 14,
+      "handoffs": 0,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--stage"
+    },
+    "translation_state": {
+      "commands_before_stop": 23,
+      "disconnects": 1,
+      "events": 6,
+      "handoffs": 0,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--cold"
+    },
+    "uppercase_session": {
+      "connected": false,
+      "status": "PASS"
+    },
+    "wrong_boot_identity": {
+      "commands_before_stop": 9,
+      "disconnects": 1,
+      "events": 6,
+      "handoffs": 0,
+      "refused": true,
+      "status": "PASS",
+      "stop_stage": "--cold"
+    },
+    "wrong_consent": {
+      "connected": false,
+      "status": "PASS"
+    }
+  },
+  "coverage": {
+    "covered": [
+      "batch positive six-gate entry",
+      "single connect/disconnect and custody",
+      "batch three-segment 27-chunk write plus immediate and second full readbacks",
+      "all requested PS report words independently corrupted",
+      "first-error/refusal and late return paths",
+      "fixed identity-only entry, sidecar binding, one AP0 read, and prohibited-operation checks",
+      "identity mode, EOS, access setting, target, AP0 and disconnect faults",
+      "entry replay, invalid flags, old-step/batch/identity exclusion"
+    ],
+    "not_run": [
+      "physical board/JTAG/XSDB/hw_server",
+      "wall-clock timeout duration or cancellability",
+      "hardware cable/board/DDR/CPU1 ownership",
+      "measured PL frequency or DMA/IRQ behavior",
+      "physical response/disconnect timing"
+    ],
+    "static_only": [
+      "configured 120s/720s budgets",
+      "8s breakpoint and 3s step arguments"
+    ]
+  },
+  "deployable": false,
+  "scope": "TCL_MODEL_ONLY"
+}

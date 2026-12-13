@@ -1,0 +1,225 @@
+{
+  "board_tested": false,
+  "cases": {
+    "L2": {
+      "connection_count": 5,
+      "handoffs": 0,
+      "last_step": "--stage",
+      "refused": true,
+      "resumes": 2,
+      "writes": 0
+    },
+    "bad-clock": {
+      "connection_count": 1,
+      "handoffs": 0,
+      "last_step": "--cold",
+      "refused": true,
+      "resumes": 1,
+      "writes": 0
+    },
+    "bad-report": {
+      "connection_count": 6,
+      "handoffs": 1,
+      "last_step": "--observe",
+      "refused": true,
+      "resumes": 3,
+      "writes": 27
+    },
+    "bad-ttbr": {
+      "connection_count": 4,
+      "handoffs": 0,
+      "last_step": "--tail",
+      "refused": true,
+      "resumes": 2,
+      "writes": 0
+    },
+    "branch": {
+      "connection_count": 2,
+      "handoffs": 0,
+      "last_step": "--fsbl-exit",
+      "refused": true,
+      "resumes": 1,
+      "writes": 0
+    },
+    "busy": {
+      "connection_count": 3,
+      "handoffs": 0,
+      "last_step": "--hold-cpu1",
+      "refused": true,
+      "resumes": 2,
+      "writes": 0
+    },
+    "changed-memory": {
+      "connection_count": 6,
+      "handoffs": 0,
+      "last_step": "--observe",
+      "refused": true,
+      "resumes": 2,
+      "writes": 27
+    },
+    "configured": {
+      "connection_count": 1,
+      "handoffs": 0,
+      "last_step": "--cold",
+      "refused": true,
+      "resumes": 0,
+      "writes": 0
+    },
+    "cpu1-fail": {
+      "connection_count": 3,
+      "handoffs": 0,
+      "last_step": "--hold-cpu1",
+      "refused": true,
+      "resumes": 2,
+      "writes": 0
+    },
+    "deadline": {
+      "connection_count": 3,
+      "handoffs": 0,
+      "last_step": "--hold-cpu1",
+      "refused": true,
+      "resumes": 2,
+      "writes": 0
+    },
+    "early-lock": {
+      "connection_count": 2,
+      "handoffs": 0,
+      "last_step": "--fsbl-exit",
+      "refused": true,
+      "resumes": 1,
+      "writes": 0
+    },
+    "foreign-cpu": {
+      "connection_count": 1,
+      "handoffs": 0,
+      "last_step": "--cold",
+      "refused": true,
+      "resumes": 0,
+      "writes": 0
+    },
+    "hash": {
+      "connection_count": 0,
+      "handoffs": 0,
+      "last_step": "--cold",
+      "refused": true,
+      "resumes": 0,
+      "writes": 0
+    },
+    "isolation-lost": {
+      "connection_count": 6,
+      "handoffs": 1,
+      "last_step": "--observe",
+      "refused": true,
+      "resumes": 3,
+      "writes": 27
+    },
+    "late-sticky": {
+      "connection_count": 2,
+      "handoffs": 0,
+      "last_step": "--fsbl-exit",
+      "refused": true,
+      "resumes": 1,
+      "writes": 0
+    },
+    "no-owner": {
+      "connection_count": 0,
+      "handoffs": 0,
+      "last_step": "--cold",
+      "refused": true,
+      "resumes": 0,
+      "writes": 0
+    },
+    "out-of-order": {
+      "connection_count": 0,
+      "handoffs": 0,
+      "last_step": "--observe",
+      "refused": true,
+      "resumes": 0,
+      "writes": 0
+    },
+    "program": {
+      "connection_count": 0,
+      "handoffs": 0,
+      "last_step": "--program",
+      "refused": true,
+      "resumes": 0,
+      "writes": 0
+    },
+    "ps-only": {
+      "connection_count": 6,
+      "handoffs": 1,
+      "last_step": "--observe",
+      "refused": false,
+      "resumes": 3,
+      "writes": 27
+    },
+    "replay": {
+      "connection_count": 1,
+      "handoffs": 0,
+      "last_step": "--cold",
+      "refused": true,
+      "resumes": 1,
+      "writes": 0
+    },
+    "session": {
+      "connection_count": 1,
+      "handoffs": 0,
+      "last_step": "--fsbl-exit",
+      "refused": true,
+      "resumes": 1,
+      "writes": 0
+    },
+    "short-stage": {
+      "connection_count": 5,
+      "handoffs": 0,
+      "last_step": "--stage",
+      "refused": true,
+      "resumes": 2,
+      "writes": 1
+    },
+    "step": {
+      "connection_count": 4,
+      "handoffs": 0,
+      "last_step": "--tail",
+      "refused": true,
+      "resumes": 2,
+      "writes": 0
+    },
+    "sticky": {
+      "connection_count": 2,
+      "handoffs": 0,
+      "last_step": "--fsbl-exit",
+      "refused": true,
+      "resumes": 1,
+      "writes": 0
+    },
+    "wrong-boot": {
+      "connection_count": 1,
+      "handoffs": 0,
+      "last_step": "--cold",
+      "refused": true,
+      "resumes": 0,
+      "writes": 0
+    },
+    "wrong-reset": {
+      "connection_count": 2,
+      "handoffs": 0,
+      "last_step": "--fsbl-exit",
+      "refused": true,
+      "resumes": 1,
+      "writes": 0
+    },
+    "wrong-target": {
+      "connection_count": 1,
+      "handoffs": 0,
+      "last_step": "--cold",
+      "refused": true,
+      "resumes": 0,
+      "writes": 0
+    }
+  },
+  "deployable": false,
+  "scope": "TCL_DOUBLES_ONLY",
+  "script": "310fddf75b28caa4085830d9ee45fe80c169732ac49be102888346af57dd7a64",
+  "test": "d7f9515c8a3652bb6f8e670ea2ffdfe4d99b9e8fb07998c2e0c4d7bd758ee22d"
+}

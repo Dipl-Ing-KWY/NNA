@@ -1,0 +1,498 @@
+{
+  "legacy_sticky": {
+    "prior": {
+      "script": "310fddf75b28caa4085830d9ee45fe80c169732ac49be102888346af57dd7a64",
+      "rc": [
+        0,
+        1
+      ],
+      "writes": 0
+    },
+    "current": {
+      "script": "417b6235093c3b6f9727f4dcce21bea0f9297b8864c7256af0c1c01f07b1d5ee",
+      "rc": [
+        0,
+        1
+      ],
+      "writes": 0
+    }
+  },
+  "scope": "HOST_ONLY_FAULT_INJECTION",
+  "board_tested": false,
+  "deployable": false,
+  "cases": {
+    "identity-01-connect-late": {
+      "rc": 1,
+      "target_after_fault": 0,
+      "stage": "",
+      "fault": "connect -url tcp:localhost:3121",
+      "disconnect_attempts": 1,
+      "completion": false,
+      "final_event": "disconnect_failed",
+      "first_error": "--connect: stage host deadline expired; no further target command"
+    },
+    "identity-01-connect-error": {
+      "rc": 1,
+      "target_after_fault": 0,
+      "stage": "",
+      "fault": "connect -url tcp:localhost:3121",
+      "disconnect_attempts": 1,
+      "completion": false,
+      "final_event": "disconnect_ok",
+      "first_error": "--connect: first \u0001 failure\nat \"connect\""
+    },
+    "identity-02-jtag-late": {
+      "rc": 1,
+      "target_after_fault": 0,
+      "stage": "",
+      "fault": "jtag targets -target-properties",
+      "disconnect_attempts": 1,
+      "completion": false,
+      "final_event": "disconnect_failed",
+      "first_error": "--connect: stage host deadline expired; no further target command"
+    },
+    "identity-02-jtag-error": {
+      "rc": 1,
+      "target_after_fault": 0,
+      "stage": "",
+      "fault": "jtag targets -target-properties",
+      "disconnect_attempts": 1,
+      "completion": false,
+      "final_event": "disconnect_ok",
+      "first_error": "--connect: first \u0001 failure\nat \"jtag\""
+    },
+    "identity-03-targets-late": {
+      "rc": 1,
+      "target_after_fault": 0,
+      "stage": "",
+      "fault": "targets -target-properties -filter {name =~ \"*Cortex-A9*#0\"}",
+      "disconnect_attempts": 1,
+      "completion": false,
+      "final_event": "disconnect_failed",
+      "first_error": "--connect: stage host deadline expired; no further target command"
+    },
+    "identity-03-targets-error": {
+      "rc": 1,
+      "target_after_fault": 0,
+      "stage": "",
+      "fault": "targets -target-properties -filter {name =~ \"*Cortex-A9*#0\"}",
+      "disconnect_attempts": 1,
+      "completion": false,
+      "final_event": "disconnect_ok",
+      "first_error": "--connect: first \u0001 failure\nat \"targets\""
+    },
+    "identity-04-targets-late": {
+      "rc": 1,
+      "target_after_fault": 0,
+      "stage": "",
+      "fault": "targets -target-properties -filter {name == \"APU\"}",
+      "disconnect_attempts": 1,
+      "completion": false,
+      "final_event": "disconnect_failed",
+      "first_error": "--connect: stage host deadline expired; no further target command"
+    },
+    "identity-04-targets-error": {
+      "rc": 1,
+      "target_after_fault": 0,
+      "stage": "",
+      "fault": "targets -target-properties -filter {name == \"APU\"}",
+      "disconnect_attempts": 1,
+      "completion": false,
+      "final_event": "disconnect_ok",
+      "first_error": "--connect: first \u0001 failure\nat \"targets\""
+    },
+    "identity-05-targets-late": {
+      "rc": 1,
+      "target_after_fault": 0,
+      "stage": "",
+      "fault": "targets -target-properties -filter {name =~ \"*xc7z020*\"}",
+      "disconnect_attempts": 1,
+      "completion": false,
+      "final_event": "disconnect_failed",
+      "first_error": "--connect: stage host deadline expired; no further target command"
+    },
+    "identity-05-targets-error": {
+      "rc": 1,
+      "target_after_fault": 0,
+      "stage": "",
+      "fault": "targets -target-properties -filter {name =~ \"*xc7z020*\"}",
+      "disconnect_attempts": 1,
+      "completion": false,
+      "final_event": "disconnect_ok",
+      "first_error": "--connect: first \u0001 failure\nat \"targets\""
+    },
+    "identity-06-configparams-late": {
+      "rc": 1,
+      "target_after_fault": 0,
+      "stage": "--identify",
+      "fault": "configparams force-mem-accesses",
+      "disconnect_attempts": 1,
+      "completion": false,
+      "final_event": "disconnect_failed",
+      "first_error": "--identify: stage host deadline expired; no further target command"
+    },
+    "identity-06-configparams-error": {
+      "rc": 1,
+      "target_after_fault": 0,
+      "stage": "--identify",
+      "fault": "configparams force-mem-accesses",
+      "disconnect_attempts": 1,
+      "completion": false,
+      "final_event": "disconnect_ok",
+      "first_error": "--identify: first \u0001 failure\nat \"configparams\""
+    },
+    "identity-07-targets-late": {
+      "rc": 1,
+      "target_after_fault": 0,
+      "stage": "--identify",
+      "fault": "targets -set -filter {name =~ \"*xc7z020*\"}",
+      "disconnect_attempts": 1,
+      "completion": false,
+      "final_event": "disconnect_failed",
+      "first_error": "--identify: stage host deadline expired; no further target command"
+    },
+    "identity-07-targets-error": {
+      "rc": 1,
+      "target_after_fault": 0,
+      "stage": "--identify",
+      "fault": "targets -set -filter {name =~ \"*xc7z020*\"}",
+      "disconnect_attempts": 1,
+      "completion": false,
+      "final_event": "disconnect_ok",
+      "first_error": "--identify: first \u0001 failure\nat \"targets\""
+    },
+    "identity-08-fpga-late": {
+      "rc": 1,
+      "target_after_fault": 0,
+      "stage": "--identify",
+      "fault": "fpga -state",
+      "disconnect_attempts": 1,
+      "completion": false,
+      "final_event": "disconnect_failed",
+      "first_error": "--identify: stage host deadline expired; no further target command"
+    },
+    "identity-08-fpga-error": {
+      "rc": 1,
+      "target_after_fault": 0,
+      "stage": "--identify",
+      "fault": "fpga -state",
+      "disconnect_attempts": 1,
+      "completion": false,
+      "final_event": "disconnect_ok",
+      "first_error": "--identify: first \u0001 failure\nat \"fpga\""
+    },
+    "identity-09-targets-late": {
+      "rc": 1,
+      "target_after_fault": 0,
+      "stage": "--identify",
+      "fault": "targets -set -filter {name == \"APU\"}",
+      "disconnect_attempts": 1,
+      "completion": false,
+      "final_event": "disconnect_failed",
+      "first_error": "--identify: stage host deadline expired; no further target command"
+    },
+    "identity-09-targets-error": {
+      "rc": 1,
+      "target_after_fault": 0,
+      "stage": "--identify",
+      "fault": "targets -set -filter {name == \"APU\"}",
+      "disconnect_attempts": 1,
+      "completion": false,
+      "final_event": "disconnect_ok",
+      "first_error": "--identify: first \u0001 failure\nat \"targets\""
+    },
+    "identity-10-mrd-late": {
+      "rc": 1,
+      "target_after_fault": 0,
+      "stage": "--identify",
+      "fault": "mrd -address-space AP0 -size w 0xf800025c 1",
+      "disconnect_attempts": 1,
+      "completion": false,
+      "final_event": "disconnect_failed",
+      "first_error": "--identify: stage host deadline expired; no further target command"
+    },
+    "identity-10-mrd-error": {
+      "rc": 1,
+      "target_after_fault": 0,
+      "stage": "--identify",
+      "fault": "mrd -address-space AP0 -size w 0xf800025c 1",
+      "disconnect_attempts": 1,
+      "completion": false,
+      "final_event": "disconnect_ok",
+      "first_error": "--identify: first \u0001 failure\nat \"mrd\""
+    },
+    "identity-11-disconnect-late": {
+      "rc": 1,
+      "target_after_fault": 0,
+      "stage": "--identify",
+      "fault": "disconnect",
+      "disconnect_attempts": 1,
+      "completion": false,
+      "final_event": "stop",
+      "first_error": "disconnect: disconnect response exceeded host deadline"
+    },
+    "identity-11-disconnect-error": {
+      "rc": 1,
+      "target_after_fault": 0,
+      "stage": "--identify",
+      "fault": "disconnect",
+      "disconnect_attempts": 1,
+      "completion": false,
+      "final_event": "stop",
+      "first_error": "disconnect: first \u0001 failure\nat \"disconnect\""
+    },
+    "bad-ap0-0": {
+      "rc": 1,
+      "target_after_fault": 0,
+      "stage": "--identify",
+      "fault": "mrd -address-space AP0 -size w 0xf800025c 1",
+      "disconnect_attempts": 1,
+      "completion": false,
+      "final_event": "disconnect_ok",
+      "first_error": "--identify: invalid memory response at 0xf800025c"
+    },
+    "bad-ap0-1": {
+      "rc": 1,
+      "target_after_fault": 0,
+      "stage": "--identify",
+      "fault": "mrd -address-space AP0 -size w 0xf800025c 1",
+      "disconnect_attempts": 1,
+      "completion": false,
+      "final_event": "disconnect_ok",
+      "first_error": "--identify: invalid memory response at 0xf800025c"
+    },
+    "bad-ap0-2": {
+      "rc": 1,
+      "target_after_fault": 0,
+      "stage": "--identify",
+      "fault": "mrd -address-space AP0 -size w 0xf800025c 1",
+      "disconnect_attempts": 1,
+      "completion": false,
+      "final_event": "disconnect_ok",
+      "first_error": "--identify: invalid memory response at 0xf800025c"
+    },
+    "bad-ap0-3": {
+      "rc": 1,
+      "target_after_fault": 0,
+      "stage": "--identify",
+      "fault": "mrd -address-space AP0 -size w 0xf800025c 1",
+      "disconnect_attempts": 1,
+      "completion": false,
+      "final_event": "disconnect_ok",
+      "first_error": "--identify: invalid memory response at 0xf800025c"
+    },
+    "lost-log-pass": {
+      "rc": 1,
+      "target_after_fault": 0,
+      "stage": "",
+      "fault": "log unavailable",
+      "disconnect_attempts": 1,
+      "completion": false,
+      "final_event": "disconnect_ok",
+      "first_error": "--connect_log: connect-pass log failed: log unavailable"
+    },
+    "lost-log-disconnect_start": {
+      "rc": 1,
+      "target_after_fault": 0,
+      "stage": "--identify",
+      "fault": "log unavailable",
+      "disconnect_attempts": 1,
+      "completion": false,
+      "final_event": "disconnect_ok",
+      "first_error": "disconnect_log: disconnect-start log failed: log unavailable"
+    },
+    "lost-log-disconnect_ok": {
+      "rc": 1,
+      "target_after_fault": 0,
+      "stage": "--identify",
+      "fault": "log unavailable",
+      "disconnect_attempts": 1,
+      "completion": false,
+      "final_event": "disconnect_start",
+      "first_error": ""
+    },
+    "lost-log-complete": {
+      "rc": 1,
+      "target_after_fault": 0,
+      "stage": "--identify",
+      "fault": "log unavailable",
+      "disconnect_attempts": 1,
+      "completion": false,
+      "final_event": "disconnect_ok",
+      "first_error": ""
+    },
+    "late--cold": {
+      "rc": 1,
+      "target_after_fault": 0,
+      "stage": "--cold",
+      "fault": "targets -set -filter {name =~ \"*xc7z020*\"}",
+      "disconnect_attempts": 1,
+      "completion": false,
+      "final_event": "disconnect_failed",
+      "first_error": "--cold: stage host deadline expired; no further target command"
+    },
+    "late--fsbl-exit": {
+      "rc": 1,
+      "target_after_fault": 0,
+      "stage": "--fsbl-exit",
+      "fault": "targets -set -filter {name =~ \"*xc7z020*\"}",
+      "disconnect_attempts": 1,
+      "completion": false,
+      "final_event": "disconnect_failed",
+      "first_error": "--fsbl-exit: stage host deadline expired; no further target command"
+    },
+    "late--hold-cpu1": {
+      "rc": 1,
+      "target_after_fault": 0,
+      "stage": "--hold-cpu1",
+      "fault": "targets -set -filter {name =~ \"*xc7z020*\"}",
+      "disconnect_attempts": 1,
+      "completion": false,
+      "final_event": "disconnect_failed",
+      "first_error": "--hold-cpu1: stage host deadline expired; no further target command"
+    },
+    "late--tail": {
+      "rc": 1,
+      "target_after_fault": 0,
+      "stage": "--tail",
+      "fault": "targets -set -filter {name =~ \"*xc7z020*\"}",
+      "disconnect_attempts": 1,
+      "completion": false,
+      "final_event": "disconnect_failed",
+      "first_error": "--tail: stage host deadline expired; no further target command"
+    },
+    "late--stage": {
+      "rc": 1,
+      "target_after_fault": 0,
+      "stage": "--stage",
+      "fault": "targets -set -filter {name =~ \"*xc7z020*\"}",
+      "disconnect_attempts": 1,
+      "completion": false,
+      "final_event": "disconnect_failed",
+      "first_error": "--stage: stage host deadline expired; no further target command"
+    },
+    "late--observe": {
+      "rc": 1,
+      "target_after_fault": 0,
+      "stage": "--observe",
+      "fault": "targets -set -filter {name =~ \"*xc7z020*\"}",
+      "disconnect_attempts": 1,
+      "completion": false,
+      "final_event": "disconnect_failed",
+      "first_error": "--observe: stage host deadline expired; no further target command"
+    },
+    "breakpoint": {
+      "rc": 1,
+      "target_after_fault": 0,
+      "stage": "--cold",
+      "fault": "con -block -timeout 8",
+      "disconnect_attempts": 1,
+      "completion": false,
+      "final_event": "disconnect_ok",
+      "first_error": "--cold: injected timeout: con"
+    },
+    "step": {
+      "rc": 1,
+      "target_after_fault": 0,
+      "stage": "--fsbl-exit",
+      "fault": "stpi -timeout 3000",
+      "disconnect_attempts": 1,
+      "completion": false,
+      "final_event": "disconnect_ok",
+      "first_error": "--fsbl-exit: injected timeout: stpi"
+    },
+    "total": {
+      "rc": 1,
+      "target_after_fault": 0,
+      "stage": "--tail",
+      "fault": "targets -set -filter {name =~ \"*xc7z020*\"}",
+      "disconnect_attempts": 1,
+      "completion": false,
+      "final_event": "disconnect_failed",
+      "first_error": "--tail: 720-second overall deadline expired; no further target command"
+    },
+    "backwards": {
+      "rc": 1,
+      "target_after_fault": 0,
+      "stage": "--tail",
+      "fault": "targets -set -filter {name =~ \"*xc7z020*\"}",
+      "disconnect_attempts": 1,
+      "completion": false,
+      "final_event": "disconnect_failed",
+      "first_error": "--tail: host clock moved backwards"
+    },
+    "changed--stage": {
+      "rc": 1,
+      "target_after_fault": 0,
+      "stage": "--stage",
+      "fault": "mrd -address-space PA -size w -bin 0x08000000 8192",
+      "disconnect_attempts": 1,
+      "completion": false,
+      "final_event": "disconnect_ok",
+      "first_error": "--stage: PA byte mismatch: 0x08000000"
+    },
+    "changed--observe": {
+      "rc": 1,
+      "target_after_fault": 0,
+      "stage": "--observe",
+      "fault": "mrd -address-space PA -size w -bin 0x08000000 8192",
+      "disconnect_attempts": 1,
+      "completion": false,
+      "final_event": "disconnect_ok",
+      "first_error": "--observe: PA byte mismatch: 0x08000000"
+    },
+    "short-report": {
+      "rc": 1,
+      "target_after_fault": 0,
+      "stage": "--observe",
+      "fault": "mrd -address-space PA -size w -bin 0x08200000 116",
+      "disconnect_attempts": 1,
+      "completion": false,
+      "final_event": "disconnect_ok",
+      "first_error": "--observe: short report"
+    },
+    "sticky-then-low": {
+      "rc": 1,
+      "target_after_fault": 0,
+      "stage": "--cold",
+      "fault": "mrd -address-space PA 0xf800700c 1",
+      "disconnect_attempts": 1,
+      "completion": false,
+      "final_event": "disconnect_ok",
+      "first_error": "--cold: PCFG_DONE was set on first sample"
+    },
+    "unknown-done": {
+      "rc": 1,
+      "target_after_fault": 0,
+      "stage": "--cold",
+      "fault": "mrd -address-space PA 0xf800700c 1",
+      "disconnect_attempts": 1,
+      "completion": false,
+      "final_event": "disconnect_ok",
+      "first_error": "--cold: invalid memory response at 0xf800700c"
+    },
+    "reset-response": {
+      "rc": 1,
+      "target_after_fault": 0,
+      "stage": "--hold-cpu1",
+      "fault": "mwr -arm-ap 0 0xf8000244 0x02",
+      "disconnect_attempts": 1,
+      "completion": false,
+      "final_event": "disconnect_failed",
+      "first_error": "--hold-cpu1: stage host deadline expired; no further target command"
+    },
+    "unlock-error": {
+      "rc": 1,
+      "target_after_fault": 0,
+      "stage": "--hold-cpu1",
+      "fault": "mwr -arm-ap 0 0xf8000008 0xdf0d",
+      "disconnect_attempts": 1,
+      "completion": false,
+      "final_event": "disconnect_failed",
+      "first_error": "--hold-cpu1: first \u0001 failure\nat \"mwr\""
+    }
+  },
+  "entry": "417b6235093c3b6f9727f4dcce21bea0f9297b8864c7256af0c1c01f07b1d5ee",
+  "identity": "bd29d23ff98421ac7ee43b3544ae1311bb8e605c4c449d022afccca9c9ad5b70",
+  "test": "09c187c452a76ffe5d9f4680e8e73d5ce5e23cca024a29c04eb9e789065b37d8"
+}

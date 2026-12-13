@@ -1,0 +1,422 @@
+{
+  "scope": "HOST_ONLY_SIMULATED_TARGETS_REAL_TCL_FILE_HASH",
+  "deployable": false,
+  "board_tested": false,
+  "authorization": "NONE",
+  "real_dma": false,
+  "measured_hz": null,
+  "spec": "8eded7978c32607fb7c0c4aa9ba368e9a603eb28ee10fe8d0f11db0b88333979",
+  "test": "9337e97e3a852fba3cafd7e6260373ac7dad5c70ae456b33cc0718d4f483a71c",
+  "batch": {
+    "commands": [
+      [
+        "connect",
+        "-url",
+        "tcp:localhost:3121"
+      ],
+      [
+        "jtag",
+        "targets",
+        "-target-properties"
+      ],
+      [
+        "targets",
+        "-target-properties",
+        "-filter",
+        "name =~ \"*Cortex-A9*#0\""
+      ],
+      [
+        "targets",
+        "-target-properties",
+        "-filter",
+        "name == \"APU\""
+      ],
+      [
+        "targets",
+        "-target-properties",
+        "-filter",
+        "name =~ \"*xc7z020*\""
+      ],
+      [
+        "configparams",
+        "force-mem-accesses"
+      ],
+      [
+        "targets",
+        "-set",
+        "-filter",
+        "name =~ \"*xc7z020*\""
+      ],
+      [
+        "fpga",
+        "-state"
+      ],
+      [
+        "targets",
+        "-set",
+        "-filter",
+        "name == \"APU\""
+      ],
+      [
+        "mrd",
+        "-address-space",
+        "AP0",
+        "-size",
+        "w",
+        "0xf800025c",
+        "1"
+      ],
+      [
+        "disconnect"
+      ]
+    ],
+    "status": 0,
+    "console": [
+      "IDENTIFY_TARGET cable=210512180081 idcode=23727093 unique_CPU0_APU_xc7z020=1",
+      "IDENTIFY_FORCE force-mem-accesses=0",
+      "IDENTIFY_EOS FPGA is not configured",
+      "IDENTIFY_BOOT AP0_0xf800025c=00000000",
+      "IDENTIFY_COMPLETE checks=3 FSBL=NOT_STARTED PL_unconfigured=1 matrix_jobs=0 measured_hz=TBD"
+    ],
+    "errors": [],
+    "observed_script": "417b6235093c3b6f9727f4dcce21bea0f9297b8864c7256af0c1c01f07b1d5ee",
+    "case": "valid",
+    "events": [
+      {
+        "schema": 1,
+        "scope": "--identify-ps",
+        "session": "dddddddddddddddddddddddddddddddd",
+        "images": {
+          "observe.tcl": "417b6235093c3b6f9727f4dcce21bea0f9297b8864c7256af0c1c01f07b1d5ee"
+        },
+        "time_utc": "2026-12-13T09:42:14Z",
+        "time_ms": 1797154934405,
+        "stage": "--connect",
+        "event": "start",
+        "detail": "",
+        "first_error": "",
+        "disconnect": "not_attempted",
+        "final_status": "RUNNING"
+      },
+      {
+        "schema": 1,
+        "scope": "--identify-ps",
+        "session": "dddddddddddddddddddddddddddddddd",
+        "images": {
+          "observe.tcl": "417b6235093c3b6f9727f4dcce21bea0f9297b8864c7256af0c1c01f07b1d5ee"
+        },
+        "time_utc": "2026-12-13T09:42:14Z",
+        "time_ms": 1797154934407,
+        "stage": "--connect",
+        "event": "pass",
+        "detail": "one pinned JTAG session",
+        "first_error": "",
+        "disconnect": "not_attempted",
+        "final_status": "RUNNING"
+      },
+      {
+        "schema": 1,
+        "scope": "--identify-ps",
+        "session": "dddddddddddddddddddddddddddddddd",
+        "images": {
+          "observe.tcl": "417b6235093c3b6f9727f4dcce21bea0f9297b8864c7256af0c1c01f07b1d5ee"
+        },
+        "time_utc": "2026-12-13T09:42:14Z",
+        "time_ms": 1797154934408,
+        "stage": "--identify",
+        "event": "start",
+        "detail": "",
+        "first_error": "",
+        "disconnect": "not_attempted",
+        "final_status": "RUNNING"
+      },
+      {
+        "schema": 1,
+        "scope": "--identify-ps",
+        "session": "dddddddddddddddddddddddddddddddd",
+        "images": {
+          "observe.tcl": "417b6235093c3b6f9727f4dcce21bea0f9297b8864c7256af0c1c01f07b1d5ee"
+        },
+        "time_utc": "2026-12-13T09:42:14Z",
+        "time_ms": 1797154934410,
+        "stage": "--identify",
+        "event": "pass",
+        "detail": "EOS unconfigured, BOOT_MODE=0",
+        "first_error": "",
+        "disconnect": "not_attempted",
+        "final_status": "RUNNING"
+      },
+      {
+        "schema": 1,
+        "scope": "--identify-ps",
+        "session": "dddddddddddddddddddddddddddddddd",
+        "images": {
+          "observe.tcl": "417b6235093c3b6f9727f4dcce21bea0f9297b8864c7256af0c1c01f07b1d5ee"
+        },
+        "time_utc": "2026-12-13T09:42:14Z",
+        "time_ms": 1797154934411,
+        "stage": "--identify",
+        "event": "disconnect_start",
+        "detail": "",
+        "first_error": "",
+        "disconnect": "attempted",
+        "final_status": "RUNNING"
+      },
+      {
+        "schema": 1,
+        "scope": "--identify-ps",
+        "session": "dddddddddddddddddddddddddddddddd",
+        "images": {
+          "observe.tcl": "417b6235093c3b6f9727f4dcce21bea0f9297b8864c7256af0c1c01f07b1d5ee"
+        },
+        "time_utc": "2026-12-13T09:42:14Z",
+        "time_ms": 1797154934411,
+        "stage": "--identify",
+        "event": "disconnect_ok",
+        "detail": "",
+        "first_error": "",
+        "disconnect": "ok",
+        "final_status": "RUNNING"
+      },
+      {
+        "schema": 1,
+        "scope": "--identify-ps",
+        "session": "dddddddddddddddddddddddddddddddd",
+        "images": {
+          "observe.tcl": "417b6235093c3b6f9727f4dcce21bea0f9297b8864c7256af0c1c01f07b1d5ee"
+        },
+        "time_utc": "2026-12-13T09:42:14Z",
+        "time_ms": 1797154934412,
+        "stage": "",
+        "event": "complete",
+        "detail": "",
+        "first_error": "",
+        "disconnect": "ok",
+        "final_status": "COMPLETE"
+      }
+    ],
+    "replay_denied": true
+  },
+  "field": [
+    {
+      "commands": [
+        [
+          "connect",
+          "-url",
+          "tcp:localhost:3121"
+        ],
+        [
+          "jtag",
+          "targets",
+          "-target-properties"
+        ],
+        [
+          "targets",
+          "-target-properties",
+          "-filter",
+          "name =~ \"*Cortex-A9*#0\""
+        ],
+        [
+          "targets",
+          "-target-properties",
+          "-filter",
+          "name == \"APU\""
+        ],
+        [
+          "targets",
+          "-target-properties",
+          "-filter",
+          "name =~ \"*xc7z020*\""
+        ],
+        [
+          "configparams",
+          "force-mem-accesses"
+        ],
+        [
+          "targets",
+          "-set",
+          "-filter",
+          "name =~ \"*xc7z020*\""
+        ],
+        [
+          "fpga",
+          "-state"
+        ],
+        [
+          "targets",
+          "-set",
+          "-filter",
+          "name == \"APU\""
+        ],
+        [
+          "mrd",
+          "-address-space",
+          "AP0",
+          "-size",
+          "w",
+          "0xf800025c",
+          "1"
+        ],
+        [
+          "disconnect"
+        ]
+      ],
+      "status": 0,
+      "console": [
+        "IDENTIFY_TARGET cable=210512180081 idcode=23727093 unique_CPU0_APU_xc7z020=1",
+        "IDENTIFY_FORCE force-mem-accesses=0",
+        "IDENTIFY_EOS FPGA is not configured",
+        "IDENTIFY_BOOT AP0_0xf800025c=00000000",
+        "IDENTIFY_COMPLETE checks=3 FSBL=NOT_STARTED PL_unconfigured=1 matrix_jobs=0 measured_hz=TBD"
+      ],
+      "errors": [],
+      "observed_script": "bd29d23ff98421ac7ee43b3544ae1311bb8e605c4c449d022afccca9c9ad5b70",
+      "case": "valid",
+      "events": [
+        {
+          "schema": 1,
+          "scope": "--identify-ps",
+          "session": "dddddddddddddddddddddddddddddddd",
+          "images": {
+            "observe.tcl": "bd29d23ff98421ac7ee43b3544ae1311bb8e605c4c449d022afccca9c9ad5b70"
+          },
+          "time_utc": "2026-12-13T09:42:14Z",
+          "time_ms": 1797154934499,
+          "stage": "--connect",
+          "event": "start",
+          "detail": "",
+          "first_error": "",
+          "disconnect": "not_attempted",
+          "final_status": "RUNNING"
+        },
+        {
+          "schema": 1,
+          "scope": "--identify-ps",
+          "session": "dddddddddddddddddddddddddddddddd",
+          "images": {
+            "observe.tcl": "bd29d23ff98421ac7ee43b3544ae1311bb8e605c4c449d022afccca9c9ad5b70"
+          },
+          "time_utc": "2026-12-13T09:42:14Z",
+          "time_ms": 1797154934500,
+          "stage": "--connect",
+          "event": "pass",
+          "detail": "one pinned JTAG session",
+          "first_error": "",
+          "disconnect": "not_attempted",
+          "final_status": "RUNNING"
+        },
+        {
+          "schema": 1,
+          "scope": "--identify-ps",
+          "session": "dddddddddddddddddddddddddddddddd",
+          "images": {
+            "observe.tcl": "bd29d23ff98421ac7ee43b3544ae1311bb8e605c4c449d022afccca9c9ad5b70"
+          },
+          "time_utc": "2026-12-13T09:42:14Z",
+          "time_ms": 1797154934501,
+          "stage": "--identify",
+          "event": "start",
+          "detail": "",
+          "first_error": "",
+          "disconnect": "not_attempted",
+          "final_status": "RUNNING"
+        },
+        {
+          "schema": 1,
+          "scope": "--identify-ps",
+          "session": "dddddddddddddddddddddddddddddddd",
+          "images": {
+            "observe.tcl": "bd29d23ff98421ac7ee43b3544ae1311bb8e605c4c449d022afccca9c9ad5b70"
+          },
+          "time_utc": "2026-12-13T09:42:14Z",
+          "time_ms": 1797154934502,
+          "stage": "--identify",
+          "event": "pass",
+          "detail": "EOS unconfigured, BOOT_MODE=0",
+          "first_error": "",
+          "disconnect": "not_attempted",
+          "final_status": "RUNNING"
+        },
+        {
+          "schema": 1,
+          "scope": "--identify-ps",
+          "session": "dddddddddddddddddddddddddddddddd",
+          "images": {
+            "observe.tcl": "bd29d23ff98421ac7ee43b3544ae1311bb8e605c4c449d022afccca9c9ad5b70"
+          },
+          "time_utc": "2026-12-13T09:42:14Z",
+          "time_ms": 1797154934503,
+          "stage": "--identify",
+          "event": "disconnect_start",
+          "detail": "",
+          "first_error": "",
+          "disconnect": "attempted",
+          "final_status": "RUNNING"
+        },
+        {
+          "schema": 1,
+          "scope": "--identify-ps",
+          "session": "dddddddddddddddddddddddddddddddd",
+          "images": {
+            "observe.tcl": "bd29d23ff98421ac7ee43b3544ae1311bb8e605c4c449d022afccca9c9ad5b70"
+          },
+          "time_utc": "2026-12-13T09:42:14Z",
+          "time_ms": 1797154934504,
+          "stage": "--identify",
+          "event": "disconnect_ok",
+          "detail": "",
+          "first_error": "",
+          "disconnect": "ok",
+          "final_status": "RUNNING"
+        },
+        {
+          "schema": 1,
+          "scope": "--identify-ps",
+          "session": "dddddddddddddddddddddddddddddddd",
+          "images": {
+            "observe.tcl": "bd29d23ff98421ac7ee43b3544ae1311bb8e605c4c449d022afccca9c9ad5b70"
+          },
+          "time_utc": "2026-12-13T09:42:14Z",
+          "time_ms": 1797154934504,
+          "stage": "",
+          "event": "complete",
+          "detail": "",
+          "first_error": "",
+          "disconnect": "ok",
+          "final_status": "COMPLETE"
+        }
+      ],
+      "replay_denied": true
+    },
+    {
+      "commands": [],
+      "status": 1,
+      "console": [],
+      "errors": [
+        "BLOCKED this package only supports the identity check; preserve session, no retry"
+      ],
+      "observed_script": "bd29d23ff98421ac7ee43b3544ae1311bb8e605c4c449d022afccca9c9ad5b70",
+      "case": "batch"
+    },
+    {
+      "commands": [],
+      "status": 1,
+      "console": [],
+      "errors": [
+        "BLOCKED this package only supports the identity check; preserve session, no retry"
+      ],
+      "observed_script": "bd29d23ff98421ac7ee43b3544ae1311bb8e605c4c449d022afccca9c9ad5b70",
+      "case": "legacy"
+    },
+    {
+      "commands": [],
+      "status": 1,
+      "console": [],
+      "errors": [
+        "BLOCKED file digest mismatch: D:/Github_Project/NNA-PD/build/w3-matrix/batch-run-1797154931984637900/identity/trace-changed/PS-only/observe.tcl; preserve session, no retry"
+      ],
+      "observed_script": "6e979d0a05489e205568acef5d12c7727acc35be137a867e19488a01f1baa660",
+      "case": "changed"
+    }
+  ]
+}

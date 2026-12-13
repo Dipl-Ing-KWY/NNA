@@ -1,0 +1,46 @@
+{
+  "approval": "NONE",
+  "archived_steps": 27,
+  "arm_replays_per_cli": 3,
+  "available_for_request": "IDENTITY_3_CHECKS_ONLY",
+  "baseline": "0bf72cb5120864da3ce4008f3faec5ecc65b79f9",
+  "board_jobs": 0,
+  "board_tested": false,
+  "claim": "DEVELOPMENT_CANDIDATE_ONLY",
+  "compatibility_steps": 27,
+  "deferred_tests": [
+    "physical POR, JTAG identity and rollback",
+    "breakpoint containment during loss of debugger",
+    "physical FSBL branch/CPU1 hold/quiescence/DDR ownership and readback",
+    "clock source and independently measured 100 MHz",
+    "bounded GP0 with absent clocks, device/IRQ access",
+    "HP0 #3 and HP2 #27 reset/in-flight safety, audio CDC and I/O",
+    "two-job firmware, per-job IRQ/guards/results/cycles and simultaneous HP0/HP2 counters"
+  ],
+  "deployable": false,
+  "entry": "417b6235093c3b6f9727f4dcce21bea0f9297b8864c7256af0c1c01f07b1d5ee",
+  "fault_cut_points": 47,
+  "field_checks": 3,
+  "field_memory_reads": [
+    "AP0:0xf800025c:1x32"
+  ],
+  "identity": "bd29d23ff98421ac7ee43b3544ae1311bb8e605c4c449d022afccca9c9ad5b70",
+  "independent_and_repeat_sha256": "613b9517d0fb1404a9a31f39d651cb6c2592ed971cd9e40faf6ee0d9f320b77c",
+  "independent_cases": 167,
+  "independent_receipt": "build/w3-matrix/batch-verify-frozen-20261213-9/batch-check.json",
+  "measured_hz": null,
+  "model_roles": [
+    "GPT-6.3 Astra Max specification and scope",
+    "GPT-6.2 Sol Medium supervisor",
+    "GPT-6 Luna High implementation",
+    "GPT-6 Luna High independent verification",
+    "GPT-6.2 Sol High risk review"
+  ],
+  "offline_gates": 6,
+  "pl_programmed": false,
+  "raw_console": "build/w3-matrix/batch-console-host02.txt",
+  "raw_console_sha256": "9bc467f1180cb79059ce645e9c2ed2d605b0f03947394a422bdb9f8c477b6803",
+  "real_dma": false,
+  "repeat_run": "build/w3-matrix/batch-run-1797154931984637900",
+  "scope": "HOST_ONLY"
+}

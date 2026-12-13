@@ -1,0 +1,44 @@
+{
+  "archive_entry_sha256": "310fddf75b28caa4085830d9ee45fe80c169732ac49be102888346af57dd7a64",
+  "archive_sha256": "c7acb720ff84cb95d67773f17de98daec4809f1ff43791afc79403009879d519",
+  "historical_dma_reused": false,
+  "historical_rollback_files": {
+    "BOOT.BIN": "098eb883b51a82c3353b0214c771bc4fb2b2bd6bd0ab44ae3607d5449d0c9649",
+    "boot.scr": "4c7ed60cad10872084bf727b2c9ab0eca9eab992635cf3abf67dfe7ed9cc7807",
+    "image.ub": "d1a9094765992820d0eaff97ee9a446d337c3c1fe6087db4beb567abffbeb43b"
+  },
+  "historical_timing_reused": false,
+  "jobs": {
+    "FFN3": {
+      "K": 640,
+      "M": 32,
+      "N": 192,
+      "archived_c_i32le": "7a43e98330d44143f1725f88043c0c5b6a7670f2d8865105b8aefef1bf81ddcb",
+      "bytes": 24576,
+      "entries": 6144,
+      "p4_006": "7a43e98330d44143f1725f88043c0c5b6a7670f2d8865105b8aefef1bf81ddcb",
+      "w3_reference": "7a43e98330d44143f1725f88043c0c5b6a7670f2d8865105b8aefef1bf81ddcb"
+    },
+    "OUT": {
+      "K": 2432,
+      "M": 32,
+      "N": 192,
+      "archived_c_i32le": "8c57825ce509ba9c142662fcc1e82ecfa6342996702629a348ff5a9cd71aaab6",
+      "bytes": 24576,
+      "entries": 6144,
+      "p4_006": "8c57825ce509ba9c142662fcc1e82ecfa6342996702629a348ff5a9cd71aaab6",
+      "w3_reference": "8c57825ce509ba9c142662fcc1e82ecfa6342996702629a348ff5a9cd71aaab6"
+    }
+  },
+  "live_sd_checked": false,
+  "ran_job": false,
+  "scope": "arithmetic_reference_only",
+  "tools": {
+    "D:/Python/python.exe": "15b41a488c356c0e331facdea6c836a6cec021f12d5fde9844e7ca4a1aa0361a",
+    "D:/vivado/2025.2/Vivado/bin/xsdb.bat": "2cd1d63586a95fbb00b2badb6652cae485bdd4cbdab612c8a5de0afd7e874f59",
+    "D:/vivado/2025.2/Vivado/scripts/xsdb/xsdb/jtag.tcl": "ac99d5822743db353a2e3f06964a36a7f4f8acdf45d1b0272d1fc31ef4a53703",
+    "D:/vivado/2025.2/Vivado/scripts/xsdb/xsdb/xsdb.tcl": "0b5f6b92455330b3ef2491984f327f49d2e49dea79bd5387c8ed14249247ff09"
+  },
+  "vector_generate_log_sha256": "269c2a16cb6146ad86b62b3a2fd87816c0eb6b355aa18f3095d96b696ea28fa6",
+  "w3_reference_sha256": "5ecc1f60c7ac8c58672ea61adab4a180044eb7c52ee784fc352a96909606d9ad"
+}

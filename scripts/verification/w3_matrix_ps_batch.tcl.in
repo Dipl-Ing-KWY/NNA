@@ -1,0 +1,530 @@
+# Offline-generated, fixed FFN3 PS witness. Legacy single-step mode remains;
+# batch mode runs six PS-only gates in one owner-approved JTAG session.
+# Neither mode configures PL, uses GP0/IRQ/DMA, retries reset, or touches storage.
+set identityOnly 0
+set root [file dirname [file normalize [info script]]]
+set fsblDigest @FSBL@
+set elfDigest @ELF@
+set stopPC @STOP@
+set parts {@SEGMENTS@}
+set history [file join [file dirname $root] w3-ps-custody]
+set deadline [expr {[clock milliseconds]+120000}]
+# Reviewed helper procedures from the frozen baseline. No historical main.
+@HELPERS@
+
+proc local_digest {file digest} {
+    set actual [string trim [exec D:/Python/python.exe -I -B -c \
+        {import hashlib,sys; print(hashlib.file_digest(open(sys.argv[1], 'rb'), 'sha256').hexdigest())} $file]]
+    if {$actual ne $digest} {error "file digest mismatch: $file"}
+}
+proc inventory {} {
+    global root fsblDigest elfDigest parts
+    local_digest [file join $root clock-only-fsbl.elf] $fsblDigest
+    local_digest [file join $root FFN3-ps.elf] $elfDigest
+    foreach {file pa length digest} $parts {
+        if {[file size [file join $root $file]] != $length} {error "length mismatch: $file"}
+        local_digest [file join $root $file] $digest
+    }
+}
+proc unconfigured {} {
+    w0cold::fabric_state {FPGA is not configured}
+    w0cold::cpu
+    w0cold::empty_breakpoints
+}
+proc isolated {{lock 1}} {
+    unconfigured
+    ps_baseline
+    ps_expect 0xf800000c $lock
+    if {([ps_read 0xf8000240] & 15) != 15 || ([ps_read 0xf8000900] & 15) ni {0 10} ||
+        ([ps_read 0xf800700c] & 4)} {error {fabric isolation or PCFG_DONE differs}}
+}
+proc check_tail {held} {
+    isolated
+    fsbl_entry
+    tail_translation
+    ps_expect 0xf8000244 $held
+    if {[reg_value [rrd -no-bits cp15 1] scr] != 0} {error {CPU0 security state differs}}
+    ps_expect 0x00017e3c 0xf8f00c06
+    ps_quiet $held
+}
+proc boundary {} {
+    isolated
+    stopped_at 0xe3e4
+    ps_expect 0xf8000244 0x22
+    ps_expect 0xe3e4 0xe320f002
+    set control [rrd -no-bits cp15 1]
+    if {[cpu_reg cpsr] != 0x400001df || ([reg_value $control sctlr] & 0x02003005) ||
+        [reg_value $control scr] != 0} {error {not an eligible masked CPU0 ARM entry}}
+    ps_quiet 0x22
+}
+proc exit_fsbl {} {
+    # The pinned FSBL unlocks SLCR after ps7_init, then re-locks at e370.
+    isolated 0
+    w0cold::checkpoint
+    # This branch clears REBOOT_STATUS[31:28], restores SLCR lock, then
+    # calls FsblHandoffJtagExit. Never follow the post_config branch.
+    foreach {addr opcode} {0xe358 0xe3a0333e 0xe35c 0xe307167b 0xe360 0xe5932258
+                           0xe364 0xe347167b 0xe368 0xe3c2220f 0xe36c 0xe5832258
+                           0xe370 0xe5831004 0xe374 0xeb000013} {
+        expect_read core_word $addr $opcode
+    }
+    foreach pc {0xe350 0xe354 0xe358} {
+        w0cold::limit
+        stpi -timeout 3000
+        stopped_at $pc
+        if {$pc == 0xe350} {
+            set r3 [cpu_reg r3]
+            if {$::batchActive} {puts [format {FSBL_STEP pc=0000e350 r3=%08x} $r3]}
+            if {$r3 & 4} {error {unexpected sticky PCFG_DONE}}
+        } elseif {$pc == 0xe354} {
+            set flags [cpu_reg cpsr]
+            if {$::batchActive} {puts [format {FSBL_STEP pc=0000e354 cpsr=%08x} $flags]}
+            if {!($flags & 0x40000000)} {error {wrong TST outcome}}
+        } elseif {$::batchActive} {puts {FSBL_STEP pc=0000e358}}
+    }
+    w0cold::until 0xe3c8
+    if {[ps_read 0xf8000258] & 0xf0000000} {error {FSBL reboot status did not clear}}
+    check_tail 0
+    if {$::batchActive} {puts {FSBL_STEP pc=0000e3c8 LOCKSTA=1 REBOOT_STATUS_high=0}}
+}
+proc transfer_ps {write} {
+    global root parts history
+    boundary
+    foreach {file pa length digest} $parts {
+        set f [open [file join $root $file] rb]
+        try {set raw [read $f]} finally {close $f}
+        for {set pos 0} {$pos < $length} {incr pos $chunk} {
+            set chunk [expr {min(32768,$length-$pos)}]
+            set addr [format 0x%08x [expr {$pa+$pos}]]
+            set n [expr {$chunk/4}]
+            set block [string range $raw $pos [expr {$pos+$chunk-1}]]
+            if {[string length $block] != $chunk} {error {short local segment}}
+            if {$write} {
+                set path [file join $history $addr.bin]
+                set h [open $path {WRONLY CREAT EXCL}]
+                fconfigure $h -translation binary -encoding binary
+                try {puts -nonewline $h $block} finally {close $h}
+                w0cold::limit
+                puts "PA_WRITE $addr $chunk"
+                flush stdout
+                mwr -address-space PA -size w -bin -file $path $addr $n
+            }
+            w0cold::limit
+            set actual [mrd -address-space PA -size w -bin $addr $n]
+            if {$actual ne $block} {error "PA byte mismatch: $addr"}
+        }
+        puts "READBACK_OK $file $pa $length $digest"
+    }
+    boundary
+}
+proc observe_ps {} {
+    global stopPC history batchActive
+    transfer_ps 0
+    w0cold::limit
+    rwr pc 0x08000000
+    stopped_at 0x08000000
+    if {[cpu_reg cpsr] != 0x400001df} {error {handoff CPSR changed}}
+    w0cold::until $stopPC
+    isolated
+    ps_expect 0xf8000244 0x22
+    ps_quiet 0x22
+    stopped_at $stopPC
+    w0cold::limit
+    set bytes [mrd -address-space PA -size w -bin 0x08200000 @WORDS@]
+    set f [open [file join $history ps-report.bin] {WRONLY CREAT EXCL}]
+    fconfigure $f -translation binary -encoding binary
+    try {puts -nonewline $f $bytes} finally {close $f}
+    if {[string length $bytes] != @SIZE@} {error {short report}}
+    binary scan $bytes i* words
+    if {[lindex $words 0] != 0x57335231 || [lindex $words 1] != 2 || [lindex $words 2] != 0 ||
+        [lindex $words 5] != -1 || [lindex $words 6] != 63 || [lindex $words 7] != 0 ||
+        [lindex $words 11] != 0x08000000 || [lindex $words 12] != 99999999 ||
+        [lindex $words 13] != 0 || [lindex $words 15] != 0 ||
+        [lrange $words 48 52] ne {1 10 1 3 0}} {error {unexpected PS report}}
+    if {([lindex $words 42] & 15) != 15 || ([lindex $words 43] & 15) ni {0 10} ||
+        ([lindex $words 44] & 4)} {error {fabric isolation changed during observation}}
+    if {$batchActive} {
+        if {[lrange $words 3 4] ne {0 0} || [lrange $words 45 47] ne {0 0 0}} {
+            error {unexpected exception context or unused PS samples}
+        }
+        if {([lindex $words 8] & 0x02003005) || [lindex $words 9] != 0x400001df ||
+            ([lindex $words 10] & 255) || [lindex $words 14] != 114} {
+            error {PS report CPU0 entry attestation differs}
+        }
+        set masks {0xffffffff 0xffffffff 0xffffffff 0xffffffff 0xffffffff 0xffffffff 0xffffffff 0xffffffff
+                   0xffffffff 0xffffffff 0xffffffff 0x1 0xc1f7f000 0xf 0x1 0x70
+                   0xf 0xf 0xf 0xf 0xf 0xf 0xf 0xf 0xffffffff 0xffffffff 0xf 0xf 0x4}
+        set values {0 0x00300600 0x00036008 0x3f 0 0x22 1 0x18 1 0 0x1c0 0 0x40000000 0 0 0x70
+                    0 0 0 0 0 0 0 0 3 0x511 0xf 0 0}
+        for {set i 0} {$i < 29} {incr i} {
+            set raw [lindex $words [expr {16+$i}]]
+            if {$i == 27} {
+                if {($raw & 15) ni {0 10}} {error {PS report level shifter sample differs}}
+            } elseif {($raw & [lindex $masks $i]) != [lindex $values $i]} {
+                error "PS report raw sample $i differs"
+            }
+        }
+        if {[lindex $words 53] != 2 || [lindex $words 54] != 1} {
+            error {PS report lifecycle or forbidden-call count differs}
+        }
+        for {set i 55} {$i <= 115} {incr i} {
+            if {[lindex $words $i] != 0} {error "PS report reserved word $i is nonzero"}
+        }
+    }
+    isolated
+    ps_expect 0xf8000244 0x22
+    ps_quiet 0x22
+    stopped_at $stopPC
+    puts {OBSERVED_PS_ONLY preflight_denied=1 nominal_hz=99999999 measured_hz=TBD PL_unconfigured=1}
+}
+proc w3_checked {args} {
+    batch_limit
+    if {$::batchActive && $::batchScope eq "--identify-ps"} {
+        set allowed [list [list connect -url tcp:localhost:3121] [list jtag targets -target-properties] \
+            [list targets -target-properties -filter {name =~ "*Cortex-A9*#0"}] \
+            [list targets -target-properties -filter {name == "APU"}] \
+            [list targets -target-properties -filter {name =~ "*xc7z020*"}] \
+            [list configparams force-mem-accesses] [list targets -set -filter {name =~ "*xc7z020*"}] \
+            [list fpga -state] [list targets -set -filter {name == "APU"}] \
+            [list mrd -address-space AP0 -size w 0xf800025c 1]]
+        if {$args ni $allowed} {error {identity access outside whitelist}}
+    }
+    set code [catch {uplevel 1 [list {*}$args]} result options]
+    if {[lindex $args 0] eq "connect"} {set ::batchConnectAttempted 1}
+    # A returned late response is invalid. No following target command is allowed.
+    set late [catch {batch_limit} lateResult lateOptions]
+    if {$code} {return -options $options $result}
+    if {$late} {return -options $lateOptions $lateResult}
+    return $result
+}
+proc w3_ps_step {args} {
+    global root history elfDigest deadline
+    set order {--cold --fsbl-exit --hold-cpu1 --tail --stage --observe}
+    set command [lindex $args 0]
+    set i [lsearch -exact $order $command]
+    if {$i < 0 || [llength $args] != 3 ||
+        [lindex $args 1] ne "--owner-approved-exclusive-cold-jtag-no-sd" ||
+        ![regexp {^[a-f0-9]{32}$} [lindex $args 2]] || [lindex $args 2] eq [string repeat 0 32]} {
+        error {invalid step or missing separate owner confirmation}
+    }
+    # This identifier binds the host sequence only. Physical continuity and
+    # approval for THIS step remain external.
+    set binding "$elfDigest:[lindex $args 2]"
+    inventory
+    if {$i == 0} {
+        if {[file exists $history]} {error {existing session; do not retry}}
+        file mkdir $history
+    } else {
+        set f [open [file join $history [expr {$i-1}].done] rb]
+        try {set prior [read $f]} finally {close $f}
+        if {$prior ne $binding} {error {missing or mismatched prior step}}
+    }
+    close [open [file join $history $i.started] {WRONLY CREAT EXCL}]
+    set ::w0cold::deadline $deadline
+    connect -url tcp:localhost:3121
+    try {
+        set matches 0
+        foreach item [jtag targets -target-properties] {
+            if {![dict exists $item idcode]} {continue}
+            if {![dict exists $item jtag_cable_serial] ||
+                [dict get $item jtag_cable_serial] ne "210512180081"} {
+                error {ambiguous or foreign cable}
+            }
+            if {[dict get $item idcode] eq "23727093"} {incr matches}
+        }
+        if {$matches != 1} {error {not exactly one pinned part on the pinned cable}}
+        foreach pattern {{name =~ "*Cortex-A9*#0"} {name == "APU"} {name =~ "*xc7z020*"}} {
+            set found [targets -target-properties -filter $pattern]
+            if {[llength $found] != 1 ||
+                [dict get [lindex $found 0] jtag_cable_serial] ne "210512180081"} {
+                error "target not uniquely bound to confirmed cable $pattern"
+            }
+        }
+        switch -exact -- $command {
+            --cold {
+                w0cold::prepare [file join $root clock-only-fsbl.elf]
+                puts [format {FSBL_BEFORE_BRANCH slcr_locksta=%08x} [ps_read 0xf800000c]]
+            }
+            --fsbl-exit {exit_fsbl}
+            --hold-cpu1 {check_tail 0; cpu1_contain; check_tail 0x22}
+            --tail {check_tail 0x22; fsbl_tail; boundary}
+            --stage {transfer_ps 1}
+            --observe {observe_ps}
+            default {error {unknown step}}
+        }
+        w0cold::limit
+    } finally {disconnect}
+    set f [open [file join $history $i.done] {WRONLY CREAT EXCL}]
+    try {puts -nonewline $f $binding} finally {close $f}
+    puts "PS_STEP_ONLY $command; STOP for review"
+}
+# BATCH_IMPLEMENTATION
+set batchOverall 0
+set batchActive 0
+set batchConnectAttempted 0
+set batchFirstError {}
+set batchStage {}
+proc batch_limit {} {
+    global batchActive batchOverall deadline
+    if {!$batchActive} {w0cold::limit; return}
+    set now [clock milliseconds]
+    if {$now < $::batchLastTime} {error {host clock moved backwards}}
+    set ::batchLastTime $now
+    if {$now >= $deadline} {error {stage host deadline expired; no further target command}}
+    if {$now >= $batchOverall} {error {720-second overall deadline expired; no further target command}}
+    return $now
+}
+proc batch_json_quote {value} {
+    set escaped {}
+    foreach char [split $value {}] {
+        switch -- $char {
+            \\ {append escaped {\\}}
+            \" {append escaped {\"}}
+            \n {append escaped {\n}}
+            \r {append escaped {\r}}
+            \t {append escaped {\t}}
+            default {
+                scan $char %c code
+                if {$code < 32} {append escaped [format {\u%04x} $code]} else {append escaped $char}
+            }
+        }
+    }
+    return "\"$escaped\""
+}
+proc batch_event {event {stage {}} {detail {}}} {
+    global history batchSession batchImages batchFirstError batchDisconnect batchFinal
+    set path [file join $history batch.jsonl]
+    set timestamp [clock format [clock seconds] -gmt 1 -format %Y-%m-%dT%H:%M:%SZ]
+    set fields [list "\"schema\":1" "\"scope\":[batch_json_quote $::batchScope]" "\"session\":[batch_json_quote $batchSession]" \
+        "\"images\":$batchImages" "\"time_utc\":[batch_json_quote $timestamp]" \
+        "\"time_ms\":[clock milliseconds]" "\"stage\":[batch_json_quote $stage]" \
+        "\"event\":[batch_json_quote $event]" "\"detail\":[batch_json_quote $detail]" \
+        "\"first_error\":[batch_json_quote $batchFirstError]" \
+        "\"disconnect\":[batch_json_quote $batchDisconnect]" \
+        "\"final_status\":[batch_json_quote $batchFinal]"]
+    # A missing/truncated log is not a new session. Never silently recreate it.
+    if {$event eq "start" && $stage eq "--connect"} {
+        set f [open $path {WRONLY CREAT EXCL}]
+    } else {
+        if {[file size $path] != $::batchLogSize} {error {session log length changed}}
+        set f [open $path {WRONLY APPEND}]
+    }
+    fconfigure $f -encoding utf-8 -translation lf
+    try {puts $f "\{[join $fields ,]\}"; flush $f} finally {close $f}
+    set ::batchLogSize [file size $path]
+}
+proc batch_stop {stage reason} {
+    global batchFirstError batchFinal
+    if {$batchFirstError eq {}} {set batchFirstError "$stage: $reason"}
+    set batchFinal STOPPED
+    catch {batch_event stop $stage $reason}
+    catch {puts stderr "BATCH_STOP stage=$stage first_error=$batchFirstError lock_state=unknown"; flush stderr}
+}
+proc batch_inventory {} {
+    global root fsblDigest elfDigest parts
+    inventory
+    set entries [list]
+    lappend entries "\"clock-only-fsbl.elf\":\"$fsblDigest\""
+    lappend entries "\"FFN3-ps.elf\":\"$elfDigest\""
+    foreach {file pa length digest} $parts {lappend entries "\"$file\":\"$digest\""}
+    return "\{[join $entries ,]\}"
+}
+proc cpu1_contain_batch {} {
+    # Fail closed on every command. There is deliberately no catch/re-lock path:
+    # after a first failure no additional target write may be sent.
+    ps_expect 0xf8000244 0
+    ps_expect 0xf800000c 1
+    ::w3_checked mwr -arm-ap 0 0xf8000008 0xdf0d
+    ps_expect 0xf800000c 0
+    ps_expect 0xf8000244 0
+    ::w3_checked mwr -arm-ap 0 0xf8000244 0x02
+    ps_expect 0xf8000244 0x02
+    puts {CPU1_READBACK A9_CPU_RST_CTRL=00000002 LOCKSTA=0}
+    ::w3_checked mwr -arm-ap 0 0xf8000244 0x22
+    ps_expect 0xf8000244 0x22
+    puts {CPU1_READBACK A9_CPU_RST_CTRL=00000022 LOCKSTA=0}
+    ::w3_checked mwr -arm-ap 0 0xf8000004 0x767b
+    ps_expect 0xf800000c 1
+    ps_expect 0xf8000244 0x22
+    ps_baseline
+    stopped_at 0xe3c8
+    puts {CPU1_READBACK A9_CPU_RST_CTRL=00000022 LOCKSTA=1}
+}
+proc identity_inventory {} {
+    global root
+    set f [open [file join [file dirname $root] entry.sha256] rb]
+    try {set raw [read $f 66]} finally {close $f}
+    if {![regexp {^([0-9a-f]{64})\n$} $raw -> digest]} {error {invalid entry digest}}
+    local_digest [file join $root observe.tcl] $digest
+    return "\{\"observe.tcl\":\"$digest\"\}"
+}
+proc identity_gate {} {
+    set ::batchStage --identify
+    batch_limit
+    batch_event start --identify {}
+    set forced [::w3_checked configparams force-mem-accesses]
+    puts "IDENTIFY_FORCE force-mem-accesses=$forced"
+    if {$forced ne "0"} {error {forced access configured or unknown}}
+    ::w3_checked targets -set -filter {name =~ "*xc7z020*"}
+    set eos [string trim [::w3_checked fpga -state]]
+    puts "IDENTIFY_EOS $eos"
+    if {$eos ne {FPGA is not configured}} {error {unexpected FPGA state}}
+    ::w3_checked targets -set -filter {name == "APU"}
+    set latch [w0cold::word 0xf800025c -address-space AP0 -size w]
+    puts [format {IDENTIFY_BOOT AP0_0xf800025c=%08x} $latch]
+    if {$latch != 0} {error {JTAG boot latch differs}}
+    batch_limit
+    batch_event pass --identify {EOS unconfigured, BOOT_MODE=0}
+    batch_limit
+}
+proc batch_gate {stage} {
+    global deadline batchOverall
+    set ::batchStage $stage
+    # Gate 1 shares its budget with connect and target preflight. Later gates
+    # receive their own 120-second window, capped by the 720-second ceiling.
+    set now [batch_limit]
+    if {$stage ne "--cold"} {
+        set deadline [expr {$now + 120000}]
+        if {$deadline > $batchOverall} {set deadline $batchOverall}
+    }
+    set ::w0cold::deadline $deadline
+    batch_event start $stage {}
+    # Recheck all sealed inputs before every stage; do not rely on the
+    # pre-connect inventory alone if a local file changes during the session.
+    inventory
+    switch -exact -- $stage {
+        --cold {
+            w0cold::prepare [file join $::root clock-only-fsbl.elf]
+            set lockstate [ps_read 0xf800000c]
+            puts [format {FSBL_BEFORE_BRANCH slcr_locksta=%08x} $lockstate]
+            if {$lockstate != 0} {error {unexpected LOCKSTA at first FSBL halt}}
+        }
+        --fsbl-exit {exit_fsbl}
+        --hold-cpu1 {check_tail 0; cpu1_contain_batch; check_tail 0x22}
+        --tail {check_tail 0x22; fsbl_tail; boundary}
+        --stage {transfer_ps 1}
+        --observe {observe_ps}
+        default {error "unknown batch gate $stage"}
+    }
+    batch_limit
+    batch_event pass $stage {}
+    batch_limit
+}
+proc w3_batch_main {args} {
+    global root history batchSession batchImages batchOverall deadline batchActive
+    global batchConnectAttempted batchFirstError batchDisconnect batchFinal
+    set ::batchScope [lindex $args 0]
+    set identity [expr {$::batchScope eq "--identify-ps"}]
+    if {$::identityOnly && !$identity} {error {this package only supports the identity check}}
+    if {$identity} {
+        set consent --owner-approved-identity-only-cold-jtag-no-sd
+    } else {
+        set consent --owner-approved-single-session-ps-only-cold-jtag-no-sd
+    }
+    if {[llength $args] != 3 || $::batchScope ni {--batch-ps --identify-ps} ||
+        [lindex $args 1] ne $consent ||
+        ![regexp {^[a-f0-9]{32}$} [lindex $args 2]] ||
+        [lindex $args 2] eq [string repeat 0 32]} {
+        error {invalid batch entry, owner approval token, or session id}
+    }
+    set batchSession [lindex $args 2]
+    set batchFinal RUNNING
+    set batchDisconnect not_attempted
+    # Shared exclusive custody prevents combining or replaying old single steps.
+    if {[file exists $history]} {error {existing custody; combination must start fresh; no retry}}
+    if {$identity} {set batchImages [identity_inventory]} else {set batchImages [batch_inventory]}
+    file mkdir $history
+    set lock [open [file join $history 0.started] {WRONLY CREAT EXCL}]
+    puts $lock "session=$batchSession scope=$::batchScope images=$batchImages"
+    flush $lock
+    close $lock
+    set batchActive 1
+    set ::batchLastTime [clock milliseconds]
+    set batchOverall [expr {$::batchLastTime + ($identity ? 120000 : 720000)}]
+    set deadline [expr {$::batchLastTime + 120000}]
+    set ::w0cold::deadline $deadline
+    batch_event start --connect {}
+    set gate {}
+    set failure {}
+    set failed 0
+    set gates {--cold --fsbl-exit --hold-cpu1 --tail --stage --observe}
+    if {$identity} {set gates {--identify}}
+    set rc [catch {::w3_checked connect -url tcp:localhost:3121} why]
+    if {$rc} {set failed 1; set failure $why; set gate --connect}
+    if {!$failed} {
+        set rc [catch {
+            set matches 0
+            foreach item [::w3_checked jtag targets -target-properties] {
+                if {![dict exists $item idcode]} {continue}
+                if {![dict exists $item jtag_cable_serial] || [dict get $item jtag_cable_serial] ne "210512180081"} {error {ambiguous or foreign cable}}
+                if {[dict get $item idcode] eq "23727093"} {incr matches}
+            }
+            if {$matches != 1} {error {not exactly one pinned part on pinned cable}}
+            foreach pattern {{name =~ "*Cortex-A9*#0"} {name == "APU"} {name =~ "*xc7z020*"}} {
+                set found [::w3_checked targets -target-properties -filter $pattern]
+                if {[llength $found] != 1 || [dict get [lindex $found 0] jtag_cable_serial] ne "210512180081"} {
+                    error "target not uniquely bound to confirmed cable $pattern"
+                }
+            }
+        } why]
+        if {$rc} {set failed 1; set failure $why; set gate --connect}
+    }
+    if {!$failed} {
+        set lrc [catch {
+            puts {IDENTIFY_TARGET cable=210512180081 idcode=23727093 unique_CPU0_APU_xc7z020=1}
+            batch_event pass --connect {one pinned JTAG session}
+            batch_limit
+        } lmsg]
+        if {$lrc} {set failed 1; set gate --connect_log; set failure "connect-pass log failed: $lmsg"}
+    }
+    if {!$failed} {
+        foreach gate $gates {
+            set rc [catch {if {$identity} {identity_gate} else {batch_gate $gate}} why]
+            if {$rc} {set failed 1; set failure $why; break}
+        }
+    }
+    if {$failed} {batch_stop $gate $failure}
+    if {$batchConnectAttempted} {
+        set batchDisconnect attempted
+        set lrc [catch {batch_event disconnect_start $gate {}} lmsg]
+        if {$lrc && !$failed} {set failed 1; set gate disconnect_log; set failure "disconnect-start log failed: $lmsg"; batch_stop $gate $failure}
+        set drc [catch {disconnect} dmsg]
+        set disconnectLate [catch {batch_limit}]
+        if {!$drc && $disconnectLate} {set drc 1; set dmsg {disconnect response exceeded host deadline}}
+        if {$drc} {
+            set batchDisconnect failed
+            if {!$failed} {set failed 1; set gate disconnect; set failure $dmsg; batch_stop disconnect $dmsg} else {catch {batch_event disconnect_failed $gate $dmsg}; catch {puts stderr "DISCONNECT_FAILED $dmsg"; flush stderr}}
+        } else {
+            set batchDisconnect ok
+            batch_event disconnect_ok $gate {}
+        }
+    }
+    if {!$failed && $batchDisconnect eq "ok"} {
+        batch_limit
+        set batchFinal COMPLETE
+        batch_event complete {} {}
+        batch_limit
+        set marker [expr {$identity ? "identify.complete" : "batch.complete"}]
+        set f [open [file join $history $marker] {WRONLY CREAT EXCL}]
+        try {puts $f "session=$batchSession gates=[llength $gates] disconnect=ok"; flush $f} finally {close $f}
+        if {$identity} {
+            puts {IDENTIFY_COMPLETE checks=3 FSBL=NOT_STARTED PL_unconfigured=1 matrix_jobs=0 measured_hz=TBD}
+        } else {
+            puts {BATCH_COMPLETE gates=6 PL_unconfigured=1 matrix_jobs=0 measured_hz=TBD}
+        }
+        return
+    }
+    if {!$failed} {set gate disconnect; set failure {disconnect was not confirmed}; batch_stop disconnect $failure}
+    error "batch stopped at $gate: $failure; preserve custody and do not retry"
+}
+# END_BATCH_IMPLEMENTATION
+
+set rc [catch {
+    if {$identityOnly || ([llength $argv] && [lindex $argv 0] in {--batch-ps --identify-ps})} {
+        w3_batch_main {*}$argv
+    } else {
+        w3_ps_step {*}$argv
+    }
+} message]
+if {$rc} {puts stderr "BLOCKED $message; preserve session, no retry"}
+exit $rc
