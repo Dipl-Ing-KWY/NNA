@@ -113,6 +113,13 @@ module tb_matrix_w3_engine;
         irq_seen_q<=irq;
         if(rstn && irq && !irq_seen_q) $display("W3_DIAG state=%0d error=%0d counts=%0d,%0d,%0d,%0d,%0d,%0d",dut.control.state,dut.control.error_code,dut.control.count[0],dut.control.count[1],dut.control.count[2],dut.control.count[3],dut.control.count[4],dut.control.count[5]);
     end
+`ifdef W3_RAM_MATRIX
+    logic [31:0] capture[0:6143];
+    always @(posedge clk) if (rstn && wr_valid && wr_ready) begin
+        capture[c_addr/4] <= wr_data[31:0];
+        capture[c_addr/4+1] <= wr_data[63:32];
+    end
+`endif
     always #5 clk=~clk;
     always @(posedge clk) begin
         cycles<=cycles+1;
@@ -204,8 +211,8 @@ module tb_matrix_w3_engine;
                 addr=c_cmd[63:32];bytes=c_cmd[22:0];
                 if(c_active || c_delay!=0 || bytes==0 || bytes>64 || bytes[2:0]!=0 ||
                    addr[11:0]+bytes>4096 || c_cmd[71:64]!=6 || c_cmd[31:23]!=9'h081 ||
-                   addr<32'h00401ff8 || addr+bytes>32'h00407ff8) $fatal(1,"W3 C cmd invalid %h",c_cmd);
-                c_addr<=addr-32'h00401ff8;c_left<=bytes;c_active<=1;c_commands<=c_commands+1;
+                   addr<C_BASE || addr+bytes>C_BASE+24576) $fatal(1,"W3 C cmd invalid %h",c_cmd);
+                c_addr<=addr-C_BASE;c_left<=bytes;c_active<=1;c_commands<=c_commands+1;
                 if(first_c_cmd<0) first_c_cmd<=cycles;
                 if(bytes<64) c_short<=c_short+1;
             end
@@ -234,6 +241,11 @@ module tb_matrix_w3_engine;
         end
     end
 
+`ifdef W3_RAM_MATRIX
+    localparam int EXPECT_WR=384;
+`else
+    localparam int EXPECT_WR=390;
+`endif
     task load_node(input integer id,input integer k);
         string name;
         integer t0;
@@ -245,6 +257,12 @@ module tb_matrix_w3_engine;
             c_addr=0;c_left=0;c_delay=0;c_active=0;c_commands=0;c_beats=0;c_statuses=0;c_bytes=0;c_short=0;c_data_stalls=0;c_overlap=0;c_nextrow_overlap=0;
             first_read_cmd=-1;last_read_status=-1;first_c_cmd=-1;first_c_data=-1;last_c_data=-1;last_c_status=-1;input_done_cycle=-1;done_cycle=-1;irq_cycle=-1;start_cycle=-1;start_issue_cycle=-1;pre_program_cycle=cycles;last_write_row=-1;
             node_id=id;k_active=k;za_active=(id==1)?114:1;za=za_active[7:0];generation=id;
+`ifdef W3_RAM_MATRIX
+            generation=(id==2)?1:2;
+            a_base=(id==2)?32'h08401000:32'h08801000;
+            b_base=(id==2)?32'h08501000:32'h08901000;
+            C_BASE=(id==2)?32'h08601000:32'h08a01000;
+`endif
             if(id==1) begin
                 $readmemh("p1.a.hex",memory_a,0,9727);$readmemh("p1.b.hex",memory_b,0,58367);$readmemh("p1.c.hex",golden);
             end else begin
@@ -252,13 +270,20 @@ module tb_matrix_w3_engine;
             end
             program_job(id);
             start_issue_cycle=cycles;
+`ifdef W3_RAM_MATRIX
+            mm_expect(28,id);mm_expect(32,generation);mm_expect(36,0);
+            mm_expect(40,a_base);mm_expect(44,b_base);mm_expect(48,C_BASE);mm_expect(52,za);
+            start_issue_cycle=cycles;
+            mm_write(16,1);
+`else
             mm_write(16,1);mm_write(16,1,2);mm_write(32,99,2);
             mm_expect(20,1);mm_expect(32,id);
+`endif
             t0=cycles;
             wait(irq);@(negedge clk);
             mm_expect(20,2);mm_expect(24,0);mm_expect(64,(id==1)?544768:143360);mm_expect(68,24576);
-            mm_expect(72,0);mm_expect(76,0);mm_expect(80,24*k);mm_expect(60,390);mm_expect(56,lane_cmds[0]+lane_cmds[1]);
-            if(read_bytes_total!=(id==1?544768:143360) || c_bytes!=24576 || c_commands!=390 || c_statuses!=390 || c_beats!=3072)
+            mm_expect(72,0);mm_expect(76,0);mm_expect(80,24*k);mm_expect(60,EXPECT_WR);mm_expect(56,lane_cmds[0]+lane_cmds[1]);
+            if(read_bytes_total!=(id==1?544768:143360) || c_bytes!=24576 || c_commands!=EXPECT_WR || c_statuses!=EXPECT_WR || c_beats!=3072)
                 $fatal(1,"W3 totals node=%0d reads=%0d C bytes=%0d cmds=%0d sts=%0d beats=%0d",id,read_bytes_total,c_bytes,c_commands,c_statuses,c_beats);
             for(integer q=0;q<6144;q=q+1) if(!c_seen[q]) $fatal(1,"W3 missing C index=%0d",q);
             for(integer q=0;q<(id==1?544768:143360)/8;q=q+1) if(!read_seen[q]) $fatal(1,"W3 missing input word=%0d",q);
@@ -270,7 +295,21 @@ module tb_matrix_w3_engine;
             end
             if(!OVERLAP_A && DUAL_HP && a_b_simul!=0) $fatal(1,"P0 unexpectedly overlapped A/B");
             if(OVERLAP_A && DUAL_HP && p1_a_b0_simul==0) $fatal(1,"P1 lacked HP0 A/HP2 B0 same-cycle data");
+`ifdef W3_RAM_MATRIX
+            if (lane_cmds[0]!=(id==2?27:80) || lane_cmds[1]!=(id==2?25:70) ||
+                lane_bytes[0]!=(id==2?76800:291840) || lane_bytes[1]!=(id==2?66560:252928))
+                $fatal(1,"W3 aligned lane ledger");
+            mm_expect(96,32'h00010001);
+            for (integer j=0;j<10;j=j+1) begin
+                logic [31:0] raw;
+                mm_read(56+j*4,raw);
+                $display("W3_COUNT idx=%0d raw=%0d",j,raw);
+            end
+            mm_write(16,4);mm_expect(20,0);mm_expect(24,0);mm_expect(96,32'h00010000);
+            $writememh("c-observed.hex",capture);
+`else
             mm_write(16,4);mm_expect(20,0);mm_write(16,4,2);
+`endif
             $display("W3_METRIC node=%0d cfg=%0d overlap_a=%0d pace=%0d cycles=%0d pre_program=%0d start=%0d start_issue=%0d irq=%0d first_read=%0d last_read_sts=%0d first_c_cmd=%0d first_c_data=%0d last_c_data=%0d last_c_sts=%0d done=%0d read_bytes=%0d lane_cmds=%0d,%0d lane_beats=%0d,%0d lane_sts=%0d,%0d lane_short=%0d,%0d lane_gaps=%0d,%0d read_pairs=%0d a_b_simul=%0d p1_a_b0=%0d c_cmds=%0d c_bytes=%0d c_sts=%0d c_stalls=%0d c_overlap=%0d c_nextrow_overlap=%0d",
                 id,DUAL_HP,OVERLAP_A,read_half,irq_cycle-start_cycle,pre_program_cycle,start_cycle,start_issue_cycle,irq_cycle,first_read_cmd,last_read_status,first_c_cmd,first_c_data,last_c_data,last_c_status,done_cycle,read_bytes_total,lane_cmds[0],lane_cmds[1],lane_beats[0],lane_beats[1],lane_statuses[0],lane_statuses[1],lane_short[0],lane_short[1],lane_gaps[0],lane_gaps[1],read_pairs,a_b_simul,p1_a_b0_simul,c_commands,c_bytes,c_statuses,c_data_stalls,c_overlap,c_nextrow_overlap);
             $display("W3_RESULT node=%0d checked_int32=6144 all_match=1",id);
@@ -288,9 +327,17 @@ module tb_matrix_w3_engine;
         mm_expect(4,32'hf6060002);mm_expect(8,32'hf6064001);mm_expect(12,1);
         $display("W3_IDENTITY board_p1=0 magic=%08x build=%08x config=%08x abi=%0d",32'h4d4a5631,32'hf6060002,32'hf6064001,1);
 `endif
+`ifdef W3_RAM_MATRIX
+        if (!BOARD_P1 || !OVERLAP_A || !DUAL_HP) $fatal(1,"RAM requires W3-P1 board identity");
+        mm_expect(20,0);mm_expect(24,0);mm_expect(72,0);mm_expect(76,0);mm_expect(96,32'h00010000);
+        if ($test$plusargs("W3_RAM_OUT")) load_node(1,2432);
+        else load_node(2,640);
+        $display("W3_RAM_PASS jobs=1 private_c_words=6144");
+`else
         mm_write(0,0,2);mm_expect(96,{16'h0001,15'b0,irq});mm_write(96,32'hffffffff,2);
         load_node(1,2432);load_node(2,640);
         $display("W3_PASS cfg=%0d overlap_a=%0d board_p1=%0d nodes=2 private_c_words=12288",DUAL_HP,OVERLAP_A,BOARD_P1);
+`endif
         $finish;
     end
     initial #10000000 $fatal(1,"W3 global watchdog");

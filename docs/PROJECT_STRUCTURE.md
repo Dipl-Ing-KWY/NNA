@@ -366,3 +366,7 @@ P0-002 的目录、文件归属、入口说明及忽略规则子项已建立。P
 [接入规格](spec/implementation/NAVIGATOR_W3_ASR_PREFLIGHT.md)与[上板指南](../reports/P7-003/20261212-w3-asr/board-guide.md)定义原生 SD 冷启观察、CPU 对照与 W3 作业边界。入口与原有文件识别程序共用 `ps/app/runtime/sherpa_file_main.cc`。专用传输在 `ps/pl_hal/linux_w3_ffn3_fd.cc`，UAPI 在 `ps/include/asr_w3_ffn3_uapi.h`，M5 编译期选择和映射门在 `ps/driver/asr_w3_ffn3_profile.h`、`asr_w3_admission.h`。默认关闭。
 
 [离线复建](../reports/P7-003/20261212-w3-asr/reproduce.md)使用 `scripts/build/build_w3_asr_offline.py`、`scripts/verification/*w3_asr*.py`、`run_w3_ffn3_fd_port.py` 和 `scripts/run_w3_asr.sh.in`。板侧辅助程序与主机替身放在 `tests/ps_only/runtime/` 及其 `custom_op/`。中间件在 `build/w3-asr/`，离线交付放在 `artifacts/local/W3-ASR-<commit>/`，证据见[运行记录](../reports/P7-003/20261212-w3-asr/summary.md)。
+
+## 领航者 W3-P1 独立矩阵板测
+
+[RAM 单作业规格](spec/implementation/NAVIGATOR_W3_MATRIX_STANDALONE.md)与[放行步骤](../reports/P7-003/20261213-w3-matrix/board-guide.md)限定首个现场停点。控制器、PS-only ARM 平台和独立验证放在 [w3_standalone](../tests/dma/board/w3_standalone/)。[离线构建](../scripts/build/build_w3_matrix.py)、[板级身份 RTL 仿真](../scripts/verification/run_w3_matrix_rtl.py)、[复跑与封装](../reports/P7-003/20261213-w3-matrix/reproduce.md)和[证据](../reports/P7-003/20261213-w3-matrix/summary.md)共同绑定本地候选。中间件位于 `build/w3-matrix/`，旧版故障台架使用 `build/pd03/`，交付位置为 `artifacts/local/W3-MATRIX-<commit>/`。

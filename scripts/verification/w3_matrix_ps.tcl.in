@@ -1,0 +1,209 @@
+# Offline-generated, fixed FFN3 PS witness only. One owner-reviewed step per run.
+# No configuration, GP0, IRQ, DMA, reset retry or storage operation.
+set root [file dirname [file normalize [info script]]]
+set fsblDigest @FSBL@
+set elfDigest @ELF@
+set stopPC @STOP@
+set parts {@SEGMENTS@}
+set history [file join [file dirname $root] w3-ps-custody]
+set deadline [expr {[clock milliseconds]+120000}]
+# Reviewed helper procedures from the frozen baseline. No historical main.
+@HELPERS@
+
+proc local_digest {file digest} {
+    set actual [string trim [exec D:/Python/python.exe -I -B -c \
+        {import hashlib,sys; print(hashlib.file_digest(open(sys.argv[1], 'rb'), 'sha256').hexdigest())} $file]]
+    if {$actual ne $digest} {error "file digest mismatch: $file"}
+}
+proc inventory {} {
+    global root fsblDigest elfDigest parts
+    local_digest [file join $root clock-only-fsbl.elf] $fsblDigest
+    local_digest [file join $root FFN3-ps.elf] $elfDigest
+    foreach {file pa length digest} $parts {
+        if {[file size [file join $root $file]] != $length} {error "length mismatch: $file"}
+        local_digest [file join $root $file] $digest
+    }
+}
+proc unconfigured {} {
+    w0cold::fabric_state {FPGA is not configured}
+    w0cold::cpu
+    w0cold::empty_breakpoints
+}
+proc isolated {{lock 1}} {
+    unconfigured
+    ps_baseline
+    ps_expect 0xf800000c $lock
+    if {([ps_read 0xf8000240] & 15) != 15 || ([ps_read 0xf8000900] & 15) ni {0 10} ||
+        ([ps_read 0xf800700c] & 4)} {error {fabric isolation or PCFG_DONE differs}}
+}
+proc check_tail {held} {
+    isolated
+    fsbl_entry
+    tail_translation
+    ps_expect 0xf8000244 $held
+    if {[reg_value [rrd -no-bits cp15 1] scr] != 0} {error {CPU0 security state differs}}
+    ps_expect 0x00017e3c 0xf8f00c06
+    ps_quiet $held
+}
+proc boundary {} {
+    isolated
+    stopped_at 0xe3e4
+    ps_expect 0xf8000244 0x22
+    ps_expect 0xe3e4 0xe320f002
+    set control [rrd -no-bits cp15 1]
+    if {[cpu_reg cpsr] != 0x400001df || ([reg_value $control sctlr] & 0x02003005) ||
+        [reg_value $control scr] != 0} {error {not an eligible masked CPU0 ARM entry}}
+    ps_quiet 0x22
+}
+proc exit_fsbl {} {
+    # The pinned FSBL unlocks SLCR after ps7_init, then re-locks at e370.
+    isolated 0
+    w0cold::checkpoint
+    # This branch clears REBOOT_STATUS[31:28], restores SLCR lock, then
+    # calls FsblHandoffJtagExit. Never follow the post_config branch.
+    foreach {addr opcode} {0xe358 0xe3a0333e 0xe35c 0xe307167b 0xe360 0xe5932258
+                           0xe364 0xe347167b 0xe368 0xe3c2220f 0xe36c 0xe5832258
+                           0xe370 0xe5831004 0xe374 0xeb000013} {
+        expect_read core_word $addr $opcode
+    }
+    foreach pc {0xe350 0xe354 0xe358} {
+        w0cold::limit
+        stpi -timeout 3000
+        stopped_at $pc
+        if {$pc == 0xe350 && ([cpu_reg r3] & 4)} {error {unexpected sticky PCFG_DONE}}
+        if {$pc == 0xe354 && !([cpu_reg cpsr] & 0x40000000)} {error {wrong TST outcome}}
+    }
+    w0cold::until 0xe3c8
+    if {[ps_read 0xf8000258] & 0xf0000000} {error {FSBL reboot status did not clear}}
+    check_tail 0
+}
+proc transfer_ps {write} {
+    global root parts history
+    boundary
+    foreach {file pa length digest} $parts {
+        set f [open [file join $root $file] rb]
+        try {set raw [read $f]} finally {close $f}
+        for {set pos 0} {$pos < $length} {incr pos $chunk} {
+            set chunk [expr {min(32768,$length-$pos)}]
+            set addr [format 0x%08x [expr {$pa+$pos}]]
+            set n [expr {$chunk/4}]
+            set block [string range $raw $pos [expr {$pos+$chunk-1}]]
+            if {[string length $block] != $chunk} {error {short local segment}}
+            if {$write} {
+                set path [file join $history $addr.bin]
+                set h [open $path {WRONLY CREAT EXCL}]
+                fconfigure $h -translation binary -encoding binary
+                try {puts -nonewline $h $block} finally {close $h}
+                w0cold::limit
+                puts "PA_WRITE $addr $chunk"
+                flush stdout
+                mwr -address-space PA -size w -bin -file $path $addr $n
+            }
+            w0cold::limit
+            set actual [mrd -address-space PA -size w -bin $addr $n]
+            if {$actual ne $block} {error "PA byte mismatch: $addr"}
+        }
+        puts "READBACK_OK $file $pa $length $digest"
+    }
+    boundary
+}
+proc observe_ps {} {
+    global stopPC history
+    transfer_ps 0
+    w0cold::limit
+    rwr pc 0x08000000
+    stopped_at 0x08000000
+    if {[cpu_reg cpsr] != 0x400001df} {error {handoff CPSR changed}}
+    w0cold::until $stopPC
+    isolated
+    ps_expect 0xf8000244 0x22
+    ps_quiet 0x22
+    stopped_at $stopPC
+    w0cold::limit
+    set bytes [mrd -address-space PA -size w -bin 0x08200000 @WORDS@]
+    set f [open [file join $history ps-report.bin] {WRONLY CREAT EXCL}]
+    fconfigure $f -translation binary -encoding binary
+    try {puts -nonewline $f $bytes} finally {close $f}
+    if {[string length $bytes] != @SIZE@} {error {short report}}
+    binary scan $bytes i* words
+    if {[lindex $words 0] != 0x57335231 || [lindex $words 1] != 2 || [lindex $words 2] != 0 ||
+        [lindex $words 5] != -1 || [lindex $words 6] != 63 || [lindex $words 7] != 0 ||
+        [lindex $words 11] != 0x08000000 || [lindex $words 12] != 99999999 ||
+        [lindex $words 13] != 0 || [lindex $words 15] != 0 ||
+        [lrange $words 48 52] ne {1 10 1 3 0}} {error {unexpected PS report}}
+    if {([lindex $words 42] & 15) != 15 || ([lindex $words 43] & 15) ni {0 10} ||
+        ([lindex $words 44] & 4)} {error {fabric isolation changed during observation}}
+    isolated
+    ps_expect 0xf8000244 0x22
+    ps_quiet 0x22
+    stopped_at $stopPC
+    puts {OBSERVED_PS_ONLY preflight_denied=1 nominal_hz=99999999 measured_hz=TBD PL_unconfigured=1}
+}
+proc w3_checked {args} {
+    w0cold::limit
+    return [uplevel 1 [list {*}$args]]
+}
+proc w3_ps_step {args} {
+    global root history elfDigest deadline
+    set order {--cold --fsbl-exit --hold-cpu1 --tail --stage --observe}
+    set command [lindex $args 0]
+    set i [lsearch -exact $order $command]
+    if {$i < 0 || [llength $args] != 3 ||
+        [lindex $args 1] ne "--owner-approved-exclusive-cold-jtag-no-sd" ||
+        ![regexp {^[a-f0-9]{32}$} [lindex $args 2]] || [lindex $args 2] eq [string repeat 0 32]} {
+        error {invalid step or missing separate owner confirmation}
+    }
+    # This identifier binds the host sequence only. Physical continuity and
+    # approval for THIS step remain external.
+    set binding "$elfDigest:[lindex $args 2]"
+    inventory
+    if {$i == 0} {
+        if {[file exists $history]} {error {existing session; do not retry}}
+        file mkdir $history
+    } else {
+        set f [open [file join $history [expr {$i-1}].done] rb]
+        try {set prior [read $f]} finally {close $f}
+        if {$prior ne $binding} {error {missing or mismatched prior step}}
+    }
+    close [open [file join $history $i.started] {WRONLY CREAT EXCL}]
+    set ::w0cold::deadline $deadline
+    connect -url tcp:localhost:3121
+    try {
+        set matches 0
+        foreach item [jtag targets -target-properties] {
+            if {![dict exists $item idcode]} {continue}
+            if {![dict exists $item jtag_cable_serial] ||
+                [dict get $item jtag_cable_serial] ne "210512180081"} {
+                error {ambiguous or foreign cable}
+            }
+            if {[dict get $item idcode] eq "23727093"} {incr matches}
+        }
+        if {$matches != 1} {error {not exactly one pinned part on the pinned cable}}
+        foreach pattern {{name =~ "*Cortex-A9*#0"} {name == "APU"} {name =~ "*xc7z020*"}} {
+            set found [targets -target-properties -filter $pattern]
+            if {[llength $found] != 1 ||
+                [dict get [lindex $found 0] jtag_cable_serial] ne "210512180081"} {
+                error "target not uniquely bound to confirmed cable $pattern"
+            }
+        }
+        switch -exact -- $command {
+            --cold {
+                w0cold::prepare [file join $root clock-only-fsbl.elf]
+                puts [format {FSBL_BEFORE_BRANCH slcr_locksta=%08x} [ps_read 0xf800000c]]
+            }
+            --fsbl-exit {exit_fsbl}
+            --hold-cpu1 {check_tail 0; cpu1_contain; check_tail 0x22}
+            --tail {check_tail 0x22; fsbl_tail; boundary}
+            --stage {transfer_ps 1}
+            --observe {observe_ps}
+            default {error {unknown step}}
+        }
+        w0cold::limit
+    } finally {disconnect}
+    set f [open [file join $history $i.done] {WRONLY CREAT EXCL}]
+    try {puts -nonewline $f $binding} finally {close $f}
+    puts "PS_STEP_ONLY $command; STOP for review"
+}
+set rc [catch {w3_ps_step {*}$argv} message]
+if {$rc} {puts stderr "BLOCKED $message; preserve session, no retry"}
+exit $rc
