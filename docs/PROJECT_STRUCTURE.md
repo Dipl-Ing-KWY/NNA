@@ -390,3 +390,5 @@ P0-002 的目录、文件归属、入口说明及忽略规则子项已建立。P
 [PS 发起与 GIC63 入口](../tests/dma/board/w3_standalone/diag/psirq/README.md)收录 Cortex-A9 裸机源码、构建和离线回放。[同次供电的实测记录](../reports/P7-003/20261213-w3d-psirq/summary.md)覆盖 CPU0 主动提交 FFN3、OUT、真实异常入口和中断清除。原始 ELF、会话和 DDR 证据在本地 `artifacts/local/W3D1-PSIRQ-d80e7681/`。该入口仅适用本轮 W3D1 r02 诊断状态。
 
 [CPU0 分段计时与异常入口](../tests/dma/board/w3_standalone/diag/pstime/README.md)记录同一供电下连续三组 FFN3、OUT 与 GIC63 的运行契约和离线复现方式。[计时报告](../reports/P7-003/20261213-w3d-pstime/summary.md)分别列出 PL 周期、PS 提交至 ISR 和全量校验开销。原始核验包在本地 `artifacts/local/W3D1-PSTIME-0f4b3c87/`。
+
+[PS 批量提交和完整内存校验](../tests/dma/board/w3_standalone/diag/psbatch/README.md)与[两轮同供电实测对照](../reports/P7-003/20261213-w3d-psbatch/summary.md)提供每项 146 帧的优化入口、原 202 帧完整路径和回放两份证据包的比较脚本。保留 r02 位流与两项 M=32 矩阵的全部数值检查。
