@@ -1,0 +1,61 @@
+{
+  "kind": "OFFLINE_REPLAY_OF_REAL_RESPONSES_NO_BOARD",
+  "sealed_entry_sha256": "bd29d23ff98421ac7ee43b3544ae1311bb8e605c4c449d022afccca9c9ad5b70",
+  "fixture_sha256": "9337e97e3a852fba3cafd7e6260373ac7dad5c70ae456b33cc0718d4f483a71c",
+  "checks": [
+    {
+      "observed_session": "05908570eb4a482f9b3fb6809ed95e00",
+      "poll": 1,
+      "filter_elapsed_ms": 128,
+      "raw_sha256": "afc27f533c046eb67e9af6e68eec928fdea9d4f772817deef9fa82269159668c",
+      "offline_rc": 0,
+      "offline_steps": [
+        "connect",
+        "jtag",
+        "targets",
+        "targets",
+        "targets",
+        "configparams",
+        "targets",
+        "fpga",
+        "targets",
+        "mrd",
+        "disconnect"
+      ],
+      "offline_events": [
+        "start",
+        "pass",
+        "start",
+        "pass",
+        "disconnect_start",
+        "disconnect_ok",
+        "complete"
+      ],
+      "offline_error": ""
+    },
+    {
+      "observed_session": "b8399e0480214dc1aa6996362c98be6d",
+      "poll": 0,
+      "filter_elapsed_ms": 3131,
+      "raw_sha256": "fa4e7192b29a35eea8818d24f71235895112303da8d35dca4a6daa5e37075ced",
+      "offline_rc": 1,
+      "offline_steps": [
+        "connect",
+        "jtag",
+        "targets",
+        "disconnect"
+      ],
+      "offline_events": [
+        "start",
+        "stop",
+        "disconnect_start",
+        "disconnect_ok"
+      ],
+      "offline_error": "--connect: target not uniquely bound to confirmed cable name =~ \"*Cortex-A9*#0\""
+    }
+  ],
+  "real_six_stage_count": 0,
+  "real_matrix_jobs": 0,
+  "measured_clock_hz": null,
+  "field_receipt": false
+}
