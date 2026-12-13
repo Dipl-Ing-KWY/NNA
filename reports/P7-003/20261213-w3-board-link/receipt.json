@@ -1,0 +1,61 @@
+{
+  "archive": "artifacts/local/W3-LINK-b74fcc19/W3-LINK-b74fcc19.zip",
+  "baseline": "4534b0fa7979ca541b966908f1699fc0569f4779",
+  "boot_latch": null,
+  "configured_pl": null,
+  "disconnect_observed": true,
+  "hardware_watchdog_state": null,
+  "hw_server_rc": 0,
+  "jtag_end_utc": "2026-12-13T12:02:12.4384626+00:00",
+  "listener": "127.0.0.1",
+  "matrix_jobs": 0,
+  "measured_hz": null,
+  "observed_taps": [
+    {
+      "idcode": "0x4ba00477",
+      "ir_length": 4,
+      "tap": "arm_dap"
+    },
+    {
+      "idcode": "0x23727093",
+      "ir_length": 6,
+      "tap": "xc7z020"
+    }
+  ],
+  "operator_reported": {
+    "jtag_selected_before_power": true,
+    "sd_present": true
+  },
+  "ps_gates": 0,
+  "ps_gates_status": "HOLD",
+  "raw_sha256": {
+    "report.md": "6963028cf8601a917ca7175fe357c11c1ead1d9b76a3ce7cf8f957fea70f2c89",
+    "server-help.txt": "0edb1eda8e3906dda0de9e75b5a6e7100b099e50cac0ceedb6bb6cbda8e572ae",
+    "server-option-help.txt": "c5e69e3ddb3c8431dbbd4216941e548a416059c9c360afb174de71d7c4c7d98f",
+    "server.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "server.stdout": "ca7e4d6129579c4535cd178a0505ab0bf2f573f2197d3da577b43ac19df95eed",
+    "single-attempt": "b7ad905ce417f407b78b4ca06f84f8f6c7a0c1fb8e984d90d887e9b168e90f9b",
+    "tap-mock-checks.json": "fd69fbb87f7e30d53b3d3bd09845d45c4284b78bd5da9bdd7db5b2968e4533d3",
+    "tap-mock.tcl.txt": "59afd2525c6b5e80171a97abb704600a0b2f41b131bd61212d4a51baf7469415",
+    "tap-session.json": "38c1ae9c3886ab1bf43f7d85f55782b90970d4198960d25e7dc43b9008aeb8c1",
+    "tap-survey.tcl.txt": "d182297056a1eac9afc1a8cd5747c3aafd01048f455d3b3a54c43d7adce81a7c",
+    "tap-transport.log": "e5921a54164006453fe77bc45b1a30ae9b073d50f5063386f1170e7f3e804002",
+    "tap.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tap.stdout": "1301f8772485c27230a47bd33f8dfadea03d9eb3ba211bb619df767e34949b92",
+    "uart-info.json": "9730e38778e84a411a19c09caf45a37222be094e170662587e6c86a16181edd0",
+    "uart-rx.bin": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "usb.json": "0eb3b0410fa664903aa28bdbb4bdbb933e8f1065866e962ba97473fefca344a8",
+    "xsdb-help.txt": "1d187ffd2d013fcd0a2a61cdc031cb5dfd0598810ee78100ec7fa69e5c3034a8"
+  },
+  "remaining_3121_listeners": [],
+  "scope": "LIVE_CONNECTION_SURVEY_ONLY",
+  "serial_number": "210512180081",
+  "serial_rx_bytes": 0,
+  "serial_tx_bytes": 0,
+  "session": "b74fcc19575d4604a2a01b9f3caf8a6d",
+  "sha256": "eba0c41ced5d5517a61e08c57b131b1af585e90b88f59650340cf3ea8cdcd031",
+  "start_utc": "2026-12-13T11:57:38.0591927+00:00",
+  "task": "P7-003",
+  "w3_identity_not_run": true,
+  "xsdb_rc": 0
+}

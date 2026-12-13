@@ -1,0 +1,21 @@
+{
+  "baud": 115200,
+  "closed_utc": "2026-12-13T11:57:53.1069696+00:00",
+  "dtr": false,
+  "elapsed_ms": 15023,
+  "error": null,
+  "format": "8N1",
+  "handshake": "none",
+  "host": "WUJIE14",
+  "limit_ms": 15000,
+  "port": "COM3",
+  "received_bytes": 0,
+  "result": "NO_BYTES_IN_WINDOW",
+  "rts": false,
+  "scope": "UART_RX_ONLY",
+  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "start": "2026-12-13T11:57:38.0591927+00:00",
+  "transmitted_bytes": 0,
+  "uid": "4534b0f",
+  "user_setup": "JTAG selected before power. SD present. USB-UART and JTAG connected."
+}
