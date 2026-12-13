@@ -1,0 +1,125 @@
+{
+  "inventory_entries": 251,
+  "six_gate_receipt": false,
+  "matrix_jobs": 0,
+  "package_sha256": "b1483cf2ca73093af6d06c23dca9bb4ae82db2cefba110604bdcfe5520e59b12",
+  "results": {
+    "A-clock-stop": {
+      "session": "ae7d52355f094ab59728258421ac16e5",
+      "outcome": "STOPPED",
+      "actions": {
+        "DOW": 0,
+        "STOP": 0,
+        "STPI": 0,
+        "RWR": 0,
+        "MWR": 3,
+        "CON": 0
+      },
+      "offline_entry_cases": 19
+    },
+    "B-enumeration": {
+      "session": "52e7a6a992ff4e15b6f59c9be3f49f75",
+      "outcome": "STOPPED",
+      "actions": {
+        "DOW": 0,
+        "STOP": 0,
+        "STPI": 0,
+        "RWR": 0,
+        "MWR": 0,
+        "CON": 0
+      },
+      "offline_entry_cases": 7
+    },
+    "C-cold-held": {
+      "session": "daef7113e7f04749ae62d8af426cfd65",
+      "outcome": "STOPPED",
+      "actions": {
+        "DOW": 1,
+        "STOP": 1,
+        "STPI": 18,
+        "RWR": 2,
+        "MWR": 30,
+        "CON": 2
+      },
+      "chunks": 27,
+      "bytes_per_pass": 818432,
+      "read_passes": 2,
+      "first_invalid_sample": 6,
+      "verified": 0,
+      "raw_ddrc": "0x801",
+      "report_sha256": "52cd9e0b3c1300a892037f11450fd02daee4ad6632fa1b943bc37eb9064b0223",
+      "offline_entry_cases": 29
+    },
+    "D-psq": {
+      "session": "f01ed5797b1546d9ad5c149d60316e9d",
+      "outcome": "QUEUE_WITNESS_OK",
+      "actions": {
+        "DOW": 0,
+        "STOP": 0,
+        "STPI": 0,
+        "RWR": 2,
+        "MWR": 5,
+        "CON": 1
+      },
+      "chunks": 5,
+      "bytes_per_pass": 73600,
+      "read_passes": 2,
+      "report_sha256": "8f1c0efdac77def4a14aad71f85a053f42983789a5744dc7144850e56ff7275d",
+      "original_regions_sha256": {
+        "rx": "490c8c5162f6524a34fc611fbd44cc524eef8e32140733715367aee7cbb62b13",
+        "rw": "62edc08cbfc9804f23369637a8f17adde92c3c3ff29262de2e87402cb44d6872",
+        "report": "52cd9e0b3c1300a892037f11450fd02daee4ad6632fa1b943bc37eb9064b0223"
+      },
+      "verified": 63,
+      "raw_samples": [
+        "00000000",
+        "00300600",
+        "00036008",
+        "0000003f",
+        "00000000",
+        "00000002",
+        "00000801",
+        "00000018",
+        "00000001",
+        "00000000",
+        "000001c0",
+        "00000000",
+        "40000a30",
+        "00000000",
+        "00000000",
+        "001e3071",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000003",
+        "00000511",
+        "01f33f0f",
+        "00000000",
+        "a802000b"
+      ],
+      "payload_hashes": [
+        "0bf74a4774196a8363057e8e89e73da4f7582cf82a2aa1ebf35b906b993c8a0c",
+        "3d1f25e2af9b596f2fffe3b0272086eeaff7c3cd30457852204a64754dbf6f36",
+        "7a43e98330d44143f1725f88043c0c5b6a7670f2d8865105b8aefef1bf81ddcb",
+        "7a6034fa5fb4f3fdf197a23fff9330764efcaa7582feb28678ad8d7a44a9f558",
+        "ccd7e01f087b13ab55d79715ac617e36d23b28cbc79fd6bfa4c64e6292f30c9c",
+        "8c57825ce509ba9c142662fcc1e82ecfa6342996702629a348ff5a9cd71aaab6"
+      ],
+      "physical_clock_hz": null,
+      "offline_entry_cases": 37,
+      "arm_model_cases": 12
+    },
+    "E-offline-corrected": {
+      "board_tested": false,
+      "elf_sha256": "c0844c8fb35ebf5766f4c70c9cc25ad0ff5f007c5823db89399889e47cdb5eec",
+      "baseline_reproduction_difference": "SCTLR[27] in word 8 only",
+      "offline_entry_cases": 35,
+      "arm_model_cases": 13
+    }
+  }
+}

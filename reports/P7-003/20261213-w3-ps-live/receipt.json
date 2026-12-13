@@ -1,0 +1,359 @@
+{
+  "base": "e2b0f5e7e1e0c80b9663ed04f5d0df66c7232c03",
+  "scope": "independent PS-only observations",
+  "deployable": false,
+  "formal_six_gate_receipt": false,
+  "actual_fclk_hz": null,
+  "matrix_jobs": 0,
+  "package": "artifacts/local/W3-PS-LIVE-f01ed579/W3-PS-LIVE-f01ed579.zip",
+  "package_sha256": "b1483cf2ca73093af6d06c23dca9bb4ae82db2cefba110604bdcfe5520e59b12",
+  "members": 251,
+  "sessions": [
+    {
+      "label": "A-clock-stop",
+      "source": "build/w3-board-survey/ps-live-202612131426",
+      "receipt": {
+        "arrival_utc": "2026-12-13T11:54:31.8471580Z",
+        "ps_elf_sha256": "11270A7D0FA7900514CA5B6A76913C8359E8BA0A4875EAF333F7CAB4C120E89E",
+        "offline_sha256": "9B6386C02B7C0A05DFA131CAB870D4CAB36157D1720E660F145654DFC0F89382",
+        "test_source": "offline.py",
+        "test_record": "offline.json",
+        "scope": "F4_E3C8_B3_B6_PS_ONLY_NO_DMA",
+        "prior_session": "0b0679d851214ca7b9875bfc011e3761",
+        "session": "ae7d52355f094ab59728258421ac16e5",
+        "boot_selection": "JTAG before power (operator)",
+        "sd": "absent (confirmed original board, full POR JTAG)",
+        "script_sha256": "890c548244841619439d4f4744d7d3c66fa7d3d13afbeaccf19fbe7136a27bb8",
+        "server_args": "/d /c D:\\vivado\\2025.2\\Vivado\\bin\\hw_server.bat -sTCP:127.0.0.1:3121 -p0 -I15 -e \"set jtag-port-filter 210512180081\" -e \"set debug-poll-enable 1\" -e \"set auto-detect-bscan-mask 0\" -e \"set mdm-detect-bscan-mask 0\" -e \"set always-open-jtag 0\" -Ltap-transport.log -ljtag",
+        "client_args": "/d /c D:\\vivado\\2025.2\\Vivado\\bin\\xsdb.bat -no-ini -quiet ps.tcl",
+        "started_utc": "2026-12-13T14:31:05.3148188+00:00",
+        "client_started": true,
+        "result": "STOPPED",
+        "six_gate_receipt": false,
+        "matrix_jobs": 0,
+        "observed_stages": [],
+        "client_rc": 0,
+        "server_rc": 0,
+        "server_pid": 24948,
+        "listener": "127.0.0.1",
+        "server_command": "\"D:/vivado/2025.2/Vivado/bin/unwrapped/win64.o/hw_server.exe\"   -sTCP:127.0.0.1:3121 -p0 -I15 -e \"set jtag-port-filter 210512180081\" -e \"set debug-poll-enable 1\" -e \"set auto-detect-bscan-mask 0\" -e \"set mdm-detect-bscan-mask 0\" -e \"set always-open-jtag 0\" -Ltap-transport.log -ljtag",
+        "client_start_utc": "2026-12-13T14:31:07.7798905+00:00",
+        "error": "incomplete PS continuation",
+        "ended_utc": "2026-12-13T14:31:12.2284217+00:00",
+        "remaining_listeners": []
+      }
+    },
+    {
+      "label": "B-enumeration",
+      "source": "build/w3-board-survey/ps-ap0-202612131436",
+      "receipt": {
+        "arrival_utc": "2026-12-13T11:54:31.8471580Z",
+        "ps_elf_sha256": "11270A7D0FA7900514CA5B6A76913C8359E8BA0A4875EAF333F7CAB4C120E89E",
+        "offline_sha256": "756B42C0E7864458D8010076A14E804BE0ECC267347D06BAE727851457F64F62",
+        "test_source": "offline.py",
+        "test_record": "offline.json",
+        "scope": "READ_ONLY_AP0_MASK_CPU1_DEBUG",
+        "prior_session": "ae7d52355f094ab59728258421ac16e5",
+        "session": "52e7a6a992ff4e15b6f59c9be3f49f75",
+        "boot_selection": "JTAG before power (operator)",
+        "sd": "absent (confirmed original board, full POR JTAG)",
+        "script_sha256": "eed7feb83bb5a7bd43df80b090650017b1c3082f853d532d2e434f4659a8086c",
+        "server_args": "/d /c D:\\vivado\\2025.2\\Vivado\\bin\\hw_server.bat -sTCP:127.0.0.1:3121 -p0 -I15 -e \"set jtag-port-filter 210512180081\" -e \"set debug-poll-enable 0\" -e \"set auto-detect-bscan-mask 0\" -e \"set mdm-detect-bscan-mask 0\" -e \"set always-open-jtag 0\" -Ltap-transport.log -ljtag",
+        "client_args": "/d /c D:\\vivado\\2025.2\\Vivado\\bin\\xsdb.bat -no-ini -quiet ps.tcl",
+        "started_utc": "2026-12-13T14:37:12.0394133+00:00",
+        "client_started": true,
+        "result": "STOPPED",
+        "six_gate_receipt": false,
+        "matrix_jobs": 0,
+        "observed_stages": [],
+        "client_rc": 0,
+        "server_rc": 0,
+        "server_pid": 13568,
+        "listener": "127.0.0.1",
+        "server_command": "\"D:/vivado/2025.2/Vivado/bin/unwrapped/win64.o/hw_server.exe\"   -sTCP:127.0.0.1:3121 -p0 -I15 -e \"set jtag-port-filter 210512180081\" -e \"set debug-poll-enable 0\" -e \"set auto-detect-bscan-mask 0\" -e \"set mdm-detect-bscan-mask 0\" -e \"set always-open-jtag 0\" -Ltap-transport.log -ljtag",
+        "client_start_utc": "2026-12-13T14:37:14.1651247+00:00",
+        "error": "incomplete AP0 diagnostic",
+        "ended_utc": "2026-12-13T14:37:17.6368847+00:00",
+        "remaining_listeners": []
+      }
+    },
+    {
+      "label": "C-cold-held",
+      "source": "build/w3-board-survey/ps-cold-reset-202612131442",
+      "receipt": {
+        "arrival_utc": "2026-12-13T11:54:31.8471580Z",
+        "ps_elf_sha256": "C366AD82EC455E7304F25470D5C69AE99626D29C9662E34FDC823AA242587F76",
+        "offline_sha256": "D36DF5EBF8FFD9C3D01E0187B7AA5D6A80CB8D57F065F451724F6DD7931DBE6C",
+        "test_source": "offline.py",
+        "test_record": "offline.json",
+        "scope": "COLD_CPU1_RESET_HELD_NO_CLOCK_STOP_PS_ONLY",
+        "fresh_por_operator_confirmed": true,
+        "cold_sha256": "0D6DB92B0C49168ED806F0573F006B0D68086F3706F1BFB4D970F370805B414E",
+        "slcr_request": "0x02",
+        "cpu1_release": false,
+        "session": "daef7113e7f04749ae62d8af426cfd65",
+        "boot_selection": "JTAG before power (operator)",
+        "sd": "absent (confirmed original board, full POR JTAG)",
+        "script_sha256": "af54654f2cc4b6ad6188301099e9c8d092db09a44566768da102b247c5ffd496",
+        "server_args": "/d /c D:\\vivado\\2025.2\\Vivado\\bin\\hw_server.bat -sTCP:127.0.0.1:3121 -p0 -I15 -e \"set jtag-port-filter 210512180081\" -e \"set debug-poll-enable 1\" -e \"set auto-detect-bscan-mask 0\" -e \"set mdm-detect-bscan-mask 0\" -e \"set always-open-jtag 0\" -Ltap-transport.log -ljtag",
+        "client_args": "/d /c D:\\vivado\\2025.2\\Vivado\\bin\\xsdb.bat -no-ini -quiet ps.tcl",
+        "started_utc": "2026-12-13T14:48:51.2408682+00:00",
+        "client_started": true,
+        "result": "STOPPED",
+        "six_gate_receipt": false,
+        "matrix_jobs": 0,
+        "observed_stages": [
+          "B1",
+          "B2",
+          "B3",
+          "B4",
+          "B5"
+        ],
+        "client_rc": 0,
+        "server_rc": 0,
+        "server_pid": 3060,
+        "listener": "127.0.0.1",
+        "server_command": "\"D:/vivado/2025.2/Vivado/bin/unwrapped/win64.o/hw_server.exe\"   -sTCP:127.0.0.1:3121 -p0 -I15 -e \"set jtag-port-filter 210512180081\" -e \"set debug-poll-enable 1\" -e \"set auto-detect-bscan-mask 0\" -e \"set mdm-detect-bscan-mask 0\" -e \"set always-open-jtag 0\" -Ltap-transport.log -ljtag",
+        "client_start_utc": "2026-12-13T14:48:53.3639324+00:00",
+        "error": "incomplete PS continuation",
+        "ended_utc": "2026-12-13T14:49:26.1570780+00:00",
+        "remaining_listeners": []
+      }
+    },
+    {
+      "label": "D-psq",
+      "source": "build/w3-board-survey/ps-queue-witness-202612131454",
+      "receipt": {
+        "arrival_utc": "2026-12-13T11:54:31.8471580Z",
+        "ps_elf_sha256": "FA03408ED37B26DDDF47051F1C0F8E8F83ED41E94FF5BBEB5E62188835150AAE",
+        "offline_sha256": "021E2C230715B7427E6F22E33CE93539E0F3C118E542054EE7325384EDA2E603",
+        "test_source": "offline.py",
+        "test_record": "offline.json",
+        "scope": "INDEPENDENT_PSQ1_SAME_POWER_NO_BOOT_NO_MATRIX",
+        "prior_session": "daef7113e7f04749ae62d8af426cfd65",
+        "bind_sha256": "9B5970B2D5B2163366B8B5B70FC416C0520BF849C6B76AB058D29D212894A12D",
+        "slcr_writes": 0,
+        "cpu1_release": false,
+        "session": "f01ed5797b1546d9ad5c149d60316e9d",
+        "boot_selection": "JTAG before power (operator)",
+        "sd": "absent (confirmed original board, full POR JTAG)",
+        "script_sha256": "a29439133474e9772c61e337dd8c01edd4ea879df8f4566ebe2f930e2b3408ec",
+        "server_args": "/d /c D:\\vivado\\2025.2\\Vivado\\bin\\hw_server.bat -sTCP:127.0.0.1:3121 -p0 -I15 -e \"set jtag-port-filter 210512180081\" -e \"set debug-poll-enable 0\" -e \"set auto-detect-bscan-mask 0\" -e \"set mdm-detect-bscan-mask 0\" -e \"set always-open-jtag 0\" -Ltap-transport.log -ljtag",
+        "client_args": "/d /c D:\\vivado\\2025.2\\Vivado\\bin\\xsdb.bat -no-ini -quiet ps.tcl",
+        "started_utc": "2026-12-13T15:01:12.4498929+00:00",
+        "client_started": true,
+        "result": "QUEUE_WITNESS_OK",
+        "six_gate_receipt": false,
+        "matrix_jobs": 0,
+        "observed_stages": [
+          "C1",
+          "C2",
+          "C3"
+        ],
+        "client_rc": 0,
+        "server_rc": 0,
+        "server_pid": 3328,
+        "listener": "127.0.0.1",
+        "server_command": "\"D:/vivado/2025.2/Vivado/bin/unwrapped/win64.o/hw_server.exe\"   -sTCP:127.0.0.1:3121 -p0 -I15 -e \"set jtag-port-filter 210512180081\" -e \"set debug-poll-enable 0\" -e \"set auto-detect-bscan-mask 0\" -e \"set mdm-detect-bscan-mask 0\" -e \"set always-open-jtag 0\" -Ltap-transport.log -ljtag",
+        "client_start_utc": "2026-12-13T15:01:15.0138073+00:00",
+        "report_sha256": "8F1C0EFDAC77DEF4A14AAD71F85A053F42983789A5744DC7144850E56FF7275D",
+        "ended_utc": "2026-12-13T15:01:39.9674103+00:00",
+        "remaining_listeners": []
+      }
+    }
+  ],
+  "A-clock-stop": {
+    "image-check.json": {
+      "bytes": 745,
+      "sha256": "77e03865a5a942c4c36383cdac6e7b6fbf32dfb9d9d40116627907d4973104d4"
+    },
+    "offline.json": {
+      "bytes": 3729,
+      "sha256": "9b6386c02b7c0a05dfa131cab870d4cab36157d1720e660f145654dfc0f89382"
+    },
+    "ps.tcl.txt": {
+      "bytes": 28454,
+      "sha256": "890c548244841619439d4f4744d7d3c66fa7d3d13afbeaccf19fbe7136a27bb8"
+    },
+    "tap-session.json": {
+      "bytes": 1823,
+      "sha256": "45aeb4b8f45c0c86818e42c6c8a66ff012cc3170a2ec737a3278fa521219dc93"
+    },
+    "tap-transport.log": {
+      "bytes": 1692874,
+      "sha256": "db82a1fca61351fd79bc83fe94e93f19c8bbee3320b915cbb2ae0350555241bc"
+    },
+    "tap.stderr": {
+      "bytes": 134,
+      "sha256": "8897d265e43324ccc63eecf1549293575e99ebda761e59d3ab8f602ef4d3ac28"
+    },
+    "tap.stdout": {
+      "bytes": 15238,
+      "sha256": "b2f7742ec73603051864d95168dc96f1aa04f234ce2d8672389804e9d3fbb5ea"
+    },
+    "inputs/clock-only-fsbl.elf": {
+      "bytes": 367248,
+      "sha256": "a507af4e2ee974594cac4dfa940ce522c18c2180867d4eadfe02cfc3dced1e1f"
+    },
+    "inputs/FFN3-ps.elf": {
+      "bytes": 756448,
+      "sha256": "11270a7d0fa7900514ca5b6a76913c8359e8ba0a4875eaf333f7cab4c120e89e"
+    }
+  },
+  "B-enumeration": {
+    "offline.json": {
+      "bytes": 506,
+      "sha256": "756b42c0e7864458d8010076a14e804be0ecc267347d06bae727851457f64f62"
+    },
+    "ps.tcl.txt": {
+      "bytes": 12229,
+      "sha256": "eed7feb83bb5a7bd43df80b090650017b1c3082f853d532d2e434f4659a8086c"
+    },
+    "tap-session.json": {
+      "bytes": 1823,
+      "sha256": "9746462f8c3e2457072808f5aa4b0b42719f2157b80dd6dbc893a878509af219"
+    },
+    "tap-transport.log": {
+      "bytes": 293648,
+      "sha256": "f9cb059599180fe10a733338043feeb284b89a78b8008d2ee24e0e6dc6ac0361"
+    },
+    "tap.stderr": {
+      "bytes": 52,
+      "sha256": "57fb8cb252928f1256abf0c6a3d83dcfcb6c336a64cafac1e0125a0def7ebe97"
+    },
+    "tap.stdout": {
+      "bytes": 3126,
+      "sha256": "2f4b8f7c42b100b41e918c1a2f53ede9b857be23b8437beaf6b8ad660f7ab683"
+    }
+  },
+  "C-cold-held": {
+    "cold.tcl.txt": {
+      "bytes": 16161,
+      "sha256": "0d6db92b0c49168ed806f0573f006b0d68086f3706f1bfb4d970f370805b414e"
+    },
+    "host.ps1.txt": {
+      "bytes": 8066,
+      "sha256": "5ff845504e3889326e8023af58722ad80c59bbe89c7c08067fd0e8e8350a32a6"
+    },
+    "image-check.json": {
+      "bytes": 745,
+      "sha256": "8d23f029a21e90155b521f20d387d6b44563ccb18566b9166ff2086d8e86ce48"
+    },
+    "offline.json": {
+      "bytes": 5758,
+      "sha256": "d36df5ebf8ffd9c3d01e0187b7aa5d6a80cb8d57f065f451724f6dd7931dbe6c"
+    },
+    "ps.tcl.txt": {
+      "bytes": 23157,
+      "sha256": "af54654f2cc4b6ad6188301099e9c8d092db09a44566768da102b247c5ffd496"
+    },
+    "tap-session.json": {
+      "bytes": 2018,
+      "sha256": "f7b5bbad22d511e7ae54eae2c0c4bb927cf81be7050e40e50b1239995790e887"
+    },
+    "tap-transport.log": {
+      "bytes": 94940910,
+      "sha256": "80e596f22a4a0f3c8ed5b53e6928b1ce446341c38aa5e8bdb11a67c8a374ccb7"
+    },
+    "tap.stderr": {
+      "bytes": 33,
+      "sha256": "2d91a48361e2b7b0fc356554f3f02923da99b0cc2e440eb5c251242d84b9c48d"
+    },
+    "tap.stdout": {
+      "bytes": 98064,
+      "sha256": "7a201bbbd824d1a68b39311c2e8452e4dae412e6ed51621008c74410ad9ed2c5"
+    },
+    "ResetHeld/clock-only-fsbl.elf": {
+      "bytes": 367248,
+      "sha256": "a507af4e2ee974594cac4dfa940ce522c18c2180867d4eadfe02cfc3dced1e1f"
+    },
+    "ResetHeld/FFN3-ps.elf": {
+      "bytes": 756448,
+      "sha256": "c366ad82ec455e7304f25470d5c69ae99626d29c9662e34fdc823aa242587f76"
+    },
+    "observation/ps-report.bin": {
+      "bytes": 464,
+      "sha256": "52cd9e0b3c1300a892037f11450fd02daee4ad6632fa1b943bc37eb9064b0223"
+    }
+  },
+  "D-psq": {
+    "bind.tcl.txt": {
+      "bytes": 7140,
+      "sha256": "9b5970b2d5b2163366b8b5b70fc416c0520bf849c6b76ab058d29d212894a12d"
+    },
+    "host.ps1.txt": {
+      "bytes": 9543,
+      "sha256": "c3f2bc3011bf241516ccc3d10bdb87fe86d2b08f34838683c69dd8c777e2afc4"
+    },
+    "image-check.json": {
+      "bytes": 1867,
+      "sha256": "6fad0f4da861d308430e35cf45b20f8755df96294f9096be7fbfb486125eace7"
+    },
+    "model.json": {
+      "bytes": 2717,
+      "sha256": "1b15032509a2e16ba21dd9a4ae57af555e0978ada0c5863391607357bc924259"
+    },
+    "offline.json": {
+      "bytes": 6233,
+      "sha256": "021e2c230715b7427e6f22e33ce93539e0f3c118e542054ee7325384eda2e603"
+    },
+    "ps.tcl.txt": {
+      "bytes": 20726,
+      "sha256": "a29439133474e9772c61e337dd8c01edd4ea879df8f4566ebe2f930e2b3408ec"
+    },
+    "tap-session.json": {
+      "bytes": 2063,
+      "sha256": "b7898b39664558c2c029e1cbe4e3df6c147b349fd60cc78889d4e53ffbe8f08d"
+    },
+    "tap-transport.log": {
+      "bytes": 61603919,
+      "sha256": "5b2267f9f9da652a165884dd358f5e0c8d2f456d4d24a5296dfd877f858cd2ee"
+    },
+    "tap.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "tap.stdout": {
+      "bytes": 66510,
+      "sha256": "7c9beb2096a4616c79cfde147a093fc80e9d4155a907597dc1d515adfab09970"
+    },
+    "Queue/observer.elf": {
+      "bytes": 10008,
+      "sha256": "fa03408ed37b26dddf47051f1c0f8e8f83ed41e94ff5bbeb5e62188835150aae"
+    },
+    "observation/psq-report.bin": {
+      "bytes": 384,
+      "sha256": "8f1c0efdac77def4a14aad71f85a053f42983789a5744dc7144850e56ff7275d"
+    }
+  },
+  "E-offline-corrected": {
+    "cold.tcl.txt": {
+      "bytes": 16161,
+      "sha256": "0d6db92b0c49168ed806f0573f006b0d68086f3706f1bfb4d970f370805b414e"
+    },
+    "image-check.json": {
+      "bytes": 745,
+      "sha256": "466615cead3fed787358b701d2f517da523fa3edad236eaf87fcd9d9c8db86a0"
+    },
+    "model.json": {
+      "bytes": 3067,
+      "sha256": "8da345a214092e0085ce7bb17ff2dac0f2c286fa50f05574774822e397fc8621"
+    },
+    "offline.json": {
+      "bytes": 6881,
+      "sha256": "9861dc49030f501db37b3db54f6aceff12b0ffaca2617d789e70daf070f69fa1"
+    },
+    "ps.tcl.txt": {
+      "bytes": 23570,
+      "sha256": "fa2c2036b6aa107e6834900b009b1cf3511ee817d3fb7178dfd70bc6299b9454"
+    },
+    "ResetHeld/clock-only-fsbl.elf": {
+      "bytes": 367248,
+      "sha256": "a507af4e2ee974594cac4dfa940ce522c18c2180867d4eadfe02cfc3dced1e1f"
+    },
+    "ResetHeld/FFN3-ps.elf": {
+      "bytes": 756448,
+      "sha256": "c0844c8fb35ebf5766f4c70c9cc25ad0ff5f007c5823db89399889e47cdb5eec"
+    }
+  }
+}
