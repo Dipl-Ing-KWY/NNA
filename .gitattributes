@@ -17,3 +17,23 @@
 /tests/dma/board/w3_standalone/verify/ps7_sandbox.c text eol=lf
 /tests/dma/board/w3_standalone/verify/ps7_sandbox.ld text eol=lf
 /reports/P7-003/20261213-w3-ps-guard/* text eol=lf
+# Bind only the new independent-clock experiment and its text evidence.
+/docs/spec/implementation/NAVIGATOR_W3_PS_CONTAINMENT.md text eol=lf
+/docs/spec/implementation/NAVIGATOR_W3_PS_FEEDBACK.md text eol=lf
+/scripts/build/build_w3_ps_containment.py text eol=lf
+/scripts/verification/check_w3_ps_containment.py text eol=lf
+/scripts/verification/replay_w3_ps_containment.py text eol=lf
+/scripts/verification/package_w3_ps_containment.py text eol=lf
+/scripts/verification/run_w3_ps_containment.py text eol=lf
+/scripts/verification/test_w3_aon_guard.py text eol=lf
+/scripts/verification/w3_aon_bridge.py text eol=lf
+/tests/dma/board/w3_standalone/contain/boot.S text eol=lf
+/tests/dma/board/w3_standalone/contain/chain.c text eol=lf
+/tests/dma/board/w3_standalone/contain/chain.ld text eol=lf
+/tests/dma/board/w3_standalone/contain/tb_w3_chain.sv text eol=lf
+/tests/dma/board/w3_standalone/contain/w3_aon_guard.sv text eol=lf
+/tests/dma/board/w3_standalone/contain/w3_hold_feedback.sv text eol=lf
+/tests/dma/board/w3_standalone/verify/containment_criteria.md text eol=lf
+/tests/dma/board/w3_standalone/verify/tb_w3_aon_guard.sv text eol=lf
+/tests/dma/board/w3_standalone/verify/tb_w3_hold_feedback.sv text eol=lf
+/reports/P7-003/20261213-w3-ps-containment/* text eol=lf

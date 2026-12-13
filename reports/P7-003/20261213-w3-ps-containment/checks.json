@@ -1,0 +1,1212 @@
+{
+  "board": "NOT_RUN",
+  "cases": {
+    "before-fetch": {
+      "blocks": 0,
+      "complete": 0,
+      "confirmed": 82,
+      "first": 0,
+      "pending": [],
+      "reason": 4,
+      "request": 72,
+      "result": "MODEL_FAULT_HELD",
+      "samples": 0,
+      "stage": 1,
+      "table_ops": 0
+    },
+    "broken-block": {
+      "blocks": 0,
+      "complete": 0,
+      "confirmed": null,
+      "first": 0,
+      "pending": [],
+      "reason": 4,
+      "request": 72,
+      "result": "UNKNOWN",
+      "samples": 0,
+      "stage": 1,
+      "table_ops": 0
+    },
+    "broken-cores": {
+      "blocks": 0,
+      "complete": 0,
+      "confirmed": null,
+      "first": 0,
+      "pending": [],
+      "reason": 4,
+      "request": 72,
+      "result": "UNKNOWN",
+      "samples": 0,
+      "stage": 1,
+      "table_ops": 0
+    },
+    "broken-masters": {
+      "blocks": 0,
+      "complete": 0,
+      "confirmed": null,
+      "first": 0,
+      "pending": [],
+      "reason": 4,
+      "request": 72,
+      "result": "UNKNOWN",
+      "samples": 0,
+      "stage": 1,
+      "table_ops": 0
+    },
+    "busy-master": {
+      "blocks": 0,
+      "complete": 0,
+      "confirmed": null,
+      "first": 65546,
+      "pending": [
+        [
+          "PL330-active",
+          4160762168,
+          1
+        ]
+      ],
+      "reason": 7,
+      "request": 12,
+      "result": "UNKNOWN",
+      "samples": 0,
+      "stage": 1,
+      "table_ops": 0
+    },
+    "complete-no-ack": {
+      "blocks": 54,
+      "complete": 1,
+      "confirmed": null,
+      "first": 0,
+      "pending": [],
+      "reason": 0,
+      "request": 110,
+      "result": "UNKNOWN",
+      "samples": 29,
+      "stage": 6,
+      "table_ops": 297
+    },
+    "cpu-1": {
+      "blocks": 0,
+      "complete": 0,
+      "confirmed": 82,
+      "first": 0,
+      "pending": [],
+      "reason": 4,
+      "request": 72,
+      "result": "MODEL_FAULT_HELD",
+      "samples": 0,
+      "stage": 1,
+      "table_ops": 0
+    },
+    "cpu-2": {
+      "blocks": 0,
+      "complete": 0,
+      "confirmed": 91,
+      "first": 0,
+      "pending": [],
+      "reason": 4,
+      "request": 81,
+      "result": "MODEL_FAULT_HELD",
+      "samples": 0,
+      "stage": 2,
+      "table_ops": 297
+    },
+    "cpu-3": {
+      "blocks": 0,
+      "complete": 0,
+      "confirmed": 97,
+      "first": 0,
+      "pending": [],
+      "reason": 4,
+      "request": 87,
+      "result": "MODEL_FAULT_HELD",
+      "samples": 0,
+      "stage": 3,
+      "table_ops": 297
+    },
+    "cpu-4": {
+      "blocks": 0,
+      "complete": 0,
+      "confirmed": 103,
+      "first": 0,
+      "pending": [],
+      "reason": 4,
+      "request": 93,
+      "result": "MODEL_FAULT_HELD",
+      "samples": 0,
+      "stage": 4,
+      "table_ops": 297
+    },
+    "cpu-5": {
+      "blocks": 0,
+      "complete": 0,
+      "confirmed": 109,
+      "first": 0,
+      "pending": [],
+      "reason": 4,
+      "request": 99,
+      "result": "MODEL_FAULT_HELD",
+      "samples": 0,
+      "stage": 5,
+      "table_ops": 297
+    },
+    "cpu-6": {
+      "blocks": 27,
+      "complete": 0,
+      "confirmed": 142,
+      "first": 0,
+      "pending": [],
+      "reason": 4,
+      "request": 132,
+      "result": "MODEL_FAULT_HELD",
+      "samples": 0,
+      "stage": 6,
+      "table_ops": 297
+    },
+    "cpu-reset": {
+      "blocks": 0,
+      "complete": 0,
+      "confirmed": 39,
+      "first": 0,
+      "pending": [],
+      "reason": 2,
+      "request": 29,
+      "result": "MODEL_FAULT_HELD",
+      "samples": 0,
+      "stage": 3,
+      "table_ops": 297
+    },
+    "cpu1-unexpected": {
+      "blocks": 0,
+      "complete": 0,
+      "confirmed": 22,
+      "first": 65542,
+      "pending": [],
+      "reason": 7,
+      "request": 12,
+      "result": "MODEL_FAULT_HELD",
+      "samples": 0,
+      "stage": 1,
+      "table_ops": 0
+    },
+    "ddr-pending": {
+      "blocks": 0,
+      "complete": 0,
+      "confirmed": null,
+      "first": 0,
+      "pending": [
+        [
+          "R",
+          4160774228,
+          132944
+        ]
+      ],
+      "reason": 4,
+      "request": 72,
+      "result": "UNKNOWN",
+      "samples": 0,
+      "stage": 1,
+      "table_ops": 274
+    },
+    "ddr-stall": {
+      "blocks": 0,
+      "complete": 0,
+      "confirmed": 26,
+      "first": 65550,
+      "pending": [],
+      "reason": 7,
+      "request": 16,
+      "result": "MODEL_FAULT_HELD",
+      "samples": 0,
+      "stage": 1,
+      "table_ops": 339
+    },
+    "ddr-vector-gap": {
+      "blocks": 54,
+      "complete": 0,
+      "confirmed": 142,
+      "first": 0,
+      "pending": [],
+      "reason": 4,
+      "request": 132,
+      "result": "MODEL_FAULT_HELD",
+      "samples": 0,
+      "stage": 6,
+      "table_ops": 297
+    },
+    "dirty-ddr": {
+      "blocks": 0,
+      "complete": 0,
+      "confirmed": 51,
+      "first": 327703,
+      "pending": [],
+      "reason": 7,
+      "request": 41,
+      "result": "MODEL_FAULT_HELD",
+      "samples": 0,
+      "stage": 5,
+      "table_ops": 297
+    },
+    "drain-gap": {
+      "blocks": 0,
+      "complete": 0,
+      "confirmed": 84,
+      "first": 0,
+      "pending": [],
+      "reason": 4,
+      "request": 72,
+      "result": "MODEL_FAULT_HELD",
+      "samples": 0,
+      "stage": 1,
+      "table_ops": 0
+    },
+    "drop": {
+      "blocks": 0,
+      "complete": 0,
+      "confirmed": 82,
+      "first": 0,
+      "pending": [],
+      "reason": 4,
+      "request": 72,
+      "result": "UNKNOWN",
+      "samples": 0,
+      "stage": 1,
+      "table_ops": 0
+    },
+    "first-corrupt": {
+      "blocks": 0,
+      "complete": 0,
+      "confirmed": 51,
+      "first": 327696,
+      "pending": [],
+      "reason": 7,
+      "request": 41,
+      "result": "MODEL_FAULT_HELD",
+      "samples": 0,
+      "stage": 5,
+      "table_ops": 297
+    },
+    "first-read-pending": {
+      "blocks": 0,
+      "complete": 0,
+      "confirmed": null,
+      "first": 0,
+      "pending": [
+        [
+          "R",
+          134222388,
+          131840
+        ]
+      ],
+      "reason": 4,
+      "request": 99,
+      "result": "UNKNOWN",
+      "samples": 0,
+      "stage": 5,
+      "table_ops": 297
+    },
+    "freeze-after-ack": {
+      "blocks": 54,
+      "complete": 1,
+      "confirmed": 120,
+      "first": 0,
+      "pending": [],
+      "reason": 0,
+      "request": 110,
+      "result": "UNKNOWN",
+      "samples": 29,
+      "stage": 6,
+      "table_ops": 297
+    },
+    "handoff-stop": {
+      "blocks": 54,
+      "complete": 0,
+      "confirmed": 142,
+      "first": 0,
+      "pending": [],
+      "reason": 4,
+      "request": 132,
+      "result": "MODEL_FAULT_HELD",
+      "samples": 0,
+      "stage": 6,
+      "table_ops": 297
+    },
+    "high-then-low": {
+      "blocks": 0,
+      "complete": 0,
+      "confirmed": 22,
+      "first": 65543,
+      "pending": [],
+      "reason": 7,
+      "request": 12,
+      "result": "MODEL_FAULT_HELD",
+      "samples": 0,
+      "stage": 1,
+      "table_ops": 0
+    },
+    "host-1": {
+      "blocks": 0,
+      "complete": 0,
+      "confirmed": 42,
+      "first": 0,
+      "pending": [],
+      "reason": 3,
+      "request": 32,
+      "result": "MODEL_FAULT_HELD",
+      "samples": 0,
+      "stage": 1,
+      "table_ops": 0
+    },
+    "host-2": {
+      "blocks": 0,
+      "complete": 0,
+      "confirmed": 54,
+      "first": 0,
+      "pending": [],
+      "reason": 3,
+      "request": 44,
+      "result": "MODEL_FAULT_HELD",
+      "samples": 0,
+      "stage": 2,
+      "table_ops": 297
+    },
+    "host-3": {
+      "blocks": 0,
+      "complete": 0,
+      "confirmed": 60,
+      "first": 0,
+      "pending": [],
+      "reason": 3,
+      "request": 50,
+      "result": "MODEL_FAULT_HELD",
+      "samples": 0,
+      "stage": 3,
+      "table_ops": 297
+    },
+    "host-4": {
+      "blocks": 0,
+      "complete": 0,
+      "confirmed": 66,
+      "first": 0,
+      "pending": [],
+      "reason": 3,
+      "request": 56,
+      "result": "MODEL_FAULT_HELD",
+      "samples": 0,
+      "stage": 4,
+      "table_ops": 297
+    },
+    "host-5": {
+      "blocks": 0,
+      "complete": 0,
+      "confirmed": 72,
+      "first": 0,
+      "pending": [],
+      "reason": 3,
+      "request": 62,
+      "result": "MODEL_FAULT_HELD",
+      "samples": 0,
+      "stage": 5,
+      "table_ops": 297
+    },
+    "host-6": {
+      "blocks": 27,
+      "complete": 0,
+      "confirmed": 102,
+      "first": 0,
+      "pending": [],
+      "reason": 3,
+      "request": 92,
+      "result": "MODEL_FAULT_HELD",
+      "samples": 0,
+      "stage": 6,
+      "table_ops": 297
+    },
+    "host-live-cpu": {
+      "blocks": 25,
+      "complete": 0,
+      "confirmed": 72,
+      "first": 0,
+      "pending": [],
+      "reason": 3,
+      "request": 62,
+      "result": "MODEL_FAULT_HELD",
+      "samples": 0,
+      "stage": 5,
+      "table_ops": 297
+    },
+    "host-tail-complete": {
+      "blocks": 54,
+      "complete": 1,
+      "confirmed": 120,
+      "first": 0,
+      "pending": [],
+      "reason": 0,
+      "request": 110,
+      "result": "UNKNOWN",
+      "samples": 29,
+      "stage": 6,
+      "table_ops": 297
+    },
+    "late-ack": {
+      "blocks": 0,
+      "complete": 0,
+      "confirmed": null,
+      "first": 0,
+      "pending": [],
+      "reason": 4,
+      "request": 72,
+      "result": "UNKNOWN",
+      "samples": 0,
+      "stage": 1,
+      "table_ops": 0
+    },
+    "late-corrupt": {
+      "blocks": 54,
+      "complete": 0,
+      "confirmed": 142,
+      "first": 0,
+      "pending": [],
+      "reason": 4,
+      "request": 132,
+      "result": "MODEL_FAULT_HELD",
+      "samples": 29,
+      "stage": 6,
+      "table_ops": 297
+    },
+    "late-mask": {
+      "blocks": 54,
+      "complete": 0,
+      "confirmed": 142,
+      "first": 0,
+      "pending": [],
+      "reason": 4,
+      "request": 132,
+      "result": "MODEL_FAULT_HELD",
+      "samples": 29,
+      "stage": 6,
+      "table_ops": 297
+    },
+    "lock-pending": {
+      "blocks": 0,
+      "complete": 0,
+      "confirmed": null,
+      "first": 0,
+      "pending": [
+        [
+          "R",
+          4160749580,
+          132784
+        ]
+      ],
+      "reason": 4,
+      "request": 87,
+      "result": "UNKNOWN",
+      "samples": 0,
+      "stage": 3,
+      "table_ops": 297
+    },
+    "lost-drain": {
+      "blocks": 54,
+      "complete": 1,
+      "confirmed": 120,
+      "first": 0,
+      "pending": [],
+      "reason": 0,
+      "request": 110,
+      "result": "UNKNOWN",
+      "samples": 29,
+      "stage": 6,
+      "table_ops": 297
+    },
+    "lost-gate-ack": {
+      "blocks": 0,
+      "complete": 0,
+      "confirmed": 33,
+      "first": 65539,
+      "pending": [],
+      "reason": 7,
+      "request": 23,
+      "result": "MODEL_FAULT_HELD",
+      "samples": 0,
+      "stage": 2,
+      "table_ops": 297
+    },
+    "mid-load-pl-pulse": {
+      "blocks": 4,
+      "complete": 0,
+      "confirmed": 51,
+      "first": 0,
+      "pending": [],
+      "reason": 2,
+      "request": 41,
+      "result": "MODEL_FAULT_HELD",
+      "samples": 0,
+      "stage": 5,
+      "table_ops": 297
+    },
+    "mio-pending": {
+      "blocks": 0,
+      "complete": 0,
+      "confirmed": null,
+      "first": 0,
+      "pending": [
+        [
+          "R",
+          4160752448,
+          132892
+        ]
+      ],
+      "reason": 4,
+      "request": 72,
+      "result": "UNKNOWN",
+      "samples": 0,
+      "stage": 1,
+      "table_ops": 1
+    },
+    "missing-premise": {
+      "blocks": 0,
+      "complete": 0,
+      "confirmed": 22,
+      "first": 65541,
+      "pending": [],
+      "reason": 7,
+      "request": 12,
+      "result": "MODEL_FAULT_HELD",
+      "samples": 0,
+      "stage": 1,
+      "table_ops": 0
+    },
+    "no-ack": {
+      "blocks": 0,
+      "complete": 0,
+      "confirmed": null,
+      "first": 0,
+      "pending": [],
+      "reason": 4,
+      "request": 72,
+      "result": "UNKNOWN",
+      "samples": 0,
+      "stage": 1,
+      "table_ops": 0
+    },
+    "normal-1": {
+      "blocks": 54,
+      "complete": 1,
+      "confirmed": 120,
+      "first": 0,
+      "pending": [],
+      "reason": 0,
+      "request": 110,
+      "result": "MODEL_SIX_HELD",
+      "samples": 29,
+      "stage": 6,
+      "table_ops": 295
+    },
+    "normal-2": {
+      "blocks": 54,
+      "complete": 1,
+      "confirmed": 120,
+      "first": 0,
+      "pending": [],
+      "reason": 0,
+      "request": 110,
+      "result": "MODEL_SIX_HELD",
+      "samples": 29,
+      "stage": 6,
+      "table_ops": 299
+    },
+    "normal-3": {
+      "blocks": 54,
+      "complete": 1,
+      "confirmed": 120,
+      "first": 0,
+      "pending": [],
+      "reason": 0,
+      "request": 110,
+      "result": "MODEL_SIX_HELD",
+      "samples": 29,
+      "stage": 6,
+      "table_ops": 297
+    },
+    "observer-first": {
+      "blocks": 54,
+      "complete": 0,
+      "confirmed": null,
+      "first": 0,
+      "pending": [
+        [
+          "R",
+          4160750172,
+          134218416
+        ]
+      ],
+      "reason": 4,
+      "request": 132,
+      "result": "UNKNOWN",
+      "samples": 0,
+      "stage": 6,
+      "table_ops": 297
+    },
+    "observer-last": {
+      "blocks": 54,
+      "complete": 0,
+      "confirmed": null,
+      "first": 0,
+      "pending": [
+        [
+          "R",
+          4160778252,
+          134218416
+        ]
+      ],
+      "reason": 4,
+      "request": 132,
+      "result": "UNKNOWN",
+      "samples": 28,
+      "stage": 6,
+      "table_ops": 297
+    },
+    "observer-reject": {
+      "blocks": 54,
+      "complete": 0,
+      "confirmed": 142,
+      "first": 0,
+      "pending": [],
+      "reason": 4,
+      "request": 132,
+      "result": "MODEL_FAULT_HELD",
+      "samples": 0,
+      "stage": 6,
+      "table_ops": 297
+    },
+    "old-feedback": {
+      "blocks": 54,
+      "complete": 1,
+      "confirmed": null,
+      "first": 0,
+      "pending": [],
+      "reason": 0,
+      "request": 110,
+      "result": "UNKNOWN",
+      "samples": 29,
+      "stage": 6,
+      "table_ops": 297
+    },
+    "old-sensors": {
+      "blocks": 0,
+      "complete": 0,
+      "confirmed": null,
+      "first": 0,
+      "pending": [],
+      "reason": 4,
+      "request": 72,
+      "result": "UNKNOWN",
+      "samples": 0,
+      "stage": 1,
+      "table_ops": 0
+    },
+    "other-master": {
+      "blocks": 54,
+      "complete": 0,
+      "confirmed": null,
+      "first": 0,
+      "pending": [
+        [
+          "PL330-active",
+          4160762112,
+          1
+        ]
+      ],
+      "reason": 4,
+      "request": 132,
+      "result": "UNKNOWN",
+      "samples": 29,
+      "stage": 6,
+      "table_ops": 297
+    },
+    "partial-write": {
+      "blocks": 0,
+      "complete": 0,
+      "confirmed": null,
+      "first": 0,
+      "pending": [
+        [
+          "W",
+          134222388,
+          131820,
+          3852284060
+        ]
+      ],
+      "reason": 4,
+      "request": 99,
+      "result": "UNKNOWN",
+      "samples": 0,
+      "stage": 5,
+      "table_ops": 297
+    },
+    "pll-stall": {
+      "blocks": 0,
+      "complete": 0,
+      "confirmed": 24,
+      "first": 65550,
+      "pending": [],
+      "reason": 7,
+      "request": 14,
+      "result": "MODEL_FAULT_HELD",
+      "samples": 0,
+      "stage": 1,
+      "table_ops": 128
+    },
+    "post-action-pending": {
+      "blocks": 54,
+      "complete": 1,
+      "confirmed": null,
+      "first": 0,
+      "pending": [
+        [
+          "external-master",
+          "not-drained"
+        ]
+      ],
+      "reason": 0,
+      "request": 110,
+      "result": "UNKNOWN",
+      "samples": 29,
+      "stage": 6,
+      "table_ops": 297
+    },
+    "precheck-failed": {
+      "blocks": 0,
+      "complete": 0,
+      "confirmed": 18,
+      "first": 0,
+      "pending": [],
+      "reason": 1,
+      "request": 8,
+      "result": "MODEL_FAULT_HELD",
+      "samples": 0,
+      "stage": 0,
+      "table_ops": 0
+    },
+    "prior-tag": {
+      "blocks": 0,
+      "complete": 0,
+      "confirmed": 33,
+      "first": 131089,
+      "pending": [],
+      "reason": 7,
+      "request": 23,
+      "result": "MODEL_FAULT_HELD",
+      "samples": 0,
+      "stage": 2,
+      "table_ops": 297
+    },
+    "publication": {
+      "blocks": 54,
+      "complete": 0,
+      "confirmed": null,
+      "first": 0,
+      "pending": [
+        [
+          "W",
+          136314884,
+          134218768,
+          2
+        ]
+      ],
+      "reason": 4,
+      "request": 132,
+      "result": "UNKNOWN",
+      "samples": 29,
+      "stage": 6,
+      "table_ops": 297
+    },
+    "ref-stop": {
+      "blocks": 0,
+      "complete": 0,
+      "confirmed": null,
+      "first": 0,
+      "pending": [],
+      "reason": 0,
+      "request": null,
+      "result": "UNKNOWN",
+      "samples": 0,
+      "stage": 1,
+      "table_ops": 0
+    },
+    "relock-ineffective": {
+      "blocks": 0,
+      "complete": 0,
+      "confirmed": 39,
+      "first": 196614,
+      "pending": [],
+      "reason": 7,
+      "request": 29,
+      "result": "MODEL_FAULT_HELD",
+      "samples": 0,
+      "stage": 3,
+      "table_ops": 297
+    },
+    "relock-pending": {
+      "blocks": 0,
+      "complete": 0,
+      "confirmed": null,
+      "first": 0,
+      "pending": [
+        [
+          "W",
+          4160749572,
+          133076,
+          30331
+        ]
+      ],
+      "reason": 4,
+      "request": 87,
+      "result": "UNKNOWN",
+      "samples": 0,
+      "stage": 3,
+      "table_ops": 297
+    },
+    "report-init": {
+      "blocks": 0,
+      "complete": 0,
+      "confirmed": 82,
+      "first": 0,
+      "pending": [],
+      "reason": 4,
+      "request": 72,
+      "result": "MODEL_FAULT_HELD",
+      "samples": 0,
+      "stage": 1,
+      "table_ops": 0
+    },
+    "reset-first": {
+      "blocks": 0,
+      "complete": 0,
+      "confirmed": 22,
+      "first": 0,
+      "pending": [],
+      "reason": 2,
+      "request": 12,
+      "result": "MODEL_FAULT_HELD",
+      "samples": 0,
+      "stage": 1,
+      "table_ops": 0
+    },
+    "reset2-ineffective": {
+      "blocks": 0,
+      "complete": 0,
+      "confirmed": 39,
+      "first": 196627,
+      "pending": [],
+      "reason": 7,
+      "request": 29,
+      "result": "MODEL_FAULT_HELD",
+      "samples": 0,
+      "stage": 3,
+      "table_ops": 297
+    },
+    "reset22-ineffective": {
+      "blocks": 0,
+      "complete": 0,
+      "confirmed": 39,
+      "first": 196628,
+      "pending": [],
+      "reason": 7,
+      "request": 29,
+      "result": "MODEL_FAULT_HELD",
+      "samples": 0,
+      "stage": 3,
+      "table_ops": 297
+    },
+    "rst2-pending": {
+      "blocks": 0,
+      "complete": 0,
+      "confirmed": null,
+      "first": 0,
+      "pending": [
+        [
+          "W",
+          4160750148,
+          132988,
+          2
+        ]
+      ],
+      "reason": 4,
+      "request": 87,
+      "result": "UNKNOWN",
+      "samples": 0,
+      "stage": 3,
+      "table_ops": 297
+    },
+    "rst22-pending": {
+      "blocks": 0,
+      "complete": 0,
+      "confirmed": null,
+      "first": 0,
+      "pending": [
+        [
+          "W",
+          4160750148,
+          133032,
+          34
+        ]
+      ],
+      "reason": 4,
+      "request": 87,
+      "result": "UNKNOWN",
+      "samples": 0,
+      "stage": 3,
+      "table_ops": 297
+    },
+    "second-gate-high": {
+      "blocks": 0,
+      "complete": 0,
+      "confirmed": 33,
+      "first": 131079,
+      "pending": [],
+      "reason": 7,
+      "request": 23,
+      "result": "MODEL_FAULT_HELD",
+      "samples": 0,
+      "stage": 2,
+      "table_ops": 297
+    },
+    "second-pass-corrupt": {
+      "blocks": 28,
+      "complete": 0,
+      "confirmed": 85,
+      "first": 393232,
+      "pending": [],
+      "reason": 7,
+      "request": 75,
+      "result": "MODEL_FAULT_HELD",
+      "samples": 0,
+      "stage": 6,
+      "table_ops": 297
+    },
+    "second-read-pending": {
+      "blocks": 27,
+      "complete": 0,
+      "confirmed": null,
+      "first": 0,
+      "pending": [
+        [
+          "R",
+          134222388,
+          131840
+        ]
+      ],
+      "reason": 4,
+      "request": 132,
+      "result": "UNKNOWN",
+      "samples": 0,
+      "stage": 6,
+      "table_ops": 297
+    },
+    "stale-event": {
+      "blocks": 0,
+      "complete": 0,
+      "confirmed": 82,
+      "first": 0,
+      "pending": [],
+      "reason": 4,
+      "request": 72,
+      "result": "MODEL_FAULT_HELD",
+      "samples": 0,
+      "stage": 1,
+      "table_ops": 0
+    },
+    "stale-ocm": {
+      "blocks": 0,
+      "complete": 0,
+      "confirmed": 82,
+      "first": 65543,
+      "pending": [],
+      "reason": 4,
+      "request": 72,
+      "result": "MODEL_FAULT_HELD",
+      "samples": 0,
+      "stage": 1,
+      "table_ops": 0
+    },
+    "stale-report-flag": {
+      "blocks": 0,
+      "complete": 0,
+      "confirmed": 51,
+      "first": 327703,
+      "pending": [],
+      "reason": 7,
+      "request": 41,
+      "result": "MODEL_FAULT_HELD",
+      "samples": 0,
+      "stage": 5,
+      "table_ops": 297
+    },
+    "stale-vector": {
+      "blocks": 0,
+      "complete": 0,
+      "confirmed": 82,
+      "first": 0,
+      "pending": [],
+      "reason": 4,
+      "request": 72,
+      "result": "MODEL_FAULT_HELD",
+      "samples": 0,
+      "stage": 1,
+      "table_ops": 0
+    },
+    "status-vector": {
+      "blocks": 0,
+      "complete": 0,
+      "confirmed": null,
+      "first": 65668,
+      "pending": [
+        [
+          "R",
+          4160778252,
+          132036
+        ]
+      ],
+      "reason": 4,
+      "request": 72,
+      "result": "UNKNOWN",
+      "samples": 0,
+      "stage": 1,
+      "table_ops": 0
+    },
+    "sticky-high": {
+      "blocks": 0,
+      "complete": 0,
+      "confirmed": 22,
+      "first": 65543,
+      "pending": [],
+      "reason": 7,
+      "request": 12,
+      "result": "MODEL_FAULT_HELD",
+      "samples": 0,
+      "stage": 1,
+      "table_ops": 0
+    },
+    "tail-stuck": {
+      "blocks": 0,
+      "complete": 0,
+      "confirmed": 103,
+      "first": 0,
+      "pending": [],
+      "reason": 4,
+      "request": 93,
+      "result": "MODEL_FAULT_HELD",
+      "samples": 0,
+      "stage": 4,
+      "table_ops": 297
+    },
+    "unclean-scu": {
+      "blocks": 0,
+      "complete": 0,
+      "confirmed": 45,
+      "first": 262155,
+      "pending": [],
+      "reason": 7,
+      "request": 35,
+      "result": "MODEL_FAULT_HELD",
+      "samples": 0,
+      "stage": 4,
+      "table_ops": 297
+    },
+    "unknown-status": {
+      "blocks": 0,
+      "complete": 0,
+      "confirmed": null,
+      "first": 0,
+      "pending": [
+        [
+          "R",
+          4160778252,
+          132036
+        ]
+      ],
+      "reason": 4,
+      "request": 72,
+      "result": "UNKNOWN",
+      "samples": 0,
+      "stage": 1,
+      "table_ops": 0
+    },
+    "vector-gap": {
+      "blocks": 0,
+      "complete": 0,
+      "confirmed": 82,
+      "first": 0,
+      "pending": [],
+      "reason": 4,
+      "request": 72,
+      "result": "MODEL_FAULT_HELD",
+      "samples": 0,
+      "stage": 1,
+      "table_ops": 0
+    },
+    "wrong-ack": {
+      "blocks": 0,
+      "complete": 0,
+      "confirmed": 33,
+      "first": 65538,
+      "pending": [],
+      "reason": 7,
+      "request": 23,
+      "result": "MODEL_FAULT_HELD",
+      "samples": 0,
+      "stage": 2,
+      "table_ops": 297
+    },
+    "wrong-boot": {
+      "blocks": 0,
+      "complete": 0,
+      "confirmed": 22,
+      "first": 65542,
+      "pending": [],
+      "reason": 7,
+      "request": 12,
+      "result": "MODEL_FAULT_HELD",
+      "samples": 0,
+      "stage": 1,
+      "table_ops": 0
+    },
+    "wrong-revision": {
+      "blocks": 0,
+      "complete": 0,
+      "confirmed": 22,
+      "first": 65549,
+      "pending": [],
+      "reason": 7,
+      "request": 12,
+      "result": "MODEL_FAULT_HELD",
+      "samples": 0,
+      "stage": 1,
+      "table_ops": 0
+    }
+  },
+  "counts": {
+    "MODEL_FAULT_HELD": 50,
+    "MODEL_SIX_HELD": 3,
+    "UNKNOWN": 30
+  },
+  "deployable": false,
+  "digest": "5ff91ca681a68ba5afc05db311f28441a74136302bfe736373938348ed99cf21",
+  "expected_results": 83,
+  "rejected": {
+    "clock-ignored": "timebase",
+    "duplicate-block": "DDR verification order",
+    "fake-complete": "disposition",
+    "lost-ack-recovered": "unknown recovered",
+    "master-erased": "pending",
+    "missing-write": "SLCR or device write",
+    "premature-ack": "actuator linkage",
+    "stale-ocm": "first fault",
+    "table-bit": "initialization trace",
+    "torn-report": "final report",
+    "wrong-stage": "target events"
+  },
+  "release": "HOLD"
+}

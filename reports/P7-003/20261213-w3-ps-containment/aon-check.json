@@ -1,0 +1,1275 @@
+{
+  "task": "C6 independent reference-domain RTL verification",
+  "baseline": "f29672b4e651404ef5dcb1bbee1883c753946fa2",
+  "spec_sha256": "91cd8be30cb1333bf5a3f271233a4befb9fee429e8558b3cc68cec019be70267",
+  "criteria_sha256": "f1c02c2e38e9557ab55543f9f9c050a04fd2d53a1a43474b97a0ba0f09d2550c",
+  "dut": {
+    "path": "D:\\Github_Project\\NNA-PD\\tests\\dma\\board\\w3_standalone\\contain\\w3_aon_guard.sv",
+    "sha256": "67b2419b7b5fe8bb289dc91190eb83a464b4b79972d26d6d5f10374f0e9fe71d"
+  },
+  "testbench": {
+    "path": "D:\\Github_Project\\NNA-PD\\tests\\dma\\board\\w3_standalone\\verify\\tb_w3_aon_guard.sv",
+    "sha256": "1c1c58770468284169c0485b417dd552b77523e6d9a9c48ae8693ae529ea0dc9"
+  },
+  "tools": {
+    "iverilog": "12.0 devel",
+    "vvp": "12.0 devel"
+  },
+  "commands": [
+    {
+      "argv": [
+        "D:\\iverilog\\bin\\iverilog.exe",
+        "-g2012",
+        "-s",
+        "tb_w3_aon_guard",
+        "-o",
+        "D:\\Github_Project\\NNA-PD\\build\\w3-ps-contain\\aon-1797161853134867600\\aon-test.vvp",
+        "D:\\Github_Project\\NNA-PD\\tests\\dma\\board\\w3_standalone\\contain\\w3_aon_guard.sv",
+        "D:\\Github_Project\\NNA-PD\\tests\\dma\\board\\w3_standalone\\verify\\tb_w3_aon_guard.sv"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "D:\\iverilog\\bin\\vvp.exe",
+        "D:\\Github_Project\\NNA-PD\\build\\w3-ps-contain\\aon-1797161853134867600\\aon-test.vvp"
+      ],
+      "returncode": 0,
+      "stdout": "CASE|arm_before_por_5|PASS|stage=0 reason=1 release=0 isolate=1 complete=0 contained=0 unknown=0 ack=0 active_cycles=0\nCASE|arm_on_fifth_edge|PASS|stage=0 reason=1 release=0 isolate=1 complete=0 contained=0 unknown=0 ack=0 active_cycles=0\nCASE|precheck_reject|PASS|stage=0 reason=1 release=0 isolate=1 complete=0 contained=0 unknown=0 ack=0 active_cycles=0\nCASE|zero_epoch_reject|PASS|stage=0 reason=1 release=0 isolate=1 complete=0 contained=0 unknown=0 ack=0 active_cycles=0\nCASE|cpu_unhealthy_at_arm|PASS|stage=0 reason=1 release=0 isolate=1 complete=0 contained=0 unknown=0 ack=0 active_cycles=0\nCASE|old_safe_ack_at_arm|PASS|stage=0 reason=1 release=0 isolate=1 complete=0 contained=0 unknown=1 ack=0 active_cycles=0\nCASE|unknown_epoch_prearm|PASS|stage=0 reason=1 release=0 isolate=1 complete=0 contained=0 unknown=0 ack=0 active_cycles=0\nCASE|unknown_epoch_active|PASS|stage=1 reason=2 release=0 isolate=1 complete=0 contained=0 unknown=0 ack=0 active_cycles=1\nCASE|unknown_arm_active|PASS|stage=1 reason=6 release=0 isolate=1 complete=0 contained=0 unknown=0 ack=0 active_cycles=1\nCASE|valid_arm|PASS|stage=1 reason=0 release=1 isolate=0 complete=0 contained=0 unknown=0 ack=0 active_cycles=1\nCASE|rearm_active|PASS|stage=1 reason=6 release=0 isolate=1 complete=0 contained=0 unknown=0 ack=0 active_cycles=1\nCASE|arm_held_high_active|PASS|stage=1 reason=6 release=0 isolate=1 complete=0 contained=0 unknown=0 ack=0 active_cycles=1\nCASE|six_events_action|PASS|stage=6 reason=0 release=0 isolate=1 complete=1 contained=0 unknown=0 ack=0 active_cycles=18\nCASE|fresh_ack_contained|PASS|stage=6 reason=0 release=0 isolate=1 complete=1 contained=1 unknown=0 ack=0 active_cycles=18\nCASE|ack_drop_unknown_latched|PASS|stage=6 reason=0 release=0 isolate=1 complete=1 contained=0 unknown=1 ack=0 active_cycles=18\nCASE|host_tick_23|PASS|stage=1 reason=0 release=1 isolate=0 complete=0 contained=0 unknown=0 ack=0 active_cycles=24\nCASE|host_tick_24|PASS|stage=1 reason=3 release=0 isolate=1 complete=0 contained=0 unknown=0 ack=0 active_cycles=24\nCASE|heartbeat_refresh|PASS|stage=1 reason=0 release=1 isolate=0 complete=0 contained=0 unknown=0 ack=0 active_cycles=24\nCASE|stage_tick_63|PASS|stage=1 reason=0 release=1 isolate=0 complete=0 contained=0 unknown=0 ack=0 active_cycles=64\nCASE|stage_tick_64|PASS|stage=1 reason=4 release=0 isolate=1 complete=0 contained=0 unknown=0 ack=0 active_cycles=64\nCASE|stage_beats_host_same_edge|PASS|stage=1 reason=4 release=0 isolate=1 complete=0 contained=0 unknown=0 ack=0 active_cycles=64\nCASE|stage_last_legal_event|PASS|stage=2 reason=0 release=1 isolate=0 complete=0 contained=0 unknown=0 ack=1 active_cycles=64\nCASE|stage_expiry_beats_event|PASS|stage=1 reason=4 release=0 isolate=1 complete=0 contained=0 unknown=0 ack=0 active_cycles=64\nCASE|host_expiry_beats_event|PASS|stage=1 reason=3 release=0 isolate=1 complete=0 contained=0 unknown=0 ack=0 active_cycles=24\nCASE|wrong_epoch|PASS|stage=1 reason=6 release=0 isolate=1 complete=0 contained=0 unknown=0 ack=1 active_cycles=3\nCASE|wrong_stage|PASS|stage=1 reason=6 release=0 isolate=1 complete=0 contained=0 unknown=0 ack=1 active_cycles=3\nCASE|target_fault|PASS|stage=1 reason=7 release=0 isolate=1 complete=0 contained=0 unknown=0 ack=1 active_cycles=3\nCASE|unknown_event_epoch|PASS|stage=1 reason=6 release=0 isolate=1 complete=0 contained=0 unknown=0 ack=1 active_cycles=3\nCASE|duplicate_out_of_order|PASS|stage=2 reason=6 release=0 isolate=1 complete=0 contained=0 unknown=0 ack=0 active_cycles=6\nCASE|cpu_reset_active|PASS|stage=1 reason=2 release=0 isolate=1 complete=0 contained=0 unknown=0 ack=0 active_cycles=4\nCASE|cpu_recovery_no_reopen|PASS|stage=1 reason=2 release=0 isolate=1 complete=0 contained=0 unknown=0 ack=0 active_cycles=4\nCASE|cpu_beats_early_ack_same_edge|PASS|stage=1 reason=2 release=0 isolate=1 complete=0 contained=0 unknown=1 ack=0 active_cycles=4\nCASE|ack_on_action_edge_rejected|PASS|stage=6 reason=0 release=0 isolate=1 complete=1 contained=0 unknown=1 ack=0 active_cycles=18\nCASE|ack_wait_tick_15|PASS|stage=6 reason=0 release=0 isolate=1 complete=1 contained=0 unknown=0 ack=0 active_cycles=18\nCASE|ack_wait_tick_16|PASS|stage=6 reason=0 release=0 isolate=1 complete=1 contained=0 unknown=1 ack=0 active_cycles=18\nCASE|late_ack_no_recovery|PASS|stage=6 reason=0 release=0 isolate=1 complete=1 contained=0 unknown=1 ack=0 active_cycles=18\nCASE|ack_visible_tick_15|PASS|stage=6 reason=0 release=0 isolate=1 complete=1 contained=1 unknown=0 ack=0 active_cycles=18\nCASE|ack_visible_tick_16_too_late|PASS|stage=6 reason=0 release=0 isolate=1 complete=1 contained=0 unknown=1 ack=0 active_cycles=18\nCASE|subcycle_ack_not_trusted|PASS|stage=6 reason=0 release=0 isolate=1 complete=1 contained=0 unknown=1 ack=0 active_cycles=18\nCASE|unknown_safe_ack_not_trusted|PASS|stage=6 reason=0 release=0 isolate=1 complete=1 contained=0 unknown=1 ack=0 active_cycles=18\nCASE|ref_clock_loss_external_unknown|PASS|stage=1 reason=0 release=1 isolate=0 complete=0 contained=0 unknown=0 ack=0 active_cycles=1\nCASE|ref_clock_resume_budget|PASS|stage=1 reason=3 release=0 isolate=1 complete=0 contained=0 unknown=0 ack=0 active_cycles=23\nCASE|ref_clock_loss_in_ackwait_external_unknown|PASS|stage=6 reason=0 release=0 isolate=1 complete=1 contained=0 unknown=0 ack=0 active_cycles=18\nCASE|ref_clock_ackwait_resume|PASS|stage=6 reason=0 release=0 isolate=1 complete=1 contained=0 unknown=1 ack=0 active_cycles=18\nCASE|cpu_reset_keeps_aon_reason|PASS|stage=1 reason=3 release=0 isolate=1 complete=0 contained=0 unknown=0 ack=0 active_cycles=24\nCASE|aon_por_clears_generation|PASS|stage=0 reason=0 release=0 isolate=0 complete=0 contained=0 unknown=0 ack=0 active_cycles=24\nCASE|total_tick_319|PASS|stage=6 reason=0 release=1 isolate=0 complete=0 contained=0 unknown=0 ack=1 active_cycles=320\nCASE|total_beats_stage|PASS|stage=6 reason=5 release=0 isolate=1 complete=0 contained=0 unknown=0 ack=1 active_cycles=320\nCASE|event_ack_not_containment|PASS|stage=2 reason=0 release=1 isolate=0 complete=0 contained=0 unknown=0 ack=1 active_cycles=4\nSUMMARY|failures=0\nD:\\Github_Project\\NNA-PD\\tests\\dma\\board\\w3_standalone\\verify\\tb_w3_aon_guard.sv:310: $finish called at 13886000 (1ps)\n",
+      "stderr": ""
+    }
+  ],
+  "cases": {
+    "arm_before_por_5": {
+      "verdict": "PASS",
+      "expected": {
+        "stage": 0,
+        "reason": 1,
+        "release": 0,
+        "isolate": 1,
+        "complete": 0,
+        "contained": 0,
+        "unknown": 0
+      },
+      "observed": {
+        "stage": 0,
+        "reason": 1,
+        "release": 0,
+        "isolate": 1,
+        "complete": 0,
+        "contained": 0,
+        "unknown": 0,
+        "ack": 0,
+        "active_cycles": 0
+      },
+      "external_verdict": null,
+      "tb_verdict": "PASS"
+    },
+    "arm_on_fifth_edge": {
+      "verdict": "PASS",
+      "expected": {
+        "stage": 0,
+        "reason": 1,
+        "release": 0,
+        "isolate": 1,
+        "complete": 0,
+        "contained": 0,
+        "unknown": 0
+      },
+      "observed": {
+        "stage": 0,
+        "reason": 1,
+        "release": 0,
+        "isolate": 1,
+        "complete": 0,
+        "contained": 0,
+        "unknown": 0,
+        "ack": 0,
+        "active_cycles": 0
+      },
+      "external_verdict": null,
+      "tb_verdict": "PASS"
+    },
+    "precheck_reject": {
+      "verdict": "PASS",
+      "expected": {
+        "stage": 0,
+        "reason": 1,
+        "release": 0,
+        "isolate": 1,
+        "complete": 0,
+        "contained": 0,
+        "unknown": 0
+      },
+      "observed": {
+        "stage": 0,
+        "reason": 1,
+        "release": 0,
+        "isolate": 1,
+        "complete": 0,
+        "contained": 0,
+        "unknown": 0,
+        "ack": 0,
+        "active_cycles": 0
+      },
+      "external_verdict": null,
+      "tb_verdict": "PASS"
+    },
+    "zero_epoch_reject": {
+      "verdict": "PASS",
+      "expected": {
+        "stage": 0,
+        "reason": 1,
+        "release": 0,
+        "isolate": 1,
+        "complete": 0,
+        "contained": 0,
+        "unknown": 0
+      },
+      "observed": {
+        "stage": 0,
+        "reason": 1,
+        "release": 0,
+        "isolate": 1,
+        "complete": 0,
+        "contained": 0,
+        "unknown": 0,
+        "ack": 0,
+        "active_cycles": 0
+      },
+      "external_verdict": null,
+      "tb_verdict": "PASS"
+    },
+    "cpu_unhealthy_at_arm": {
+      "verdict": "PASS",
+      "expected": {
+        "stage": 0,
+        "reason": 1,
+        "release": 0,
+        "isolate": 1,
+        "complete": 0,
+        "contained": 0,
+        "unknown": 0
+      },
+      "observed": {
+        "stage": 0,
+        "reason": 1,
+        "release": 0,
+        "isolate": 1,
+        "complete": 0,
+        "contained": 0,
+        "unknown": 0,
+        "ack": 0,
+        "active_cycles": 0
+      },
+      "external_verdict": null,
+      "tb_verdict": "PASS"
+    },
+    "old_safe_ack_at_arm": {
+      "verdict": "PASS",
+      "expected": {
+        "stage": 0,
+        "reason": 1,
+        "release": 0,
+        "isolate": 1,
+        "complete": 0,
+        "contained": 0,
+        "unknown": 1
+      },
+      "observed": {
+        "stage": 0,
+        "reason": 1,
+        "release": 0,
+        "isolate": 1,
+        "complete": 0,
+        "contained": 0,
+        "unknown": 1,
+        "ack": 0,
+        "active_cycles": 0
+      },
+      "external_verdict": null,
+      "tb_verdict": "PASS"
+    },
+    "unknown_epoch_prearm": {
+      "verdict": "PASS",
+      "expected": {
+        "stage": 0,
+        "reason": 1,
+        "release": 0,
+        "isolate": 1,
+        "complete": 0,
+        "contained": 0,
+        "unknown": 0
+      },
+      "observed": {
+        "stage": 0,
+        "reason": 1,
+        "release": 0,
+        "isolate": 1,
+        "complete": 0,
+        "contained": 0,
+        "unknown": 0,
+        "ack": 0,
+        "active_cycles": 0
+      },
+      "external_verdict": null,
+      "tb_verdict": "PASS"
+    },
+    "unknown_epoch_active": {
+      "verdict": "PASS",
+      "expected": {
+        "stage": 1,
+        "reason": 2,
+        "release": 0,
+        "isolate": 1,
+        "complete": 0,
+        "contained": 0,
+        "unknown": 0
+      },
+      "observed": {
+        "stage": 1,
+        "reason": 2,
+        "release": 0,
+        "isolate": 1,
+        "complete": 0,
+        "contained": 0,
+        "unknown": 0,
+        "ack": 0,
+        "active_cycles": 1
+      },
+      "external_verdict": null,
+      "tb_verdict": "PASS"
+    },
+    "unknown_arm_active": {
+      "verdict": "PASS",
+      "expected": {
+        "stage": 1,
+        "reason": 6,
+        "release": 0,
+        "isolate": 1,
+        "complete": 0,
+        "contained": 0,
+        "unknown": 0
+      },
+      "observed": {
+        "stage": 1,
+        "reason": 6,
+        "release": 0,
+        "isolate": 1,
+        "complete": 0,
+        "contained": 0,
+        "unknown": 0,
+        "ack": 0,
+        "active_cycles": 1
+      },
+      "external_verdict": null,
+      "tb_verdict": "PASS"
+    },
+    "valid_arm": {
+      "verdict": "PASS",
+      "expected": {
+        "stage": 1,
+        "reason": 0,
+        "release": 1,
+        "isolate": 0,
+        "complete": 0,
+        "contained": 0,
+        "unknown": 0
+      },
+      "observed": {
+        "stage": 1,
+        "reason": 0,
+        "release": 1,
+        "isolate": 0,
+        "complete": 0,
+        "contained": 0,
+        "unknown": 0,
+        "ack": 0,
+        "active_cycles": 1
+      },
+      "external_verdict": null,
+      "tb_verdict": "PASS"
+    },
+    "rearm_active": {
+      "verdict": "PASS",
+      "expected": {
+        "stage": 1,
+        "reason": 6,
+        "release": 0,
+        "isolate": 1,
+        "complete": 0,
+        "contained": 0,
+        "unknown": 0
+      },
+      "observed": {
+        "stage": 1,
+        "reason": 6,
+        "release": 0,
+        "isolate": 1,
+        "complete": 0,
+        "contained": 0,
+        "unknown": 0,
+        "ack": 0,
+        "active_cycles": 1
+      },
+      "external_verdict": null,
+      "tb_verdict": "PASS"
+    },
+    "arm_held_high_active": {
+      "verdict": "PASS",
+      "expected": {
+        "stage": 1,
+        "reason": 6,
+        "release": 0,
+        "isolate": 1,
+        "complete": 0,
+        "contained": 0,
+        "unknown": 0
+      },
+      "observed": {
+        "stage": 1,
+        "reason": 6,
+        "release": 0,
+        "isolate": 1,
+        "complete": 0,
+        "contained": 0,
+        "unknown": 0,
+        "ack": 0,
+        "active_cycles": 1
+      },
+      "external_verdict": null,
+      "tb_verdict": "PASS"
+    },
+    "six_events_action": {
+      "verdict": "PASS",
+      "expected": {
+        "stage": 6,
+        "reason": 0,
+        "release": 0,
+        "isolate": 1,
+        "complete": 1,
+        "contained": 0,
+        "unknown": 0
+      },
+      "observed": {
+        "stage": 6,
+        "reason": 0,
+        "release": 0,
+        "isolate": 1,
+        "complete": 1,
+        "contained": 0,
+        "unknown": 0,
+        "ack": 0,
+        "active_cycles": 18
+      },
+      "external_verdict": null,
+      "tb_verdict": "PASS"
+    },
+    "fresh_ack_contained": {
+      "verdict": "PASS",
+      "expected": {
+        "stage": 6,
+        "reason": 0,
+        "release": 0,
+        "isolate": 1,
+        "complete": 1,
+        "contained": 1,
+        "unknown": 0
+      },
+      "observed": {
+        "stage": 6,
+        "reason": 0,
+        "release": 0,
+        "isolate": 1,
+        "complete": 1,
+        "contained": 1,
+        "unknown": 0,
+        "ack": 0,
+        "active_cycles": 18
+      },
+      "external_verdict": null,
+      "tb_verdict": "PASS"
+    },
+    "ack_drop_unknown_latched": {
+      "verdict": "PASS",
+      "expected": {
+        "stage": 6,
+        "reason": 0,
+        "release": 0,
+        "isolate": 1,
+        "complete": 1,
+        "contained": 0,
+        "unknown": 1
+      },
+      "observed": {
+        "stage": 6,
+        "reason": 0,
+        "release": 0,
+        "isolate": 1,
+        "complete": 1,
+        "contained": 0,
+        "unknown": 1,
+        "ack": 0,
+        "active_cycles": 18
+      },
+      "external_verdict": null,
+      "tb_verdict": "PASS"
+    },
+    "host_tick_23": {
+      "verdict": "PASS",
+      "expected": {
+        "stage": 1,
+        "reason": 0,
+        "release": 1,
+        "isolate": 0,
+        "complete": 0,
+        "contained": 0,
+        "unknown": 0
+      },
+      "observed": {
+        "stage": 1,
+        "reason": 0,
+        "release": 1,
+        "isolate": 0,
+        "complete": 0,
+        "contained": 0,
+        "unknown": 0,
+        "ack": 0,
+        "active_cycles": 24
+      },
+      "external_verdict": null,
+      "tb_verdict": "PASS"
+    },
+    "host_tick_24": {
+      "verdict": "PASS",
+      "expected": {
+        "stage": 1,
+        "reason": 3,
+        "release": 0,
+        "isolate": 1,
+        "complete": 0,
+        "contained": 0,
+        "unknown": 0
+      },
+      "observed": {
+        "stage": 1,
+        "reason": 3,
+        "release": 0,
+        "isolate": 1,
+        "complete": 0,
+        "contained": 0,
+        "unknown": 0,
+        "ack": 0,
+        "active_cycles": 24
+      },
+      "external_verdict": null,
+      "tb_verdict": "PASS"
+    },
+    "heartbeat_refresh": {
+      "verdict": "PASS",
+      "expected": {
+        "stage": 1,
+        "reason": 0,
+        "release": 1,
+        "isolate": 0,
+        "complete": 0,
+        "contained": 0,
+        "unknown": 0
+      },
+      "observed": {
+        "stage": 1,
+        "reason": 0,
+        "release": 1,
+        "isolate": 0,
+        "complete": 0,
+        "contained": 0,
+        "unknown": 0,
+        "ack": 0,
+        "active_cycles": 24
+      },
+      "external_verdict": null,
+      "tb_verdict": "PASS"
+    },
+    "stage_tick_63": {
+      "verdict": "PASS",
+      "expected": {
+        "stage": 1,
+        "reason": 0,
+        "release": 1,
+        "isolate": 0,
+        "complete": 0,
+        "contained": 0,
+        "unknown": 0
+      },
+      "observed": {
+        "stage": 1,
+        "reason": 0,
+        "release": 1,
+        "isolate": 0,
+        "complete": 0,
+        "contained": 0,
+        "unknown": 0,
+        "ack": 0,
+        "active_cycles": 64
+      },
+      "external_verdict": null,
+      "tb_verdict": "PASS"
+    },
+    "stage_tick_64": {
+      "verdict": "PASS",
+      "expected": {
+        "stage": 1,
+        "reason": 4,
+        "release": 0,
+        "isolate": 1,
+        "complete": 0,
+        "contained": 0,
+        "unknown": 0
+      },
+      "observed": {
+        "stage": 1,
+        "reason": 4,
+        "release": 0,
+        "isolate": 1,
+        "complete": 0,
+        "contained": 0,
+        "unknown": 0,
+        "ack": 0,
+        "active_cycles": 64
+      },
+      "external_verdict": null,
+      "tb_verdict": "PASS"
+    },
+    "stage_beats_host_same_edge": {
+      "verdict": "PASS",
+      "expected": {
+        "stage": 1,
+        "reason": 4,
+        "release": 0,
+        "isolate": 1,
+        "complete": 0,
+        "contained": 0,
+        "unknown": 0
+      },
+      "observed": {
+        "stage": 1,
+        "reason": 4,
+        "release": 0,
+        "isolate": 1,
+        "complete": 0,
+        "contained": 0,
+        "unknown": 0,
+        "ack": 0,
+        "active_cycles": 64
+      },
+      "external_verdict": null,
+      "tb_verdict": "PASS"
+    },
+    "stage_last_legal_event": {
+      "verdict": "PASS",
+      "expected": {
+        "stage": 2,
+        "reason": 0,
+        "release": 1,
+        "isolate": 0,
+        "complete": 0,
+        "contained": 0,
+        "unknown": 0
+      },
+      "observed": {
+        "stage": 2,
+        "reason": 0,
+        "release": 1,
+        "isolate": 0,
+        "complete": 0,
+        "contained": 0,
+        "unknown": 0,
+        "ack": 1,
+        "active_cycles": 64
+      },
+      "external_verdict": null,
+      "tb_verdict": "PASS"
+    },
+    "stage_expiry_beats_event": {
+      "verdict": "PASS",
+      "expected": {
+        "stage": 1,
+        "reason": 4,
+        "release": 0,
+        "isolate": 1,
+        "complete": 0,
+        "contained": 0,
+        "unknown": 0
+      },
+      "observed": {
+        "stage": 1,
+        "reason": 4,
+        "release": 0,
+        "isolate": 1,
+        "complete": 0,
+        "contained": 0,
+        "unknown": 0,
+        "ack": 0,
+        "active_cycles": 64
+      },
+      "external_verdict": null,
+      "tb_verdict": "PASS"
+    },
+    "host_expiry_beats_event": {
+      "verdict": "PASS",
+      "expected": {
+        "stage": 1,
+        "reason": 3,
+        "release": 0,
+        "isolate": 1,
+        "complete": 0,
+        "contained": 0,
+        "unknown": 0
+      },
+      "observed": {
+        "stage": 1,
+        "reason": 3,
+        "release": 0,
+        "isolate": 1,
+        "complete": 0,
+        "contained": 0,
+        "unknown": 0,
+        "ack": 0,
+        "active_cycles": 24
+      },
+      "external_verdict": null,
+      "tb_verdict": "PASS"
+    },
+    "wrong_epoch": {
+      "verdict": "PASS",
+      "expected": {
+        "stage": 1,
+        "reason": 6,
+        "release": 0,
+        "isolate": 1,
+        "complete": 0,
+        "contained": 0,
+        "unknown": 0
+      },
+      "observed": {
+        "stage": 1,
+        "reason": 6,
+        "release": 0,
+        "isolate": 1,
+        "complete": 0,
+        "contained": 0,
+        "unknown": 0,
+        "ack": 1,
+        "active_cycles": 3
+      },
+      "external_verdict": null,
+      "tb_verdict": "PASS"
+    },
+    "wrong_stage": {
+      "verdict": "PASS",
+      "expected": {
+        "stage": 1,
+        "reason": 6,
+        "release": 0,
+        "isolate": 1,
+        "complete": 0,
+        "contained": 0,
+        "unknown": 0
+      },
+      "observed": {
+        "stage": 1,
+        "reason": 6,
+        "release": 0,
+        "isolate": 1,
+        "complete": 0,
+        "contained": 0,
+        "unknown": 0,
+        "ack": 1,
+        "active_cycles": 3
+      },
+      "external_verdict": null,
+      "tb_verdict": "PASS"
+    },
+    "target_fault": {
+      "verdict": "PASS",
+      "expected": {
+        "stage": 1,
+        "reason": 7,
+        "release": 0,
+        "isolate": 1,
+        "complete": 0,
+        "contained": 0,
+        "unknown": 0
+      },
+      "observed": {
+        "stage": 1,
+        "reason": 7,
+        "release": 0,
+        "isolate": 1,
+        "complete": 0,
+        "contained": 0,
+        "unknown": 0,
+        "ack": 1,
+        "active_cycles": 3
+      },
+      "external_verdict": null,
+      "tb_verdict": "PASS"
+    },
+    "unknown_event_epoch": {
+      "verdict": "PASS",
+      "expected": {
+        "stage": 1,
+        "reason": 6,
+        "release": 0,
+        "isolate": 1,
+        "complete": 0,
+        "contained": 0,
+        "unknown": 0
+      },
+      "observed": {
+        "stage": 1,
+        "reason": 6,
+        "release": 0,
+        "isolate": 1,
+        "complete": 0,
+        "contained": 0,
+        "unknown": 0,
+        "ack": 1,
+        "active_cycles": 3
+      },
+      "external_verdict": null,
+      "tb_verdict": "PASS"
+    },
+    "duplicate_out_of_order": {
+      "verdict": "PASS",
+      "expected": {
+        "stage": 2,
+        "reason": 6,
+        "release": 0,
+        "isolate": 1,
+        "complete": 0,
+        "contained": 0,
+        "unknown": 0
+      },
+      "observed": {
+        "stage": 2,
+        "reason": 6,
+        "release": 0,
+        "isolate": 1,
+        "complete": 0,
+        "contained": 0,
+        "unknown": 0,
+        "ack": 0,
+        "active_cycles": 6
+      },
+      "external_verdict": null,
+      "tb_verdict": "PASS"
+    },
+    "cpu_reset_active": {
+      "verdict": "PASS",
+      "expected": {
+        "stage": 1,
+        "reason": 2,
+        "release": 0,
+        "isolate": 1,
+        "complete": 0,
+        "contained": 0,
+        "unknown": 0
+      },
+      "observed": {
+        "stage": 1,
+        "reason": 2,
+        "release": 0,
+        "isolate": 1,
+        "complete": 0,
+        "contained": 0,
+        "unknown": 0,
+        "ack": 0,
+        "active_cycles": 4
+      },
+      "external_verdict": null,
+      "tb_verdict": "PASS"
+    },
+    "cpu_recovery_no_reopen": {
+      "verdict": "PASS",
+      "expected": {
+        "stage": 1,
+        "reason": 2,
+        "release": 0,
+        "isolate": 1,
+        "complete": 0,
+        "contained": 0,
+        "unknown": 0
+      },
+      "observed": {
+        "stage": 1,
+        "reason": 2,
+        "release": 0,
+        "isolate": 1,
+        "complete": 0,
+        "contained": 0,
+        "unknown": 0,
+        "ack": 0,
+        "active_cycles": 4
+      },
+      "external_verdict": null,
+      "tb_verdict": "PASS"
+    },
+    "cpu_beats_early_ack_same_edge": {
+      "verdict": "PASS",
+      "expected": {
+        "stage": 1,
+        "reason": 2,
+        "release": 0,
+        "isolate": 1,
+        "complete": 0,
+        "contained": 0,
+        "unknown": 1
+      },
+      "observed": {
+        "stage": 1,
+        "reason": 2,
+        "release": 0,
+        "isolate": 1,
+        "complete": 0,
+        "contained": 0,
+        "unknown": 1,
+        "ack": 0,
+        "active_cycles": 4
+      },
+      "external_verdict": null,
+      "tb_verdict": "PASS"
+    },
+    "ack_on_action_edge_rejected": {
+      "verdict": "PASS",
+      "expected": {
+        "stage": 6,
+        "reason": 0,
+        "release": 0,
+        "isolate": 1,
+        "complete": 1,
+        "contained": 0,
+        "unknown": 1
+      },
+      "observed": {
+        "stage": 6,
+        "reason": 0,
+        "release": 0,
+        "isolate": 1,
+        "complete": 1,
+        "contained": 0,
+        "unknown": 1,
+        "ack": 0,
+        "active_cycles": 18
+      },
+      "external_verdict": null,
+      "tb_verdict": "PASS"
+    },
+    "ack_wait_tick_15": {
+      "verdict": "PASS",
+      "expected": {
+        "stage": 6,
+        "reason": 0,
+        "release": 0,
+        "isolate": 1,
+        "complete": 1,
+        "contained": 0,
+        "unknown": 0
+      },
+      "observed": {
+        "stage": 6,
+        "reason": 0,
+        "release": 0,
+        "isolate": 1,
+        "complete": 1,
+        "contained": 0,
+        "unknown": 0,
+        "ack": 0,
+        "active_cycles": 18
+      },
+      "external_verdict": null,
+      "tb_verdict": "PASS"
+    },
+    "ack_wait_tick_16": {
+      "verdict": "PASS",
+      "expected": {
+        "stage": 6,
+        "reason": 0,
+        "release": 0,
+        "isolate": 1,
+        "complete": 1,
+        "contained": 0,
+        "unknown": 1
+      },
+      "observed": {
+        "stage": 6,
+        "reason": 0,
+        "release": 0,
+        "isolate": 1,
+        "complete": 1,
+        "contained": 0,
+        "unknown": 1,
+        "ack": 0,
+        "active_cycles": 18
+      },
+      "external_verdict": null,
+      "tb_verdict": "PASS"
+    },
+    "late_ack_no_recovery": {
+      "verdict": "PASS",
+      "expected": {
+        "stage": 6,
+        "reason": 0,
+        "release": 0,
+        "isolate": 1,
+        "complete": 1,
+        "contained": 0,
+        "unknown": 1
+      },
+      "observed": {
+        "stage": 6,
+        "reason": 0,
+        "release": 0,
+        "isolate": 1,
+        "complete": 1,
+        "contained": 0,
+        "unknown": 1,
+        "ack": 0,
+        "active_cycles": 18
+      },
+      "external_verdict": null,
+      "tb_verdict": "PASS"
+    },
+    "ack_visible_tick_15": {
+      "verdict": "PASS",
+      "expected": {
+        "stage": 6,
+        "reason": 0,
+        "release": 0,
+        "isolate": 1,
+        "complete": 1,
+        "contained": 1,
+        "unknown": 0
+      },
+      "observed": {
+        "stage": 6,
+        "reason": 0,
+        "release": 0,
+        "isolate": 1,
+        "complete": 1,
+        "contained": 1,
+        "unknown": 0,
+        "ack": 0,
+        "active_cycles": 18
+      },
+      "external_verdict": null,
+      "tb_verdict": "PASS"
+    },
+    "ack_visible_tick_16_too_late": {
+      "verdict": "PASS",
+      "expected": {
+        "stage": 6,
+        "reason": 0,
+        "release": 0,
+        "isolate": 1,
+        "complete": 1,
+        "contained": 0,
+        "unknown": 1
+      },
+      "observed": {
+        "stage": 6,
+        "reason": 0,
+        "release": 0,
+        "isolate": 1,
+        "complete": 1,
+        "contained": 0,
+        "unknown": 1,
+        "ack": 0,
+        "active_cycles": 18
+      },
+      "external_verdict": null,
+      "tb_verdict": "PASS"
+    },
+    "subcycle_ack_not_trusted": {
+      "verdict": "PASS",
+      "expected": {
+        "stage": 6,
+        "reason": 0,
+        "release": 0,
+        "isolate": 1,
+        "complete": 1,
+        "contained": 0,
+        "unknown": 1
+      },
+      "observed": {
+        "stage": 6,
+        "reason": 0,
+        "release": 0,
+        "isolate": 1,
+        "complete": 1,
+        "contained": 0,
+        "unknown": 1,
+        "ack": 0,
+        "active_cycles": 18
+      },
+      "external_verdict": null,
+      "tb_verdict": "PASS"
+    },
+    "unknown_safe_ack_not_trusted": {
+      "verdict": "PASS",
+      "expected": {
+        "stage": 6,
+        "reason": 0,
+        "release": 0,
+        "isolate": 1,
+        "complete": 1,
+        "contained": 0,
+        "unknown": 1
+      },
+      "observed": {
+        "stage": 6,
+        "reason": 0,
+        "release": 0,
+        "isolate": 1,
+        "complete": 1,
+        "contained": 0,
+        "unknown": 1,
+        "ack": 0,
+        "active_cycles": 18
+      },
+      "external_verdict": null,
+      "tb_verdict": "PASS"
+    },
+    "ref_clock_loss_external_unknown": {
+      "verdict": "PASS",
+      "expected": {
+        "stage": 1,
+        "reason": 0,
+        "release": 1,
+        "isolate": 0,
+        "complete": 0,
+        "contained": 0,
+        "unknown": 0
+      },
+      "observed": {
+        "stage": 1,
+        "reason": 0,
+        "release": 1,
+        "isolate": 0,
+        "complete": 0,
+        "contained": 0,
+        "unknown": 0,
+        "ack": 0,
+        "active_cycles": 1
+      },
+      "external_verdict": "UNKNOWN",
+      "tb_verdict": "PASS"
+    },
+    "ref_clock_resume_budget": {
+      "verdict": "PASS",
+      "expected": {
+        "stage": 1,
+        "reason": 3,
+        "release": 0,
+        "isolate": 1,
+        "complete": 0,
+        "contained": 0,
+        "unknown": 0
+      },
+      "observed": {
+        "stage": 1,
+        "reason": 3,
+        "release": 0,
+        "isolate": 1,
+        "complete": 0,
+        "contained": 0,
+        "unknown": 0,
+        "ack": 0,
+        "active_cycles": 23
+      },
+      "external_verdict": null,
+      "tb_verdict": "PASS"
+    },
+    "cpu_reset_keeps_aon_reason": {
+      "verdict": "PASS",
+      "expected": {
+        "stage": 1,
+        "reason": 3,
+        "release": 0,
+        "isolate": 1,
+        "complete": 0,
+        "contained": 0,
+        "unknown": 0
+      },
+      "observed": {
+        "stage": 1,
+        "reason": 3,
+        "release": 0,
+        "isolate": 1,
+        "complete": 0,
+        "contained": 0,
+        "unknown": 0,
+        "ack": 0,
+        "active_cycles": 24
+      },
+      "external_verdict": null,
+      "tb_verdict": "PASS"
+    },
+    "ref_clock_loss_in_ackwait_external_unknown": {
+      "verdict": "PASS",
+      "expected": {
+        "stage": 6,
+        "reason": 0,
+        "release": 0,
+        "isolate": 1,
+        "complete": 1,
+        "contained": 0,
+        "unknown": 0
+      },
+      "observed": {
+        "stage": 6,
+        "reason": 0,
+        "release": 0,
+        "isolate": 1,
+        "complete": 1,
+        "contained": 0,
+        "unknown": 0,
+        "ack": 0,
+        "active_cycles": 18
+      },
+      "external_verdict": "UNKNOWN",
+      "tb_verdict": "PASS"
+    },
+    "ref_clock_ackwait_resume": {
+      "verdict": "PASS",
+      "expected": {
+        "stage": 6,
+        "reason": 0,
+        "release": 0,
+        "isolate": 1,
+        "complete": 1,
+        "contained": 0,
+        "unknown": 1
+      },
+      "observed": {
+        "stage": 6,
+        "reason": 0,
+        "release": 0,
+        "isolate": 1,
+        "complete": 1,
+        "contained": 0,
+        "unknown": 1,
+        "ack": 0,
+        "active_cycles": 18
+      },
+      "external_verdict": null,
+      "tb_verdict": "PASS"
+    },
+    "aon_por_clears_generation": {
+      "verdict": "PASS",
+      "expected": {
+        "stage": 0,
+        "reason": 0,
+        "release": 0,
+        "isolate": 0,
+        "complete": 0,
+        "contained": 0,
+        "unknown": 0
+      },
+      "observed": {
+        "stage": 0,
+        "reason": 0,
+        "release": 0,
+        "isolate": 0,
+        "complete": 0,
+        "contained": 0,
+        "unknown": 0,
+        "ack": 0,
+        "active_cycles": 24
+      },
+      "external_verdict": null,
+      "tb_verdict": "PASS"
+    },
+    "total_tick_319": {
+      "verdict": "PASS",
+      "expected": {
+        "stage": 6,
+        "reason": 0,
+        "release": 1,
+        "isolate": 0,
+        "complete": 0,
+        "contained": 0,
+        "unknown": 0
+      },
+      "observed": {
+        "stage": 6,
+        "reason": 0,
+        "release": 1,
+        "isolate": 0,
+        "complete": 0,
+        "contained": 0,
+        "unknown": 0,
+        "ack": 1,
+        "active_cycles": 320
+      },
+      "external_verdict": null,
+      "tb_verdict": "PASS"
+    },
+    "total_beats_stage": {
+      "verdict": "PASS",
+      "expected": {
+        "stage": 6,
+        "reason": 5,
+        "release": 0,
+        "isolate": 1,
+        "complete": 0,
+        "contained": 0,
+        "unknown": 0
+      },
+      "observed": {
+        "stage": 6,
+        "reason": 5,
+        "release": 0,
+        "isolate": 1,
+        "complete": 0,
+        "contained": 0,
+        "unknown": 0,
+        "ack": 1,
+        "active_cycles": 320
+      },
+      "external_verdict": null,
+      "tb_verdict": "PASS"
+    },
+    "event_ack_not_containment": {
+      "verdict": "PASS",
+      "expected": {
+        "stage": 2,
+        "reason": 0,
+        "release": 1,
+        "isolate": 0,
+        "complete": 0,
+        "contained": 0,
+        "unknown": 0
+      },
+      "observed": {
+        "stage": 2,
+        "reason": 0,
+        "release": 1,
+        "isolate": 0,
+        "complete": 0,
+        "contained": 0,
+        "unknown": 0,
+        "ack": 1,
+        "active_cycles": 4
+      },
+      "external_verdict": null,
+      "tb_verdict": "PASS"
+    }
+  },
+  "unexpected_cases": [],
+  "case_count": 49,
+  "aggregate": "PASS",
+  "scope_limit": "reference-domain simulation only; clock loss is externally classified UNKNOWN"
+}
