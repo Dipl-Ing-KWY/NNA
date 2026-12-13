@@ -1,0 +1,74 @@
+BEGIN CONNECT 0 {connect -url tcp:localhost:3121}
+RESULT CONNECT 15 tcfchan#0
+BEGIN TAP 17 {jtag targets -target-properties}
+RESULT TAP 588 {{target_ctx jsn-JTAG-HS1-210512180081 level 0 node_id 1 is_open 1 is_active 1 is_current 0 name {Digilent JTAG-HS1 210512180081} jtag_cable_name {Digilent JTAG-HS1 210512180081} state {} jtag_cable_manufacturer Digilent jtag_cable_product JTAG-HS1 jtag_cable_serial 210512180081} {target_ctx jsn-JTAG-HS1-210512180081-4ba00477-0 level 1 node_id 2 is_open 1 is_active 1 is_current 0 name arm_dap jtag_cable_name {Digilent JTAG-HS1 210512180081} state {} jtag_cable_manufacturer Digilent jtag_cable_product JTAG-HS1 jtag_cable_serial 210512180081 idcode 4ba00477 irlen 4} {target_ctx jsn-JTAG-HS1-210512180081-23727093-0 level 1 node_id 3 is_open 1 is_active 1 is_current 0 name xc7z020 jtag_cable_name {Digilent JTAG-HS1 210512180081} state {} jtag_cable_manufacturer Digilent jtag_cable_product JTAG-HS1 jtag_cable_serial 210512180081 idcode 23727093 irlen 6 is_fpga 1}}
+BEGIN ALL 589 {targets -target-properties}
+RESULT ALL 596 {{target_ctx JTAG-jsn-JTAG-HS1-210512180081-4ba00477-0 target_id 1 level 0 name APU parent_ctx {} parent {} state_reason {} is_current 0 bscan {} jtag_device_id 2 jtag_device_ctx jsn-JTAG-HS1-210512180081-4ba00477-0 jtag_device_name arm_dap jtag_cable_id 1 jtag_cable_ctx jsn-JTAG-HS1-210512180081 jtag_cable_name {Digilent JTAG-HS1 210512180081} jtag_device_index 0 jtag_cable_manufacturer Digilent jtag_cable_product JTAG-HS1 jtag_cable_serial 210512180081} {target_ctx JTAG-jsn-JTAG-HS1-210512180081-4ba00477-0.0 target_id 2 level 1 name {ARM Cortex-A9 MPCore #0} parent_ctx JTAG-jsn-JTAG-HS1-210512180081-4ba00477-0 parent APU state_reason Running is_current 0 bscan {} jtag_device_id 2 jtag_device_ctx jsn-JTAG-HS1-210512180081-4ba00477-0 jtag_device_name arm_dap jtag_cable_id 1 jtag_cable_ctx jsn-JTAG-HS1-210512180081 jtag_cable_name {Digilent JTAG-HS1 210512180081} jtag_device_index 0 jtag_cable_manufacturer Digilent jtag_cable_product JTAG-HS1 jtag_cable_serial 210512180081 suspended 0} {target_ctx JTAG-jsn-JTAG-HS1-210512180081-4ba00477-0.1 target_id 3 level 1 name {ARM Cortex-A9 MPCore #1} parent_ctx JTAG-jsn-JTAG-HS1-210512180081-4ba00477-0 parent APU state_reason Running is_current 0 bscan {} jtag_device_id 2 jtag_device_ctx jsn-JTAG-HS1-210512180081-4ba00477-0 jtag_device_name arm_dap jtag_cable_id 1 jtag_cable_ctx jsn-JTAG-HS1-210512180081 jtag_cable_name {Digilent JTAG-HS1 210512180081} jtag_device_index 0 jtag_cable_manufacturer Digilent jtag_cable_product JTAG-HS1 jtag_cable_serial 210512180081 suspended 0} {target_ctx JTAG-jsn-JTAG-HS1-210512180081-23727093-0 target_id 4 level 0 name xc7z020 parent_ctx {} parent {} state_reason {} is_current 0 bscan {} jtag_device_id 3 jtag_device_ctx jsn-JTAG-HS1-210512180081-23727093-0 jtag_device_name xc7z020 jtag_cable_id 1 jtag_cable_ctx jsn-JTAG-HS1-210512180081 jtag_cable_name {Digilent JTAG-HS1 210512180081} jtag_device_index 1 jtag_cable_manufacturer Digilent jtag_cable_product JTAG-HS1 jtag_cable_serial 210512180081}}
+COUNT ALL 4
+ROW ALL {name APU jtag_cable_serial 210512180081 target_id 1 state_reason {} jtag_device_ctx jsn-JTAG-HS1-210512180081-4ba00477-0}
+ROW ALL {name {ARM Cortex-A9 MPCore #0} jtag_cable_serial 210512180081 target_id 2 state_reason Running suspended 0 jtag_device_ctx jsn-JTAG-HS1-210512180081-4ba00477-0}
+ROW ALL {name {ARM Cortex-A9 MPCore #1} jtag_cable_serial 210512180081 target_id 3 state_reason Running suspended 0 jtag_device_ctx jsn-JTAG-HS1-210512180081-4ba00477-0}
+ROW ALL {name xc7z020 jtag_cable_serial 210512180081 target_id 4 state_reason {} jtag_device_ctx jsn-JTAG-HS1-210512180081-23727093-0}
+BEGIN CPU0 598 {targets -target-properties -filter {name =~ "*Cortex-A9*#0"}}
+RESULT CPU0 726 {{target_ctx JTAG-jsn-JTAG-HS1-210512180081-4ba00477-0.0 target_id 2 level 1 name {ARM Cortex-A9 MPCore #0} parent_ctx JTAG-jsn-JTAG-HS1-210512180081-4ba00477-0 parent APU state_reason Running is_current 0 bscan {} jtag_device_id 2 jtag_device_ctx jsn-JTAG-HS1-210512180081-4ba00477-0 jtag_device_name arm_dap jtag_cable_id 1 jtag_cable_ctx jsn-JTAG-HS1-210512180081 jtag_cable_name {Digilent JTAG-HS1 210512180081} jtag_device_index 0 jtag_cable_manufacturer Digilent jtag_cable_product JTAG-HS1 jtag_cable_serial 210512180081 suspended 0}}
+COUNT CPU0 1
+ROW CPU0 {name {ARM Cortex-A9 MPCore #0} jtag_cable_serial 210512180081 target_id 2 state_reason Running suspended 0 jtag_device_ctx jsn-JTAG-HS1-210512180081-4ba00477-0}
+BEGIN APU 727 {targets -target-properties -filter {name == "APU"}}
+RESULT APU 737 {{target_ctx JTAG-jsn-JTAG-HS1-210512180081-4ba00477-0 target_id 1 level 0 name APU parent_ctx {} parent {} state_reason {} is_current 0 bscan {} jtag_device_id 2 jtag_device_ctx jsn-JTAG-HS1-210512180081-4ba00477-0 jtag_device_name arm_dap jtag_cable_id 1 jtag_cable_ctx jsn-JTAG-HS1-210512180081 jtag_cable_name {Digilent JTAG-HS1 210512180081} jtag_device_index 0 jtag_cable_manufacturer Digilent jtag_cable_product JTAG-HS1 jtag_cable_serial 210512180081}}
+COUNT APU 1
+ROW APU {name APU jtag_cable_serial 210512180081 target_id 1 state_reason {} jtag_device_ctx jsn-JTAG-HS1-210512180081-4ba00477-0}
+BEGIN PL 737 {targets -target-properties -filter {name =~ "*xc7z020*"}}
+RESULT PL 747 {{target_ctx JTAG-jsn-JTAG-HS1-210512180081-23727093-0 target_id 4 level 0 name xc7z020 parent_ctx {} parent {} state_reason {} is_current 0 bscan {} jtag_device_id 3 jtag_device_ctx jsn-JTAG-HS1-210512180081-23727093-0 jtag_device_name xc7z020 jtag_cable_id 1 jtag_cable_ctx jsn-JTAG-HS1-210512180081 jtag_cable_name {Digilent JTAG-HS1 210512180081} jtag_device_index 1 jtag_cable_manufacturer Digilent jtag_cable_product JTAG-HS1 jtag_cable_serial 210512180081}}
+COUNT PL 1
+ROW PL {name xc7z020 jtag_cable_serial 210512180081 target_id 4 state_reason {} jtag_device_ctx jsn-JTAG-HS1-210512180081-23727093-0}
+BEGIN FORCE 747 {configparams force-mem-accesses}
+RESULT FORCE 748 0
+BEGIN SELECT_PL 748 {targets 4}
+RESULT SELECT_PL 749 {}
+BEGIN EOS 749 {fpga -state}
+RESULT EOS 751 {FPGA is not configured}
+BEGIN SELECT_APU 751 {targets 1}
+RESULT SELECT_APU 751 {}
+BEGIN BOOT 752 {mrd -address-space AP0 -size w 0xf800025c 1}
+RESULT BOOT 764 {F800025C:   00000000
+}
+BEGIN RESET 765 {mrd -address-space AP0 -size w 0xf8000240 1}
+RESULT RESET 767 {F8000240:   01F33F0F
+}
+BEGIN LEVEL 767 {mrd -address-space AP0 -size w 0xf8000900 1}
+RESULT LEVEL 769 {F8000900:   00000000
+}
+BEGIN A9 769 {mrd -address-space AP0 -size w 0xf8000244 1}
+RESULT A9 771 {F8000244:   00000000
+}
+BEGIN REBOOT 771 {mrd -address-space AP0 -size w 0xf8000258 1}
+RESULT REBOOT 778 {F8000258:   00400002
+}
+BEGIN LOCK 778 {mrd -address-space AP0 -size w 0xf800000c 1}
+RESULT LOCK 780 {F800000C:   00000001
+}
+BEGIN OCM 781 {mrd -address-space AP0 -size w 0xf8000910 1}
+RESULT OCM 782 {F8000910:   00000018
+}
+BEGIN IOPLL 783 {mrd -address-space AP0 -size w 0xf8000108 1}
+RESULT IOPLL 784 {F8000108:   0001A008
+}
+BEGIN PLL 785 {mrd -address-space AP0 -size w 0xf800010c 1}
+RESULT PLL 786 {F800010C:   0000003F
+}
+BEGIN FCLK 787 {mrd -address-space AP0 -size w 0xf8000170 1}
+RESULT FCLK 788 {F8000170:   00101800
+}
+BEGIN THRCTRL 789 {mrd -address-space AP0 -size w 0xf8000174 1}
+RESULT THRCTRL 801 {F8000174:   00000000
+}
+BEGIN THRCNT 801 {mrd -address-space AP0 -size w 0xf8000178 1}
+RESULT THRCNT 803 {F8000178:   00000000
+}
+BEGIN PCAPCLK 804 {mrd -address-space AP0 -size w 0xf8000168 1}
+RESULT PCAPCLK 806 {F8000168:   00000F01
+}
+BEGIN DISCONNECT 806 disconnect
+RESULT DISCONNECT 808 {}
+DISCONNECTED
+SLCR_DIAG_OK

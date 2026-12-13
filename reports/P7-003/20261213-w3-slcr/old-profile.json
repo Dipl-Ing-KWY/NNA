@@ -1,0 +1,352 @@
+{
+  "kind": "MODEL_ONLY_D1_DATA_AS_INPUTS",
+  "snapshot_sha256": "d13774976e766103538a72975cb691c55291694c6605a01e084c8c223200cdb7",
+  "initial_words": {
+    "4160750172": 0,
+    "4160750144": 32718607,
+    "4160751872": 0,
+    "4160750148": 0,
+    "4160750168": 4194306,
+    "4160749580": 1,
+    "4160751888": 24,
+    "4160749832": 106504,
+    "4160749836": 63,
+    "4160749936": 1054720,
+    "4160749940": 0,
+    "4160749944": 0,
+    "4160749928": 3841
+  },
+  "template": "ad9b4c391fce7ef87da54fb0f49602ae1cd55b7cd8b73efdf2a69655ebd33bc9",
+  "stimulus": "52993fff92013af41ae271f9921965975ad1ffc8282486707560f3be6ea15173",
+  "elf": "830995c0872ee666cde2ba8f9d44325b5e7c4c3408dc8052f74a186a6b6c0739",
+  "simulator_input": "8ae5dcab6136037b21dcfefd8c6bed91badd0b3b6411092d35d3041bec7725b3",
+  "cases": {
+    "normal-3": {
+      "result": "MODEL_FAULT_HELD",
+      "ref": {
+        "cycle": 157,
+        "release_cpu": 0,
+        "isolate_req": 1,
+        "ack_toggle": 1,
+        "stage": 6,
+        "reason": 4,
+        "complete": 0,
+        "contained": 1,
+        "unknown": 0
+      },
+      "cpu_error": "0x0",
+      "events": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "pc": "0x80000cc",
+      "observer_sha256": "dfda7e9fb2199120030ff140f74c605090551275113df0c07b43c9c2b44a19ce",
+      "witness": {
+        "one_entry": true,
+        "vector": true,
+        "observer": true,
+        "pc": true,
+        "mask": true,
+        "payload": true,
+        "report": false,
+        "samples": false,
+        "isolated": false,
+        "last_report_write": true,
+        "session": true
+      },
+      "differences": [
+        {
+          "address": "0xf8000240",
+          "observer_value": "0x1f33f0f",
+          "fixture_expected": "0xf"
+        }
+      ],
+      "first_cut": [
+        {
+          "point": "witness-refused",
+          "pc": 134217932,
+          "stage": 6,
+          "ref": 106,
+          "mode": "normal"
+        }
+      ],
+      "case_sha256": "18e79a6f98c45563c3f886f3f2f76d829220733ae8a4d8724d4abdda0dd10b54"
+    },
+    "normal-1": {
+      "result": "MODEL_FAULT_HELD",
+      "ref": {
+        "cycle": 157,
+        "release_cpu": 0,
+        "isolate_req": 1,
+        "ack_toggle": 1,
+        "stage": 6,
+        "reason": 4,
+        "complete": 0,
+        "contained": 1,
+        "unknown": 0
+      },
+      "cpu_error": "0x0",
+      "events": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "pc": "0x80000cc",
+      "observer_sha256": "dfda7e9fb2199120030ff140f74c605090551275113df0c07b43c9c2b44a19ce",
+      "witness": {
+        "one_entry": true,
+        "vector": true,
+        "observer": true,
+        "pc": true,
+        "mask": true,
+        "payload": true,
+        "report": false,
+        "samples": false,
+        "isolated": false,
+        "last_report_write": true,
+        "session": true
+      },
+      "differences": [
+        {
+          "address": "0xf8000240",
+          "observer_value": "0x1f33f0f",
+          "fixture_expected": "0xf"
+        }
+      ],
+      "first_cut": [
+        {
+          "point": "witness-refused",
+          "pc": 134217932,
+          "stage": 6,
+          "ref": 106,
+          "mode": "normal"
+        }
+      ],
+      "case_sha256": "1073f66e8bed6b6d2fb6a86493dfd832bac9d240a2de0244b5b153e266928cab"
+    },
+    "normal-2": {
+      "result": "MODEL_FAULT_HELD",
+      "ref": {
+        "cycle": 157,
+        "release_cpu": 0,
+        "isolate_req": 1,
+        "ack_toggle": 1,
+        "stage": 6,
+        "reason": 4,
+        "complete": 0,
+        "contained": 1,
+        "unknown": 0
+      },
+      "cpu_error": "0x0",
+      "events": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "pc": "0x80000cc",
+      "observer_sha256": "dfda7e9fb2199120030ff140f74c605090551275113df0c07b43c9c2b44a19ce",
+      "witness": {
+        "one_entry": true,
+        "vector": true,
+        "observer": true,
+        "pc": true,
+        "mask": true,
+        "payload": true,
+        "report": false,
+        "samples": false,
+        "isolated": false,
+        "last_report_write": true,
+        "session": true
+      },
+      "differences": [
+        {
+          "address": "0xf8000240",
+          "observer_value": "0x1f33f0f",
+          "fixture_expected": "0xf"
+        }
+      ],
+      "first_cut": [
+        {
+          "point": "witness-refused",
+          "pc": 134217932,
+          "stage": 6,
+          "ref": 106,
+          "mode": "normal"
+        }
+      ],
+      "case_sha256": "f032b71e469fa8fcc144e06a42e3f19ac8e254fe859adfa630a235186d581a1d"
+    },
+    "host-1": {
+      "result": "MODEL_FAULT_HELD",
+      "ref": {
+        "cycle": 57,
+        "release_cpu": 0,
+        "isolate_req": 1,
+        "ack_toggle": 0,
+        "stage": 1,
+        "reason": 3,
+        "complete": 0,
+        "contained": 1,
+        "unknown": 0
+      },
+      "cpu_error": "0x0",
+      "events": [],
+      "pc": "0x20000",
+      "observer_sha256": null,
+      "witness": null,
+      "differences": [],
+      "first_cut": [
+        {
+          "point": "host-disconnected",
+          "pc": 131072,
+          "stage": 1,
+          "ref": 8,
+          "mode": "host"
+        }
+      ],
+      "case_sha256": "0761e395aaf45658b50dba16ed3192a73c8aaf1699a436701fe2a6937b1609f9"
+    },
+    "host-4": {
+      "result": "MODEL_FAULT_HELD",
+      "ref": {
+        "cycle": 81,
+        "release_cpu": 0,
+        "isolate_req": 1,
+        "ack_toggle": 1,
+        "stage": 4,
+        "reason": 3,
+        "complete": 0,
+        "contained": 1,
+        "unknown": 0
+      },
+      "cpu_error": "0x0",
+      "events": [
+        1,
+        2,
+        3
+      ],
+      "pc": "0x201c0",
+      "observer_sha256": null,
+      "witness": null,
+      "differences": [],
+      "first_cut": [
+        {
+          "point": "host-disconnected",
+          "pc": 131520,
+          "stage": 4,
+          "ref": 31,
+          "mode": "host"
+        }
+      ],
+      "case_sha256": "f59199ca28d93dc5dfbd9ed6d82936b0218fbfa95c63c0c7660f8ee01612d130"
+    },
+    "host-6": {
+      "result": "MODEL_FAULT_HELD",
+      "ref": {
+        "cycle": 117,
+        "release_cpu": 0,
+        "isolate_req": 1,
+        "ack_toggle": 1,
+        "stage": 6,
+        "reason": 3,
+        "complete": 0,
+        "contained": 1,
+        "unknown": 0
+      },
+      "cpu_error": "0x0",
+      "events": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "pc": "0x201c0",
+      "observer_sha256": null,
+      "witness": null,
+      "differences": [],
+      "first_cut": [
+        {
+          "point": "host-disconnected",
+          "pc": 131520,
+          "stage": 6,
+          "ref": 70,
+          "mode": "host"
+        }
+      ],
+      "case_sha256": "84e3ccf14779c4a4a2d2a48524de3a2441592fcbbffd034ee540dfa4df19483b"
+    },
+    "sticky-high": {
+      "result": "MODEL_FAULT_HELD",
+      "ref": {
+        "cycle": 37,
+        "release_cpu": 0,
+        "isolate_req": 1,
+        "ack_toggle": 1,
+        "stage": 1,
+        "reason": 7,
+        "complete": 0,
+        "contained": 1,
+        "unknown": 0
+      },
+      "cpu_error": "0x10007",
+      "events": [
+        15
+      ],
+      "pc": "0x20180",
+      "observer_sha256": null,
+      "witness": null,
+      "differences": [],
+      "first_cut": [
+        {
+          "point": "target-fault",
+          "pc": 131456,
+          "stage": 1,
+          "ref": 12,
+          "mode": "normal"
+        }
+      ],
+      "case_sha256": "d3b7384bc80c87136032e79f4c109a9f1cafc57906e910a08915ba21d9062a91"
+    },
+    "unknown-status": {
+      "result": "UNKNOWN",
+      "ref": {
+        "cycle": 97,
+        "release_cpu": 0,
+        "isolate_req": 1,
+        "ack_toggle": 0,
+        "stage": 1,
+        "reason": 4,
+        "complete": 0,
+        "contained": 0,
+        "unknown": 1
+      },
+      "cpu_error": "0x0",
+      "events": [],
+      "pc": "0x203c4",
+      "observer_sha256": null,
+      "witness": null,
+      "differences": [],
+      "first_cut": [
+        {
+          "point": "nonreturning-register",
+          "pc": 132036,
+          "stage": 1,
+          "ref": 8,
+          "mode": "normal"
+        }
+      ],
+      "case_sha256": "a9ae34864042a6a191e86d995bde802dd88884b670bddbe0980794c383c766fe"
+    }
+  },
+  "board_gates": 0,
+  "real_matrix_jobs": 0,
+  "physical_isolation_proven": false
+}

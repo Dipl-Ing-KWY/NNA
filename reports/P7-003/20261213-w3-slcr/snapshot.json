@@ -1,0 +1,311 @@
+{
+  "kind": "D1_PHYSICAL_BOOTROM_13_SLCR_READS_AND_SEPARATE_STATIC_CLOCK_PROJECTION",
+  "session": "67eb8e2865664becbb7aa80e6110cd69",
+  "capture": "b11e191c628d56e5721095614182f72bc50abad43389a8d7625e9141427df553",
+  "script": "e65e66c7eeb13e846ce0c42392666bf2f071c5ae6db3f15b862458445c505b3e",
+  "last_result_ms": 808,
+  "words": [
+    {
+      "name": "BOOT_MODE",
+      "tag": "BOOT",
+      "addr": "0xf800025c",
+      "raw": "0x00000000",
+      "host_read_ms": 12
+    },
+    {
+      "name": "FPGA_RST_CTRL",
+      "tag": "RESET",
+      "addr": "0xf8000240",
+      "raw": "0x01f33f0f",
+      "host_read_ms": 2
+    },
+    {
+      "name": "LVL_SHFTR_EN",
+      "tag": "LEVEL",
+      "addr": "0xf8000900",
+      "raw": "0x00000000",
+      "host_read_ms": 2
+    },
+    {
+      "name": "A9_CPU_RST_CTRL",
+      "tag": "A9",
+      "addr": "0xf8000244",
+      "raw": "0x00000000",
+      "host_read_ms": 2
+    },
+    {
+      "name": "REBOOT_STATUS",
+      "tag": "REBOOT",
+      "addr": "0xf8000258",
+      "raw": "0x00400002",
+      "host_read_ms": 7
+    },
+    {
+      "name": "SLCR_LOCKSTA",
+      "tag": "LOCK",
+      "addr": "0xf800000c",
+      "raw": "0x00000001",
+      "host_read_ms": 2
+    },
+    {
+      "name": "OCM_CFG",
+      "tag": "OCM",
+      "addr": "0xf8000910",
+      "raw": "0x00000018",
+      "host_read_ms": 1
+    },
+    {
+      "name": "IO_PLL_CTRL",
+      "tag": "IOPLL",
+      "addr": "0xf8000108",
+      "raw": "0x0001a008",
+      "host_read_ms": 1
+    },
+    {
+      "name": "PLL_STATUS",
+      "tag": "PLL",
+      "addr": "0xf800010c",
+      "raw": "0x0000003f",
+      "host_read_ms": 1
+    },
+    {
+      "name": "FPGA0_CLK_CTRL",
+      "tag": "FCLK",
+      "addr": "0xf8000170",
+      "raw": "0x00101800",
+      "host_read_ms": 1
+    },
+    {
+      "name": "FPGA0_THR_CTRL",
+      "tag": "THRCTRL",
+      "addr": "0xf8000174",
+      "raw": "0x00000000",
+      "host_read_ms": 12
+    },
+    {
+      "name": "FPGA0_THR_CNT",
+      "tag": "THRCNT",
+      "addr": "0xf8000178",
+      "raw": "0x00000000",
+      "host_read_ms": 2
+    },
+    {
+      "name": "PCAP_CLK_CTRL",
+      "tag": "PCAPCLK",
+      "addr": "0xf8000168",
+      "raw": "0x00000f01",
+      "host_read_ms": 2
+    }
+  ],
+  "raw_bootrom_code": "0x2",
+  "current_clock_fields": {
+    "io_pll_fdiv": 26,
+    "io_pll_bypass": false,
+    "io_pll_locked": true,
+    "fclk0_srcsel": 0,
+    "fclk0_div0": 24,
+    "fclk0_div1": 1,
+    "assumed_reference_hz": 33333333,
+    "configuration_formula_only_hz": 36111110.75,
+    "measured_hz": null
+  },
+  "post_init_projected_writes_only": {
+    "1": {
+      "changes": [
+        [
+          "pll",
+          "0xf8000108",
+          "0x1a008",
+          "0x36008"
+        ],
+        [
+          "pll",
+          "0xf8000108",
+          "0x36008",
+          "0x36018"
+        ],
+        [
+          "pll",
+          "0xf8000108",
+          "0x36018",
+          "0x36019"
+        ],
+        [
+          "pll",
+          "0xf8000108",
+          "0x36019",
+          "0x36018"
+        ],
+        [
+          "pll",
+          "0xf8000108",
+          "0x36018",
+          "0x36008"
+        ],
+        [
+          "clock",
+          "0xf8000168",
+          "0xf01",
+          "0x901"
+        ],
+        [
+          "clock",
+          "0xf8000170",
+          "0x101800",
+          "0x300600"
+        ]
+      ],
+      "after_only_projected_writes": {
+        "0xf800025c": "0x00000000",
+        "0xf8000240": "0x01f33f0f",
+        "0xf8000900": "0x00000000",
+        "0xf8000244": "0x00000000",
+        "0xf8000258": "0x00400002",
+        "0xf800000c": "0x00000001",
+        "0xf8000910": "0x00000018",
+        "0xf8000108": "0x00036008",
+        "0xf800010c": "0x0000003f",
+        "0xf8000170": "0x00300600",
+        "0xf8000174": "0x00000000",
+        "0xf8000178": "0x00000000",
+        "0xf8000168": "0x00000901"
+      },
+      "target_dividers_match_xsa": true
+    },
+    "2": {
+      "changes": [
+        [
+          "pll",
+          "0xf8000108",
+          "0x1a008",
+          "0x36008"
+        ],
+        [
+          "pll",
+          "0xf8000108",
+          "0x36008",
+          "0x36018"
+        ],
+        [
+          "pll",
+          "0xf8000108",
+          "0x36018",
+          "0x36019"
+        ],
+        [
+          "pll",
+          "0xf8000108",
+          "0x36019",
+          "0x36018"
+        ],
+        [
+          "pll",
+          "0xf8000108",
+          "0x36018",
+          "0x36008"
+        ],
+        [
+          "clock",
+          "0xf8000168",
+          "0xf01",
+          "0x901"
+        ],
+        [
+          "clock",
+          "0xf8000170",
+          "0x101800",
+          "0x300600"
+        ]
+      ],
+      "after_only_projected_writes": {
+        "0xf800025c": "0x00000000",
+        "0xf8000240": "0x01f33f0f",
+        "0xf8000900": "0x00000000",
+        "0xf8000244": "0x00000000",
+        "0xf8000258": "0x00400002",
+        "0xf800000c": "0x00000001",
+        "0xf8000910": "0x00000018",
+        "0xf8000108": "0x00036008",
+        "0xf800010c": "0x0000003f",
+        "0xf8000170": "0x00300600",
+        "0xf8000174": "0x00000000",
+        "0xf8000178": "0x00000000",
+        "0xf8000168": "0x00000901"
+      },
+      "target_dividers_match_xsa": true
+    },
+    "3": {
+      "changes": [
+        [
+          "pll",
+          "0xf8000108",
+          "0x1a008",
+          "0x36008"
+        ],
+        [
+          "pll",
+          "0xf8000108",
+          "0x36008",
+          "0x36018"
+        ],
+        [
+          "pll",
+          "0xf8000108",
+          "0x36018",
+          "0x36019"
+        ],
+        [
+          "pll",
+          "0xf8000108",
+          "0x36019",
+          "0x36018"
+        ],
+        [
+          "pll",
+          "0xf8000108",
+          "0x36018",
+          "0x36008"
+        ],
+        [
+          "clock",
+          "0xf8000168",
+          "0xf01",
+          "0x901"
+        ],
+        [
+          "clock",
+          "0xf8000170",
+          "0x101800",
+          "0x300600"
+        ]
+      ],
+      "after_only_projected_writes": {
+        "0xf800025c": "0x00000000",
+        "0xf8000240": "0x01f33f0f",
+        "0xf8000900": "0x00000000",
+        "0xf8000244": "0x00000000",
+        "0xf8000258": "0x00400002",
+        "0xf800000c": "0x00000001",
+        "0xf8000910": "0x00000018",
+        "0xf8000108": "0x00036008",
+        "0xf800010c": "0x0000003f",
+        "0xf8000170": "0x00300600",
+        "0xf8000174": "0x00000000",
+        "0xf8000178": "0x00000000",
+        "0xf8000168": "0x00000901"
+      },
+      "target_dividers_match_xsa": true
+    }
+  },
+  "projection_limit": "Only masked writes to sampled addresses. Polls, real PLL lock changes, DDR training and control flow not simulated here.",
+  "inputs": {
+    "xsa": "29ff9332e5561e1e8ab3d45c145f445d987ae08c724d7906e9eed387744e5d7d",
+    "tables": "b58ffe1c8ef58bc44952695c9d6672e4a1108d0ecc29e60c946b8ebababcabfa"
+  },
+  "cpu1_held_by_reset_and_clock_stop": false,
+  "six_gate_board": 0,
+  "fsbl_run": false,
+  "pcfg_done": null,
+  "real_matrix_jobs": 0,
+  "release": "HOLD"
+}

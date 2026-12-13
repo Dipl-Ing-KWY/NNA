@@ -1,0 +1,13 @@
+{
+  "scope": "PREDECLARED_D1_SHADOW_COMPARISON_MODEL_ONLY",
+  "prior_report_bytes": 464,
+  "prior_sha256": "c0c5c544ee9ece9b72962caf604e8e6f8b3a40b7b2d22e5e5f0c14494299d18f",
+  "field_offset_bytes": 168,
+  "source": "FPGA_RST_CTRL read from AP0 SLCR. platform.c samples[26] preserves raw value, tests low 4 bits. 5-init-table path does not modify reset control.",
+  "prior": "0x0000000f",
+  "sampled": "0x01f33f0f",
+  "expected_sha256": "dfda7e9fb2199120030ff140f74c605090551275113df0c07b43c9c2b44a19ce",
+  "all_other_bytes": "identical",
+  "original_oracle": "unchanged",
+  "release": false
+}
