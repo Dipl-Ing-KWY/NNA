@@ -1,0 +1,168 @@
+{
+  "offline": true,
+  "work": "build/pstime-recheck-fzlroexl",
+  "command": "D:/Python/python.exe -I -B tests/dma/board/w3_standalone/diag/pstime/reproduce.py",
+  "exit_code": 0,
+  "python": "3.12.3 (tags/v3.12.3:f6650f9, Apr  9 2024, 14:05:25) [MSC v.1938 64 bit (AMD64)]",
+  "elf_sha256": "811480c25e41052c96f25b4c273262d984fc2fcf9480894e5721d0b4c49837d0",
+  "elf_matches": [
+    "LF",
+    "original"
+  ],
+  "archive_sha256": "35ba7f241af9e3798f7cbf2cb29a1b89b8cb4238b6fc56c2199ea67b18365036",
+  "member_count": 247,
+  "source_lf": {
+    "build.py": "08ec31d30660f2bd27463836f3aeb8f3458dd9177dc60327620f29d11194b432",
+    "gic.c": "17e55f323994c75834279ee7e4d124db26b92c6073e32270e3876dcb30b21bd7",
+    "irq.ld": "36c4c68a7046040558b7bcc825f49eb5236e44c45ece2e87cf01027589037be9",
+    "main.c": "7ebdb9a73cb192d194e34b417aebd5449dc25bd6766860793e195515d1fe2ab2",
+    "replay.py": "8d6e3bd70c281a73ec56c523f4b85459c7df2b95c22f8c69411dece6bdfc1bbb",
+    "reproduce.py": "45a7261ae4ccd9f757e7752be316abd467086fa85274ab8e9efab4e436dc92ec",
+    "start.S": "19ca2f8f7bfdbc5d1b269f32ea198fdf9cf4b9e1ca43df1246a16fddf79024f5"
+  },
+  "replay_in_memory_faults": [
+    {
+      "file": "pair1/irq-report.bin",
+      "offset": 388,
+      "xor": 1,
+      "rejected": true
+    },
+    {
+      "file": "pair1/irq-trace.bin",
+      "offset": 4,
+      "xor": 1,
+      "rejected": true
+    },
+    {
+      "file": "pair2/after-ffn3_c.bin",
+      "offset": 4096,
+      "xor": 1,
+      "rejected": true
+    },
+    {
+      "file": "pair2/psirq-after-report.bin",
+      "offset": 4,
+      "xor": 1,
+      "rejected": true
+    },
+    {
+      "file": "pair3/after-out_a.bin",
+      "offset": 1,
+      "xor": 1,
+      "rejected": true
+    },
+    {
+      "file": "pair3/after-out_c.bin",
+      "offset": 28671,
+      "xor": 1,
+      "rejected": true
+    }
+  ],
+  "logs": {
+    "build.log": {
+      "sha256": "667811255ab464c2b55a97a7e005a5a9d86612d9fdc2275b729efdc90dbe10e2",
+      "stdout": [
+        "PSTIME_BUILD_OK 811480c25e41052c96f25b4c273262d984fc2fcf9480894e5721d0b4c49837d0 [{'pa': '0x9100000', 'filesz': 60224, 'memsz': 60224, 'sha': 'b19b2d4035aef5c3b81c52960a1bcd60f158b6489e8e6b5ec2209e1c91c6dd91', 'flags': 5, 'blocks': 2}, {'pa': '0x9120000', 'filesz': 8, 'memsz': 78944, 'sha': '4f9a5caa5db08a7b0aeb453474f4d5ba28439f243f036bee4d18f2ad062c5016', 'flags': 6, 'blocks': 3}, {'pa': '0x9140000', 'filesz': 0, 'memsz': 2048, 'sha': 'e5a00aa9991ac8a5ee3109844d84a55583bd20572ad3ffcd42792f3c36b183ad', 'flags': 6, 'blocks': 1}]"
+      ]
+    },
+    "offline.log": {
+      "sha256": "0834ce615f8af769179ab6e1055a8f79729f0e1488bb178deb774476134ca1b1",
+      "stdout": [
+        "ok 0 [0, 18, 3] PSTIME_SESSION_OK",
+        "bad_tap 1 [0, 0, 0] PS_STOP C1 TAP missing identity property name",
+        "wrong_pc 1 [0, 0, 0] PS_STOP C1 CPU0 not stopped at 090000d0",
+        "cpu1 1 [0, 0, 0] PS_STOP C1 unexpected isolation or lock state",
+        "old_token 1 [0, 0, 0] PS_STOP C1 short previous psq",
+        "aper 1 [0, 0, 0] PS_STOP C1 DEVCFG or GPIO clock",
+        "dirty 1 [0, 0, 0] PS_STOP C2 GIC enable, active or pending conflict",
+        "enabled 1 [0, 0, 0] PS_STOP C2 GIC enable, active or pending conflict",
+        "rpr 1 [0, 0, 0] PS_STOP C2 GIC enable, active or pending conflict",
+        "fiq 1 [0, 0, 0] PS_STOP C2 GIC enable, active or pending conflict",
+        "seq 1 [0, 0, 0] PS_STOP C2 PA e000a06c expected e77f0000 got 00000000",
+        "dir 1 [0, 0, 0] PS_STOP C2 PA e000a284 expected 00000000 got ffffffff",
+        "phase 1 [0, 0, 0] PS_STOP C2 op=21 expected=00000046 got=0000f046",
+        "eos 1 [0, 0, 0] PS_STOP C1 unexpected FPGA state",
+        "stale 1 [0, 0, 0] PS_STOP C2 EMIO no stable response op=21 seq=232",
+        "legacy 1 [0, 0, 0] PS_STOP C2 op=01 expected=f6060003 got=f6060002",
+        "freq 1 [0, 0, 0] PS_STOP C2 bad clock",
+        "hostclock 1 [0, 0, 0] PS_STOP C2 host and reference disagree",
+        "freeze 1 [0, 0, 0] PS_STOP C2 reference window did not advance since PSIRQ",
+        "hp2 1 [0, 0, 0] PS_STOP C2 op=27 expected=00007b80 got=00000000",
+        "guard 1 [0, 0, 0] PS_STOP C2 file digest mismatch: D:/Github_Project/NNA-PD/build/pstime-recheck-fzlroexl/build/w3d/pstime/live01/fixture-1797181446714193900/pstime/guard/observation/pair1/before-ffn3_b.bin",
+        "stage 1 [0, 0, 0] PS_STOP C3 PA byte mismatch: 0x09140000",
+        "relock 1 [0, 3, 0] PS_STOP C4 PA f800000c expected 00000001 got 00000000",
+        "reset 1 [0, 3, 0] PS_STOP C4 PA e000a06c expected 00000000 got 5a7f0000",
+        "vbar 1 [0, 6, 0] PS_STOP C5 not expected active VBAR vbar: 09000000",
+        "bp 1 [0, 6, 0] PS_STOP C5 CPU0 terminal hardware breakpoint unconfirmed",
+        "timeout 1 [0, 6, 1] PS_STOP C5 timeout",
+        "changed 1 [0, 6, 1] PS_STOP C6 short previous rw",
+        "c2 1 [0, 6, 1] PS_STOP C6 file digest mismatch: D:/Github_Project/NNA-PD/build/pstime-recheck-fzlroexl/build/w3d/pstime/live01/fixture-1797181446714193900/pstime/c2/observation/pair1/after-out_c.bin",
+        "restore 1 [0, 6, 1] PS_STOP C5 GIC changed",
+        "token 1 [0, 6, 1] PS_STOP C5 IRQ evidence 0",
+        "rc 1 [0, 6, 1] PS_STOP C5 target failed; inspect report, no new commands",
+        "spurious 1 [0, 6, 1] PS_STOP C5 IRQ evidence 1",
+        "gtenabled 1 [0, 0, 0] PS_STOP C2 GT in use",
+        "oldirq 1 [0, 0, 0] PS_STOP C1 short DDR read",
+        "middle 1 [0, 12, 2] PS_STOP C5 timeout 2",
+        "handoff2 1 [0, 12, 2] PS_STOP C6 short DDR read",
+        "last 1 [0, 18, 3] PS_STOP C5 timeout 3",
+        "gap 1 [0, 6, 1] PS_STOP C5 timer envelope",
+        "timer 1 [0, 6, 1] PS_STOP C5 timer envelope",
+        "early 1 [0, 6, 1] PS_STOP C5 early or impossible IRQ 0",
+        "calibration 1 [0, 6, 1] PS_STOP C5 GT calibration",
+        "OFFLINE_OK 42"
+      ]
+    },
+    "run_suite.log": {
+      "sha256": "2554cdf1606f7d2bf3335f12f77e4a9e4213fd2fa32bbbe4fbf2d1733750ba9c",
+      "stdout": [
+        "RUN normal",
+        "PASS normal rc 0 stage 0",
+        "RUN bad-id",
+        "PASS bad-id rc 770 stage 2",
+        "RUN dirty-active",
+        "PASS dirty-active rc 2 stage 4",
+        "RUN dirty-enabled",
+        "PASS dirty-enabled rc 2 stage 4",
+        "RUN dirty-pending",
+        "PASS dirty-pending rc 2 stage 4",
+        "RUN bad-iar",
+        "PASS bad-iar rc 4 stage 262",
+        "RUN irq-early",
+        "PASS irq-early rc 2 stage 261",
+        "RUN irq-undelivered",
+        "PASS irq-undelivered rc 6 stage 262",
+        "RUN ack-stuck",
+        "PASS ack-stuck rc 773 stage 266",
+        "RUN wrong-ffn3",
+        "PASS wrong-ffn3 rc 1290 stage 265",
+        "RUN wrong-out",
+        "PASS wrong-out rc 1290 stage 521",
+        "RUN gt-stopped",
+        "PASS gt-stopped rc 2308 stage 1",
+        "RUN gt-not-enabled",
+        "PASS gt-not-enabled rc 2308 stage 1",
+        "SUITE D:\\Github_Project\\NNA-PD\\build\\pstime-recheck-fzlroexl\\build\\w3d\\pstime\\verify\\results\\811480c25e41052c96f25b4c273262d984fc2fcf9480894e5721d0b4c49837d0\\suite.json"
+      ]
+    },
+    "timing.log": {
+      "sha256": "50d0a0aad0f2762e6f649db41ab928fa020e7e4c870073f86cb95db3216c95ba",
+      "stdout": [
+        "FF normal 0 0 2 [63, 63]",
+        "FF early 2 261 1 []",
+        "FF stopped 2308 1 0 []",
+        "FF bad-id 770 2 0 []",
+        "FF iar-invalid 4 262 1 []",
+        "FF wrong-ffn3 1290 265 1 []",
+        "FF wrong-out 1290 521 2 [63]",
+        "FF hp2-error 815 263 1 []",
+        "FF ack-stuck 773 266 1 []",
+        "FF irq-undelivered 6 262 0 []",
+        "FW normal 0 0 2 [63, 63]",
+        "WF normal 0 0 2 [63, 63]",
+        "WW normal 0 0 2 [63, 63]",
+        "FF wrong-ctrl 2306 1 0 []"
+      ]
+    }
+  }
+}

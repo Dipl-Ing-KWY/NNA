@@ -388,3 +388,5 @@ P0-002 的目录、文件归属、入口说明及忽略规则子项已建立。P
 [诊断版目录与离线复现](../tests/dma/board/w3_standalone/diag/README.md)收录真实使用的 PS7 生成脚本、U18 约束、双 HP 同步桥、原计算核心的诊断顶层及独立台架。[实板证据](../reports/P7-003/20261213-w3d-matrix/summary.md)记录同一次供电的一次易失装载、两个调试连接、实测时钟与两项 M=32 矩阵结果。原始回读和现场专用入口在本地 `artifacts/local/W3D1-9a061c74/`。不替代生产 W3-P1、正式失联保护或 GIC 中断验收。
 
 [PS 发起与 GIC63 入口](../tests/dma/board/w3_standalone/diag/psirq/README.md)收录 Cortex-A9 裸机源码、构建和离线回放。[同次供电的实测记录](../reports/P7-003/20261213-w3d-psirq/summary.md)覆盖 CPU0 主动提交 FFN3、OUT、真实异常入口和中断清除。原始 ELF、会话和 DDR 证据在本地 `artifacts/local/W3D1-PSIRQ-d80e7681/`。该入口仅适用本轮 W3D1 r02 诊断状态。
+
+[CPU0 分段计时与异常入口](../tests/dma/board/w3_standalone/diag/pstime/README.md)记录同一供电下连续三组 FFN3、OUT 与 GIC63 的运行契约和离线复现方式。[计时报告](../reports/P7-003/20261213-w3d-pstime/summary.md)分别列出 PL 周期、PS 提交至 ISR 和全量校验开销。原始核验包在本地 `artifacts/local/W3D1-PSTIME-0f4b3c87/`。
