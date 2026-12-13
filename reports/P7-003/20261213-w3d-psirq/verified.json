@@ -1,0 +1,91 @@
+{
+  "bit_sha256": "0c5b78ffa0304b0a854bad48ff3021571009507d502c568e9ce2eff009a0de46",
+  "clock_windows": [
+    [
+      39,
+      9999173,
+      42
+    ],
+    [
+      44,
+      9999173,
+      47
+    ],
+    [
+      49,
+      9999173,
+      52
+    ]
+  ],
+  "elf_sha256": "b9a0d2e91bb647b1a7fb14defb2259e7e26ea0bfb6d676ab823012b93bfe3e6e",
+  "gic_restored": true,
+  "median_MHz": 99.99173,
+  "results": {
+    "ffn3": {
+      "K": 640,
+      "M": 32,
+      "N": 192,
+      "Za": 1,
+      "active": "0x80000000",
+      "busy": 34001,
+      "eoi_active": 0,
+      "eoi_pending": 0,
+      "eoir": 63,
+      "gops": 23.12640180915801,
+      "hp0_read_bytes": 76800,
+      "hp0_write_bytes": 24576,
+      "hp2_read_bytes": 66560,
+      "iar": 63,
+      "irq_count": 1,
+      "irq_cpsr": "0x600001d2",
+      "lr_irq": "0x9001ae0",
+      "matches": 6144,
+      "pl_start_to_irq_cycles": 34003,
+      "poison_readback_words": 6144,
+      "pre_hppir": 63,
+      "pre_pending": "0x80000000",
+      "pre_start_MHz": 99.99174,
+      "read_MBps": 421.57503297944294,
+      "read_wait": 0,
+      "resume_pc": "0x9001adc",
+      "sha256": "7a43e98330d44143f1725f88043c0c5b6a7670f2d8865105b8aefef1bf81ddcb",
+      "spsr": "0x6000015f",
+      "us": 340.05808879813475,
+      "write_wait": 0
+    },
+    "out": {
+      "K": 2432,
+      "M": 32,
+      "N": 192,
+      "Za": 114,
+      "active": "0x80000000",
+      "busy": 93678,
+      "eoi_active": 0,
+      "eoi_pending": 0,
+      "eoir": 63,
+      "gops": 31.89789447826473,
+      "hp0_read_bytes": 291840,
+      "hp0_write_bytes": 24576,
+      "hp2_read_bytes": 252928,
+      "iar": 63,
+      "irq_count": 1,
+      "irq_cpsr": "0x200001d2",
+      "lr_irq": "0x9000168",
+      "matches": 6144,
+      "pl_start_to_irq_cycles": 93680,
+      "poison_readback_words": 6144,
+      "pre_hppir": 1023,
+      "pre_pending": "0x0",
+      "pre_start_MHz": 99.99174,
+      "read_MBps": 581.4720347600341,
+      "read_wait": 0,
+      "resume_pc": "0x9000164",
+      "sha256": "8c57825ce509ba9c142662fcc1e82ecfa6342996702629a348ff5a9cd71aaab6",
+      "spsr": "0x2000015f",
+      "us": 936.8773860720896,
+      "write_wait": 0
+    }
+  },
+  "session": "d80e768150024088943518f6f15674e8",
+  "trace_pairs": 232
+}

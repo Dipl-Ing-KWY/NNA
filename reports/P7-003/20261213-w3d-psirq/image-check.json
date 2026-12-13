@@ -1,0 +1,42 @@
+{
+  "audit": "0x902000c",
+  "deployable": false,
+  "elf_sha256": "b9a0d2e91bb647b1a7fb14defb2259e7e26ea0bfb6d676ab823012b93bfe3e6e",
+  "entry": "0x9000000",
+  "loads": [
+    {
+      "blocks": 2,
+      "filesz": 58352,
+      "flags": 5,
+      "memsz": 58352,
+      "pa": "0x9000000",
+      "sha": "a490cef4d7aaad3782586a49a7f1a68f0ec2ed075f197f8e32a812ec1b182163"
+    },
+    {
+      "blocks": 3,
+      "filesz": 8,
+      "flags": 6,
+      "memsz": 78928,
+      "pa": "0x9020000",
+      "sha": "95cab0da85b5567d776386ba404245be4bc00f03d3b85ae28d1f8f5d0cd2ca41"
+    },
+    {
+      "blocks": 1,
+      "filesz": 0,
+      "flags": 6,
+      "memsz": 2048,
+      "pa": "0x9040000",
+      "sha": "e5a00aa9991ac8a5ee3109844d84a55583bd20572ad3ffcd42792f3c36b183ad"
+    }
+  ],
+  "source": {
+    "build.py": "bdaa312ce5df07d9cebe11117d9a9d2f4e6b2646531dfc104557136081e53ac4",
+    "gic.c": "c7744dda0fc24d6aaea1915af1b702bf717873d1d3ce8611c92cc66a05fe6c2f",
+    "irq.ld": "a56191180ee8adfafa5e71dfb82e3ad7d954e74f5baf67feeb205121fd621f92",
+    "main.c": "c20aa3fdb63fed3103cd373810569cebaba5b5c5f252f83ec836055533663366",
+    "start.S": "69330827b01f0c3f4eb9646c0a5b0b1f3fa8b1a8d3e9cc4fa699cbf548db77eb"
+  },
+  "sp": "0x9033450",
+  "stop": "0x90000d0",
+  "vector": "0x90000fc"
+}

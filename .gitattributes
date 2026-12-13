@@ -41,3 +41,4 @@
 # W3D1 r02 diagnostic RTL and replay files retain the pinned build bytes.
 /tests/dma/board/w3_standalone/diag/** text eol=lf
 /reports/P7-003/20261213-w3d-matrix/* text eol=lf
+/reports/P7-003/20261213-w3d-psirq/* text eol=lf

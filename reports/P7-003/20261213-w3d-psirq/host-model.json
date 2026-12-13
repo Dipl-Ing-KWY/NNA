@@ -1,0 +1,337 @@
+{
+  "bind_sha256": "613573f218950ac4e3a77bb72734ade1f87b0e22419540e07897730837934123",
+  "entry_sha256": "261041ab27cb4289da742e44d0c9e7a8f14268745e96a1028bb99917ffdadc10",
+  "model_only": true,
+  "tests": {
+    "aper": {
+      "counts": [
+        0,
+        0,
+        0
+      ],
+      "data_writes": 0,
+      "last": "PS_STOP C1 DEVCFG or GPIO clock",
+      "rc": 1
+    },
+    "bad_tap": {
+      "counts": [
+        0,
+        0,
+        0
+      ],
+      "data_writes": 0,
+      "last": "PS_STOP C1 TAP missing identity property name",
+      "rc": 1
+    },
+    "bp": {
+      "counts": [
+        0,
+        6,
+        0
+      ],
+      "data_writes": 6,
+      "last": "PS_STOP C5 CPU0 terminal hardware breakpoint unconfirmed",
+      "rc": 1
+    },
+    "c2": {
+      "counts": [
+        0,
+        6,
+        1
+      ],
+      "data_writes": 6,
+      "last": "PS_STOP C6 file digest mismatch: D:/Github_Project/NNA-PD/build/w3d/psirq/live01/fixture-1797178739073048500/psirq/c2/observation/after-out_c.bin",
+      "rc": 1
+    },
+    "changed": {
+      "counts": [
+        0,
+        6,
+        1
+      ],
+      "data_writes": 6,
+      "last": "PS_STOP C6 short previous rw",
+      "rc": 1
+    },
+    "cpu1": {
+      "counts": [
+        0,
+        0,
+        0
+      ],
+      "data_writes": 0,
+      "last": "PS_STOP C1 unexpected isolation or lock state",
+      "rc": 1
+    },
+    "dir": {
+      "counts": [
+        0,
+        0,
+        0
+      ],
+      "data_writes": 0,
+      "last": "PS_STOP C2 PA e000a284 expected 00000000 got ffffffff",
+      "rc": 1
+    },
+    "dirty": {
+      "counts": [
+        0,
+        0,
+        0
+      ],
+      "data_writes": 0,
+      "last": "PS_STOP C2 GIC enable, active or pending conflict",
+      "rc": 1
+    },
+    "enabled": {
+      "counts": [
+        0,
+        0,
+        0
+      ],
+      "data_writes": 0,
+      "last": "PS_STOP C2 GIC enable, active or pending conflict",
+      "rc": 1
+    },
+    "eos": {
+      "counts": [
+        0,
+        0,
+        0
+      ],
+      "data_writes": 0,
+      "last": "PS_STOP C1 unexpected FPGA state",
+      "rc": 1
+    },
+    "fiq": {
+      "counts": [
+        0,
+        0,
+        0
+      ],
+      "data_writes": 0,
+      "last": "PS_STOP C2 GIC enable, active or pending conflict",
+      "rc": 1
+    },
+    "freeze": {
+      "counts": [
+        0,
+        0,
+        0
+      ],
+      "data_writes": 0,
+      "last": "PS_STOP C2 reference window did not advance since E",
+      "rc": 1
+    },
+    "freq": {
+      "counts": [
+        0,
+        0,
+        0
+      ],
+      "data_writes": 0,
+      "last": "PS_STOP C2 bad clock",
+      "rc": 1
+    },
+    "guard": {
+      "counts": [
+        0,
+        0,
+        0
+      ],
+      "data_writes": 0,
+      "last": "PS_STOP C2 file digest mismatch: D:/Github_Project/NNA-PD/build/w3d/psirq/live01/fixture-1797178739073048500/psirq/guard/observation/before-ffn3_b.bin",
+      "rc": 1
+    },
+    "hostclock": {
+      "counts": [
+        0,
+        0,
+        0
+      ],
+      "data_writes": 0,
+      "last": "PS_STOP C2 host and reference disagree",
+      "rc": 1
+    },
+    "hp2": {
+      "counts": [
+        0,
+        0,
+        0
+      ],
+      "data_writes": 0,
+      "last": "PS_STOP C2 op=27 expected=00007b80 got=00000000",
+      "rc": 1
+    },
+    "legacy": {
+      "counts": [
+        0,
+        0,
+        0
+      ],
+      "data_writes": 0,
+      "last": "PS_STOP C2 op=01 expected=f6060003 got=f6060002",
+      "rc": 1
+    },
+    "ok": {
+      "counts": [
+        0,
+        6,
+        1
+      ],
+      "data_writes": 6,
+      "last": "PSIRQ_SESSION_OK",
+      "rc": 0
+    },
+    "old_token": {
+      "counts": [
+        0,
+        0,
+        0
+      ],
+      "data_writes": 0,
+      "last": "PS_STOP C1 short previous psq",
+      "rc": 1
+    },
+    "phase": {
+      "counts": [
+        0,
+        0,
+        0
+      ],
+      "data_writes": 0,
+      "last": "PS_STOP C2 op=21 expected=00000046 got=0000f046",
+      "rc": 1
+    },
+    "rc": {
+      "counts": [
+        0,
+        6,
+        1
+      ],
+      "data_writes": 6,
+      "last": "PS_STOP C5 target failed; inspect report, no new commands",
+      "rc": 1
+    },
+    "relock": {
+      "counts": [
+        0,
+        3,
+        0
+      ],
+      "data_writes": 6,
+      "last": "PS_STOP C4 PA f800000c expected 00000001 got 00000000",
+      "rc": 1
+    },
+    "reset": {
+      "counts": [
+        0,
+        3,
+        0
+      ],
+      "data_writes": 6,
+      "last": "PS_STOP C4 PA e000a06c expected 00000000 got d87f0000",
+      "rc": 1
+    },
+    "restore": {
+      "counts": [
+        0,
+        6,
+        1
+      ],
+      "data_writes": 6,
+      "last": "PS_STOP C5 GIC changed",
+      "rc": 1
+    },
+    "rpr": {
+      "counts": [
+        0,
+        0,
+        0
+      ],
+      "data_writes": 0,
+      "last": "PS_STOP C2 GIC enable, active or pending conflict",
+      "rc": 1
+    },
+    "seq": {
+      "counts": [
+        0,
+        0,
+        0
+      ],
+      "data_writes": 0,
+      "last": "PS_STOP C2 PA e000a06c expected 667f0000 got 00000000",
+      "rc": 1
+    },
+    "spurious": {
+      "counts": [
+        0,
+        6,
+        1
+      ],
+      "data_writes": 6,
+      "last": "PS_STOP C5 IRQ evidence 1",
+      "rc": 1
+    },
+    "stage": {
+      "counts": [
+        0,
+        0,
+        0
+      ],
+      "data_writes": 6,
+      "last": "PS_STOP C3 PA byte mismatch: 0x09040000",
+      "rc": 1
+    },
+    "stale": {
+      "counts": [
+        0,
+        0,
+        0
+      ],
+      "data_writes": 0,
+      "last": "PS_STOP C2 EMIO no stable response op=21 seq=103",
+      "rc": 1
+    },
+    "timeout": {
+      "counts": [
+        0,
+        6,
+        1
+      ],
+      "data_writes": 6,
+      "last": "PS_STOP C5 timeout",
+      "rc": 1
+    },
+    "token": {
+      "counts": [
+        0,
+        6,
+        1
+      ],
+      "data_writes": 6,
+      "last": "PS_STOP C5 IRQ evidence 0",
+      "rc": 1
+    },
+    "vbar": {
+      "counts": [
+        0,
+        6,
+        0
+      ],
+      "data_writes": 6,
+      "last": "PS_STOP C5 not expected active VBAR vbar: 08100000",
+      "rc": 1
+    },
+    "wrong_pc": {
+      "counts": [
+        0,
+        0,
+        0
+      ],
+      "data_writes": 0,
+      "last": "PS_STOP C1 CPU0 not stopped at 081000cc",
+      "rc": 1
+    }
+  }
+}
