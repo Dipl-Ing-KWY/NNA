@@ -1,0 +1,594 @@
+{
+  "offline": true,
+  "board_test": false,
+  "elf_sha256": "0890f70dca15293eca3409f0e23b5de8b94e102b7202a4bf19e1c75021ce70f6",
+  "operation_cases": 12,
+  "invalid_handoffs": 4,
+  "pairs": [
+    {
+      "pair": 1,
+      "mode": "FULL",
+      "jobs": [
+        {
+          "job": "FFN3",
+          "ops": 73,
+          "frames": 146,
+          "words_per_scan": 48128,
+          "irq": 63,
+          "eoi": 63,
+          "op16_bytes": 143360,
+          "op17_bytes": 24576,
+          "split_reads": [
+            76800,
+            66560
+          ],
+          "begin": 136510000,
+          "end": 188209000,
+          "descriptor": 145010000
+        },
+        {
+          "job": "OUT",
+          "ops": 73,
+          "frames": 146,
+          "words_per_scan": 148480,
+          "irq": 63,
+          "eoi": 63,
+          "op16_bytes": 544768,
+          "op17_bytes": 24576,
+          "split_reads": [
+            291840,
+            252928
+          ],
+          "begin": 188210000,
+          "end": 239921000,
+          "descriptor": 196716000
+        }
+      ],
+      "simulated_ticks": {
+        "whole_program_gt": 244878000,
+        "pair_with_intercheck_gt": 103411000,
+        "calls_only_gt": 103410000,
+        "extra_ffn3_gt": 0,
+        "prep_gt": 0
+      },
+      "report_sha256": "a6229b9291f16e4ec2c4d3b42c6eb55998109273e2141629ab2435615000557f",
+      "audit_sha256": "a4fe985ad573ef860dd208932fe90b1d6e4db140a96dbe351facf6b02de90462"
+    },
+    {
+      "pair": 2,
+      "mode": "LIGHT",
+      "jobs": [
+        {
+          "job": "FFN3",
+          "ops": 64,
+          "frames": 128,
+          "words_per_scan": 108,
+          "irq": 63,
+          "eoi": 63,
+          "op16_bytes": 143360,
+          "op17_bytes": 24576,
+          "split_reads": [
+            76800,
+            66560
+          ],
+          "begin": 136512000,
+          "end": 181835000,
+          "descriptor": 145010000
+        },
+        {
+          "job": "OUT",
+          "ops": 64,
+          "frames": 128,
+          "words_per_scan": 108,
+          "irq": 63,
+          "eoi": 63,
+          "op16_bytes": 544768,
+          "op17_bytes": 24576,
+          "split_reads": [
+            291840,
+            252928
+          ],
+          "begin": 181838000,
+          "end": 227161000,
+          "descriptor": 190336000
+        }
+      ],
+      "simulated_ticks": {
+        "whole_program_gt": 232118000,
+        "pair_with_intercheck_gt": 90649000,
+        "calls_only_gt": 90646000,
+        "extra_ffn3_gt": 1000,
+        "prep_gt": 1000
+      },
+      "report_sha256": "5a5e6e2cda83fea79584d54773269e0b42e369329a39b65357e9620fc667ab9b",
+      "audit_sha256": "5011fafcc62624da14789ca29a59f83014408bf8b4c7e575c2c3939b644576bb"
+    },
+    {
+      "pair": 3,
+      "mode": "FAST",
+      "jobs": [
+        {
+          "job": "FFN3",
+          "ops": 50,
+          "frames": 100,
+          "words_per_scan": 0,
+          "irq": 63,
+          "eoi": 63,
+          "op16_bytes": 143360,
+          "op17_bytes": 24576,
+          "split_reads": null,
+          "begin": 136512000,
+          "end": 171923000,
+          "descriptor": 141470000
+        },
+        {
+          "job": "OUT",
+          "ops": 50,
+          "frames": 100,
+          "words_per_scan": 0,
+          "irq": 63,
+          "eoi": 63,
+          "op16_bytes": 544768,
+          "op17_bytes": 24576,
+          "split_reads": null,
+          "begin": 171926000,
+          "end": 207337000,
+          "descriptor": 176884000
+        }
+      ],
+      "simulated_ticks": {
+        "whole_program_gt": 212294000,
+        "pair_with_intercheck_gt": 70825000,
+        "calls_only_gt": 70822000,
+        "extra_ffn3_gt": 1000,
+        "prep_gt": 1000
+      },
+      "report_sha256": "5caa7d51cee878c204ebc77da436434da414f4b3df0e9ee9362be528a80dc343",
+      "audit_sha256": "e7e26f44a9d8b9b11ae166717efedfb9251f1a666589a6ec4befbff43b2b3219"
+    },
+    {
+      "pair": 4,
+      "mode": "LIGHT",
+      "jobs": [
+        {
+          "job": "FFN3",
+          "ops": 64,
+          "frames": 128,
+          "words_per_scan": 108,
+          "irq": 63,
+          "eoi": 63,
+          "op16_bytes": 143360,
+          "op17_bytes": 24576,
+          "split_reads": [
+            76800,
+            66560
+          ],
+          "begin": 139250000,
+          "end": 210200000,
+          "descriptor": 152550000
+        },
+        {
+          "job": "OUT",
+          "ops": 64,
+          "frames": 128,
+          "words_per_scan": 108,
+          "irq": 63,
+          "eoi": 63,
+          "op16_bytes": 544768,
+          "op17_bytes": 24576,
+          "split_reads": [
+            291840,
+            252928
+          ],
+          "begin": 210350000,
+          "end": 281400000,
+          "descriptor": 223650000
+        }
+      ],
+      "simulated_ticks": {
+        "whole_program_gt": 289150000,
+        "pair_with_intercheck_gt": 142150000,
+        "calls_only_gt": 142000000,
+        "extra_ffn3_gt": 50000,
+        "prep_gt": 50000
+      },
+      "report_sha256": "769a36b14b9240466a3a12a396959211da66c5c50a3e9b867e57c568e36e62db",
+      "audit_sha256": "62da8615f6691904297d852ffe06995f8b5a755465276856a0fdf7a35fc4dcee"
+    },
+    {
+      "pair": 5,
+      "mode": "FAST",
+      "jobs": [
+        {
+          "job": "FFN3",
+          "ops": 50,
+          "frames": 100,
+          "words_per_scan": 0,
+          "irq": 63,
+          "eoi": 63,
+          "op16_bytes": 143360,
+          "op17_bytes": 24576,
+          "split_reads": null,
+          "begin": 139250000,
+          "end": 194800000,
+          "descriptor": 147050000
+        },
+        {
+          "job": "OUT",
+          "ops": 50,
+          "frames": 100,
+          "words_per_scan": 0,
+          "irq": 63,
+          "eoi": 63,
+          "op16_bytes": 544768,
+          "op17_bytes": 24576,
+          "split_reads": null,
+          "begin": 194950000,
+          "end": 250600000,
+          "descriptor": 202750000
+        }
+      ],
+      "simulated_ticks": {
+        "whole_program_gt": 258350000,
+        "pair_with_intercheck_gt": 111350000,
+        "calls_only_gt": 111200000,
+        "extra_ffn3_gt": 50000,
+        "prep_gt": 50000
+      },
+      "report_sha256": "0a36fdd077a531e396726629d4e2488ad95407a083b5eebb4fc26900973088c1",
+      "audit_sha256": "d03e2062d8ec04ed8c4f04a6bd7d7c38c79ecbacdc203f43413d17d329b1efef"
+    },
+    {
+      "pair": 6,
+      "mode": "FULL",
+      "jobs": [
+        {
+          "job": "FFN3",
+          "ops": 73,
+          "frames": 146,
+          "words_per_scan": 48128,
+          "irq": 63,
+          "eoi": 63,
+          "op16_bytes": 143360,
+          "op17_bytes": 24576,
+          "split_reads": [
+            76800,
+            66560
+          ],
+          "begin": 139150000,
+          "end": 220000000,
+          "descriptor": 152450000
+        },
+        {
+          "job": "OUT",
+          "ops": 73,
+          "frames": 146,
+          "words_per_scan": 148480,
+          "irq": 63,
+          "eoi": 63,
+          "op16_bytes": 544768,
+          "op17_bytes": 24576,
+          "split_reads": [
+            291840,
+            252928
+          ],
+          "begin": 220050000,
+          "end": 301000000,
+          "descriptor": 233350000
+        }
+      ],
+      "simulated_ticks": {
+        "whole_program_gt": 308750000,
+        "pair_with_intercheck_gt": 161850000,
+        "calls_only_gt": 161800000,
+        "extra_ffn3_gt": 0,
+        "prep_gt": 0
+      },
+      "report_sha256": "3e4818a9b54ffe28ca817216b40db63dc653b269dc36d635bd995b5186c42219",
+      "audit_sha256": "8eb33815ea1805acd7486a3976ffec1cfec3ff68c1065e5d07b41bed07dbf352"
+    },
+    {
+      "pair": 7,
+      "mode": "FAST",
+      "jobs": [
+        {
+          "job": "FFN3",
+          "ops": 50,
+          "frames": 100,
+          "words_per_scan": 0,
+          "irq": 63,
+          "eoi": 63,
+          "op16_bytes": 143360,
+          "op17_bytes": 24576,
+          "split_reads": null,
+          "begin": 136512000,
+          "end": 171925000,
+          "descriptor": 141470000
+        },
+        {
+          "job": "OUT",
+          "ops": 50,
+          "frames": 100,
+          "words_per_scan": 0,
+          "irq": 63,
+          "eoi": 63,
+          "op16_bytes": 544768,
+          "op17_bytes": 24576,
+          "split_reads": null,
+          "begin": 171928000,
+          "end": 207339000,
+          "descriptor": 176886000
+        }
+      ],
+      "simulated_ticks": {
+        "whole_program_gt": 212296000,
+        "pair_with_intercheck_gt": 70827000,
+        "calls_only_gt": 70824000,
+        "extra_ffn3_gt": 1000,
+        "prep_gt": 1000
+      },
+      "report_sha256": "26b8e4ae85b3c7a36d9f6b4a8bb462531d3db50d370bb568fa97b6d24887886a",
+      "audit_sha256": "e7e26f44a9d8b9b11ae166717efedfb9251f1a666589a6ec4befbff43b2b3219"
+    },
+    {
+      "pair": 8,
+      "mode": "FULL",
+      "jobs": [
+        {
+          "job": "FFN3",
+          "ops": 73,
+          "frames": 146,
+          "words_per_scan": 48128,
+          "irq": 63,
+          "eoi": 63,
+          "op16_bytes": 143360,
+          "op17_bytes": 24576,
+          "split_reads": [
+            76800,
+            66560
+          ],
+          "begin": 136510000,
+          "end": 188211000,
+          "descriptor": 145010000
+        },
+        {
+          "job": "OUT",
+          "ops": 73,
+          "frames": 146,
+          "words_per_scan": 148480,
+          "irq": 63,
+          "eoi": 63,
+          "op16_bytes": 544768,
+          "op17_bytes": 24576,
+          "split_reads": [
+            291840,
+            252928
+          ],
+          "begin": 188212000,
+          "end": 239923000,
+          "descriptor": 196718000
+        }
+      ],
+      "simulated_ticks": {
+        "whole_program_gt": 244880000,
+        "pair_with_intercheck_gt": 103413000,
+        "calls_only_gt": 103412000,
+        "extra_ffn3_gt": 0,
+        "prep_gt": 0
+      },
+      "report_sha256": "fcc845658833cc91c6324c56a8f012f858a152133d4fb564e90b2fed4243cf9e",
+      "audit_sha256": "a4fe985ad573ef860dd208932fe90b1d6e4db140a96dbe351facf6b02de90462"
+    },
+    {
+      "pair": 9,
+      "mode": "LIGHT",
+      "jobs": [
+        {
+          "job": "FFN3",
+          "ops": 64,
+          "frames": 128,
+          "words_per_scan": 108,
+          "irq": 63,
+          "eoi": 63,
+          "op16_bytes": 143360,
+          "op17_bytes": 24576,
+          "split_reads": [
+            76800,
+            66560
+          ],
+          "begin": 136512000,
+          "end": 181837000,
+          "descriptor": 145010000
+        },
+        {
+          "job": "OUT",
+          "ops": 64,
+          "frames": 128,
+          "words_per_scan": 108,
+          "irq": 63,
+          "eoi": 63,
+          "op16_bytes": 544768,
+          "op17_bytes": 24576,
+          "split_reads": [
+            291840,
+            252928
+          ],
+          "begin": 181840000,
+          "end": 227163000,
+          "descriptor": 190338000
+        }
+      ],
+      "simulated_ticks": {
+        "whole_program_gt": 232120000,
+        "pair_with_intercheck_gt": 90651000,
+        "calls_only_gt": 90648000,
+        "extra_ffn3_gt": 1000,
+        "prep_gt": 1000
+      },
+      "report_sha256": "c6aaff1f7e8f5c46810c690583142b9adbe74cc9de7fd99f7265e10ff3cb5b27",
+      "audit_sha256": "5011fafcc62624da14789ca29a59f83014408bf8b4c7e575c2c3939b644576bb"
+    }
+  ],
+  "fail_stop": [
+    {
+      "case": "unknown-mode",
+      "rejected_pair": 1,
+      "following_calls": 0
+    },
+    {
+      "case": "tamper-inverse",
+      "rejected_pair": 2,
+      "following_calls": 0
+    },
+    {
+      "case": "wrong-post-mode",
+      "rejected_pair": 3,
+      "following_calls": 0
+    },
+    {
+      "case": "missing-poison",
+      "rejected_pair": 2,
+      "following_calls": 0
+    },
+    {
+      "case": "missing-tail",
+      "rejected_pair": 9,
+      "following_calls": 0
+    },
+    {
+      "case": "no-intercheck",
+      "rejected_pair": 3,
+      "following_calls": 0
+    },
+    {
+      "case": "extra-scan-claim",
+      "rejected_pair": 3,
+      "following_calls": 0
+    },
+    {
+      "case": "bad-full-count",
+      "rejected_pair": 1,
+      "following_calls": 0
+    },
+    {
+      "case": "bad-light-sample-count",
+      "rejected_pair": 2,
+      "following_calls": 0
+    },
+    {
+      "case": "no-op-trace",
+      "rejected_pair": 6,
+      "following_calls": 0
+    },
+    {
+      "case": "irq",
+      "rejected_pair": 3,
+      "following_calls": 0
+    },
+    {
+      "case": "bad-eoi",
+      "rejected_pair": 8,
+      "following_calls": 0
+    },
+    {
+      "case": "bad-return",
+      "rejected_pair": 4,
+      "following_calls": 0
+    },
+    {
+      "case": "terminal",
+      "rejected_pair": 6,
+      "following_calls": 0
+    },
+    {
+      "case": "wrong-order",
+      "rejected_pair": 5,
+      "following_calls": 0
+    },
+    {
+      "case": "wrong-job",
+      "rejected_pair": 3,
+      "following_calls": 0
+    },
+    {
+      "case": "timer-disabled",
+      "rejected_pair": 2,
+      "following_calls": 0
+    },
+    {
+      "case": "timer-step",
+      "rejected_pair": 1,
+      "following_calls": 0
+    },
+    {
+      "case": "expired",
+      "rejected_pair": 8,
+      "following_calls": 0
+    },
+    {
+      "case": "counter",
+      "rejected_pair": 3,
+      "following_calls": 0
+    },
+    {
+      "case": "bad-frames",
+      "rejected_pair": 3,
+      "following_calls": 0
+    },
+    {
+      "case": "bad-split-claim",
+      "rejected_pair": 3,
+      "following_calls": 0
+    },
+    {
+      "case": "bad-descriptor",
+      "rejected_pair": 7,
+      "following_calls": 0
+    },
+    {
+      "case": "clock",
+      "rejected_pair": 2,
+      "following_calls": 0
+    },
+    {
+      "case": "stale-c",
+      "rejected_pair": 3,
+      "following_calls": 0
+    },
+    {
+      "case": "out-final-word",
+      "rejected_pair": 9,
+      "following_calls": 0
+    },
+    {
+      "case": "out-guard",
+      "rejected_pair": 6,
+      "following_calls": 0
+    },
+    {
+      "case": "weight",
+      "rejected_pair": 2,
+      "following_calls": 0
+    },
+    {
+      "case": "activation",
+      "rejected_pair": 1,
+      "following_calls": 0
+    },
+    {
+      "case": "wrong-profile",
+      "rejected_pair": 5,
+      "following_calls": 0
+    },
+    {
+      "case": "truncated-audit",
+      "rejected_pair": 6,
+      "following_calls": 0
+    },
+    {
+      "case": "zero-interval",
+      "rejected_pair": 7,
+      "following_calls": 0
+    }
+  ]
+}

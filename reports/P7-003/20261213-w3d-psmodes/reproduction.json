@@ -1,0 +1,125 @@
+{
+  "core": {
+    "offline": true,
+    "board_test": false,
+    "deployable": false,
+    "part": "core",
+    "source": {
+      "main.c": "4c21dc1ba24d6ff27c10ae56abc9df6d5a1ffd056027642c8c208382bc2442b2",
+      "start.S": "9cf1985985d2cf413933073e9599a099b8cad2cd17653a47c92ebd0655d12c0b",
+      "gic.c": "e821737ffa8e6b9d16a1b439d22c4a34ffedcbd83529177f61c0ad5c567929b2",
+      "irq.ld": "e8368c2413b5a42d06a30e80c734def52877551e951f5cd9d89f14308bdb735e",
+      "build.py": "e77ca362ed5fe6e6922033defa79e16d7389de8e565e24d42e109faf5ba59c97",
+      "modes.py": "03974d3a468d7a642f06163bdf98aec061509fd092a46d0e09df99172ea7964b",
+      "contract.txt": "f8c48c14921090356190e75ec4ccccc623974eb3da2f38d7e457741d2123d4a4",
+      "timing.py": "99b925e3b06d2a5a0d9de078fda72d940a9bae0a190d18e5b3f648fa88f60014",
+      "replay.py": "cd28457a4d45461f7ef55d3f9572342cd5341cc4d128316f3e442cc0463858f7",
+      "rtl.py": "4096f62c97d426249402ff92000fb0a99d8106a80c1d01af4782820c98f17c05",
+      "guest_trace.svh": "70b56a5c7beee2b3cf77be3849af279ee8ea64e9efa3c9ea5db32939d928605a"
+    },
+    "elf_sha256": "0890f70dca15293eca3409f0e23b5de8b94e102b7202a4bf19e1c75021ce70f6",
+    "selector_frames": {
+      "FULL": 146,
+      "LIGHT": 128,
+      "FAST": 100
+    },
+    "guest_ddr_words": {
+      "FULL": [
+        {
+          "in_read": 192512,
+          "out_read": 96256,
+          "in_write": 6144,
+          "out_write": 0,
+          "reference": 174080
+        },
+        {
+          "in_read": 593920,
+          "out_read": 296960,
+          "in_write": 6144,
+          "out_write": 0,
+          "reference": 575488
+        }
+      ],
+      "LIGHT": [
+        {
+          "in_read": 216,
+          "out_read": 192512,
+          "in_write": 0,
+          "out_write": 6144,
+          "reference": 192
+        },
+        {
+          "in_read": 216,
+          "out_read": 445440,
+          "in_write": 0,
+          "out_write": 6144,
+          "reference": 192
+        }
+      ],
+      "FAST": [
+        {
+          "in_read": 0,
+          "out_read": 192512,
+          "in_write": 0,
+          "out_write": 6144,
+          "reference": 0
+        },
+        {
+          "in_read": 0,
+          "out_read": 445440,
+          "in_write": 0,
+          "out_write": 6144,
+          "reference": 0
+        }
+      ]
+    },
+    "timing_cases": 81,
+    "rtl_matched_int32": 36864,
+    "host_negative": 36,
+    "planned_pairs": 9,
+    "logs": {
+      "build.log": "432a17299e6cda034495e35b681fe814e1664015ca834883ebac2cf3ec03fca5",
+      "modes.log": "415007a76ab4bde22d63de5ab7ed6a48ae6059c7947dba547326510f37e709f0",
+      "replay.log": "ee9b6fbb5c65e3e13fc23f26cbc00f6e87a183ff5a9e109349baac1ca473f49d",
+      "rtl.log": "736d1cbc8089f9f94e9a28cfa31cf71d655597b4249b0a800379ffb2734adb15",
+      "timing.log": "9d2319e4a6d50b74af14c89553e174e44df9b587fcebf23fc9b34e4eedcf301d"
+    }
+  },
+  "independent": {
+    "offline": true,
+    "board_test": false,
+    "deployable": false,
+    "part": "independent",
+    "source": {
+      "main.c": "4c21dc1ba24d6ff27c10ae56abc9df6d5a1ffd056027642c8c208382bc2442b2",
+      "start.S": "9cf1985985d2cf413933073e9599a099b8cad2cd17653a47c92ebd0655d12c0b",
+      "gic.c": "e821737ffa8e6b9d16a1b439d22c4a34ffedcbd83529177f61c0ad5c567929b2",
+      "irq.ld": "e8368c2413b5a42d06a30e80c734def52877551e951f5cd9d89f14308bdb735e",
+      "build.py": "e77ca362ed5fe6e6922033defa79e16d7389de8e565e24d42e109faf5ba59c97",
+      "modes.py": "03974d3a468d7a642f06163bdf98aec061509fd092a46d0e09df99172ea7964b",
+      "contract.txt": "f8c48c14921090356190e75ec4ccccc623974eb3da2f38d7e457741d2123d4a4",
+      "verify/run_harness.py": "7e37fd8c6dd68b848cf39351254b6df0a71f74a4974d1e6a96f45ba819ce329c",
+      "verify/run_suite.py": "a3be6de6d7a9c5ba4254eb6b4eead783d065cf3154d0252f2c15f6b73a2e1225",
+      "verify/criteria.md": "e48d33aa10895fb17325434df256abf86f1b3f41e55d730ff7f02b3cfb84d65b"
+    },
+    "elf_sha256": "0890f70dca15293eca3409f0e23b5de8b94e102b7202a4bf19e1c75021ce70f6",
+    "selector_frames": {
+      "FULL": 146,
+      "LIGHT": 128,
+      "FAST": 100
+    },
+    "independent_cases": 18,
+    "logs": {
+      "build.log": "432a17299e6cda034495e35b681fe814e1664015ca834883ebac2cf3ec03fca5",
+      "modes.log": "415007a76ab4bde22d63de5ab7ed6a48ae6059c7947dba547326510f37e709f0",
+      "run_suite.log": "ab6782a236db547bc61a0e40607305809877a6cc6ca0dae916316f99e75aab28"
+    }
+  },
+  "core_work": "build/pm-oxmig78d",
+  "independent_work": "build/pm-kdxsrnpm",
+  "elf_image_equal": true,
+  "load_segments_equal": 3,
+  "original_and_fresh_trace_equal": true,
+  "full_light_fast_results_equal": true,
+  "measured_board_timing": null
+}

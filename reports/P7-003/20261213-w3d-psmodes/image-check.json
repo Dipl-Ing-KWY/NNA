@@ -1,0 +1,57 @@
+{
+  "elf_sha256": "0890f70dca15293eca3409f0e23b5de8b94e102b7202a4bf19e1c75021ce70f6",
+  "entry": "0x9300000",
+  "stop": "0x93000d0",
+  "sp": "0x9333490",
+  "audit": "0x9320050",
+  "vector": "0x93000fc",
+  "loads": [
+    {
+      "pa": "0x9300000",
+      "filesz": 63456,
+      "memsz": 63456,
+      "sha": "1f8b5b6803d09d4cc4d57f2740b375d64a1e671a17293c4f37f4b9a0f376c389",
+      "flags": 5,
+      "blocks": 2
+    },
+    {
+      "pa": "0x9320000",
+      "filesz": 8,
+      "memsz": 78992,
+      "sha": "18a4490fb0993da54a769dbbd373f8e5e6e515494644fba72a217ffa11a61f6b",
+      "flags": 6,
+      "blocks": 3
+    },
+    {
+      "pa": "0x9340000",
+      "filesz": 0,
+      "memsz": 2048,
+      "sha": "e5a00aa9991ac8a5ee3109844d84a55583bd20572ad3ffcd42792f3c36b183ad",
+      "flags": 6,
+      "blocks": 1
+    }
+  ],
+  "deployable": false,
+  "contract": "W3D1 r02 P0/P1 PSMODES 0.4",
+  "mode_prefill": {
+    "report_words": [
+      448,
+      449,
+      450
+    ],
+    "magic": "0x4d4f4445",
+    "mode_values": {
+      "FULL": 0,
+      "LIGHT": 1,
+      "FAST": 2
+    },
+    "complement": "~mode"
+  },
+  "source": {
+    "main.c": "4c21dc1ba24d6ff27c10ae56abc9df6d5a1ffd056027642c8c208382bc2442b2",
+    "start.S": "9cf1985985d2cf413933073e9599a099b8cad2cd17653a47c92ebd0655d12c0b",
+    "irq.ld": "e8368c2413b5a42d06a30e80c734def52877551e951f5cd9d89f14308bdb735e",
+    "gic.c": "e821737ffa8e6b9d16a1b439d22c4a34ffedcbd83529177f61c0ad5c567929b2",
+    "build.py": "e77ca362ed5fe6e6922033defa79e16d7389de8e565e24d42e109faf5ba59c97"
+  }
+}
