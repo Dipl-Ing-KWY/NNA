@@ -1,0 +1,11 @@
+STAGE B1 0
+BEGIN CONNECT 62 {connect -url tcp:localhost:3121}
+RESULT CONNECT 74 tcfchan#0
+BEGIN TAP 82 {jtag targets -target-properties}
+RESULT TAP 521 {{target_ctx jsn-JTAG-HS1-210512180081 level 0 node_id 1 is_open 1 is_active 1 is_current 0 name {Digilent JTAG-HS1 210512180081} jtag_cable_name {Digilent JTAG-HS1 210512180081} state {} jtag_cable_manufacturer Digilent jtag_cable_product JTAG-HS1 jtag_cable_serial 210512180081} {target_ctx jsn-JTAG-HS1-210512180081-4ba00477-0 level 1 node_id 2 is_open 1 is_active 1 is_current 0 name arm_dap jtag_cable_name {Digilent JTAG-HS1 210512180081} state {} jtag_cable_manufacturer Digilent jtag_cable_product JTAG-HS1 jtag_cable_serial 210512180081 idcode 4ba00477 irlen 4} {target_ctx jsn-JTAG-HS1-210512180081-23727093-0 level 1 node_id 3 is_open 1 is_active 1 is_current 0 name xc7z020 jtag_cable_name {Digilent JTAG-HS1 210512180081} state {} jtag_cable_manufacturer Digilent jtag_cable_product JTAG-HS1 jtag_cable_serial 210512180081 idcode 23727093 irlen 6 is_fpga 1}}
+BEGIN ALL 530 {targets -target-properties}
+RESULT ALL 534 {}
+COUNT ALL 0
+BEGIN DISCONNECT 535 disconnect
+RESULT DISCONNECT 536 {}
+DISCONNECTED

@@ -1,0 +1,48 @@
+{
+  "model_only": true,
+  "base_sha256": "405bacc393bfa5d6252237139015e0233220f87246cf552d320ed98bd166f312",
+  "mutations": {
+    "mode_readback": {
+      "rejected": true,
+      "member": "build/w3d/psmodes/board02/observation/pair9/read-2-0x09340000.bin",
+      "offset": 1796,
+      "diagnostic": "AssertionError"
+    },
+    "guard": {
+      "rejected": true,
+      "member": "build/w3d/psmodes/board02/observation/pair1/after-ffn3_b.bin",
+      "offset": 401,
+      "diagnostic": "AssertionError: ('ffn3_b', 'guard differs from canonical fixture')"
+    },
+    "out_payload": {
+      "rejected": true,
+      "member": "build/w3d/psmodes/board02/observation/pair1/after-out_c.bin",
+      "offset": 4450,
+      "diagnostic": "AssertionError: ('out_c', 'captured result differs from independent INT32 dot')"
+    },
+    "irq63": {
+      "rejected": true,
+      "member": "build/w3d/psmodes/board02/observation/pair1/irq-report.bin",
+      "offset": 388,
+      "diagnostic": "AssertionError"
+    },
+    "trace": {
+      "rejected": true,
+      "member": "build/w3d/psmodes/board02/observation/pair1/irq-trace.bin",
+      "offset": 0,
+      "diagnostic": "AssertionError: (0, '0x23', '0x7376e7e', 34, 121073278)"
+    },
+    "rx": {
+      "rejected": true,
+      "member": "build/w3d/psmodes/board02/observation/pair3/rx-after.bin",
+      "offset": 202,
+      "diagnostic": "AssertionError"
+    },
+    "dual_hp_log": {
+      "rejected": true,
+      "member": "build/w3d/psmodes/board02/tap.stdout",
+      "offset": 240960,
+      "diagnostic": "AssertionError"
+    }
+  }
+}

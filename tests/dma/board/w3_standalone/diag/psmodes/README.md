@@ -35,11 +35,13 @@ D:/Python/python.exe -I -B tests/dma/board/w3_standalone/diag/psmodes/reproduce.
 - [replay.py](replay.py) 复核 ARM 报告、操作轨迹和九组调度。RTL 写回提供 C，固定数据提供 A、B 和保护区。每个模式仅有一轮独立 RTL 两项计算，九组使用三套已核验结果和相应 ARM 轨迹。故障注入验证主机拒绝后不会调用下一组。
 - [独立套件](verify/run_suite.py) 从独立判据执行同一份 ARM ELF。模拟时钟和主机运行用时均不能换算成实板吞吐。
 
-## 后续实测记录口径
+## 板测结果与离线复算
 
-待板卡空闲并具备独占条件，重新确认实际板型、无卡 JTAG 启动、供电和停点、r02 身份及版本、CPU1 隔离、缓存与内存所有权、GT、GIC 和实际时钟。原会话连续性待重建，旧脚本和旧回执不能直接复用。当前候选保持 `deployable=false`。
+同次无卡 JTAG 供电下，使用同一份 r02 和三模式 ELF 完成九组板测。18 次 IRQ63 和 110,592 个 INT32 结果均通过独立复算。完整调用、组内复核和组级计时分别见[实测报告](../../../../../../reports/P7-003/20261213-w3d-psmodes-board/summary.md)。本诊断保持 `deployable=false`。
 
-建议顺序为 FULL、LIGHT、FAST / LIGHT、FAST、FULL / FAST、FULL、LIGHT。每组均 FFN3 后 OUT，M=32，K 分别为 640、2432，N=192。每组之前须确认所有硬件门槛和前组结果，组内不切换模式或复位。每次失败保留首错和原始证据，隔离内存，禁止自动重试。
+[复算脚本](verify/replay_board.py)只读本地证据包，并检查主机记录、ARM 轨迹、各项中断、双侧保护区与独立整数点积。运行时使用报告所列 SHA-256。核验不连接硬件。
+
+实测顺序为 FULL、LIGHT、FAST / LIGHT、FAST、FULL / FAST、FULL、LIGHT。每组均 FFN3 后 OUT，M=32，K 分别为 640、2432，N=192。每组之前须确认所有硬件门槛和前组结果，组内不切换模式或复位。每次失败保留首错和原始证据，隔离内存，禁止自动重试。
 
 单项使用 r44 到 r57，描述符至返回另报 r46 到 r57。计时单位按同组校准的 GT 与实测参考换算。以下四个窗口分开记录，比较每模式三次中位数。
 

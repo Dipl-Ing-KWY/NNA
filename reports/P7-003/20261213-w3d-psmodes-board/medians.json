@@ -1,0 +1,444 @@
+{
+  "medians": {
+    "FULL": {
+      "FFN3": {
+        "K": 640,
+        "call_ms": 190.3028217,
+        "jobs_per_s": 5.2547828,
+        "ps_gops": 0.0413253,
+        "descriptor_ms": 146.127726,
+        "start_ms": 98.5840728,
+        "pre_descriptor_ms": 44.1742736,
+        "desc_start_ms": 47.5432982,
+        "start_isr_us": 340.7772783,
+        "irq_wait_return_ms": 1.0619471,
+        "status_ms": 10.5651127,
+        "telemetry_ms": 42.722038,
+        "ack_eoi_ms": 27.4693411,
+        "post_eoi_ms": 16.7659823,
+        "frames": 146,
+        "frame_gap_ms": 154.2375879,
+        "gap_pct": 81.0520447,
+        "pl_cycles": 33995,
+        "pl_us": 339.9782522,
+        "pl_gops": 23.1318325,
+        "pl_mhz": 99.9917,
+        "pl_read_MBps": 421.6740308,
+        "read_B": 143360,
+        "write_B": 24576,
+        "hp0_read_B": 76800,
+        "hp2_read_B": 66560,
+        "irq63_count": 1,
+        "iar": 63,
+        "eoir": 63,
+        "scan_words_each": 48128,
+        "min_gap_gt": 350009,
+        "min_ms": 190.29249559108027,
+        "max_ms": 190.30372611801943
+      },
+      "OUT": {
+        "K": 2432,
+        "call_ms": 328.3613528,
+        "jobs_per_s": 3.0454254,
+        "ps_gops": 0.0910108,
+        "descriptor_ms": 206.809937,
+        "start_ms": 159.2666775,
+        "pre_descriptor_ms": 121.5514158,
+        "desc_start_ms": 47.5439292,
+        "start_isr_us": 937.7270642,
+        "irq_wait_return_ms": 1.0615631,
+        "status_ms": 10.5648072,
+        "telemetry_ms": 69.0881163,
+        "ack_eoi_ms": 27.4694815,
+        "post_eoi_ms": 51.0829778,
+        "frames": 146,
+        "frame_gap_ms": 154.6540285,
+        "gap_pct": 47.0985357,
+        "pl_cycles": 93674,
+        "pl_us": 936.8171,
+        "pl_gops": 31.8999472,
+        "pl_mhz": 99.9917,
+        "pl_read_MBps": 581.5094536,
+        "read_B": 544768,
+        "write_B": 24576,
+        "hp0_read_B": 291840,
+        "hp2_read_B": 252928,
+        "irq63_count": 1,
+        "iar": 63,
+        "eoir": 63,
+        "scan_words_each": 148480,
+        "min_gap_gt": 350009,
+        "min_ms": 328.34689283060334,
+        "max_ms": 328.3682769155006
+      },
+      "PAIR": {
+        "gt_mhz": 333.3056727,
+        "fclk_mhz": 99.9917,
+        "calls_ms": 518.6607725,
+        "ffn3_to_out_ms": 518.666509,
+        "gt_window_ms": 1307.996376,
+        "intercheck_ms": 0.0,
+        "prep_ms": 0.0,
+        "host_staging_ms": 4494,
+        "host_reset_ms": 1302,
+        "host_run_and_receipt_ms": 2755,
+        "host_audit_ms": 17050,
+        "gt_pl_lo": 3.3333209,
+        "gt_pl_hi": 3.3333459
+      }
+    },
+    "LIGHT": {
+      "FFN3": {
+        "K": 640,
+        "call_ms": 135.3833826,
+        "jobs_per_s": 7.3864309,
+        "ps_gops": 0.0580893,
+        "descriptor_ms": 109.9464442,
+        "start_ms": 62.4034933,
+        "pre_descriptor_ms": 25.4376844,
+        "desc_start_ms": 47.5427824,
+        "start_isr_us": 340.8043467,
+        "irq_wait_return_ms": 1.0614791,
+        "status_ms": 10.5644851,
+        "telemetry_ms": 23.3068026,
+        "ack_eoi_ms": 27.4702549,
+        "post_eoi_ms": 0.000255,
+        "frames": 128,
+        "frame_gap_ms": 134.4299313,
+        "gap_pct": 99.2957015,
+        "pl_cycles": 33975,
+        "pl_us": 339.7782016,
+        "pl_gops": 23.1454518,
+        "pl_mhz": 99.9917,
+        "pl_read_MBps": 421.9222991,
+        "read_B": 143360,
+        "write_B": 24576,
+        "hp0_read_B": 76800,
+        "hp2_read_B": 66560,
+        "irq63_count": 1,
+        "iar": 63,
+        "eoir": 63,
+        "scan_words_each": 108,
+        "min_gap_gt": 350009,
+        "min_ms": 135.3831823945026,
+        "max_ms": 135.38537878758981
+      },
+      "OUT": {
+        "K": 2432,
+        "call_ms": 135.3879369,
+        "jobs_per_s": 7.3861824,
+        "ps_gops": 0.2207317,
+        "descriptor_ms": 109.9484104,
+        "start_ms": 62.4056669,
+        "pre_descriptor_ms": 25.4395266,
+        "desc_start_ms": 47.543437,
+        "start_isr_us": 937.6977578,
+        "irq_wait_return_ms": 1.0615601,
+        "status_ms": 10.5645241,
+        "telemetry_ms": 23.3080628,
+        "ack_eoi_ms": 27.4701709,
+        "post_eoi_ms": 0.000255,
+        "frames": 128,
+        "frame_gap_ms": 134.4309056,
+        "gap_pct": 99.2931192,
+        "pl_cycles": 93674,
+        "pl_us": 936.8176622,
+        "pl_gops": 31.899928,
+        "pl_mhz": 99.9917,
+        "pl_read_MBps": 581.5091047,
+        "read_B": 544768,
+        "write_B": 24576,
+        "hp0_read_B": 291840,
+        "hp2_read_B": 252928,
+        "irq63_count": 1,
+        "iar": 63,
+        "eoir": 63,
+        "scan_words_each": 108,
+        "min_gap_gt": 350009,
+        "min_ms": 135.38782677997253,
+        "max_ms": 135.38924910950695
+      },
+      "PAIR": {
+        "gt_mhz": 333.3056677,
+        "fclk_mhz": 99.9917,
+        "calls_ms": 270.7713195,
+        "ffn3_to_out_ms": 287.5432412,
+        "gt_window_ms": 1122.5104043,
+        "intercheck_ms": 16.7649162,
+        "prep_ms": 70.7794325,
+        "host_staging_ms": 4581,
+        "host_reset_ms": 1380,
+        "host_run_and_receipt_ms": 2863,
+        "host_audit_ms": 15856,
+        "gt_pl_lo": 3.3333209,
+        "gt_pl_hi": 3.3333458
+      }
+    },
+    "FAST": {
+      "FFN3": {
+        "K": 640,
+        "call_ms": 105.675359,
+        "jobs_per_s": 9.462944,
+        "ps_gops": 0.0744196,
+        "descriptor_ms": 90.8656483,
+        "start_ms": 43.322146,
+        "pre_descriptor_ms": 14.809449,
+        "desc_start_ms": 47.5435023,
+        "start_isr_us": 340.600307,
+        "irq_wait_return_ms": 1.0616314,
+        "status_ms": 10.5644581,
+        "telemetry_ms": 10.5645662,
+        "ack_eoi_ms": 21.1316329,
+        "post_eoi_ms": 0.000255,
+        "frames": 100,
+        "frame_gap_ms": 105.0236804,
+        "gap_pct": 99.384517,
+        "pl_cycles": 33970,
+        "pl_us": 339.7282314,
+        "pl_gops": 23.1488563,
+        "pl_mhz": 99.99169,
+        "pl_read_MBps": 421.9843591,
+        "read_B": 143360,
+        "write_B": 24576,
+        "irq63_count": 1,
+        "iar": 63,
+        "eoir": 63,
+        "scan_words_each": 0,
+        "min_gap_gt": 350009,
+        "min_ms": 105.6740864759378,
+        "max_ms": 105.67626708901301
+      },
+      "OUT": {
+        "K": 2432,
+        "call_ms": 105.6746599,
+        "jobs_per_s": 9.4630066,
+        "ps_gops": 0.2827964,
+        "descriptor_ms": 90.8650362,
+        "start_ms": 43.3220949,
+        "pre_descriptor_ms": 14.8095968,
+        "desc_start_ms": 47.5429413,
+        "start_isr_us": 937.6011546,
+        "irq_wait_return_ms": 1.0614903,
+        "status_ms": 10.564757,
+        "telemetry_ms": 10.5639503,
+        "ack_eoi_ms": 21.1313209,
+        "post_eoi_ms": 0.000255,
+        "frames": 100,
+        "frame_gap_ms": 105.0238613,
+        "gap_pct": 99.3841586,
+        "pl_cycles": 93677,
+        "pl_us": 936.8479457,
+        "pl_gops": 31.8988969,
+        "pl_mhz": 99.99168,
+        "pl_read_MBps": 581.4903074,
+        "read_B": 544768,
+        "write_B": 24576,
+        "irq63_count": 1,
+        "iar": 63,
+        "eoir": 63,
+        "scan_words_each": 0,
+        "min_gap_gt": 350009,
+        "min_ms": 105.67300638617253,
+        "max_ms": 105.67507599056933
+      },
+      "PAIR": {
+        "gt_mhz": 333.3057835,
+        "fclk_mhz": 99.99169,
+        "calls_ms": 211.3500189,
+        "ffn3_to_out_ms": 228.1227611,
+        "gt_window_ms": 1069.3498062,
+        "intercheck_ms": 16.7654624,
+        "prep_ms": 70.7798069,
+        "host_staging_ms": 4655,
+        "host_reset_ms": 1310,
+        "host_run_and_receipt_ms": 2778,
+        "host_audit_ms": 15751,
+        "gt_pl_lo": 3.3333209,
+        "gt_pl_hi": 3.3333495
+      }
+    }
+  },
+  "host": {
+    "stages": [
+      [
+        "B1",
+        3764
+      ],
+      [
+        "B2",
+        5081
+      ],
+      [
+        "B3",
+        7117
+      ],
+      [
+        "B4",
+        7973
+      ],
+      [
+        "C1",
+        8477
+      ],
+      [
+        "C2",
+        25162
+      ],
+      [
+        "C3",
+        76636
+      ],
+      [
+        "C4",
+        77938
+      ],
+      [
+        "C5",
+        80693
+      ],
+      [
+        "C6",
+        97743
+      ],
+      [
+        "C3",
+        102324
+      ],
+      [
+        "C4",
+        103704
+      ],
+      [
+        "C5",
+        106644
+      ],
+      [
+        "C6",
+        122467
+      ],
+      [
+        "C3",
+        127122
+      ],
+      [
+        "C4",
+        128432
+      ],
+      [
+        "C5",
+        131210
+      ],
+      [
+        "C6",
+        146961
+      ],
+      [
+        "C3",
+        151744
+      ],
+      [
+        "C4",
+        152993
+      ],
+      [
+        "C5",
+        155856
+      ],
+      [
+        "C6",
+        172212
+      ],
+      [
+        "C3",
+        177024
+      ],
+      [
+        "C4",
+        178301
+      ],
+      [
+        "C5",
+        181027
+      ],
+      [
+        "C6",
+        196404
+      ],
+      [
+        "C3",
+        200898
+      ],
+      [
+        "C4",
+        202129
+      ],
+      [
+        "C5",
+        204853
+      ],
+      [
+        "C6",
+        222125
+      ],
+      [
+        "C3",
+        226669
+      ],
+      [
+        "C4",
+        227979
+      ],
+      [
+        "C5",
+        230761
+      ],
+      [
+        "C6",
+        246978
+      ],
+      [
+        "C3",
+        251379
+      ],
+      [
+        "C4",
+        252791
+      ],
+      [
+        "C5",
+        255700
+      ],
+      [
+        "C6",
+        271672
+      ],
+      [
+        "C3",
+        276193
+      ],
+      [
+        "C4",
+        277612
+      ],
+      [
+        "C5",
+        280414
+      ],
+      [
+        "C6",
+        296270
+      ]
+    ],
+    "session_ms": 296270,
+    "transport": {
+      "host_staging_ms": 88265,
+      "host_reset_ms": 11890,
+      "host_run_and_receipt_ms": 25279,
+      "host_audit_ms": 145674
+    },
+    "pl_mhz_range": [
+      99.99168,
+      99.99177
+    ]
+  }
+}

@@ -1,0 +1,2842 @@
+{
+  "board_test": true,
+  "by_mode": {
+    "FAST": {
+      "jobs": [
+        {
+          "job": "FFN3",
+          "medians": {
+            "estimated_gops": 23.148856270261994,
+            "pl_cycles": 33970,
+            "pl_us": 339.72823141603067,
+            "r44_to_r57_us": 105675.3589560494,
+            "r46_to_r57_us": 90865.64827466082,
+            "r48_to_r57_us": 43322.14595100539,
+            "read_MBps": 421.98435909331766
+          },
+          "n": 3
+        },
+        {
+          "job": "OUT",
+          "medians": {
+            "estimated_gops": 31.898896865387236,
+            "pl_cycles": 93677,
+            "pl_us": 936.8479457490863,
+            "r44_to_r57_us": 105674.6598985244,
+            "r46_to_r57_us": 90865.0362242956,
+            "r48_to_r57_us": 43322.09494680829,
+            "read_MBps": 581.4903074419548
+          },
+          "n": 3
+        }
+      ],
+      "median_ffn3_to_out_full_window_us": 228122.76107254133,
+      "median_gt_window_s": 1.0693498062103772,
+      "median_gt_window_us": 1069349.8062103773,
+      "median_job_sum_us": 211350.0188545738
+    },
+    "FULL": {
+      "jobs": [
+        {
+          "job": "FFN3",
+          "medians": {
+            "estimated_gops": 23.131832548927783,
+            "pl_cycles": 33995,
+            "pl_us": 339.9782521927572,
+            "r44_to_r57_us": 190302.8216790408,
+            "r46_to_r57_us": 146127.72604820793,
+            "r48_to_r57_us": 98584.07282239247,
+            "read_MBps": 421.67403083982936
+          },
+          "n": 3
+        },
+        {
+          "job": "OUT",
+          "medians": {
+            "estimated_gops": 31.899947170573693,
+            "pl_cycles": 93674,
+            "pl_us": 936.8171000473338,
+            "r44_to_r57_us": 328361.35279494344,
+            "r46_to_r57_us": 206809.93703380603,
+            "r48_to_r57_us": 159266.67746983567,
+            "read_MBps": 581.5094536302496
+          },
+          "n": 3
+        }
+      ],
+      "median_ffn3_to_out_full_window_us": 518666.50897801475,
+      "median_gt_window_s": 1.3079963759510806,
+      "median_gt_window_us": 1307996.3759510806,
+      "median_job_sum_us": 518660.77250658086
+    },
+    "LIGHT": {
+      "jobs": [
+        {
+          "job": "FFN3",
+          "medians": {
+            "estimated_gops": 23.145451836467988,
+            "pl_cycles": 33975,
+            "pl_us": 339.77820159073207,
+            "r44_to_r57_us": 135383.38255752786,
+            "r46_to_r57_us": 109946.4442221996,
+            "r48_to_r57_us": 62403.4933011264,
+            "read_MBps": 421.92229910228104
+          },
+          "n": 3
+        },
+        {
+          "job": "OUT",
+          "medians": {
+            "estimated_gops": 31.89992802903004,
+            "pl_cycles": 93674,
+            "pl_us": 936.8176621841951,
+            "r44_to_r57_us": 135387.93693519593,
+            "r46_to_r57_us": 109948.41038302696,
+            "r48_to_r57_us": 62405.66693946986,
+            "read_MBps": 581.5091046958601
+          },
+          "n": 3
+        }
+      ],
+      "median_ffn3_to_out_full_window_us": 287543.24121898616,
+      "median_gt_window_s": 1.1225104042676144,
+      "median_gt_window_us": 1122510.4042676142,
+      "median_job_sum_us": 270771.3194927238
+    }
+  },
+  "canonical_input_sha256": {
+    "final-ffn3_a.bin": "8fcd8c6245a30fbecbaa47365af4847a845610f25a8bfec3175deaaf85492e02",
+    "final-ffn3_b.bin": "1279d6b3d8508696f6c1ba6e190824eb7ae0d6d7c708905305d5b09693d8edd2",
+    "final-ffn3_c.bin": "b97ac044a999239aa78a716d5d3a6c48b6216db60d192165cfce912fdec7e52f",
+    "final-out_a.bin": "27e2478972790ff5ab3d4666ef95321486a9784cf52dd2e04a19517ea084a91c",
+    "final-out_b.bin": "01d562808e11de0354e0f9b804adeef2d08fc262ee6067afe6090d926464ad6e",
+    "final-out_c.bin": "0795ef74b99e6cd850f7c657be343b886874076c8608a5a5c54f110ba9f68198",
+    "prior-after-rx.bin": "490c8c5162f6524a34fc611fbd44cc524eef8e32140733715367aee7cbb62b13"
+  },
+  "elf_sha256": "0890f70dca15293eca3409f0e23b5de8b94e102b7202a4bf19e1c75021ce70f6",
+  "gic_bpr_board_baseline": 2,
+  "mode_order": [
+    "FULL",
+    "LIGHT",
+    "FAST",
+    "LIGHT",
+    "FAST",
+    "FULL",
+    "FAST",
+    "FULL",
+    "LIGHT"
+  ],
+  "pair_count": 9,
+  "pairs": [
+    {
+      "ddr": [
+        {
+          "bytes": 28672,
+          "golden_payload_sha256": "0bf74a4774196a8363057e8e89e73da4f7582cf82a2aa1ebf35b906b993c8a0c",
+          "guards": "match",
+          "name": "ffn3_a",
+          "payload_bytes": 20480,
+          "payload_sha256": "0bf74a4774196a8363057e8e89e73da4f7582cf82a2aa1ebf35b906b993c8a0c",
+          "whole_region_sha256": "8fcd8c6245a30fbecbaa47365af4847a845610f25a8bfec3175deaaf85492e02"
+        },
+        {
+          "bytes": 131072,
+          "golden_payload_sha256": "3d1f25e2af9b596f2fffe3b0272086eeaff7c3cd30457852204a64754dbf6f36",
+          "guards": "match",
+          "name": "ffn3_b",
+          "payload_bytes": 122880,
+          "payload_sha256": "3d1f25e2af9b596f2fffe3b0272086eeaff7c3cd30457852204a64754dbf6f36",
+          "whole_region_sha256": "1279d6b3d8508696f6c1ba6e190824eb7ae0d6d7c708905305d5b09693d8edd2"
+        },
+        {
+          "bytes": 32768,
+          "golden_payload_sha256": "7a43e98330d44143f1725f88043c0c5b6a7670f2d8865105b8aefef1bf81ddcb",
+          "guards": "match",
+          "name": "ffn3_c",
+          "payload_bytes": 24576,
+          "payload_sha256": "7a43e98330d44143f1725f88043c0c5b6a7670f2d8865105b8aefef1bf81ddcb",
+          "whole_region_sha256": "b97ac044a999239aa78a716d5d3a6c48b6216db60d192165cfce912fdec7e52f"
+        },
+        {
+          "bytes": 86016,
+          "golden_payload_sha256": "7a6034fa5fb4f3fdf197a23fff9330764efcaa7582feb28678ad8d7a44a9f558",
+          "guards": "match",
+          "name": "out_a",
+          "payload_bytes": 77824,
+          "payload_sha256": "7a6034fa5fb4f3fdf197a23fff9330764efcaa7582feb28678ad8d7a44a9f558",
+          "whole_region_sha256": "27e2478972790ff5ab3d4666ef95321486a9784cf52dd2e04a19517ea084a91c"
+        },
+        {
+          "bytes": 475136,
+          "golden_payload_sha256": "ccd7e01f087b13ab55d79715ac617e36d23b28cbc79fd6bfa4c64e6292f30c9c",
+          "guards": "match",
+          "name": "out_b",
+          "payload_bytes": 466944,
+          "payload_sha256": "ccd7e01f087b13ab55d79715ac617e36d23b28cbc79fd6bfa4c64e6292f30c9c",
+          "whole_region_sha256": "01d562808e11de0354e0f9b804adeef2d08fc262ee6067afe6090d926464ad6e"
+        },
+        {
+          "bytes": 32768,
+          "golden_payload_sha256": "8c57825ce509ba9c142662fcc1e82ecfa6342996702629a348ff5a9cd71aaab6",
+          "guards": "match",
+          "name": "out_c",
+          "payload_bytes": 24576,
+          "payload_sha256": "8c57825ce509ba9c142662fcc1e82ecfa6342996702629a348ff5a9cd71aaab6",
+          "whole_region_sha256": "0795ef74b99e6cd850f7c657be343b886874076c8608a5a5c54f110ba9f68198"
+        }
+      ],
+      "evidence_kind": "board_observation",
+      "ffn3_to_out_full_window_us": 518666.50897801475,
+      "gt_clock_mhz": 333.3059393802653,
+      "gt_intervals": {
+        "calls_only_sum_gt": 172872716,
+        "extra_ffn3_check_gt": 0,
+        "ffn3_to_out_full_window_gt": 172874628,
+        "shared_prefill_gt": 0,
+        "whole_program_gt": 436048378
+      },
+      "gt_ps_ratio_bounds": [
+        3.3333209161014405,
+        3.3333458715138065
+      ],
+      "gt_window_s": 1.3082526486349735,
+      "gt_window_us": 1308252.6486349737,
+      "job_sum_us": 518660.77250658086,
+      "jobs": [
+        {
+          "K": 640,
+          "M": 32,
+          "N": 192,
+          "Za": 1,
+          "eoir": 63,
+          "estimated_gops": 23.131170627320863,
+          "frames": 146,
+          "gt_markers": [
+            4001481101,
+            4016201421,
+            4016201481,
+            4031695386,
+            4032048063,
+            4032048352,
+            4032401116,
+            4032401862,
+            4035923034,
+            4050162543,
+            4053683956,
+            4059317575,
+            4059318480,
+            4064906720
+          ],
+          "hp0_read_bytes": 76800,
+          "hp0_write_bytes": 24576,
+          "hp2_read_bytes": 66560,
+          "iar": 63,
+          "irq_count": 1,
+          "irq_gt_samples": [
+            4032161644,
+            4032161822
+          ],
+          "irq_report_words": [
+            1,
+            63,
+            2147483999,
+            2147484114,
+            2147483648,
+            2147483648,
+            63,
+            0,
+            0,
+            1,
+            0,
+            1023,
+            154143844,
+            2147483648,
+            1023,
+            0,
+            4032161644,
+            4032161822
+          ],
+          "job": "FFN3",
+          "op16_bytes": 143360,
+          "op17_bytes": 24576,
+          "ops": 73,
+          "overlap_words": [
+            48128,
+            48128
+          ],
+          "pl_cycles": 33996,
+          "pl_mhz": 99.99177,
+          "pl_us": 339.9879810108372,
+          "r44_to_r57_gt": 63425619,
+          "r44_to_r57_us": 190292.49559108028,
+          "r46_to_r57_gt": 48705239,
+          "r46_to_r57_us": 146127.72604820793,
+          "r48_to_r57_gt": 32858657,
+          "r48_to_r57_us": 98584.07282239247,
+          "read_MBps": 421.66196456053655,
+          "report_counters": {
+            "frame_gap_cycles": 51408217,
+            "r1": 1,
+            "r12": 6144,
+            "r2": 6144,
+            "r43": 6144,
+            "r58_r71": [
+              73,
+              146,
+              48128,
+              48128,
+              48128,
+              48128,
+              51408217,
+              14723483,
+              1111577651,
+              9,
+              0,
+              48128,
+              48128,
+              0
+            ]
+          },
+          "scan_words": 48128
+        },
+        {
+          "K": 2432,
+          "M": 32,
+          "N": 192,
+          "Za": 114,
+          "eoir": 63,
+          "estimated_gops": 31.899947170573693,
+          "frames": 146,
+          "gt_markers": [
+            4064908632,
+            4105422974,
+            4105423035,
+            4120917075,
+            4121269709,
+            4121269984,
+            4121622748,
+            4121623495,
+            4125144808,
+            4148173651,
+            4151695546,
+            4157328628,
+            4157329472,
+            4174355729
+          ],
+          "hp0_read_bytes": 291840,
+          "hp0_write_bytes": 24576,
+          "hp2_read_bytes": 252928,
+          "iar": 63,
+          "irq_count": 1,
+          "irq_gt_samples": [
+            4121582259,
+            4121582437
+          ],
+          "irq_report_words": [
+            1,
+            63,
+            2147483999,
+            2147484114,
+            2147483648,
+            2147483648,
+            63,
+            0,
+            0,
+            1,
+            0,
+            1023,
+            154143876,
+            2147483648,
+            1023,
+            0,
+            4121582259,
+            4121582437
+          ],
+          "job": "OUT",
+          "op16_bytes": 544768,
+          "op17_bytes": 24576,
+          "ops": 73,
+          "overlap_words": [
+            55296,
+            92160
+          ],
+          "pl_cycles": 93674,
+          "pl_mhz": 99.99177,
+          "pl_us": 936.8171000473338,
+          "r44_to_r57_gt": 109447097,
+          "r44_to_r57_us": 328368.2769155006,
+          "r46_to_r57_gt": 68932694,
+          "r46_to_r57_us": 206815.07844765828,
+          "r48_to_r57_gt": 53086020,
+          "r48_to_r57_us": 159271.14919915877,
+          "read_MBps": 581.5094536302496,
+          "report_counters": {
+            "frame_gap_cycles": 51547980,
+            "r1": 1,
+            "r12": 6144,
+            "r2": 6144,
+            "r43": 6144,
+            "r58_r71": [
+              73,
+              146,
+              148480,
+              148480,
+              55296,
+              92160,
+              51547980,
+              22533295,
+              1111577651,
+              9,
+              0,
+              148480,
+              148480,
+              0
+            ]
+          },
+          "scan_words": 148480
+        }
+      ],
+      "mode": "FULL",
+      "pair": 1,
+      "ps_clock_mhz": 99.99178,
+      "report_mode_summary": {
+        "r451_r453": [
+          0,
+          3,
+          0
+        ],
+        "r454_r457": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "report_sha256": "4fc95d8e479ee77574bee7f09e62e59fd7a6abd737eb1f77f81fe529c5d47be7",
+      "timer_windows": [
+        [
+          16,
+          9999178,
+          16
+        ],
+        [
+          17,
+          9999178,
+          17
+        ],
+        [
+          18,
+          9999178,
+          18
+        ]
+      ],
+      "trace_pairs": 301,
+      "trace_sha256": "e648fa81f9af08dd9930088761bb731de604e5ad835b137bf72abdca0eba3ffd"
+    },
+    {
+      "ddr": [
+        {
+          "bytes": 28672,
+          "golden_payload_sha256": "0bf74a4774196a8363057e8e89e73da4f7582cf82a2aa1ebf35b906b993c8a0c",
+          "guards": "match",
+          "name": "ffn3_a",
+          "payload_bytes": 20480,
+          "payload_sha256": "0bf74a4774196a8363057e8e89e73da4f7582cf82a2aa1ebf35b906b993c8a0c",
+          "whole_region_sha256": "8fcd8c6245a30fbecbaa47365af4847a845610f25a8bfec3175deaaf85492e02"
+        },
+        {
+          "bytes": 131072,
+          "golden_payload_sha256": "3d1f25e2af9b596f2fffe3b0272086eeaff7c3cd30457852204a64754dbf6f36",
+          "guards": "match",
+          "name": "ffn3_b",
+          "payload_bytes": 122880,
+          "payload_sha256": "3d1f25e2af9b596f2fffe3b0272086eeaff7c3cd30457852204a64754dbf6f36",
+          "whole_region_sha256": "1279d6b3d8508696f6c1ba6e190824eb7ae0d6d7c708905305d5b09693d8edd2"
+        },
+        {
+          "bytes": 32768,
+          "golden_payload_sha256": "7a43e98330d44143f1725f88043c0c5b6a7670f2d8865105b8aefef1bf81ddcb",
+          "guards": "match",
+          "name": "ffn3_c",
+          "payload_bytes": 24576,
+          "payload_sha256": "7a43e98330d44143f1725f88043c0c5b6a7670f2d8865105b8aefef1bf81ddcb",
+          "whole_region_sha256": "b97ac044a999239aa78a716d5d3a6c48b6216db60d192165cfce912fdec7e52f"
+        },
+        {
+          "bytes": 86016,
+          "golden_payload_sha256": "7a6034fa5fb4f3fdf197a23fff9330764efcaa7582feb28678ad8d7a44a9f558",
+          "guards": "match",
+          "name": "out_a",
+          "payload_bytes": 77824,
+          "payload_sha256": "7a6034fa5fb4f3fdf197a23fff9330764efcaa7582feb28678ad8d7a44a9f558",
+          "whole_region_sha256": "27e2478972790ff5ab3d4666ef95321486a9784cf52dd2e04a19517ea084a91c"
+        },
+        {
+          "bytes": 475136,
+          "golden_payload_sha256": "ccd7e01f087b13ab55d79715ac617e36d23b28cbc79fd6bfa4c64e6292f30c9c",
+          "guards": "match",
+          "name": "out_b",
+          "payload_bytes": 466944,
+          "payload_sha256": "ccd7e01f087b13ab55d79715ac617e36d23b28cbc79fd6bfa4c64e6292f30c9c",
+          "whole_region_sha256": "01d562808e11de0354e0f9b804adeef2d08fc262ee6067afe6090d926464ad6e"
+        },
+        {
+          "bytes": 32768,
+          "golden_payload_sha256": "8c57825ce509ba9c142662fcc1e82ecfa6342996702629a348ff5a9cd71aaab6",
+          "guards": "match",
+          "name": "out_c",
+          "payload_bytes": 24576,
+          "payload_sha256": "8c57825ce509ba9c142662fcc1e82ecfa6342996702629a348ff5a9cd71aaab6",
+          "whole_region_sha256": "0795ef74b99e6cd850f7c657be343b886874076c8608a5a5c54f110ba9f68198"
+        }
+      ],
+      "evidence_kind": "board_observation",
+      "ffn3_to_out_full_window_us": 287542.99227012735,
+      "gt_clock_mhz": 333.3056919361993,
+      "gt_intervals": {
+        "calls_only_sum_gt": 90249622,
+        "extra_ffn3_check_gt": 5587842,
+        "ffn3_to_out_full_window_gt": 95839716,
+        "shared_prefill_gt": 23587636,
+        "whole_program_gt": 374139107
+      },
+      "gt_ps_ratio_bounds": [
+        3.3333207123210618,
+        3.3333457930562207
+      ],
+      "gt_window_s": 1.1225104042676144,
+      "gt_window_us": 1122510.4042676142,
+      "job_sum_us": 270771.3194927238,
+      "jobs": [
+        {
+          "K": 640,
+          "M": 32,
+          "N": 192,
+          "Za": 1,
+          "eoir": 63,
+          "estimated_gops": 23.170685548470743,
+          "frames": 128,
+          "gt_markers": [
+            4068739921,
+            4077218386,
+            4077218446,
+            4092712094,
+            4093064726,
+            4093064996,
+            4093417771,
+            4093418518,
+            4096939721,
+            4104707945,
+            4108229657,
+            4113862986,
+            4113863888,
+            4113863973
+          ],
+          "hp0_read_bytes": 76800,
+          "hp0_write_bytes": 24576,
+          "hp2_read_bytes": 66560,
+          "iar": 63,
+          "irq_count": 1,
+          "irq_gt_samples": [
+            4093178223,
+            4093178401
+          ],
+          "irq_report_words": [
+            1,
+            63,
+            2147483999,
+            2147484114,
+            2147483648,
+            2147483648,
+            63,
+            0,
+            0,
+            1,
+            0,
+            1023,
+            154143844,
+            2147483648,
+            1023,
+            0,
+            4093178223,
+            4093178401
+          ],
+          "job": "FFN3",
+          "op16_bytes": 143360,
+          "op17_bytes": 24576,
+          "ops": 64,
+          "overlap_words": null,
+          "pl_cycles": 33938,
+          "pl_mhz": 99.9917,
+          "pl_us": 339.4081708781829,
+          "r44_to_r57_gt": 45124052,
+          "r44_to_r57_us": 135383.38255752786,
+          "r46_to_r57_gt": 36645527,
+          "r46_to_r57_us": 109945.6981581179,
+          "r48_to_r57_gt": 20799247,
+          "r48_to_r57_us": 62402.915711326496,
+          "read_MBps": 422.38228864399787,
+          "report_counters": {
+            "frame_gap_cycles": 44806244,
+            "r1": 1,
+            "r12": 32,
+            "r2": 0,
+            "r43": 0,
+            "r58_r71": [
+              64,
+              128,
+              108,
+              108,
+              0,
+              0,
+              44806244,
+              0,
+              1111577651,
+              0,
+              0,
+              108,
+              108,
+              1
+            ]
+          },
+          "scan_words": 108
+        },
+        {
+          "K": 2432,
+          "M": 32,
+          "N": 192,
+          "Za": 114,
+          "eoir": 63,
+          "estimated_gops": 31.89992802903004,
+          "frames": 128,
+          "gt_markers": [
+            4119454067,
+            4127933146,
+            4127933206,
+            4143426937,
+            4143779473,
+            4143779747,
+            4144132406,
+            4144133265,
+            4147654481,
+            4155423191,
+            4158944903,
+            4164578624,
+            4164579553,
+            4164579637
+          ],
+          "hp0_read_bytes": 291840,
+          "hp0_write_bytes": 24576,
+          "hp2_read_bytes": 252928,
+          "iar": 63,
+          "irq_count": 1,
+          "irq_gt_samples": [
+            4144092013,
+            4144092191
+          ],
+          "irq_report_words": [
+            1,
+            63,
+            2147483999,
+            2147484114,
+            2147483648,
+            2147483648,
+            63,
+            0,
+            0,
+            1,
+            0,
+            1023,
+            154143876,
+            2147483648,
+            1023,
+            0,
+            4144092013,
+            4144092191
+          ],
+          "job": "OUT",
+          "op16_bytes": 544768,
+          "op17_bytes": 24576,
+          "ops": 64,
+          "overlap_words": null,
+          "pl_cycles": 93674,
+          "pl_mhz": 99.99171,
+          "pl_us": 936.8176621841951,
+          "r44_to_r57_gt": 45125570,
+          "r44_to_r57_us": 135387.93693519593,
+          "r46_to_r57_gt": 36646431,
+          "r46_to_r57_us": 109948.41038302696,
+          "r48_to_r57_gt": 20800164,
+          "r48_to_r57_us": 62405.66693946986,
+          "read_MBps": 581.5091046958601,
+          "report_counters": {
+            "frame_gap_cycles": 44806586,
+            "r1": 1,
+            "r12": 32,
+            "r2": 0,
+            "r43": 0,
+            "r58_r71": [
+              64,
+              128,
+              108,
+              108,
+              0,
+              0,
+              44806586,
+              0,
+              1111577651,
+              0,
+              0,
+              108,
+              108,
+              1
+            ]
+          },
+          "scan_words": 108
+        }
+      ],
+      "mode": "LIGHT",
+      "pair": 2,
+      "ps_clock_mhz": 99.99171,
+      "report_mode_summary": {
+        "r451_r453": [
+          3,
+          3,
+          1
+        ],
+        "r454_r457": [
+          4113864930,
+          4119452772,
+          4045149265,
+          4068736901
+        ]
+      },
+      "report_sha256": "166a8ce8d376adc0c8314ac9916f63054a2407111116f7b4f54a8c6c7534bbf7",
+      "timer_windows": [
+        [
+          17,
+          9999171,
+          17
+        ],
+        [
+          18,
+          9999171,
+          18
+        ],
+        [
+          19,
+          9999171,
+          19
+        ]
+      ],
+      "trace_pairs": 271,
+      "trace_sha256": "9ecbeab3b70a9eaa870ff22ffd1310cf34084b5e477459e9afb045176815fef2"
+    },
+    {
+      "ddr": [
+        {
+          "bytes": 28672,
+          "golden_payload_sha256": "0bf74a4774196a8363057e8e89e73da4f7582cf82a2aa1ebf35b906b993c8a0c",
+          "guards": "match",
+          "name": "ffn3_a",
+          "payload_bytes": 20480,
+          "payload_sha256": "0bf74a4774196a8363057e8e89e73da4f7582cf82a2aa1ebf35b906b993c8a0c",
+          "whole_region_sha256": "8fcd8c6245a30fbecbaa47365af4847a845610f25a8bfec3175deaaf85492e02"
+        },
+        {
+          "bytes": 131072,
+          "golden_payload_sha256": "3d1f25e2af9b596f2fffe3b0272086eeaff7c3cd30457852204a64754dbf6f36",
+          "guards": "match",
+          "name": "ffn3_b",
+          "payload_bytes": 122880,
+          "payload_sha256": "3d1f25e2af9b596f2fffe3b0272086eeaff7c3cd30457852204a64754dbf6f36",
+          "whole_region_sha256": "1279d6b3d8508696f6c1ba6e190824eb7ae0d6d7c708905305d5b09693d8edd2"
+        },
+        {
+          "bytes": 32768,
+          "golden_payload_sha256": "7a43e98330d44143f1725f88043c0c5b6a7670f2d8865105b8aefef1bf81ddcb",
+          "guards": "match",
+          "name": "ffn3_c",
+          "payload_bytes": 24576,
+          "payload_sha256": "7a43e98330d44143f1725f88043c0c5b6a7670f2d8865105b8aefef1bf81ddcb",
+          "whole_region_sha256": "b97ac044a999239aa78a716d5d3a6c48b6216db60d192165cfce912fdec7e52f"
+        },
+        {
+          "bytes": 86016,
+          "golden_payload_sha256": "7a6034fa5fb4f3fdf197a23fff9330764efcaa7582feb28678ad8d7a44a9f558",
+          "guards": "match",
+          "name": "out_a",
+          "payload_bytes": 77824,
+          "payload_sha256": "7a6034fa5fb4f3fdf197a23fff9330764efcaa7582feb28678ad8d7a44a9f558",
+          "whole_region_sha256": "27e2478972790ff5ab3d4666ef95321486a9784cf52dd2e04a19517ea084a91c"
+        },
+        {
+          "bytes": 475136,
+          "golden_payload_sha256": "ccd7e01f087b13ab55d79715ac617e36d23b28cbc79fd6bfa4c64e6292f30c9c",
+          "guards": "match",
+          "name": "out_b",
+          "payload_bytes": 466944,
+          "payload_sha256": "ccd7e01f087b13ab55d79715ac617e36d23b28cbc79fd6bfa4c64e6292f30c9c",
+          "whole_region_sha256": "01d562808e11de0354e0f9b804adeef2d08fc262ee6067afe6090d926464ad6e"
+        },
+        {
+          "bytes": 32768,
+          "golden_payload_sha256": "8c57825ce509ba9c142662fcc1e82ecfa6342996702629a348ff5a9cd71aaab6",
+          "guards": "match",
+          "name": "out_c",
+          "payload_bytes": 24576,
+          "payload_sha256": "8c57825ce509ba9c142662fcc1e82ecfa6342996702629a348ff5a9cd71aaab6",
+          "whole_region_sha256": "0795ef74b99e6cd850f7c657be343b886874076c8608a5a5c54f110ba9f68198"
+        }
+      ],
+      "evidence_kind": "board_observation",
+      "ffn3_to_out_full_window_us": 228122.78323046738,
+      "gt_clock_mhz": 333.30578350512184,
+      "gt_intervals": {
+        "calls_only_sum_gt": 70444625,
+        "extra_ffn3_check_gt": 5587857,
+        "ffn3_to_out_full_window_gt": 76034643,
+        "shared_prefill_gt": 23591319,
+        "whole_program_gt": 356420475
+      },
+      "gt_ps_ratio_bounds": [
+        3.333320870087053,
+        3.333349466987428
+      ],
+      "gt_window_s": 1.0693498062103772,
+      "gt_window_us": 1069349.8062103773,
+      "job_sum_us": 211351.34307958232,
+      "jobs": [
+        {
+          "K": 640,
+          "M": 32,
+          "N": 192,
+          "Za": 1,
+          "eoir": 63,
+          "estimated_gops": 23.14204377577399,
+          "frames": 100,
+          "gt_markers": [
+            3677513534,
+            3682449549,
+            3682449609,
+            3697943645,
+            3698296230,
+            3698296518,
+            3698649379,
+            3698650129,
+            3702171324,
+            3705692555,
+            3707101505,
+            3712735032,
+            3712735961,
+            3712736045
+          ],
+          "hp0_read_bytes": null,
+          "hp0_write_bytes": null,
+          "hp2_read_bytes": null,
+          "iar": 63,
+          "irq_count": 1,
+          "irq_gt_samples": [
+            3698409848,
+            3698410027
+          ],
+          "irq_report_words": [
+            1,
+            63,
+            2147483999,
+            2147484114,
+            2147483648,
+            2147483648,
+            63,
+            0,
+            0,
+            1,
+            0,
+            1023,
+            154143876,
+            2147483648,
+            1023,
+            0,
+            3698409848,
+            3698410027
+          ],
+          "job": "FFN3",
+          "op16_bytes": 143360,
+          "op17_bytes": 24576,
+          "ops": 50,
+          "overlap_words": null,
+          "pl_cycles": 33980,
+          "pl_mhz": 99.99169,
+          "pl_us": 339.8282397267213,
+          "r44_to_r57_gt": 35222511,
+          "r44_to_r57_us": 105676.26708901301,
+          "r46_to_r57_gt": 30286436,
+          "r46_to_r57_us": 90866.81809568599,
+          "r48_to_r57_gt": 14439815,
+          "r48_to_r57_us": 43323.025625740775,
+          "read_MBps": 421.86017299587996,
+          "report_counters": {
+            "frame_gap_cycles": 35005925,
+            "r1": 1,
+            "r12": 0,
+            "r2": 0,
+            "r43": 0,
+            "r58_r71": [
+              50,
+              100,
+              0,
+              0,
+              0,
+              0,
+              35005925,
+              0,
+              1111577651,
+              0,
+              0,
+              0,
+              0,
+              2
+            ]
+          },
+          "scan_words": 0
+        },
+        {
+          "K": 2432,
+          "M": 32,
+          "N": 192,
+          "Za": 114,
+          "eoir": 63,
+          "estimated_gops": 31.911160300070268,
+          "frames": 100,
+          "gt_markers": [
+            3718326063,
+            3723261990,
+            3723262051,
+            3738755945,
+            3739108609,
+            3739108881,
+            3739461644,
+            3739462391,
+            3742983649,
+            3746504755,
+            3747913700,
+            3753547154,
+            3753548092,
+            3753548177
+          ],
+          "hp0_read_bytes": null,
+          "hp0_write_bytes": null,
+          "hp2_read_bytes": null,
+          "iar": 63,
+          "irq_count": 1,
+          "irq_gt_samples": [
+            3739421005,
+            3739421183
+          ],
+          "irq_report_words": [
+            1,
+            63,
+            2147483999,
+            2147484114,
+            2147483648,
+            2147483648,
+            63,
+            0,
+            0,
+            1,
+            0,
+            1023,
+            154143844,
+            2147483648,
+            1023,
+            0,
+            3739421005,
+            3739421183
+          ],
+          "job": "OUT",
+          "op16_bytes": 544768,
+          "op17_bytes": 24576,
+          "ops": 50,
+          "overlap_words": null,
+          "pl_cycles": 93641,
+          "pl_mhz": 99.99168,
+          "pl_us": 936.4879157945941,
+          "r44_to_r57_gt": 35222114,
+          "r44_to_r57_us": 105675.07599056933,
+          "r46_to_r57_gt": 30286126,
+          "r46_to_r57_us": 90865.8880188156,
+          "r48_to_r57_gt": 14439568,
+          "r48_to_r57_us": 43322.284564492445,
+          "read_MBps": 581.7138596366976,
+          "report_counters": {
+            "frame_gap_cycles": 35005480,
+            "r1": 1,
+            "r12": 0,
+            "r2": 0,
+            "r43": 0,
+            "r58_r71": [
+              50,
+              100,
+              0,
+              0,
+              0,
+              0,
+              35005480,
+              0,
+              1111577651,
+              0,
+              0,
+              0,
+              0,
+              2
+            ]
+          },
+          "scan_words": 0
+        }
+      ],
+      "mode": "FAST",
+      "pair": 3,
+      "ps_clock_mhz": 99.99168,
+      "report_mode_summary": {
+        "r451_r453": [
+          3,
+          3,
+          1
+        ],
+        "r454_r457": [
+          3712736963,
+          3718324820,
+          3653919300,
+          3677510619
+        ]
+      },
+      "report_sha256": "4af1f594ed56a479b6b50ff590101c9819a8ec9578222f5876e53bdbfc25e663",
+      "timer_windows": [
+        [
+          15,
+          9999168,
+          15
+        ],
+        [
+          16,
+          9999169,
+          16
+        ],
+        [
+          17,
+          9999168,
+          17
+        ]
+      ],
+      "trace_pairs": 246,
+      "trace_sha256": "5f030d44ca398b5e24d6d3cea6de477732f3ab68b6bd3f738b9d6a08678c41f1"
+    },
+    {
+      "ddr": [
+        {
+          "bytes": 28672,
+          "golden_payload_sha256": "0bf74a4774196a8363057e8e89e73da4f7582cf82a2aa1ebf35b906b993c8a0c",
+          "guards": "match",
+          "name": "ffn3_a",
+          "payload_bytes": 20480,
+          "payload_sha256": "0bf74a4774196a8363057e8e89e73da4f7582cf82a2aa1ebf35b906b993c8a0c",
+          "whole_region_sha256": "8fcd8c6245a30fbecbaa47365af4847a845610f25a8bfec3175deaaf85492e02"
+        },
+        {
+          "bytes": 131072,
+          "golden_payload_sha256": "3d1f25e2af9b596f2fffe3b0272086eeaff7c3cd30457852204a64754dbf6f36",
+          "guards": "match",
+          "name": "ffn3_b",
+          "payload_bytes": 122880,
+          "payload_sha256": "3d1f25e2af9b596f2fffe3b0272086eeaff7c3cd30457852204a64754dbf6f36",
+          "whole_region_sha256": "1279d6b3d8508696f6c1ba6e190824eb7ae0d6d7c708905305d5b09693d8edd2"
+        },
+        {
+          "bytes": 32768,
+          "golden_payload_sha256": "7a43e98330d44143f1725f88043c0c5b6a7670f2d8865105b8aefef1bf81ddcb",
+          "guards": "match",
+          "name": "ffn3_c",
+          "payload_bytes": 24576,
+          "payload_sha256": "7a43e98330d44143f1725f88043c0c5b6a7670f2d8865105b8aefef1bf81ddcb",
+          "whole_region_sha256": "b97ac044a999239aa78a716d5d3a6c48b6216db60d192165cfce912fdec7e52f"
+        },
+        {
+          "bytes": 86016,
+          "golden_payload_sha256": "7a6034fa5fb4f3fdf197a23fff9330764efcaa7582feb28678ad8d7a44a9f558",
+          "guards": "match",
+          "name": "out_a",
+          "payload_bytes": 77824,
+          "payload_sha256": "7a6034fa5fb4f3fdf197a23fff9330764efcaa7582feb28678ad8d7a44a9f558",
+          "whole_region_sha256": "27e2478972790ff5ab3d4666ef95321486a9784cf52dd2e04a19517ea084a91c"
+        },
+        {
+          "bytes": 475136,
+          "golden_payload_sha256": "ccd7e01f087b13ab55d79715ac617e36d23b28cbc79fd6bfa4c64e6292f30c9c",
+          "guards": "match",
+          "name": "out_b",
+          "payload_bytes": 466944,
+          "payload_sha256": "ccd7e01f087b13ab55d79715ac617e36d23b28cbc79fd6bfa4c64e6292f30c9c",
+          "whole_region_sha256": "01d562808e11de0354e0f9b804adeef2d08fc262ee6067afe6090d926464ad6e"
+        },
+        {
+          "bytes": 32768,
+          "golden_payload_sha256": "8c57825ce509ba9c142662fcc1e82ecfa6342996702629a348ff5a9cd71aaab6",
+          "guards": "match",
+          "name": "out_c",
+          "payload_bytes": 24576,
+          "payload_sha256": "8c57825ce509ba9c142662fcc1e82ecfa6342996702629a348ff5a9cd71aaab6",
+          "whole_region_sha256": "0795ef74b99e6cd850f7c657be343b886874076c8608a5a5c54f110ba9f68198"
+        }
+      ],
+      "evidence_kind": "board_observation",
+      "ffn3_to_out_full_window_us": 287546.2298885593,
+      "gt_clock_mhz": 333.30560806567973,
+      "gt_intervals": {
+        "calls_only_sum_gt": 90250702,
+        "extra_ffn3_check_gt": 5587797,
+        "ffn3_to_out_full_window_gt": 95840771,
+        "shared_prefill_gt": 23591526,
+        "whole_program_gt": 372008958
+      },
+      "gt_ps_ratio_bounds": [
+        3.3333210524287544,
+        3.333345775564929
+      ],
+      "gt_window_s": 1.116119708152926,
+      "gt_window_us": 1116119.708152926,
+      "job_sum_us": 270774.6278970968,
+      "jobs": [
+        {
+          "K": 640,
+          "M": 32,
+          "N": 192,
+          "Za": 1,
+          "eoir": 63,
+          "estimated_gops": 23.13114980755383,
+          "frames": 128,
+          "gt_markers": [
+            3287337075,
+            3295815707,
+            3295815767,
+            3311309518,
+            3311662027,
+            3311662300,
+            3312015169,
+            3312016024,
+            3315537418,
+            3323305706,
+            3326827487,
+            3332460850,
+            3332461696,
+            3332461781
+          ],
+          "hp0_read_bytes": 76800,
+          "hp0_write_bytes": 24576,
+          "hp2_read_bytes": 66560,
+          "iar": 63,
+          "irq_count": 1,
+          "irq_gt_samples": [
+            3311775619,
+            3311775797
+          ],
+          "irq_report_words": [
+            1,
+            63,
+            2147483999,
+            2147484114,
+            2147483648,
+            2147483648,
+            63,
+            0,
+            0,
+            1,
+            0,
+            1023,
+            154143844,
+            2147483648,
+            1023,
+            0,
+            3311775619,
+            3311775797
+          ],
+          "job": "FFN3",
+          "op16_bytes": 143360,
+          "op17_bytes": 24576,
+          "ops": 64,
+          "overlap_words": null,
+          "pl_cycles": 33996,
+          "pl_mhz": 99.99168,
+          "pl_us": 339.98828702548053,
+          "r44_to_r57_gt": 45124706,
+          "r44_to_r57_us": 135385.3787875898,
+          "r46_to_r57_gt": 36646014,
+          "r46_to_r57_us": 109947.18694555748,
+          "r48_to_r57_gt": 20799754,
+          "r48_to_r57_us": 62404.45254044838,
+          "read_MBps": 421.66158503353336,
+          "report_counters": {
+            "frame_gap_cycles": 44806356,
+            "r1": 1,
+            "r12": 32,
+            "r2": 0,
+            "r43": 0,
+            "r58_r71": [
+              64,
+              128,
+              108,
+              108,
+              0,
+              0,
+              44806356,
+              0,
+              1111577651,
+              0,
+              0,
+              108,
+              108,
+              1
+            ]
+          },
+          "scan_words": 108
+        },
+        {
+          "K": 2432,
+          "M": 32,
+          "N": 192,
+          "Za": 114,
+          "eoir": 63,
+          "estimated_gops": 31.89242829639344,
+          "frames": 128,
+          "gt_markers": [
+            3338051850,
+            3346530829,
+            3346530889,
+            3362025181,
+            3362377627,
+            3362377900,
+            3362730807,
+            3362731657,
+            3366253205,
+            3374021799,
+            3377543482,
+            3383176915,
+            3383177761,
+            3383177846
+          ],
+          "hp0_read_bytes": 291840,
+          "hp0_write_bytes": 24576,
+          "hp2_read_bytes": 252928,
+          "iar": 63,
+          "irq_count": 1,
+          "irq_gt_samples": [
+            3362690199,
+            3362690377
+          ],
+          "irq_report_words": [
+            1,
+            63,
+            2147483999,
+            2147484114,
+            2147483648,
+            2147483648,
+            63,
+            0,
+            0,
+            1,
+            0,
+            1023,
+            154143844,
+            2147483648,
+            1023,
+            0,
+            3362690199,
+            3362690377
+          ],
+          "job": "OUT",
+          "op16_bytes": 544768,
+          "op17_bytes": 24576,
+          "ops": 64,
+          "overlap_words": null,
+          "pl_cycles": 93696,
+          "pl_mhz": 99.99168,
+          "pl_us": 937.0379615584017,
+          "r44_to_r57_gt": 45125996,
+          "r44_to_r57_us": 135389.24910950696,
+          "r46_to_r57_gt": 36646957,
+          "r46_to_r57_us": 109950.0161808814,
+          "r48_to_r57_gt": 20800219,
+          "r48_to_r57_us": 62405.84765648828,
+          "read_MBps": 581.3723908196721,
+          "report_counters": {
+            "frame_gap_cycles": 44806873,
+            "r1": 1,
+            "r12": 32,
+            "r2": 0,
+            "r43": 0,
+            "r58_r71": [
+              64,
+              128,
+              108,
+              108,
+              0,
+              0,
+              44806873,
+              0,
+              1111577651,
+              0,
+              0,
+              108,
+              108,
+              1
+            ]
+          },
+          "scan_words": 108
+        }
+      ],
+      "mode": "LIGHT",
+      "pair": 4,
+      "ps_clock_mhz": 99.99168,
+      "report_mode_summary": {
+        "r451_r453": [
+          3,
+          3,
+          1
+        ],
+        "r454_r457": [
+          3332462844,
+          3338050641,
+          3263742509,
+          3287334035
+        ]
+      },
+      "report_sha256": "38ac1f1f33302983443a4cbe73b19f1c7596841010df806a8441f041b919d09c",
+      "timer_windows": [
+        [
+          15,
+          9999168,
+          15
+        ],
+        [
+          16,
+          9999169,
+          16
+        ],
+        [
+          17,
+          9999168,
+          17
+        ]
+      ],
+      "trace_pairs": 268,
+      "trace_sha256": "f72e94f804d9c4aa6c1217e13d6089c77da059963c311a9af11c49017a2792e2"
+    },
+    {
+      "ddr": [
+        {
+          "bytes": 28672,
+          "golden_payload_sha256": "0bf74a4774196a8363057e8e89e73da4f7582cf82a2aa1ebf35b906b993c8a0c",
+          "guards": "match",
+          "name": "ffn3_a",
+          "payload_bytes": 20480,
+          "payload_sha256": "0bf74a4774196a8363057e8e89e73da4f7582cf82a2aa1ebf35b906b993c8a0c",
+          "whole_region_sha256": "8fcd8c6245a30fbecbaa47365af4847a845610f25a8bfec3175deaaf85492e02"
+        },
+        {
+          "bytes": 131072,
+          "golden_payload_sha256": "3d1f25e2af9b596f2fffe3b0272086eeaff7c3cd30457852204a64754dbf6f36",
+          "guards": "match",
+          "name": "ffn3_b",
+          "payload_bytes": 122880,
+          "payload_sha256": "3d1f25e2af9b596f2fffe3b0272086eeaff7c3cd30457852204a64754dbf6f36",
+          "whole_region_sha256": "1279d6b3d8508696f6c1ba6e190824eb7ae0d6d7c708905305d5b09693d8edd2"
+        },
+        {
+          "bytes": 32768,
+          "golden_payload_sha256": "7a43e98330d44143f1725f88043c0c5b6a7670f2d8865105b8aefef1bf81ddcb",
+          "guards": "match",
+          "name": "ffn3_c",
+          "payload_bytes": 24576,
+          "payload_sha256": "7a43e98330d44143f1725f88043c0c5b6a7670f2d8865105b8aefef1bf81ddcb",
+          "whole_region_sha256": "b97ac044a999239aa78a716d5d3a6c48b6216db60d192165cfce912fdec7e52f"
+        },
+        {
+          "bytes": 86016,
+          "golden_payload_sha256": "7a6034fa5fb4f3fdf197a23fff9330764efcaa7582feb28678ad8d7a44a9f558",
+          "guards": "match",
+          "name": "out_a",
+          "payload_bytes": 77824,
+          "payload_sha256": "7a6034fa5fb4f3fdf197a23fff9330764efcaa7582feb28678ad8d7a44a9f558",
+          "whole_region_sha256": "27e2478972790ff5ab3d4666ef95321486a9784cf52dd2e04a19517ea084a91c"
+        },
+        {
+          "bytes": 475136,
+          "golden_payload_sha256": "ccd7e01f087b13ab55d79715ac617e36d23b28cbc79fd6bfa4c64e6292f30c9c",
+          "guards": "match",
+          "name": "out_b",
+          "payload_bytes": 466944,
+          "payload_sha256": "ccd7e01f087b13ab55d79715ac617e36d23b28cbc79fd6bfa4c64e6292f30c9c",
+          "whole_region_sha256": "01d562808e11de0354e0f9b804adeef2d08fc262ee6067afe6090d926464ad6e"
+        },
+        {
+          "bytes": 32768,
+          "golden_payload_sha256": "8c57825ce509ba9c142662fcc1e82ecfa6342996702629a348ff5a9cd71aaab6",
+          "guards": "match",
+          "name": "out_c",
+          "payload_bytes": 24576,
+          "payload_sha256": "8c57825ce509ba9c142662fcc1e82ecfa6342996702629a348ff5a9cd71aaab6",
+          "whole_region_sha256": "0795ef74b99e6cd850f7c657be343b886874076c8608a5a5c54f110ba9f68198"
+        }
+      ],
+      "evidence_kind": "board_observation",
+      "ffn3_to_out_full_window_us": 228122.76107254133,
+      "gt_clock_mhz": 333.30590355173524,
+      "gt_intervals": {
+        "calls_only_sum_gt": 70444209,
+        "extra_ffn3_check_gt": 5588208,
+        "ffn3_to_out_full_window_gt": 76034663,
+        "shared_prefill_gt": 23591603,
+        "whole_program_gt": 358528328
+      },
+      "gt_ps_ratio_bounds": [
+        3.3333207086535284,
+        3.3333513628303164
+      ],
+      "gt_window_s": 1.0756735004675662,
+      "gt_window_us": 1075673.500467566,
+      "job_sum_us": 211350.0188545738,
+      "jobs": [
+        {
+          "K": 640,
+          "M": 32,
+          "N": 192,
+          "Za": 1,
+          "eoir": 63,
+          "estimated_gops": 23.148856270261994,
+          "frames": 100,
+          "gt_markers": [
+            3163142013,
+            3168078116,
+            3168078177,
+            3183572161,
+            3183924707,
+            3183924993,
+            3184277695,
+            3184278555,
+            3187799853,
+            3191320851,
+            3192729928,
+            3198363305,
+            3198364149,
+            3198364234
+          ],
+          "hp0_read_bytes": null,
+          "hp0_write_bytes": null,
+          "hp2_read_bytes": null,
+          "iar": 63,
+          "irq_count": 1,
+          "irq_gt_samples": [
+            3184038191,
+            3184038369
+          ],
+          "irq_report_words": [
+            1,
+            63,
+            2147483999,
+            2147484114,
+            2147483648,
+            2147483648,
+            63,
+            0,
+            0,
+            1,
+            0,
+            1023,
+            154143844,
+            2147483648,
+            1023,
+            0,
+            3184038191,
+            3184038369
+          ],
+          "job": "FFN3",
+          "op16_bytes": 143360,
+          "op17_bytes": 24576,
+          "ops": 50,
+          "overlap_words": null,
+          "pl_cycles": 33970,
+          "pl_mhz": 99.99169,
+          "pl_us": 339.72823141603067,
+          "r44_to_r57_gt": 35222221,
+          "r44_to_r57_us": 105675.3589560494,
+          "r46_to_r57_gt": 30286057,
+          "r46_to_r57_us": 90865.64827466082,
+          "r48_to_r57_gt": 14439527,
+          "r48_to_r57_us": 43322.14595100539,
+          "read_MBps": 421.98435909331766,
+          "report_counters": {
+            "frame_gap_cycles": 35004475,
+            "r1": 1,
+            "r12": 0,
+            "r2": 0,
+            "r43": 0,
+            "r58_r71": [
+              50,
+              100,
+              0,
+              0,
+              0,
+              0,
+              35004475,
+              0,
+              1111577651,
+              0,
+              0,
+              0,
+              0,
+              2
+            ]
+          },
+          "scan_words": 0
+        },
+        {
+          "K": 2432,
+          "M": 32,
+          "N": 192,
+          "Za": 114,
+          "eoir": 63,
+          "estimated_gops": 31.898896865387236,
+          "frames": 100,
+          "gt_markers": [
+            3203954688,
+            3208890763,
+            3208890823,
+            3224384461,
+            3224737166,
+            3224737454,
+            3225090123,
+            3225090967,
+            3228612371,
+            3232133398,
+            3233542453,
+            3239175745,
+            3239176592,
+            3239176676
+          ],
+          "hp0_read_bytes": null,
+          "hp0_write_bytes": null,
+          "hp2_read_bytes": null,
+          "iar": 63,
+          "irq_count": 1,
+          "irq_gt_samples": [
+            3225049674,
+            3225049853
+          ],
+          "irq_report_words": [
+            1,
+            63,
+            2147483999,
+            2147484114,
+            2147483648,
+            2147483648,
+            63,
+            0,
+            0,
+            1,
+            0,
+            1023,
+            154143844,
+            2147483648,
+            1023,
+            0,
+            3225049674,
+            3225049853
+          ],
+          "job": "OUT",
+          "op16_bytes": 544768,
+          "op17_bytes": 24576,
+          "ops": 50,
+          "overlap_words": null,
+          "pl_cycles": 93677,
+          "pl_mhz": 99.99168,
+          "pl_us": 936.8479457490863,
+          "r44_to_r57_gt": 35221988,
+          "r44_to_r57_us": 105674.6598985244,
+          "r46_to_r57_gt": 30285853,
+          "r46_to_r57_us": 90865.0362242956,
+          "r48_to_r57_gt": 14439510,
+          "r48_to_r57_us": 43322.09494680829,
+          "read_MBps": 581.4903074419548,
+          "report_counters": {
+            "frame_gap_cycles": 35005073,
+            "r1": 1,
+            "r12": 0,
+            "r2": 0,
+            "r43": 0,
+            "r58_r71": [
+              50,
+              100,
+              0,
+              0,
+              0,
+              0,
+              35005073,
+              0,
+              1111577651,
+              0,
+              0,
+              0,
+              0,
+              2
+            ]
+          },
+          "scan_words": 0
+        }
+      ],
+      "mode": "FAST",
+      "pair": 5,
+      "ps_clock_mhz": 99.99169,
+      "report_mode_summary": {
+        "r451_r453": [
+          3,
+          3,
+          1
+        ],
+        "r454_r457": [
+          3198365268,
+          3203953476,
+          3139547497,
+          3163139100
+        ]
+      },
+      "report_sha256": "bd755d1341225d6e58569a2122a6874a322a84a9a8337cfdab4a73b2eba8d19e",
+      "timer_windows": [
+        [
+          17,
+          9999169,
+          17
+        ],
+        [
+          18,
+          9999168,
+          18
+        ],
+        [
+          19,
+          9999169,
+          19
+        ]
+      ],
+      "trace_pairs": 249,
+      "trace_sha256": "56b1bc747b1c853cc280140108d2d800a32681c7fc6f6f9a7fa78cc1cf76c01b"
+    },
+    {
+      "ddr": [
+        {
+          "bytes": 28672,
+          "golden_payload_sha256": "0bf74a4774196a8363057e8e89e73da4f7582cf82a2aa1ebf35b906b993c8a0c",
+          "guards": "match",
+          "name": "ffn3_a",
+          "payload_bytes": 20480,
+          "payload_sha256": "0bf74a4774196a8363057e8e89e73da4f7582cf82a2aa1ebf35b906b993c8a0c",
+          "whole_region_sha256": "8fcd8c6245a30fbecbaa47365af4847a845610f25a8bfec3175deaaf85492e02"
+        },
+        {
+          "bytes": 131072,
+          "golden_payload_sha256": "3d1f25e2af9b596f2fffe3b0272086eeaff7c3cd30457852204a64754dbf6f36",
+          "guards": "match",
+          "name": "ffn3_b",
+          "payload_bytes": 122880,
+          "payload_sha256": "3d1f25e2af9b596f2fffe3b0272086eeaff7c3cd30457852204a64754dbf6f36",
+          "whole_region_sha256": "1279d6b3d8508696f6c1ba6e190824eb7ae0d6d7c708905305d5b09693d8edd2"
+        },
+        {
+          "bytes": 32768,
+          "golden_payload_sha256": "7a43e98330d44143f1725f88043c0c5b6a7670f2d8865105b8aefef1bf81ddcb",
+          "guards": "match",
+          "name": "ffn3_c",
+          "payload_bytes": 24576,
+          "payload_sha256": "7a43e98330d44143f1725f88043c0c5b6a7670f2d8865105b8aefef1bf81ddcb",
+          "whole_region_sha256": "b97ac044a999239aa78a716d5d3a6c48b6216db60d192165cfce912fdec7e52f"
+        },
+        {
+          "bytes": 86016,
+          "golden_payload_sha256": "7a6034fa5fb4f3fdf197a23fff9330764efcaa7582feb28678ad8d7a44a9f558",
+          "guards": "match",
+          "name": "out_a",
+          "payload_bytes": 77824,
+          "payload_sha256": "7a6034fa5fb4f3fdf197a23fff9330764efcaa7582feb28678ad8d7a44a9f558",
+          "whole_region_sha256": "27e2478972790ff5ab3d4666ef95321486a9784cf52dd2e04a19517ea084a91c"
+        },
+        {
+          "bytes": 475136,
+          "golden_payload_sha256": "ccd7e01f087b13ab55d79715ac617e36d23b28cbc79fd6bfa4c64e6292f30c9c",
+          "guards": "match",
+          "name": "out_b",
+          "payload_bytes": 466944,
+          "payload_sha256": "ccd7e01f087b13ab55d79715ac617e36d23b28cbc79fd6bfa4c64e6292f30c9c",
+          "whole_region_sha256": "01d562808e11de0354e0f9b804adeef2d08fc262ee6067afe6090d926464ad6e"
+        },
+        {
+          "bytes": 32768,
+          "golden_payload_sha256": "8c57825ce509ba9c142662fcc1e82ecfa6342996702629a348ff5a9cd71aaab6",
+          "guards": "match",
+          "name": "out_c",
+          "payload_bytes": 24576,
+          "payload_sha256": "8c57825ce509ba9c142662fcc1e82ecfa6342996702629a348ff5a9cd71aaab6",
+          "whole_region_sha256": "0795ef74b99e6cd850f7c657be343b886874076c8608a5a5c54f110ba9f68198"
+        }
+      ],
+      "evidence_kind": "board_observation",
+      "ffn3_to_out_full_window_us": 518670.50036356744,
+      "gt_clock_mhz": 333.30562829160505,
+      "gt_intervals": {
+        "calls_only_sum_gt": 172873990,
+        "extra_ffn3_check_gt": 0,
+        "ffn3_to_out_full_window_gt": 172875797,
+        "shared_prefill_gt": 0,
+        "whole_program_gt": 433879651
+      },
+      "gt_ps_ratio_bounds": [
+        3.333320828621881,
+        3.3333457372018396
+      ],
+      "gt_window_s": 1.3017471478771547,
+      "gt_window_us": 1301747.1478771549,
+      "job_sum_us": 518665.07891296287,
+      "jobs": [
+        {
+          "K": 640,
+          "M": 32,
+          "N": 192,
+          "Za": 1,
+          "eoir": 63,
+          "estimated_gops": 23.131832548927783,
+          "frames": 146,
+          "gt_markers": [
+            2449695524,
+            2464418998,
+            2464419058,
+            2479912799,
+            2480265243,
+            2480265516,
+            2480618423,
+            2480619273,
+            2484140709,
+            2498381094,
+            2501902596,
+            2507535933,
+            2507536780,
+            2513124827
+          ],
+          "hp0_read_bytes": 76800,
+          "hp0_write_bytes": 24576,
+          "hp2_read_bytes": 66560,
+          "iar": 63,
+          "irq_count": 1,
+          "irq_gt_samples": [
+            2480378862,
+            2480379041
+          ],
+          "irq_report_words": [
+            1,
+            63,
+            2147483999,
+            2147484114,
+            2147483648,
+            2147483648,
+            63,
+            0,
+            0,
+            1,
+            0,
+            1023,
+            154143876,
+            2147483648,
+            1023,
+            0,
+            2480378862,
+            2480379041
+          ],
+          "job": "FFN3",
+          "op16_bytes": 143360,
+          "op17_bytes": 24576,
+          "ops": 73,
+          "overlap_words": [
+            48128,
+            48128
+          ],
+          "pl_cycles": 33995,
+          "pl_mhz": 99.99169,
+          "pl_us": 339.9782521927572,
+          "r44_to_r57_gt": 63429303,
+          "r44_to_r57_us": 190303.72611801943,
+          "r46_to_r57_gt": 48705769,
+          "r46_to_r57_us": 146129.45256774337,
+          "r48_to_r57_gt": 32859584,
+          "r48_to_r57_us": 98586.9460663639,
+          "read_MBps": 421.67403083982936,
+          "report_counters": {
+            "frame_gap_cycles": 51410747,
+            "r1": 1,
+            "r12": 6144,
+            "r2": 6144,
+            "r43": 6144,
+            "r58_r71": [
+              73,
+              146,
+              48128,
+              48128,
+              48128,
+              48128,
+              51410747,
+              14727623,
+              1111577651,
+              9,
+              0,
+              48128,
+              48128,
+              0
+            ]
+          },
+          "scan_words": 48128
+        },
+        {
+          "K": 2432,
+          "M": 32,
+          "N": 192,
+          "Za": 114,
+          "eoir": 63,
+          "estimated_gops": 31.894814337894953,
+          "frames": 146,
+          "gt_markers": [
+            2513126634,
+            2553640345,
+            2553640405,
+            2569134399,
+            2569486841,
+            2569487112,
+            2569839950,
+            2569840699,
+            2573362233,
+            2596389691,
+            2599911196,
+            2605544240,
+            2605545077,
+            2622571321
+          ],
+          "hp0_read_bytes": 291840,
+          "hp0_write_bytes": 24576,
+          "hp2_read_bytes": 252928,
+          "iar": 63,
+          "irq_count": 1,
+          "irq_gt_samples": [
+            2569799438,
+            2569799616
+          ],
+          "irq_report_words": [
+            1,
+            63,
+            2147483999,
+            2147484114,
+            2147483648,
+            2147483648,
+            63,
+            0,
+            0,
+            1,
+            0,
+            1023,
+            154143844,
+            2147483648,
+            1023,
+            0,
+            2569799438,
+            2569799616
+          ],
+          "job": "OUT",
+          "op16_bytes": 544768,
+          "op17_bytes": 24576,
+          "ops": 73,
+          "overlap_words": [
+            55296,
+            92160
+          ],
+          "pl_cycles": 93689,
+          "pl_mhz": 99.99169,
+          "pl_us": 936.9678620293346,
+          "r44_to_r57_gt": 109444687,
+          "r44_to_r57_us": 328361.35279494344,
+          "r46_to_r57_gt": 68930916,
+          "r46_to_r57_us": 206809.93703380603,
+          "r48_to_r57_gt": 53084480,
+          "r48_to_r57_us": 159266.67746983567,
+          "read_MBps": 581.4158863678767,
+          "report_counters": {
+            "frame_gap_cycles": 51546813,
+            "r1": 1,
+            "r12": 6144,
+            "r2": 6144,
+            "r43": 6144,
+            "r58_r71": [
+              73,
+              146,
+              148480,
+              148480,
+              55296,
+              92160,
+              51546813,
+              22529526,
+              1111577651,
+              9,
+              0,
+              148480,
+              148480,
+              0
+            ]
+          },
+          "scan_words": 148480
+        }
+      ],
+      "mode": "FULL",
+      "pair": 6,
+      "ps_clock_mhz": 99.99169,
+      "report_mode_summary": {
+        "r451_r453": [
+          0,
+          3,
+          0
+        ],
+        "r454_r457": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "report_sha256": "d9cfd3c8be0ff80b16546fd160fd6e3f4cbaf2729d939f3b5eb19ea72cbdd3da",
+      "timer_windows": [
+        [
+          16,
+          9999169,
+          16
+        ],
+        [
+          17,
+          9999169,
+          17
+        ],
+        [
+          18,
+          9999169,
+          18
+        ]
+      ],
+      "trace_pairs": 298,
+      "trace_sha256": "d101cf7c94c59a8b54135a2fce2706e47145c84364693c2219bab45982c80c06"
+    },
+    {
+      "ddr": [
+        {
+          "bytes": 28672,
+          "golden_payload_sha256": "0bf74a4774196a8363057e8e89e73da4f7582cf82a2aa1ebf35b906b993c8a0c",
+          "guards": "match",
+          "name": "ffn3_a",
+          "payload_bytes": 20480,
+          "payload_sha256": "0bf74a4774196a8363057e8e89e73da4f7582cf82a2aa1ebf35b906b993c8a0c",
+          "whole_region_sha256": "8fcd8c6245a30fbecbaa47365af4847a845610f25a8bfec3175deaaf85492e02"
+        },
+        {
+          "bytes": 131072,
+          "golden_payload_sha256": "3d1f25e2af9b596f2fffe3b0272086eeaff7c3cd30457852204a64754dbf6f36",
+          "guards": "match",
+          "name": "ffn3_b",
+          "payload_bytes": 122880,
+          "payload_sha256": "3d1f25e2af9b596f2fffe3b0272086eeaff7c3cd30457852204a64754dbf6f36",
+          "whole_region_sha256": "1279d6b3d8508696f6c1ba6e190824eb7ae0d6d7c708905305d5b09693d8edd2"
+        },
+        {
+          "bytes": 32768,
+          "golden_payload_sha256": "7a43e98330d44143f1725f88043c0c5b6a7670f2d8865105b8aefef1bf81ddcb",
+          "guards": "match",
+          "name": "ffn3_c",
+          "payload_bytes": 24576,
+          "payload_sha256": "7a43e98330d44143f1725f88043c0c5b6a7670f2d8865105b8aefef1bf81ddcb",
+          "whole_region_sha256": "b97ac044a999239aa78a716d5d3a6c48b6216db60d192165cfce912fdec7e52f"
+        },
+        {
+          "bytes": 86016,
+          "golden_payload_sha256": "7a6034fa5fb4f3fdf197a23fff9330764efcaa7582feb28678ad8d7a44a9f558",
+          "guards": "match",
+          "name": "out_a",
+          "payload_bytes": 77824,
+          "payload_sha256": "7a6034fa5fb4f3fdf197a23fff9330764efcaa7582feb28678ad8d7a44a9f558",
+          "whole_region_sha256": "27e2478972790ff5ab3d4666ef95321486a9784cf52dd2e04a19517ea084a91c"
+        },
+        {
+          "bytes": 475136,
+          "golden_payload_sha256": "ccd7e01f087b13ab55d79715ac617e36d23b28cbc79fd6bfa4c64e6292f30c9c",
+          "guards": "match",
+          "name": "out_b",
+          "payload_bytes": 466944,
+          "payload_sha256": "ccd7e01f087b13ab55d79715ac617e36d23b28cbc79fd6bfa4c64e6292f30c9c",
+          "whole_region_sha256": "01d562808e11de0354e0f9b804adeef2d08fc262ee6067afe6090d926464ad6e"
+        },
+        {
+          "bytes": 32768,
+          "golden_payload_sha256": "8c57825ce509ba9c142662fcc1e82ecfa6342996702629a348ff5a9cd71aaab6",
+          "guards": "match",
+          "name": "out_c",
+          "payload_bytes": 24576,
+          "payload_sha256": "8c57825ce509ba9c142662fcc1e82ecfa6342996702629a348ff5a9cd71aaab6",
+          "whole_region_sha256": "0795ef74b99e6cd850f7c657be343b886874076c8608a5a5c54f110ba9f68198"
+        }
+      ],
+      "evidence_kind": "board_observation",
+      "ffn3_to_out_full_window_us": 228119.25778127954,
+      "gt_clock_mhz": 333.3056303071999,
+      "gt_intervals": {
+        "calls_only_sum_gt": 70443176,
+        "extra_ffn3_check_gt": 5588023,
+        "ffn3_to_out_full_window_gt": 76033433,
+        "shared_prefill_gt": 23587469,
+        "whole_program_gt": 345815202
+      },
+      "gt_ps_ratio_bounds": [
+        3.3333209046717824,
+        3.3333457014671857
+      ],
+      "gt_window_s": 1.037531834314561,
+      "gt_window_us": 1037531.8343145608,
+      "job_sum_us": 211347.09286211035,
+      "jobs": [
+        {
+          "K": 640,
+          "M": 32,
+          "N": 192,
+          "Za": 1,
+          "eoir": 63,
+          "estimated_gops": 23.148858585340005,
+          "frames": 100,
+          "gt_markers": [
+            2481817342,
+            2486753262,
+            2486753323,
+            2502247182,
+            2502599776,
+            2502600046,
+            2502952701,
+            2502953544,
+            2506474722,
+            2509995967,
+            2511405069,
+            2517038179,
+            2517039025,
+            2517039110
+          ],
+          "hp0_read_bytes": null,
+          "hp0_write_bytes": null,
+          "hp2_read_bytes": null,
+          "iar": 63,
+          "irq_count": 1,
+          "irq_gt_samples": [
+            2502713300,
+            2502713479
+          ],
+          "irq_report_words": [
+            1,
+            63,
+            2147483999,
+            2147484114,
+            2147483648,
+            2147483648,
+            63,
+            0,
+            0,
+            1,
+            0,
+            1023,
+            154143876,
+            2147483648,
+            1023,
+            0,
+            2502713300,
+            2502713479
+          ],
+          "job": "FFN3",
+          "op16_bytes": 143360,
+          "op17_bytes": 24576,
+          "ops": 50,
+          "overlap_words": null,
+          "pl_cycles": 33970,
+          "pl_mhz": 99.9917,
+          "pl_us": 339.7281974403876,
+          "r44_to_r57_gt": 35221768,
+          "r44_to_r57_us": 105674.0864759378,
+          "r46_to_r57_gt": 30285787,
+          "r46_to_r57_us": 90864.91269915334,
+          "r48_to_r57_gt": 14439334,
+          "r48_to_r57_us": 43321.60241845182,
+          "read_MBps": 421.98440129526045,
+          "report_counters": {
+            "frame_gap_cycles": 35004984,
+            "r1": 1,
+            "r12": 0,
+            "r2": 0,
+            "r43": 0,
+            "r58_r71": [
+              50,
+              100,
+              0,
+              0,
+              0,
+              0,
+              35004984,
+              0,
+              1111577651,
+              0,
+              0,
+              0,
+              0,
+              2
+            ]
+          },
+          "scan_words": 0
+        },
+        {
+          "K": 2432,
+          "M": 32,
+          "N": 192,
+          "Za": 114,
+          "eoir": 63,
+          "estimated_gops": 31.88460462129387,
+          "frames": 100,
+          "gt_markers": [
+            2522629367,
+            2527565429,
+            2527565489,
+            2543059184,
+            2543411626,
+            2543411986,
+            2543764634,
+            2543765481,
+            2547286774,
+            2550807769,
+            2552216879,
+            2557849846,
+            2557850690,
+            2557850775
+          ],
+          "hp0_read_bytes": null,
+          "hp0_write_bytes": null,
+          "hp2_read_bytes": null,
+          "iar": 63,
+          "irq_count": 1,
+          "irq_gt_samples": [
+            2543724275,
+            2543724454
+          ],
+          "irq_report_words": [
+            1,
+            63,
+            2147483999,
+            2147484114,
+            2147483648,
+            2147483648,
+            63,
+            0,
+            0,
+            1,
+            0,
+            1023,
+            154143844,
+            2147483648,
+            1023,
+            0,
+            2543724275,
+            2543724454
+          ],
+          "job": "OUT",
+          "op16_bytes": 544768,
+          "op17_bytes": 24576,
+          "ops": 50,
+          "overlap_words": null,
+          "pl_cycles": 93719,
+          "pl_mhz": 99.99169,
+          "pl_us": 937.2678869614065,
+          "r44_to_r57_gt": 35221408,
+          "r44_to_r57_us": 105673.00638617254,
+          "r46_to_r57_gt": 30285286,
+          "r46_to_r57_us": 90863.40957423001,
+          "r48_to_r57_gt": 14439149,
+          "r48_to_r57_us": 43321.04737232245,
+          "read_MBps": 581.2297717423362,
+          "report_counters": {
+            "frame_gap_cycles": 35004500,
+            "r1": 1,
+            "r12": 0,
+            "r2": 0,
+            "r43": 0,
+            "r58_r71": [
+              50,
+              100,
+              0,
+              0,
+              0,
+              0,
+              35004500,
+              0,
+              1111577651,
+              0,
+              0,
+              0,
+              0,
+              2
+            ]
+          },
+          "scan_words": 0
+        }
+      ],
+      "mode": "FAST",
+      "pair": 7,
+      "ps_clock_mhz": 99.99169,
+      "report_mode_summary": {
+        "r451_r453": [
+          3,
+          3,
+          1
+        ],
+        "r454_r457": [
+          2517040135,
+          2522628158,
+          2458226971,
+          2481814440
+        ]
+      },
+      "report_sha256": "bec8b63734493e34ee9425ced253a53b7f29282719520bf667fddb7d1fbe3863",
+      "timer_windows": [
+        [
+          14,
+          9999169,
+          14
+        ],
+        [
+          15,
+          9999169,
+          15
+        ],
+        [
+          16,
+          9999170,
+          16
+        ]
+      ],
+      "trace_pairs": 231,
+      "trace_sha256": "9d497fcfa5ecf82ae0ae2b2c2f2ccf9b8f2ed9659f0f18ebf0184358df1a4530"
+    },
+    {
+      "ddr": [
+        {
+          "bytes": 28672,
+          "golden_payload_sha256": "0bf74a4774196a8363057e8e89e73da4f7582cf82a2aa1ebf35b906b993c8a0c",
+          "guards": "match",
+          "name": "ffn3_a",
+          "payload_bytes": 20480,
+          "payload_sha256": "0bf74a4774196a8363057e8e89e73da4f7582cf82a2aa1ebf35b906b993c8a0c",
+          "whole_region_sha256": "8fcd8c6245a30fbecbaa47365af4847a845610f25a8bfec3175deaaf85492e02"
+        },
+        {
+          "bytes": 131072,
+          "golden_payload_sha256": "3d1f25e2af9b596f2fffe3b0272086eeaff7c3cd30457852204a64754dbf6f36",
+          "guards": "match",
+          "name": "ffn3_b",
+          "payload_bytes": 122880,
+          "payload_sha256": "3d1f25e2af9b596f2fffe3b0272086eeaff7c3cd30457852204a64754dbf6f36",
+          "whole_region_sha256": "1279d6b3d8508696f6c1ba6e190824eb7ae0d6d7c708905305d5b09693d8edd2"
+        },
+        {
+          "bytes": 32768,
+          "golden_payload_sha256": "7a43e98330d44143f1725f88043c0c5b6a7670f2d8865105b8aefef1bf81ddcb",
+          "guards": "match",
+          "name": "ffn3_c",
+          "payload_bytes": 24576,
+          "payload_sha256": "7a43e98330d44143f1725f88043c0c5b6a7670f2d8865105b8aefef1bf81ddcb",
+          "whole_region_sha256": "b97ac044a999239aa78a716d5d3a6c48b6216db60d192165cfce912fdec7e52f"
+        },
+        {
+          "bytes": 86016,
+          "golden_payload_sha256": "7a6034fa5fb4f3fdf197a23fff9330764efcaa7582feb28678ad8d7a44a9f558",
+          "guards": "match",
+          "name": "out_a",
+          "payload_bytes": 77824,
+          "payload_sha256": "7a6034fa5fb4f3fdf197a23fff9330764efcaa7582feb28678ad8d7a44a9f558",
+          "whole_region_sha256": "27e2478972790ff5ab3d4666ef95321486a9784cf52dd2e04a19517ea084a91c"
+        },
+        {
+          "bytes": 475136,
+          "golden_payload_sha256": "ccd7e01f087b13ab55d79715ac617e36d23b28cbc79fd6bfa4c64e6292f30c9c",
+          "guards": "match",
+          "name": "out_b",
+          "payload_bytes": 466944,
+          "payload_sha256": "ccd7e01f087b13ab55d79715ac617e36d23b28cbc79fd6bfa4c64e6292f30c9c",
+          "whole_region_sha256": "01d562808e11de0354e0f9b804adeef2d08fc262ee6067afe6090d926464ad6e"
+        },
+        {
+          "bytes": 32768,
+          "golden_payload_sha256": "8c57825ce509ba9c142662fcc1e82ecfa6342996702629a348ff5a9cd71aaab6",
+          "guards": "match",
+          "name": "out_c",
+          "payload_bytes": 24576,
+          "payload_sha256": "8c57825ce509ba9c142662fcc1e82ecfa6342996702629a348ff5a9cd71aaab6",
+          "whole_region_sha256": "0795ef74b99e6cd850f7c657be343b886874076c8608a5a5c54f110ba9f68198"
+        }
+      ],
+      "evidence_kind": "board_observation",
+      "ffn3_to_out_full_window_us": 518655.14496027294,
+      "gt_clock_mhz": 333.3056727187026,
+      "gt_intervals": {
+        "calls_only_sum_gt": 172868892,
+        "extra_ffn3_check_gt": 0,
+        "ffn3_to_out_full_window_gt": 172870702,
+        "shared_prefill_gt": 0,
+        "whole_program_gt": 435962612
+      },
+      "gt_ps_ratio_bounds": [
+        3.333320905610578,
+        3.333345882106855
+      ],
+      "gt_window_s": 1.3079963759510806,
+      "gt_window_us": 1307996.3759510806,
+      "job_sum_us": 518649.71450964414,
+      "jobs": [
+        {
+          "K": 640,
+          "M": 32,
+          "N": 192,
+          "Za": 1,
+          "eoir": 63,
+          "estimated_gops": 23.133195838672663,
+          "frames": 146,
+          "gt_markers": [
+            2201341160,
+            2216066515,
+            2216066576,
+            2231560527,
+            2231913027,
+            2231913302,
+            2232266232,
+            2232266980,
+            2235788392,
+            2250026582,
+            2253547892,
+            2259181127,
+            2259181973,
+            2264770170
+          ],
+          "hp0_read_bytes": 76800,
+          "hp0_write_bytes": 24576,
+          "hp2_read_bytes": 66560,
+          "iar": 63,
+          "irq_count": 1,
+          "irq_gt_samples": [
+            2232026610,
+            2232026788
+          ],
+          "irq_report_words": [
+            1,
+            63,
+            2147483999,
+            2147484114,
+            2147483648,
+            2147483648,
+            63,
+            0,
+            0,
+            1,
+            0,
+            1023,
+            154143844,
+            2147483648,
+            1023,
+            0,
+            2232026610,
+            2232026788
+          ],
+          "job": "FFN3",
+          "op16_bytes": 143360,
+          "op17_bytes": 24576,
+          "ops": 73,
+          "overlap_words": [
+            48128,
+            48128
+          ],
+          "pl_cycles": 33993,
+          "pl_mhz": 99.9917,
+          "pl_us": 339.9582165319722,
+          "r44_to_r57_gt": 63429010,
+          "r44_to_r57_us": 190302.8216790408,
+          "r46_to_r57_gt": 48703594,
+          "r46_to_r57_us": 146122.90754830325,
+          "r48_to_r57_gt": 32857143,
+          "r48_to_r57_us": 98579.60931775135,
+          "read_MBps": 421.69888247580377,
+          "report_counters": {
+            "frame_gap_cycles": 51408263,
+            "r1": 1,
+            "r12": 6144,
+            "r2": 6144,
+            "r43": 6144,
+            "r58_r71": [
+              73,
+              146,
+              48128,
+              48128,
+              48128,
+              48128,
+              51408263,
+              14727493,
+              1111577651,
+              9,
+              0,
+              48128,
+              48128,
+              0
+            ]
+          },
+          "scan_words": 48128
+        },
+        {
+          "K": 2432,
+          "M": 32,
+          "N": 192,
+          "Za": 114,
+          "eoir": 63,
+          "estimated_gops": 31.90809993963908,
+          "frames": 146,
+          "gt_markers": [
+            2264771980,
+            2305280960,
+            2305281021,
+            2320775187,
+            2321127730,
+            2321128017,
+            2321480682,
+            2321481555,
+            2325002837,
+            2348029699,
+            2351551455,
+            2357184589,
+            2357185433,
+            2374211862
+          ],
+          "hp0_read_bytes": 291840,
+          "hp0_write_bytes": 24576,
+          "hp2_read_bytes": 252928,
+          "iar": 63,
+          "irq_count": 1,
+          "irq_gt_samples": [
+            2321440155,
+            2321440333
+          ],
+          "irq_report_words": [
+            1,
+            63,
+            2147483999,
+            2147484114,
+            2147483648,
+            2147483648,
+            63,
+            0,
+            0,
+            1,
+            0,
+            1023,
+            154143844,
+            2147483648,
+            1023,
+            0,
+            2321440155,
+            2321440333
+          ],
+          "job": "OUT",
+          "op16_bytes": 544768,
+          "op17_bytes": 24576,
+          "ops": 73,
+          "overlap_words": [
+            55296,
+            92160
+          ],
+          "pl_cycles": 93650,
+          "pl_mhz": 99.9917,
+          "pl_us": 936.577735952084,
+          "r44_to_r57_gt": 109439882,
+          "r44_to_r57_us": 328346.89283060335,
+          "r46_to_r57_gt": 68930841,
+          "r46_to_r57_us": 206809.6844489503,
+          "r48_to_r57_gt": 53084132,
+          "r48_to_r57_us": 159265.61215416517,
+          "read_MBps": 581.6580718163374,
+          "report_counters": {
+            "frame_gap_cycles": 51547065,
+            "r1": 1,
+            "r12": 6144,
+            "r2": 6144,
+            "r43": 6144,
+            "r58_r71": [
+              73,
+              146,
+              148480,
+              148480,
+              55296,
+              92160,
+              51547065,
+              22531315,
+              1111577651,
+              9,
+              0,
+              148480,
+              148480,
+              0
+            ]
+          },
+          "scan_words": 148480
+        }
+      ],
+      "mode": "FULL",
+      "pair": 8,
+      "ps_clock_mhz": 99.9917,
+      "report_mode_summary": {
+        "r451_r453": [
+          0,
+          3,
+          0
+        ],
+        "r454_r457": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "report_sha256": "4579194aa08b658856f92dc8737fc64f362a6bd14201aac298d151f161b1568b",
+      "timer_windows": [
+        [
+          18,
+          9999170,
+          18
+        ],
+        [
+          19,
+          9999169,
+          19
+        ],
+        [
+          20,
+          9999170,
+          20
+        ]
+      ],
+      "trace_pairs": 301,
+      "trace_sha256": "c53e042a4f0e9f028a42dea2af62d133b460184997316d63c91e35f1dbce36c0"
+    },
+    {
+      "ddr": [
+        {
+          "bytes": 28672,
+          "golden_payload_sha256": "0bf74a4774196a8363057e8e89e73da4f7582cf82a2aa1ebf35b906b993c8a0c",
+          "guards": "match",
+          "name": "ffn3_a",
+          "payload_bytes": 20480,
+          "payload_sha256": "0bf74a4774196a8363057e8e89e73da4f7582cf82a2aa1ebf35b906b993c8a0c",
+          "whole_region_sha256": "8fcd8c6245a30fbecbaa47365af4847a845610f25a8bfec3175deaaf85492e02"
+        },
+        {
+          "bytes": 131072,
+          "golden_payload_sha256": "3d1f25e2af9b596f2fffe3b0272086eeaff7c3cd30457852204a64754dbf6f36",
+          "guards": "match",
+          "name": "ffn3_b",
+          "payload_bytes": 122880,
+          "payload_sha256": "3d1f25e2af9b596f2fffe3b0272086eeaff7c3cd30457852204a64754dbf6f36",
+          "whole_region_sha256": "1279d6b3d8508696f6c1ba6e190824eb7ae0d6d7c708905305d5b09693d8edd2"
+        },
+        {
+          "bytes": 32768,
+          "golden_payload_sha256": "7a43e98330d44143f1725f88043c0c5b6a7670f2d8865105b8aefef1bf81ddcb",
+          "guards": "match",
+          "name": "ffn3_c",
+          "payload_bytes": 24576,
+          "payload_sha256": "7a43e98330d44143f1725f88043c0c5b6a7670f2d8865105b8aefef1bf81ddcb",
+          "whole_region_sha256": "b97ac044a999239aa78a716d5d3a6c48b6216db60d192165cfce912fdec7e52f"
+        },
+        {
+          "bytes": 86016,
+          "golden_payload_sha256": "7a6034fa5fb4f3fdf197a23fff9330764efcaa7582feb28678ad8d7a44a9f558",
+          "guards": "match",
+          "name": "out_a",
+          "payload_bytes": 77824,
+          "payload_sha256": "7a6034fa5fb4f3fdf197a23fff9330764efcaa7582feb28678ad8d7a44a9f558",
+          "whole_region_sha256": "27e2478972790ff5ab3d4666ef95321486a9784cf52dd2e04a19517ea084a91c"
+        },
+        {
+          "bytes": 475136,
+          "golden_payload_sha256": "ccd7e01f087b13ab55d79715ac617e36d23b28cbc79fd6bfa4c64e6292f30c9c",
+          "guards": "match",
+          "name": "out_b",
+          "payload_bytes": 466944,
+          "payload_sha256": "ccd7e01f087b13ab55d79715ac617e36d23b28cbc79fd6bfa4c64e6292f30c9c",
+          "whole_region_sha256": "01d562808e11de0354e0f9b804adeef2d08fc262ee6067afe6090d926464ad6e"
+        },
+        {
+          "bytes": 32768,
+          "golden_payload_sha256": "8c57825ce509ba9c142662fcc1e82ecfa6342996702629a348ff5a9cd71aaab6",
+          "guards": "match",
+          "name": "out_c",
+          "payload_bytes": 24576,
+          "payload_sha256": "8c57825ce509ba9c142662fcc1e82ecfa6342996702629a348ff5a9cd71aaab6",
+          "whole_region_sha256": "0795ef74b99e6cd850f7c657be343b886874076c8608a5a5c54f110ba9f68198"
+        }
+      ],
+      "evidence_kind": "board_observation",
+      "ffn3_to_out_full_window_us": 287543.24121898616,
+      "gt_clock_mhz": 333.3056676752512,
+      "gt_intervals": {
+        "calls_only_sum_gt": 90249512,
+        "extra_ffn3_check_gt": 5588005,
+        "ffn3_to_out_full_window_gt": 95839792,
+        "shared_prefill_gt": 23591186,
+        "whole_program_gt": 378310357
+      },
+      "gt_ps_ratio_bounds": [
+        3.3333208872985938,
+        3.333345799541437
+      ],
+      "gt_window_s": 1.1350252746634903,
+      "gt_window_us": 1135025.2746634902,
+      "job_sum_us": 270771.0091744751,
+      "jobs": [
+        {
+          "K": 640,
+          "M": 32,
+          "N": 192,
+          "Za": 1,
+          "eoir": 63,
+          "estimated_gops": 23.145451836467988,
+          "frames": 128,
+          "gt_markers": [
+            1900961643,
+            1909439792,
+            1909439852,
+            1924933543,
+            1925286187,
+            1925286475,
+            1925639237,
+            1925639984,
+            1929161175,
+            1936929486,
+            1940451337,
+            1946084697,
+            1946085540,
+            1946085625
+          ],
+          "hp0_read_bytes": 76800,
+          "hp0_write_bytes": 24576,
+          "hp2_read_bytes": 66560,
+          "iar": 63,
+          "irq_count": 1,
+          "irq_gt_samples": [
+            1925399814,
+            1925399992
+          ],
+          "irq_report_words": [
+            1,
+            63,
+            2147483999,
+            2147484114,
+            2147483648,
+            2147483648,
+            63,
+            0,
+            0,
+            1,
+            0,
+            1023,
+            154143844,
+            2147483648,
+            1023,
+            0,
+            1925399814,
+            1925399992
+          ],
+          "job": "FFN3",
+          "op16_bytes": 143360,
+          "op17_bytes": 24576,
+          "ops": 64,
+          "overlap_words": null,
+          "pl_cycles": 33975,
+          "pl_mhz": 99.9917,
+          "pl_us": 339.77820159073207,
+          "r44_to_r57_gt": 45123982,
+          "r44_to_r57_us": 135383.1823945026,
+          "r46_to_r57_gt": 36645773,
+          "r46_to_r57_us": 109946.4442221996,
+          "r48_to_r57_gt": 20799438,
+          "r48_to_r57_us": 62403.4933011264,
+          "read_MBps": 421.92229910228104,
+          "report_counters": {
+            "frame_gap_cycles": 44806258,
+            "r1": 1,
+            "r12": 32,
+            "r2": 0,
+            "r43": 0,
+            "r58_r71": [
+              64,
+              128,
+              108,
+              108,
+              0,
+              0,
+              44806258,
+              0,
+              1111577651,
+              0,
+              0,
+              108,
+              108,
+              1
+            ]
+          },
+          "scan_words": 108
+        },
+        {
+          "K": 2432,
+          "M": 32,
+          "N": 192,
+          "Za": 114,
+          "eoir": 63,
+          "estimated_gops": 31.91218906156902,
+          "frames": 128,
+          "gt_markers": [
+            1951675905,
+            1960155074,
+            1960155135,
+            1975648993,
+            1976001632,
+            1976001915,
+            1976354710,
+            1976355456,
+            1979876637,
+            1987645629,
+            1991167304,
+            1996800472,
+            1996801350,
+            1996801435
+          ],
+          "hp0_read_bytes": 291840,
+          "hp0_write_bytes": 24576,
+          "hp2_read_bytes": 252928,
+          "iar": 63,
+          "irq_count": 1,
+          "irq_gt_samples": [
+            1976314013,
+            1976314191
+          ],
+          "irq_report_words": [
+            1,
+            63,
+            2147483999,
+            2147484114,
+            2147483648,
+            2147483648,
+            63,
+            0,
+            0,
+            1,
+            0,
+            1023,
+            154143844,
+            2147483648,
+            1023,
+            0,
+            1976314013,
+            1976314191
+          ],
+          "job": "OUT",
+          "op16_bytes": 544768,
+          "op17_bytes": 24576,
+          "ops": 64,
+          "overlap_words": null,
+          "pl_cycles": 93638,
+          "pl_mhz": 99.9917,
+          "pl_us": 936.4577259912573,
+          "r44_to_r57_gt": 45125530,
+          "r44_to_r57_us": 135387.82677997253,
+          "r46_to_r57_gt": 36646300,
+          "r46_to_r57_us": 109948.0253534287,
+          "r48_to_r57_gt": 20799803,
+          "r48_to_r57_us": 62404.588392015634,
+          "read_MBps": 581.7326131015186,
+          "report_counters": {
+            "frame_gap_cycles": 44806559,
+            "r1": 1,
+            "r12": 32,
+            "r2": 0,
+            "r43": 0,
+            "r58_r71": [
+              64,
+              128,
+              108,
+              108,
+              0,
+              0,
+              44806559,
+              0,
+              1111577651,
+              0,
+              0,
+              108,
+              108,
+              1
+            ]
+          },
+          "scan_words": 108
+        }
+      ],
+      "mode": "LIGHT",
+      "pair": 9,
+      "ps_clock_mhz": 99.9917,
+      "report_mode_summary": {
+        "r451_r453": [
+          3,
+          3,
+          1
+        ],
+        "r454_r457": [
+          1946086581,
+          1951674586,
+          1877367544,
+          1900958730
+        ]
+      },
+      "report_sha256": "83fc98b57f59c9dc93806cebc3d2fcb4ba0474d5324996a1f4eb082c0f0b611e",
+      "timer_windows": [
+        [
+          18,
+          9999170,
+          18
+        ],
+        [
+          19,
+          9999170,
+          19
+        ],
+        [
+          20,
+          9999171,
+          20
+        ]
+      ],
+      "trace_pairs": 277,
+      "trace_sha256": "d86132a375959e16fd81b81df1aa405c96e795616c2fc00cb5242c19fc71e5f0"
+    }
+  ],
+  "result_kind": "board_measurement"
+}
