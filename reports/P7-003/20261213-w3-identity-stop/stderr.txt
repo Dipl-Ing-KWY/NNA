@@ -1,0 +1,2 @@
+BATCH_STOP stage=--connect first_error=--connect: target not uniquely bound to confirmed cable name =~ "*Cortex-A9*#0" lock_state=unknown
+BLOCKED batch stopped at --connect: target not uniquely bound to confirmed cable name =~ "*Cortex-A9*#0"; preserve custody and do not retry; preserve session, no retry

@@ -1,0 +1,19 @@
+--- pinned-identity
++++ offline-observation-proposal
+@@ -172,6 +172,7 @@
+         set rc [catch {
+             set matches 0
+             foreach item [::w3_checked jtag targets -target-properties] {
++                batch_event tap_result --connect [binary encode hex [encoding convertto utf-8 $item]]
+                 if {![dict exists $item idcode]} {continue}
+                 if {![dict exists $item jtag_cable_serial] || [dict get $item jtag_cable_serial] ne "210512180081"} {error {ambiguous or foreign cable}}
+                 if {[dict get $item idcode] eq "23727093"} {incr matches}
+@@ -179,6 +180,8 @@
+             if {$matches != 1} {error {not exactly one pinned part on pinned cable}}
+             foreach pattern {{name =~ "*Cortex-A9*#0"} {name == "APU"} {name =~ "*xc7z020*"}} {
+                 set found [::w3_checked targets -target-properties -filter $pattern]
++                set returned [binary encode hex [encoding convertto utf-8 $found]]
++                batch_event filter_result --connect [list filter $pattern count [llength $found] utf8_hex $returned]
+                 if {[llength $found] != 1 || [dict get [lindex $found 0] jtag_cable_serial] ne "210512180081"} {
+                     error "target not uniquely bound to confirmed cable $pattern"
+                 }
