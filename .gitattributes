@@ -1,0 +1,19 @@
+# Preserve byte hashes for the offline W3 guard evidence, scoped to this task.
+/docs/spec/implementation/NAVIGATOR_W3_PS_GUARD.md text eol=lf
+/scripts/build/build_w3_ps_guard.py text eol=lf
+/scripts/verification/audit_w3_guard_fsbl.py text eol=lf
+/scripts/verification/package_w3_ps_guard.py text eol=lf
+/scripts/verification/replay_w3_guard_boundaries.py text eol=lf
+/scripts/verification/replay_w3_guard_fsbl.py text eol=lf
+/scripts/verification/replay_w3_guard_handoff.py text eol=lf
+/scripts/verification/replay_w3_ps7_sandbox.py text eol=lf
+/scripts/verification/run_w3_ps_guard.py text eol=lf
+/scripts/verification/test_w3_guard_traces.py text eol=lf
+/scripts/verification/test_w3_ps_guard.py text eol=lf
+/tests/dma/board/w3_standalone/guard/guard.S text eol=lf
+/tests/dma/board/w3_standalone/guard/guard.ld text eol=lf
+/tests/dma/board/w3_standalone/verify/guard_criteria.md text eol=lf
+/tests/dma/board/w3_standalone/verify/ps7_sandbox.S text eol=lf
+/tests/dma/board/w3_standalone/verify/ps7_sandbox.c text eol=lf
+/tests/dma/board/w3_standalone/verify/ps7_sandbox.ld text eol=lf
+/reports/P7-003/20261213-w3-ps-guard/* text eol=lf

@@ -1,0 +1,2480 @@
+{
+  "ap_conditional_prefixes": [
+    {
+      "autonomous_cleanup": false,
+      "completed": 0,
+      "cpu0_pc_if_still_halted": "0xe3c8",
+      "if_last_write_pending": "UNKNOWN",
+      "locksta": 1,
+      "rst_ctrl": 0
+    },
+    {
+      "autonomous_cleanup": false,
+      "completed": 1,
+      "cpu0_pc_if_still_halted": "0xe3c8",
+      "if_last_write_pending": "UNKNOWN",
+      "locksta": 0,
+      "rst_ctrl": 0
+    },
+    {
+      "autonomous_cleanup": false,
+      "completed": 2,
+      "cpu0_pc_if_still_halted": "0xe3c8",
+      "if_last_write_pending": "UNKNOWN",
+      "locksta": 0,
+      "rst_ctrl": 2
+    },
+    {
+      "autonomous_cleanup": false,
+      "completed": 3,
+      "cpu0_pc_if_still_halted": "0xe3c8",
+      "if_last_write_pending": "UNKNOWN",
+      "locksta": 0,
+      "rst_ctrl": 34
+    },
+    {
+      "autonomous_cleanup": false,
+      "completed": 4,
+      "cpu0_pc_if_still_halted": "0xe3c8",
+      "if_last_write_pending": "UNKNOWN",
+      "locksta": 1,
+      "rst_ctrl": 34
+    }
+  ],
+  "approved": false,
+  "board_tested": false,
+  "calls": [
+    {
+      "expected_refusal": false,
+      "rc": 0,
+      "script": "scripts\\build\\build_w3_ps_guard.py"
+    },
+    {
+      "expected_refusal": false,
+      "rc": 0,
+      "script": "scripts\\build\\build_w3_ps_guard.py"
+    },
+    {
+      "expected_refusal": false,
+      "rc": 0,
+      "script": "scripts\\verification\\audit_w3_guard_fsbl.py"
+    },
+    {
+      "expected_refusal": false,
+      "rc": 0,
+      "script": "scripts\\verification\\replay_w3_guard_fsbl.py"
+    },
+    {
+      "expected_refusal": false,
+      "rc": 0,
+      "script": "scripts\\verification\\replay_w3_guard_handoff.py"
+    },
+    {
+      "expected_refusal": false,
+      "rc": 0,
+      "script": "scripts\\verification\\replay_w3_guard_boundaries.py"
+    },
+    {
+      "expected_refusal": false,
+      "rc": 0,
+      "script": "scripts\\verification\\replay_w3_ps7_sandbox.py"
+    },
+    {
+      "expected_refusal": false,
+      "rc": 0,
+      "script": "scripts\\verification\\replay_w3_ps7_sandbox.py"
+    },
+    {
+      "expected_refusal": false,
+      "rc": 0,
+      "script": "scripts\\verification\\test_w3_ps_guard.py"
+    },
+    {
+      "expected_refusal": false,
+      "rc": 0,
+      "script": "scripts\\verification\\test_w3_guard_traces.py"
+    },
+    {
+      "expected_refusal": true,
+      "rc": 1,
+      "script": "scripts\\verification\\test_w3_ps_guard.py"
+    },
+    {
+      "expected_refusal": true,
+      "rc": 1,
+      "script": "scripts\\verification\\test_w3_ps_guard.py"
+    },
+    {
+      "expected_refusal": true,
+      "rc": 1,
+      "script": "scripts\\verification\\test_w3_guard_traces.py"
+    },
+    {
+      "expected_refusal": true,
+      "rc": 1,
+      "script": "scripts\\verification\\test_w3_guard_traces.py"
+    }
+  ],
+  "deployable": false,
+  "g4": {
+    "bad-address": {
+      "commit": 1346458187,
+      "completed_tables": 0,
+      "errors": [],
+      "event_count": 0,
+      "lock_state": "locked",
+      "parked": true,
+      "reason": 6,
+      "revision": 3,
+      "stage": 0,
+      "stop_pc": 131268,
+      "verdict": "PASS"
+    },
+    "bad-length": {
+      "commit": 1346458187,
+      "completed_tables": 0,
+      "errors": [],
+      "event_count": 0,
+      "lock_state": "locked",
+      "parked": true,
+      "reason": 6,
+      "revision": 1,
+      "stage": 0,
+      "stop_pc": 131268,
+      "verdict": "PASS"
+    },
+    "bad-opcode": {
+      "commit": 1346458187,
+      "completed_tables": 0,
+      "errors": [],
+      "event_count": 0,
+      "lock_state": "locked",
+      "parked": true,
+      "reason": 6,
+      "revision": 3,
+      "stage": 0,
+      "stop_pc": 131268,
+      "verdict": "PASS"
+    },
+    "bad-revision": {
+      "commit": 1346458187,
+      "completed_tables": 0,
+      "errors": [],
+      "event_count": 0,
+      "lock_state": "locked",
+      "parked": true,
+      "reason": 9,
+      "revision": 15,
+      "stage": 0,
+      "stop_pc": 131268,
+      "verdict": "PASS"
+    },
+    "bad-token": {
+      "commit": 1346458187,
+      "completed_tables": 2,
+      "errors": [],
+      "event_count": 97,
+      "lock_state": "locked",
+      "parked": true,
+      "reason": 2,
+      "revision": 3,
+      "stage": 2,
+      "stop_pc": 131268,
+      "verdict": "PASS"
+    },
+    "ddr-stall": {
+      "commit": 1346458187,
+      "completed_tables": 3,
+      "errors": [],
+      "event_count": 339,
+      "lock_state": "locked",
+      "parked": true,
+      "reason": 7,
+      "revision": 3,
+      "stage": 2,
+      "stop_pc": 131268,
+      "verdict": "PASS"
+    },
+    "high-then-low": {
+      "commit": 1346458187,
+      "completed_tables": 5,
+      "errors": [],
+      "event_count": 298,
+      "lock_state": "locked",
+      "parked": true,
+      "reason": 8,
+      "revision": 3,
+      "stage": 3,
+      "stop_pc": 131268,
+      "verdict": "PASS"
+    },
+    "loss-during-clock": {
+      "commit": 1346458187,
+      "completed_tables": 4,
+      "errors": [],
+      "event_count": 275,
+      "lock_state": "locked",
+      "parked": true,
+      "reason": 1,
+      "revision": 3,
+      "stage": 3,
+      "stop_pc": 131268,
+      "verdict": "PASS"
+    },
+    "loss-during-final": {
+      "commit": 1346458187,
+      "completed_tables": 5,
+      "errors": [],
+      "event_count": 298,
+      "lock_state": "locked",
+      "parked": true,
+      "reason": 4,
+      "revision": 3,
+      "stage": 3,
+      "stop_pc": 131268,
+      "verdict": "PASS"
+    },
+    "loss-during-mio": {
+      "commit": 1346458187,
+      "completed_tables": 2,
+      "errors": [],
+      "event_count": 97,
+      "lock_state": "locked",
+      "parked": true,
+      "reason": 1,
+      "revision": 3,
+      "stage": 2,
+      "stop_pc": 131268,
+      "verdict": "PASS"
+    },
+    "loss-early": {
+      "commit": 1346458187,
+      "completed_tables": 0,
+      "errors": [],
+      "event_count": 0,
+      "lock_state": "locked",
+      "parked": true,
+      "reason": 1,
+      "revision": 3,
+      "stage": 1,
+      "stop_pc": 131268,
+      "verdict": "PASS"
+    },
+    "loss-late": {
+      "commit": 1346458187,
+      "completed_tables": 4,
+      "errors": [],
+      "event_count": 275,
+      "lock_state": "locked",
+      "parked": true,
+      "reason": 1,
+      "revision": 3,
+      "stage": 3,
+      "stop_pc": 131268,
+      "verdict": "PASS"
+    },
+    "loss-middle": {
+      "commit": 1346458187,
+      "completed_tables": 2,
+      "errors": [],
+      "event_count": 97,
+      "lock_state": "locked",
+      "parked": true,
+      "reason": 1,
+      "revision": 3,
+      "stage": 2,
+      "stop_pc": 131268,
+      "verdict": "PASS"
+    },
+    "no-return-ddr": {
+      "commit": 0,
+      "completed_tables": 3,
+      "errors": [],
+      "event_count": 274,
+      "lock_state": "locked",
+      "parked": false,
+      "reason": 0,
+      "revision": 3,
+      "stage": 2,
+      "stop_pc": 11084,
+      "verdict": "PASS"
+    },
+    "no-return-mio": {
+      "commit": 0,
+      "completed_tables": 0,
+      "errors": [],
+      "event_count": 1,
+      "lock_state": "unlocked",
+      "parked": false,
+      "reason": 0,
+      "revision": 3,
+      "stage": 1,
+      "stop_pc": 11144,
+      "verdict": "PASS"
+    },
+    "normal-1": {
+      "commit": 1346458187,
+      "completed_tables": 5,
+      "errors": [],
+      "event_count": 296,
+      "lock_state": "locked",
+      "parked": true,
+      "reason": 4,
+      "revision": 1,
+      "stage": 3,
+      "stop_pc": 131268,
+      "verdict": "PASS"
+    },
+    "normal-2": {
+      "commit": 1346458187,
+      "completed_tables": 5,
+      "errors": [],
+      "event_count": 300,
+      "lock_state": "locked",
+      "parked": true,
+      "reason": 4,
+      "revision": 2,
+      "stage": 3,
+      "stop_pc": 131268,
+      "verdict": "PASS"
+    },
+    "normal-3": {
+      "commit": 1346458187,
+      "completed_tables": 5,
+      "errors": [],
+      "event_count": 298,
+      "lock_state": "locked",
+      "parked": true,
+      "reason": 4,
+      "revision": 3,
+      "stage": 3,
+      "stop_pc": 131268,
+      "verdict": "PASS"
+    },
+    "pll-stall": {
+      "commit": 1346458187,
+      "completed_tables": 1,
+      "errors": [],
+      "event_count": 128,
+      "lock_state": "unlocked",
+      "parked": true,
+      "reason": 7,
+      "revision": 3,
+      "stage": 1,
+      "stop_pc": 131268,
+      "verdict": "PASS"
+    },
+    "status-data-abort": {
+      "commit": 1346458187,
+      "completed_tables": 5,
+      "errors": [],
+      "event_count": 297,
+      "lock_state": "locked",
+      "parked": true,
+      "reason": 3,
+      "revision": 3,
+      "stage": 3,
+      "stop_pc": 131268,
+      "verdict": "PASS"
+    },
+    "sticky-high": {
+      "commit": 1346458187,
+      "completed_tables": 5,
+      "errors": [],
+      "event_count": 298,
+      "lock_state": "locked",
+      "parked": true,
+      "reason": 8,
+      "revision": 3,
+      "stage": 3,
+      "stop_pc": 131268,
+      "verdict": "PASS"
+    },
+    "unknown-status": {
+      "commit": 0,
+      "completed_tables": 5,
+      "errors": [],
+      "event_count": 297,
+      "lock_state": "locked",
+      "parked": false,
+      "reason": 0,
+      "revision": 3,
+      "stage": 3,
+      "stop_pc": 131764,
+      "verdict": "PASS"
+    }
+  },
+  "guard_sha256": "d63ab0dffecdda067886f3e8fde12ba6a2d33e7f87ca063f0c2272a609f0fd2c",
+  "independent": {
+    "all_tokens": {
+      "cpsr": 1610613203,
+      "error": null,
+      "fields": [
+        1462978353,
+        1,
+        3,
+        196612,
+        3,
+        1,
+        0,
+        1346458187
+      ],
+      "instructions": 20709,
+      "status": "PARKED",
+      "terminal_pc": 131656,
+      "verdict": "PASS"
+    },
+    "bad_entry_cpsr_e": {
+      "cpsr": 979,
+      "error": null,
+      "fields": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "instructions": 17,
+      "status": "REJECTED_NO_REPORT",
+      "terminal_pc": 131668,
+      "verdict": "PASS"
+    },
+    "bad_entry_mpidr": {
+      "cpsr": 467,
+      "error": null,
+      "fields": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "instructions": 9,
+      "status": "REJECTED_NO_REPORT",
+      "terminal_pc": 131668,
+      "verdict": "PASS"
+    },
+    "bad_entry_sctlr": {
+      "cpsr": 467,
+      "error": null,
+      "fields": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "instructions": 14,
+      "status": "REJECTED_NO_REPORT",
+      "terminal_pc": 131668,
+      "verdict": "PASS"
+    },
+    "bad_entry_sctlr_c": {
+      "cpsr": 467,
+      "error": null,
+      "fields": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "instructions": 14,
+      "status": "REJECTED_NO_REPORT",
+      "terminal_pc": 131668,
+      "verdict": "PASS"
+    },
+    "bad_entry_sctlr_ee": {
+      "cpsr": 467,
+      "error": null,
+      "fields": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "instructions": 14,
+      "status": "REJECTED_NO_REPORT",
+      "terminal_pc": 131668,
+      "verdict": "PASS"
+    },
+    "bad_entry_sctlr_i": {
+      "cpsr": 467,
+      "error": null,
+      "fields": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "instructions": 14,
+      "status": "REJECTED_NO_REPORT",
+      "terminal_pc": 131668,
+      "verdict": "PASS"
+    },
+    "bad_entry_sctlr_m": {
+      "cpsr": 467,
+      "error": null,
+      "fields": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "instructions": 14,
+      "status": "REJECTED_NO_REPORT",
+      "terminal_pc": 131668,
+      "verdict": "PASS"
+    },
+    "bad_entry_sctlr_te": {
+      "cpsr": 467,
+      "error": null,
+      "fields": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "instructions": 14,
+      "status": "REJECTED_NO_REPORT",
+      "terminal_pc": 131668,
+      "verdict": "PASS"
+    },
+    "bad_entry_sctlr_v": {
+      "cpsr": 467,
+      "error": null,
+      "fields": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "instructions": 14,
+      "status": "REJECTED_NO_REPORT",
+      "terminal_pc": 131668,
+      "verdict": "PASS"
+    },
+    "bad_entry_vbar": {
+      "cpsr": 536871379,
+      "error": null,
+      "fields": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "instructions": 23,
+      "status": "REJECTED_NO_REPORT",
+      "terminal_pc": 131668,
+      "verdict": "PASS"
+    },
+    "bad_image": {
+      "cpsr": 1610613203,
+      "error": null,
+      "fields": [
+        1462978353,
+        1,
+        2,
+        131078,
+        1,
+        0,
+        0,
+        1346458187
+      ],
+      "instructions": 20633,
+      "status": "PARKED",
+      "terminal_pc": 131656,
+      "verdict": "PASS"
+    },
+    "bad_token": {
+      "cpsr": 1610613203,
+      "error": null,
+      "fields": [
+        1462978353,
+        1,
+        1,
+        65538,
+        7,
+        1,
+        0,
+        1346458187
+      ],
+      "instructions": 141,
+      "status": "PARKED",
+      "terminal_pc": 131656,
+      "verdict": "PASS"
+    },
+    "boundary_last_hit": {
+      "cpsr": 1610613203,
+      "error": null,
+      "fields": [
+        1462978353,
+        1,
+        2,
+        131073,
+        1,
+        4096,
+        0,
+        1346458187
+      ],
+      "instructions": 127122,
+      "status": "PARKED",
+      "terminal_pc": 131656,
+      "verdict": "PASS"
+    },
+    "clear_a_after_stage3": {
+      "cpsr": 2147483859,
+      "error": null,
+      "fields": [
+        1462978353,
+        1,
+        3,
+        196613,
+        3,
+        1,
+        0,
+        0
+      ],
+      "instructions": 20698,
+      "status": "UNKNOWN",
+      "terminal_pc": 131668,
+      "verdict": "PASS"
+    },
+    "clear_a_before_stage3": {
+      "cpsr": 2147483859,
+      "error": null,
+      "fields": [
+        1462978353,
+        1,
+        3,
+        196613,
+        2,
+        0,
+        0,
+        0
+      ],
+      "instructions": 20663,
+      "status": "UNKNOWN",
+      "terminal_pc": 131668,
+      "verdict": "PASS"
+    },
+    "clear_aif_after_armed": {
+      "cpsr": 2147483795,
+      "error": null,
+      "fields": [
+        1462978353,
+        1,
+        3,
+        196613,
+        3,
+        1,
+        0,
+        0
+      ],
+      "instructions": 20698,
+      "status": "UNKNOWN",
+      "terminal_pc": 131668,
+      "verdict": "PASS"
+    },
+    "clear_all_after_mask_check": {
+      "cpsr": 1610612755,
+      "error": null,
+      "fields": [
+        1462978353,
+        1,
+        3,
+        196612,
+        3,
+        1,
+        0,
+        1346458187
+      ],
+      "instructions": 20709,
+      "status": "UNKNOWN",
+      "terminal_pc": 131656,
+      "verdict": "PASS"
+    },
+    "clear_all_before_stage3": {
+      "cpsr": 2147483795,
+      "error": null,
+      "fields": [
+        1462978353,
+        1,
+        3,
+        196613,
+        2,
+        0,
+        0,
+        0
+      ],
+      "instructions": 20663,
+      "status": "UNKNOWN",
+      "terminal_pc": 131668,
+      "verdict": "PASS"
+    },
+    "clear_f_after_stage3": {
+      "cpsr": 2147484051,
+      "error": null,
+      "fields": [
+        1462978353,
+        1,
+        3,
+        196613,
+        3,
+        1,
+        0,
+        0
+      ],
+      "instructions": 20698,
+      "status": "UNKNOWN",
+      "terminal_pc": 131668,
+      "verdict": "PASS"
+    },
+    "clear_f_before_stage3": {
+      "cpsr": 2147484051,
+      "error": null,
+      "fields": [
+        1462978353,
+        1,
+        3,
+        196613,
+        2,
+        0,
+        0,
+        0
+      ],
+      "instructions": 20663,
+      "status": "UNKNOWN",
+      "terminal_pc": 131668,
+      "verdict": "PASS"
+    },
+    "clear_i_after_stage3": {
+      "cpsr": 1610613203,
+      "error": null,
+      "fields": [
+        1462978353,
+        1,
+        3,
+        196613,
+        3,
+        1,
+        0,
+        1346458187
+      ],
+      "instructions": 20701,
+      "status": "PARKED",
+      "terminal_pc": 131656,
+      "verdict": "PASS"
+    },
+    "clear_i_before_stage3": {
+      "cpsr": 1610613203,
+      "error": null,
+      "fields": [
+        1462978353,
+        1,
+        3,
+        196613,
+        2,
+        0,
+        0,
+        1346458187
+      ],
+      "instructions": 20666,
+      "status": "PARKED",
+      "terminal_pc": 131656,
+      "verdict": "PASS"
+    },
+    "dirty_state": {
+      "cpsr": 536871379,
+      "error": null,
+      "fields": [
+        1462978353,
+        1,
+        3,
+        196612,
+        3,
+        1,
+        0,
+        1346458187
+      ],
+      "instructions": 29,
+      "status": "REJECTED_NO_REPORT",
+      "terminal_pc": 131668,
+      "verdict": "PASS"
+    },
+    "exception_after_first_reason": {
+      "cpsr": 2147484115,
+      "error": null,
+      "fields": [
+        1462978353,
+        1,
+        2,
+        131073,
+        1,
+        4096,
+        0,
+        0
+      ],
+      "instructions": 73885,
+      "status": "UNKNOWN",
+      "terminal_pc": 131668,
+      "verdict": "PASS"
+    },
+    "incomplete_commit": {
+      "cpsr": 1610613203,
+      "error": null,
+      "fields": [
+        1462978353,
+        1,
+        3,
+        196612,
+        3,
+        1,
+        0,
+        0
+      ],
+      "instructions": 20706,
+      "status": "INCOMPLETE",
+      "terminal_pc": null,
+      "verdict": "PASS"
+    },
+    "late_token_no_reopen": {
+      "cpsr": 1610613203,
+      "error": null,
+      "fields": [
+        1462978353,
+        1,
+        1,
+        65537,
+        0,
+        4096,
+        0,
+        1346458187
+      ],
+      "instructions": 53378,
+      "status": "PARKED",
+      "terminal_pc": 131656,
+      "verdict": "PASS"
+    },
+    "loss_stage_1": {
+      "cpsr": 1610613203,
+      "error": null,
+      "fields": [
+        1462978353,
+        1,
+        1,
+        65537,
+        0,
+        4096,
+        0,
+        1346458187
+      ],
+      "instructions": 53378,
+      "status": "PARKED",
+      "terminal_pc": 131656,
+      "verdict": "PASS"
+    },
+    "loss_stage_2": {
+      "cpsr": 1610613203,
+      "error": null,
+      "fields": [
+        1462978353,
+        1,
+        2,
+        131073,
+        1,
+        4096,
+        0,
+        1346458187
+      ],
+      "instructions": 73887,
+      "status": "PARKED",
+      "terminal_pc": 131656,
+      "verdict": "PASS"
+    },
+    "loss_stage_3": {
+      "cpsr": 1610613203,
+      "error": null,
+      "fields": [
+        1462978353,
+        1,
+        3,
+        196609,
+        2,
+        4096,
+        0,
+        1346458187
+      ],
+      "instructions": 73927,
+      "status": "PARKED",
+      "terminal_pc": 131656,
+      "verdict": "PASS"
+    },
+    "prearm_vector_1": {
+      "cpsr": 2147484115,
+      "error": null,
+      "fields": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "instructions": 11,
+      "status": "REJECTED_NO_REPORT",
+      "terminal_pc": 131668,
+      "verdict": "PASS"
+    },
+    "prearm_vector_2": {
+      "cpsr": 2147484115,
+      "error": null,
+      "fields": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "instructions": 11,
+      "status": "REJECTED_NO_REPORT",
+      "terminal_pc": 131668,
+      "verdict": "PASS"
+    },
+    "prearm_vector_3": {
+      "cpsr": 2147484115,
+      "error": null,
+      "fields": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "instructions": 11,
+      "status": "REJECTED_NO_REPORT",
+      "terminal_pc": 131668,
+      "verdict": "PASS"
+    },
+    "prearm_vector_4": {
+      "cpsr": 2147484115,
+      "error": null,
+      "fields": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "instructions": 11,
+      "status": "REJECTED_NO_REPORT",
+      "terminal_pc": 131668,
+      "verdict": "PASS"
+    },
+    "prearm_vector_5": {
+      "cpsr": 2147484115,
+      "error": null,
+      "fields": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "instructions": 11,
+      "status": "REJECTED_NO_REPORT",
+      "terminal_pc": 131668,
+      "verdict": "PASS"
+    },
+    "prearm_vector_6": {
+      "cpsr": 2147484115,
+      "error": null,
+      "fields": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "instructions": 11,
+      "status": "REJECTED_NO_REPORT",
+      "terminal_pc": 131668,
+      "verdict": "PASS"
+    },
+    "prearm_vector_7": {
+      "cpsr": 2147484115,
+      "error": null,
+      "fields": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "instructions": 10,
+      "status": "REJECTED_NO_REPORT",
+      "terminal_pc": 131668,
+      "verdict": "PASS"
+    },
+    "vector_1": {
+      "cpsr": 1610613203,
+      "error": null,
+      "fields": [
+        1462978353,
+        1,
+        1,
+        65539,
+        0,
+        0,
+        1,
+        1346458187
+      ],
+      "instructions": 113,
+      "status": "PARKED",
+      "terminal_pc": 131656,
+      "verdict": "PASS"
+    },
+    "vector_2": {
+      "cpsr": 1610613203,
+      "error": null,
+      "fields": [
+        1462978353,
+        1,
+        1,
+        65539,
+        0,
+        0,
+        2,
+        1346458187
+      ],
+      "instructions": 113,
+      "status": "PARKED",
+      "terminal_pc": 131656,
+      "verdict": "PASS"
+    },
+    "vector_3": {
+      "cpsr": 1610613203,
+      "error": null,
+      "fields": [
+        1462978353,
+        1,
+        1,
+        65539,
+        0,
+        0,
+        3,
+        1346458187
+      ],
+      "instructions": 113,
+      "status": "PARKED",
+      "terminal_pc": 131656,
+      "verdict": "PASS"
+    },
+    "vector_4": {
+      "cpsr": 1610613203,
+      "error": null,
+      "fields": [
+        1462978353,
+        1,
+        1,
+        65539,
+        0,
+        0,
+        4,
+        1346458187
+      ],
+      "instructions": 113,
+      "status": "PARKED",
+      "terminal_pc": 131656,
+      "verdict": "PASS"
+    },
+    "vector_5": {
+      "cpsr": 1610613203,
+      "error": null,
+      "fields": [
+        1462978353,
+        1,
+        1,
+        65539,
+        0,
+        0,
+        5,
+        1346458187
+      ],
+      "instructions": 113,
+      "status": "PARKED",
+      "terminal_pc": 131656,
+      "verdict": "PASS"
+    },
+    "vector_6": {
+      "cpsr": 1610613203,
+      "error": null,
+      "fields": [
+        1462978353,
+        1,
+        1,
+        65539,
+        0,
+        0,
+        6,
+        1346458187
+      ],
+      "instructions": 113,
+      "status": "PARKED",
+      "terminal_pc": 131656,
+      "verdict": "PASS"
+    },
+    "vector_7": {
+      "cpsr": 1610613203,
+      "error": null,
+      "fields": [
+        1462978353,
+        1,
+        1,
+        65539,
+        0,
+        0,
+        7,
+        1346458187
+      ],
+      "instructions": 112,
+      "status": "PARKED",
+      "terminal_pc": 131656,
+      "verdict": "PASS"
+    }
+  },
+  "input_mutations": {
+    "bad_class": {
+      "rejection": "ELF must be ELF32 little-endian v1",
+      "verdict": "PASS"
+    },
+    "bad_endian": {
+      "rejection": "ELF must be ELF32 little-endian v1",
+      "verdict": "PASS"
+    },
+    "bad_entry": {
+      "rejection": "ELF ABI/entry/header mismatch",
+      "verdict": "PASS"
+    },
+    "bad_machine": {
+      "rejection": "ELF ABI/entry/header mismatch",
+      "verdict": "PASS"
+    },
+    "checksum_mismatch": {
+      "rejection": "code-page FNV mismatch: ELF=0xf1ce21a6, computed=0xbf2412ff",
+      "verdict": "PASS"
+    },
+    "dirty_mailbox": {
+      "rejection": "ELF report/mailbox initial bytes must be zero",
+      "verdict": "PASS"
+    },
+    "dirty_report": {
+      "rejection": "ELF report/mailbox initial bytes must be zero",
+      "verdict": "PASS"
+    },
+    "out_of_range_segment": {
+      "rejection": "invalid PT_LOAD segment",
+      "verdict": "PASS"
+    },
+    "overlap_segment": {
+      "rejection": "invalid PT_LOAD segment",
+      "verdict": "PASS"
+    },
+    "short_code_page": {
+      "rejection": "unexpected segment shape: (131072, 4095, 4096, 5)",
+      "verdict": "PASS"
+    },
+    "wrong_code_permissions": {
+      "rejection": "unexpected segment shape: (131072, 4096, 4096, 7)",
+      "verdict": "PASS"
+    }
+  },
+  "mask_probe": {
+    "before_after": [
+      [
+        19,
+        147
+      ],
+      [
+        83,
+        211
+      ],
+      [
+        147,
+        147
+      ],
+      [
+        211,
+        211
+      ],
+      [
+        275,
+        403
+      ],
+      [
+        339,
+        467
+      ],
+      [
+        403,
+        403
+      ],
+      [
+        467,
+        467
+      ]
+    ],
+    "opcodes": [
+      4044095936,
+      4118802543,
+      3775856640
+    ]
+  },
+  "native": {
+    "cut-at-20020": {
+      "fields": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "late_delivery": [],
+      "masks": 448,
+      "observation": "UNKNOWN_NO_TERMINAL",
+      "pc": 131104,
+      "token_reads": {}
+    },
+    "cut-at-20058": {
+      "fields": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "late_delivery": [],
+      "masks": 448,
+      "observation": "UNKNOWN_NO_TERMINAL",
+      "pc": 131160,
+      "token_reads": {}
+    },
+    "cut-at-20078": {
+      "fields": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "late_delivery": [],
+      "masks": 448,
+      "observation": "UNKNOWN_NO_TERMINAL",
+      "pc": 131192,
+      "token_reads": {}
+    },
+    "cut-at-200b0": {
+      "fields": [
+        1462978353,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "late_delivery": [],
+      "masks": 448,
+      "observation": "UNKNOWN_NO_TERMINAL",
+      "pc": 131248,
+      "token_reads": {}
+    },
+    "cut-at-20124": {
+      "fields": [
+        1462978353,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "late_delivery": [],
+      "masks": 448,
+      "observation": "UNKNOWN_NO_TERMINAL",
+      "pc": 131364,
+      "token_reads": {}
+    },
+    "cut-at-2022c": {
+      "fields": [
+        1462978353,
+        1,
+        3,
+        0,
+        3,
+        1,
+        0,
+        0
+      ],
+      "late_delivery": [],
+      "masks": 448,
+      "observation": "UNKNOWN_NO_TERMINAL",
+      "pc": 131628,
+      "token_reads": {
+        "1": 1,
+        "2": 1,
+        "3": 1
+      }
+    },
+    "cut-at-20234": {
+      "fields": [
+        1462978353,
+        1,
+        3,
+        196612,
+        3,
+        1,
+        0,
+        0
+      ],
+      "late_delivery": [],
+      "masks": 448,
+      "observation": "UNKNOWN_NO_TERMINAL",
+      "pc": 131636,
+      "token_reads": {
+        "1": 1,
+        "2": 1,
+        "3": 1
+      }
+    },
+    "cut-at-2023c": {
+      "fields": [
+        1462978353,
+        1,
+        3,
+        196612,
+        3,
+        1,
+        0,
+        0
+      ],
+      "late_delivery": [],
+      "masks": 448,
+      "observation": "UNKNOWN_NO_TERMINAL",
+      "pc": 131644,
+      "token_reads": {
+        "1": 1,
+        "2": 1,
+        "3": 1
+      }
+    },
+    "cut-at-20240": {
+      "fields": [
+        1462978353,
+        1,
+        3,
+        196612,
+        3,
+        1,
+        0,
+        1346458187
+      ],
+      "late_delivery": [],
+      "masks": 448,
+      "observation": "UNKNOWN_NO_TERMINAL",
+      "pc": 131648,
+      "token_reads": {
+        "1": 1,
+        "2": 1,
+        "3": 1
+      }
+    },
+    "cut-at-20244": {
+      "fields": [
+        1462978353,
+        1,
+        3,
+        196612,
+        3,
+        1,
+        0,
+        1346458187
+      ],
+      "late_delivery": [],
+      "masks": 448,
+      "observation": "UNKNOWN_NO_TERMINAL",
+      "pc": 131652,
+      "token_reads": {
+        "1": 1,
+        "2": 1,
+        "3": 1
+      }
+    },
+    "damage-last-page-byte": {
+      "fields": [
+        1462978353,
+        1,
+        2,
+        131078,
+        1,
+        0,
+        0,
+        1346458187
+      ],
+      "late_delivery": [],
+      "masks": 448,
+      "observation": "OBSERVED_PARK",
+      "pc": 131656,
+      "token_reads": {
+        "1": 1
+      }
+    },
+    "last-possible-all": {
+      "fields": [
+        1462978353,
+        1,
+        3,
+        196612,
+        3,
+        4096,
+        0,
+        1346458187
+      ],
+      "late_delivery": [],
+      "masks": 448,
+      "observation": "OBSERVED_PARK",
+      "pc": 131656,
+      "token_reads": {
+        "1": 4096,
+        "2": 4096,
+        "3": 4096
+      }
+    },
+    "loss-1": {
+      "fields": [
+        1462978353,
+        1,
+        1,
+        65537,
+        0,
+        4096,
+        0,
+        1346458187
+      ],
+      "late_delivery": [
+        131412
+      ],
+      "masks": 448,
+      "observation": "OBSERVED_PARK",
+      "pc": 131656,
+      "token_reads": {
+        "1": 4096
+      }
+    },
+    "loss-2": {
+      "fields": [
+        1462978353,
+        1,
+        2,
+        131073,
+        1,
+        4096,
+        0,
+        1346458187
+      ],
+      "late_delivery": [
+        131412
+      ],
+      "masks": 448,
+      "observation": "OBSERVED_PARK",
+      "pc": 131656,
+      "token_reads": {
+        "1": 1,
+        "2": 4096
+      }
+    },
+    "loss-3": {
+      "fields": [
+        1462978353,
+        1,
+        3,
+        196609,
+        2,
+        4096,
+        0,
+        1346458187
+      ],
+      "late_delivery": [
+        131412
+      ],
+      "masks": 448,
+      "observation": "OBSERVED_PARK",
+      "pc": 131656,
+      "token_reads": {
+        "1": 1,
+        "2": 1,
+        "3": 4096
+      }
+    },
+    "mask-a-check-1": {
+      "fields": [
+        1462978353,
+        1,
+        1,
+        65541,
+        0,
+        0,
+        0,
+        0
+      ],
+      "late_delivery": [],
+      "masks": 192,
+      "observation": "UNKNOWN_MASK_INCOMPLETE",
+      "pc": 131668,
+      "token_reads": {}
+    },
+    "mask-a-check-2": {
+      "fields": [
+        1462978353,
+        1,
+        3,
+        196613,
+        2,
+        0,
+        0,
+        0
+      ],
+      "late_delivery": [],
+      "masks": 192,
+      "observation": "UNKNOWN_MASK_INCOMPLETE",
+      "pc": 131668,
+      "token_reads": {
+        "1": 1,
+        "2": 1
+      }
+    },
+    "mask-a-check-3": {
+      "fields": [
+        1462978353,
+        1,
+        3,
+        196613,
+        3,
+        1,
+        0,
+        0
+      ],
+      "late_delivery": [],
+      "masks": 192,
+      "observation": "UNKNOWN_MASK_INCOMPLETE",
+      "pc": 131668,
+      "token_reads": {
+        "1": 1,
+        "2": 1,
+        "3": 1
+      }
+    },
+    "mask-after-sample-2023c": {
+      "fields": [
+        1462978353,
+        1,
+        3,
+        196612,
+        3,
+        1,
+        0,
+        1346458187
+      ],
+      "late_delivery": [],
+      "masks": 0,
+      "observation": "UNKNOWN_MASK_AFTER_SAMPLE",
+      "pc": 131656,
+      "token_reads": {
+        "1": 1,
+        "2": 1,
+        "3": 1
+      }
+    },
+    "mask-after-sample-20240": {
+      "fields": [
+        1462978353,
+        1,
+        3,
+        196612,
+        3,
+        1,
+        0,
+        1346458187
+      ],
+      "late_delivery": [],
+      "masks": 0,
+      "observation": "UNKNOWN_MASK_AFTER_SAMPLE",
+      "pc": 131656,
+      "token_reads": {
+        "1": 1,
+        "2": 1,
+        "3": 1
+      }
+    },
+    "mask-after-sample-20248": {
+      "fields": [
+        1462978353,
+        1,
+        3,
+        196612,
+        3,
+        1,
+        0,
+        1346458187
+      ],
+      "late_delivery": [],
+      "masks": 0,
+      "observation": "UNKNOWN_MASK_AFTER_SAMPLE",
+      "pc": 131656,
+      "token_reads": {
+        "1": 1,
+        "2": 1,
+        "3": 1
+      }
+    },
+    "mask-all-check-1": {
+      "fields": [
+        1462978353,
+        1,
+        1,
+        65541,
+        0,
+        0,
+        0,
+        0
+      ],
+      "late_delivery": [],
+      "masks": 128,
+      "observation": "UNKNOWN_MASK_INCOMPLETE",
+      "pc": 131668,
+      "token_reads": {}
+    },
+    "mask-all-check-2": {
+      "fields": [
+        1462978353,
+        1,
+        3,
+        196613,
+        2,
+        0,
+        0,
+        0
+      ],
+      "late_delivery": [],
+      "masks": 128,
+      "observation": "UNKNOWN_MASK_INCOMPLETE",
+      "pc": 131668,
+      "token_reads": {
+        "1": 1,
+        "2": 1
+      }
+    },
+    "mask-all-check-3": {
+      "fields": [
+        1462978353,
+        1,
+        3,
+        196613,
+        3,
+        1,
+        0,
+        0
+      ],
+      "late_delivery": [],
+      "masks": 128,
+      "observation": "UNKNOWN_MASK_INCOMPLETE",
+      "pc": 131668,
+      "token_reads": {
+        "1": 1,
+        "2": 1,
+        "3": 1
+      }
+    },
+    "mask-f-check-1": {
+      "fields": [
+        1462978353,
+        1,
+        1,
+        65541,
+        0,
+        0,
+        0,
+        0
+      ],
+      "late_delivery": [],
+      "masks": 384,
+      "observation": "UNKNOWN_MASK_INCOMPLETE",
+      "pc": 131668,
+      "token_reads": {}
+    },
+    "mask-f-check-2": {
+      "fields": [
+        1462978353,
+        1,
+        3,
+        196613,
+        2,
+        0,
+        0,
+        0
+      ],
+      "late_delivery": [],
+      "masks": 384,
+      "observation": "UNKNOWN_MASK_INCOMPLETE",
+      "pc": 131668,
+      "token_reads": {
+        "1": 1,
+        "2": 1
+      }
+    },
+    "mask-f-check-3": {
+      "fields": [
+        1462978353,
+        1,
+        3,
+        196613,
+        3,
+        1,
+        0,
+        0
+      ],
+      "late_delivery": [],
+      "masks": 384,
+      "observation": "UNKNOWN_MASK_INCOMPLETE",
+      "pc": 131668,
+      "token_reads": {
+        "1": 1,
+        "2": 1,
+        "3": 1
+      }
+    },
+    "mask-irq-check-1": {
+      "fields": [
+        1462978353,
+        1,
+        1,
+        65541,
+        0,
+        0,
+        0,
+        1346458187
+      ],
+      "late_delivery": [],
+      "masks": 448,
+      "observation": "OBSERVED_PARK",
+      "pc": 131656,
+      "token_reads": {}
+    },
+    "mask-irq-check-2": {
+      "fields": [
+        1462978353,
+        1,
+        3,
+        196613,
+        2,
+        0,
+        0,
+        1346458187
+      ],
+      "late_delivery": [],
+      "masks": 448,
+      "observation": "OBSERVED_PARK",
+      "pc": 131656,
+      "token_reads": {
+        "1": 1,
+        "2": 1
+      }
+    },
+    "mask-irq-check-3": {
+      "fields": [
+        1462978353,
+        1,
+        3,
+        196613,
+        3,
+        1,
+        0,
+        1346458187
+      ],
+      "late_delivery": [],
+      "masks": 448,
+      "observation": "OBSERVED_PARK",
+      "pc": 131656,
+      "token_reads": {
+        "1": 1,
+        "2": 1,
+        "3": 1
+      }
+    },
+    "responsive": {
+      "fields": [
+        1462978353,
+        1,
+        3,
+        196612,
+        3,
+        1,
+        0,
+        1346458187
+      ],
+      "late_delivery": [],
+      "masks": 448,
+      "observation": "OBSERVED_PARK",
+      "pc": 131656,
+      "token_reads": {
+        "1": 1,
+        "2": 1,
+        "3": 1
+      }
+    },
+    "skip-1": {
+      "fields": [
+        1462978353,
+        1,
+        1,
+        65538,
+        2,
+        1,
+        0,
+        1346458187
+      ],
+      "late_delivery": [],
+      "masks": 448,
+      "observation": "OBSERVED_PARK",
+      "pc": 131656,
+      "token_reads": {
+        "1": 1
+      }
+    },
+    "skip-2": {
+      "fields": [
+        1462978353,
+        1,
+        2,
+        131074,
+        3,
+        1,
+        0,
+        1346458187
+      ],
+      "late_delivery": [],
+      "masks": 448,
+      "observation": "OBSERVED_PARK",
+      "pc": 131656,
+      "token_reads": {
+        "1": 1,
+        "2": 1
+      }
+    },
+    "skip-3": {
+      "fields": [
+        1462978353,
+        1,
+        3,
+        196610,
+        4,
+        1,
+        0,
+        1346458187
+      ],
+      "late_delivery": [],
+      "masks": 448,
+      "observation": "OBSERVED_PARK",
+      "pc": 131656,
+      "token_reads": {
+        "1": 1,
+        "2": 1,
+        "3": 1
+      }
+    },
+    "vector-at-20060": {
+      "fields": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "late_delivery": [],
+      "masks": 448,
+      "observation": "REJECT_NOT_PARKED",
+      "pc": 131668,
+      "token_reads": {}
+    },
+    "vector-at-20090": {
+      "fields": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "late_delivery": [],
+      "masks": 448,
+      "observation": "REJECT_NOT_PARKED",
+      "pc": 131668,
+      "token_reads": {}
+    },
+    "vector-at-20094": {
+      "fields": [
+        1462978353,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "late_delivery": [],
+      "masks": 448,
+      "observation": "REJECT_NOT_PARKED",
+      "pc": 131668,
+      "token_reads": {}
+    },
+    "vector-at-2009c": {
+      "fields": [
+        1462978353,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "late_delivery": [],
+      "masks": 448,
+      "observation": "REJECT_NOT_PARKED",
+      "pc": 131668,
+      "token_reads": {}
+    },
+    "vector-at-200a0": {
+      "fields": [
+        1462978353,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "late_delivery": [],
+      "masks": 448,
+      "observation": "REJECT_NOT_PARKED",
+      "pc": 131668,
+      "token_reads": {}
+    },
+    "vector-at-200a8": {
+      "fields": [
+        1462978353,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "late_delivery": [],
+      "masks": 448,
+      "observation": "REJECT_NOT_PARKED",
+      "pc": 131668,
+      "token_reads": {}
+    },
+    "vector-at-200ac": {
+      "fields": [
+        1462978353,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "late_delivery": [],
+      "masks": 448,
+      "observation": "REJECT_NOT_PARKED",
+      "pc": 131668,
+      "token_reads": {}
+    },
+    "vector-at-200b0": {
+      "fields": [
+        1462978353,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "late_delivery": [],
+      "masks": 448,
+      "observation": "REJECT_NOT_PARKED",
+      "pc": 131668,
+      "token_reads": {}
+    },
+    "vector-at-200b4": {
+      "fields": [
+        1462978353,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "late_delivery": [],
+      "masks": 448,
+      "observation": "REJECT_NOT_PARKED",
+      "pc": 131668,
+      "token_reads": {}
+    },
+    "vector-at-200b8": {
+      "fields": [
+        1462978353,
+        1,
+        1,
+        65539,
+        0,
+        0,
+        4,
+        1346458187
+      ],
+      "late_delivery": [],
+      "masks": 448,
+      "observation": "OBSERVED_PARK",
+      "pc": 131656,
+      "token_reads": {}
+    },
+    "vector-at-200fc": {
+      "fields": [
+        1462978353,
+        1,
+        3,
+        196611,
+        3,
+        1,
+        4,
+        1346458187
+      ],
+      "late_delivery": [],
+      "masks": 448,
+      "observation": "OBSERVED_PARK",
+      "pc": 131656,
+      "token_reads": {
+        "1": 1,
+        "2": 1,
+        "3": 1
+      }
+    },
+    "vector-at-20180": {
+      "fields": [
+        1462978353,
+        1,
+        2,
+        131075,
+        1,
+        0,
+        4,
+        1346458187
+      ],
+      "late_delivery": [],
+      "masks": 448,
+      "observation": "OBSERVED_PARK",
+      "pc": 131656,
+      "token_reads": {
+        "1": 1
+      }
+    },
+    "vector-at-20200": {
+      "fields": [
+        1462978353,
+        1,
+        3,
+        0,
+        3,
+        1,
+        0,
+        0
+      ],
+      "late_delivery": [],
+      "masks": 448,
+      "observation": "REJECT_NOT_PARKED",
+      "pc": 131668,
+      "token_reads": {
+        "1": 1,
+        "2": 1,
+        "3": 1
+      }
+    },
+    "vector-at-2022c": {
+      "fields": [
+        1462978353,
+        1,
+        3,
+        0,
+        3,
+        1,
+        0,
+        0
+      ],
+      "late_delivery": [],
+      "masks": 448,
+      "observation": "REJECT_NOT_PARKED",
+      "pc": 131668,
+      "token_reads": {
+        "1": 1,
+        "2": 1,
+        "3": 1
+      }
+    },
+    "vector-at-20230": {
+      "fields": [
+        1462978353,
+        1,
+        3,
+        196612,
+        3,
+        1,
+        0,
+        0
+      ],
+      "late_delivery": [],
+      "masks": 448,
+      "observation": "REJECT_NOT_PARKED",
+      "pc": 131668,
+      "token_reads": {
+        "1": 1,
+        "2": 1,
+        "3": 1
+      }
+    },
+    "vector-at-2023c": {
+      "fields": [
+        1462978353,
+        1,
+        3,
+        196612,
+        3,
+        1,
+        0,
+        0
+      ],
+      "late_delivery": [],
+      "masks": 448,
+      "observation": "REJECT_NOT_PARKED",
+      "pc": 131668,
+      "token_reads": {
+        "1": 1,
+        "2": 1,
+        "3": 1
+      }
+    },
+    "vector-at-20240": {
+      "fields": [
+        1462978353,
+        1,
+        3,
+        196612,
+        3,
+        1,
+        0,
+        1346458187
+      ],
+      "late_delivery": [],
+      "masks": 448,
+      "observation": "REJECT_NOT_PARKED",
+      "pc": 131668,
+      "token_reads": {
+        "1": 1,
+        "2": 1,
+        "3": 1
+      }
+    },
+    "vector-at-20244": {
+      "fields": [
+        1462978353,
+        1,
+        3,
+        196612,
+        3,
+        1,
+        0,
+        1346458187
+      ],
+      "late_delivery": [],
+      "masks": 448,
+      "observation": "REJECT_NOT_PARKED",
+      "pc": 131668,
+      "token_reads": {
+        "1": 1,
+        "2": 1,
+        "3": 1
+      }
+    },
+    "vector-at-202a8": {
+      "fields": [
+        1462978353,
+        1,
+        3,
+        196612,
+        3,
+        1,
+        0,
+        0
+      ],
+      "late_delivery": [],
+      "masks": 448,
+      "observation": "REJECT_NOT_PARKED",
+      "pc": 131668,
+      "token_reads": {
+        "1": 1,
+        "2": 1,
+        "3": 1
+      }
+    },
+    "vector-at-202b8": {
+      "fields": [
+        1462978353,
+        1,
+        3,
+        196612,
+        3,
+        1,
+        0,
+        0
+      ],
+      "late_delivery": [],
+      "masks": 448,
+      "observation": "REJECT_NOT_PARKED",
+      "pc": 131668,
+      "token_reads": {
+        "1": 1,
+        "2": 1,
+        "3": 1
+      }
+    },
+    "vector-before-clear-with-stale-r3": {
+      "fields": [
+        0,
+        0,
+        0,
+        3,
+        0,
+        0,
+        4,
+        1346458187
+      ],
+      "late_delivery": [],
+      "masks": 448,
+      "observation": "UNKNOWN_BEFORE_ARM",
+      "pc": 131656,
+      "token_reads": {}
+    }
+  },
+  "observer": {
+    "bad-mode": {
+      "cut": [],
+      "observation": "OLD_EARLY_REJECT",
+      "pc": 134218036,
+      "report_sha256": "7c4c2b940c41426e36a4cf6c83afababacfb8bb1a1dc39162a95bb812e1d109f",
+      "target_safety_proven": false
+    },
+    "final-store-pending": {
+      "cut": [
+        [
+          134218768,
+          "pending-write",
+          136314884,
+          2
+        ]
+      ],
+      "observation": "UNCONFIRMED",
+      "pc": 134218768,
+      "report_sha256": null,
+      "target_safety_proven": false
+    },
+    "first-ps-pending": {
+      "cut": [
+        [
+          134218416,
+          "pending-read",
+          4160750172
+        ]
+      ],
+      "observation": "UNCONFIRMED",
+      "pc": 134218416,
+      "report_sha256": null,
+      "target_safety_proven": false
+    },
+    "last-ps-pending": {
+      "cut": [
+        [
+          134218416,
+          "pending-read",
+          4160778252
+        ]
+      ],
+      "observation": "UNCONFIRMED",
+      "pc": 134218416,
+      "report_sha256": null,
+      "target_safety_proven": false
+    },
+    "loss-before-vbar": {
+      "cut": [
+        [
+          134217844,
+          "pre-instruction"
+        ]
+      ],
+      "observation": "UNCONFIRMED",
+      "pc": 134217844,
+      "report_sha256": null,
+      "target_safety_proven": false
+    },
+    "old-report": {
+      "cut": [],
+      "observation": "OLD_EARLY_REJECT",
+      "pc": 134218036,
+      "report_sha256": "184bac3f4bd94010e584bf9161c5f97beb133be9a679c0856351f7dbec9e3b34",
+      "target_safety_proven": false
+    },
+    "report-read-pending": {
+      "cut": [
+        [
+          134217808,
+          "pending-read",
+          136314880
+        ]
+      ],
+      "observation": "UNCONFIRMED",
+      "pc": 134217808,
+      "report_sha256": null,
+      "target_safety_proven": false
+    },
+    "responsive": {
+      "cut": [],
+      "observation": "OLD_PS_ONLY_NO_COMPUTE",
+      "pc": 134217932,
+      "report_sha256": "c0c5c544ee9ece9b72962caf604e8e6f8b3a40b7b2d22e5e5f0c14494299d18f",
+      "target_safety_proven": false
+    },
+    "vector-4": {
+      "cut": [
+        [
+          134217852,
+          "pre-instruction"
+        ]
+      ],
+      "observation": "INJECTED_VECTOR_BODY",
+      "pc": 134218036,
+      "report_sha256": "26e11324c73d4b7858280df90d8fe4e0176e466536b975c106aa5f39380719cf",
+      "target_safety_proven": false
+    }
+  },
+  "old_fsbl_scenarios": 43,
+  "pl_hz": null,
+  "real_dma": false,
+  "receipt_sha256": "5a021418b1796862ae7f2a298292c84d2dad8a68a5f90cbcf3d09a5393cb0916",
+  "scope": "INSTRUCTION_MODELS_ONLY",
+  "semantic_negatives": [
+    {
+      "defect": "missing-case",
+      "input_sha256": "edfd74d305bfccb1890e8ea16747562d9b4a8ae3ea1fcfb6b3ee778596555fe6",
+      "reason": "missing or extra bus scenario",
+      "rejected": true
+    },
+    {
+      "defect": "write-mismatch",
+      "input_sha256": "acff06c58067320c3350004fd8691bec5ae8b5cf439791327a3bb0e78915e5e9",
+      "reason": "('full bus mismatch', 'normal-2')",
+      "rejected": true
+    }
+  ],
+  "six_gates": "HOLD",
+  "success_criteria": "Checks include expected refusal, incomplete execution and unknown target status.",
+  "watchdog_reset_observed": false
+}

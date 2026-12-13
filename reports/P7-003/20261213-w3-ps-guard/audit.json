@@ -1,0 +1,204 @@
+{
+  "active_per_revision": 5,
+  "boot_jump_table": [
+    "JTAG",
+    "fallback",
+    "NOR",
+    "fallback",
+    "fallback",
+    "SD",
+    "SD",
+    "fallback"
+  ],
+  "bound_instructions": {
+    "0x0": "ea000049 b 12c <_boot>",
+    "0x144": "e5901000 ldr r1, [r0]",
+    "0x2b3c": "3afffffc bcc 2b34 <ps7_config+0xa0>",
+    "0x2b4c": "e5913000 ldr r3, [r1]",
+    "0x2b54": "03a03ce1 moveq r3, #57600 ; 0xe100",
+    "0x2b58": "034035f5 movteq r3, #1525 ; 0x5f5",
+    "0x2b74": "0afffffa beq 2b64 <ps7_config+0xd0>",
+    "0x2b9c": "e2866001 add r6, r6, #1",
+    "0x308": "1afffffc bne 300 <Sync>",
+    "0x398": "ea000ebc b 3e90 <_start>",
+    "0x3ee4": "eb002876 bl e0c4 <main>",
+    "0x4600": "1afffffb bne 45f4 <Xil_DCacheFlush+0x2c>",
+    "0x466c": "1afffffb bne 4660 <Xil_DCacheDisable+0x3c>",
+    "0x520": "eafffffe b 520 <FsblHookFallback>",
+    "0xe0c8": "ebffd2e2 bl 2c58 <ps7_init>",
+    "0xe0e0": "0afffffc beq e0d8 <main+0x14>",
+    "0xe1d0": "0afffffc beq e1c8 <main+0x104>",
+    "0xe1d8": "ebffd0c8 bl 2500 <InitPcap>",
+    "0xe224": "e593325c ldr r3, [r3, #604] ; 0x25c",
+    "0xe230": "979ff103 ldrls pc, [pc, r3, lsl #2]",
+    "0xe34c": "e593300c ldr r3, [r3, #12]",
+    "0xe354": "1a000015 bne e3b0 <main+0x2ec>",
+    "0xe374": "eb000013 bl e3c8 <FsblHandoffJtagExit>",
+    "0xe388": "0afffffc beq e380 <main+0x2bc>",
+    "0xe3b0": "ebffd208 bl 2bd8 <ps7_post_config>",
+    "0xe3e4": "e320f002 wfe",
+    "0xe3e8": "eafffffd b e3e4 <Loop>"
+  },
+  "elf_sha256": "a507af4e2ee974594cac4dfa940ce522c18c2180867d4eadfe02cfc3dced1e1f",
+  "generated_sha256": {
+    "ps7_init.c": "de789ae3b9cdbb49b4f01c5ae413517699a8925f4a757837a6e6d8919d414c48",
+    "ps7_init.h": "3a497f8b108da86b2d8b435414119c60faaed0b82676426c6e8378c69831ee75"
+  },
+  "linked_tables": 21,
+  "listings": {
+    "fsbl-nm.txt": "65a08fd97faf8881d74600cd4c7a463c767c4350e1e61054c76563fe5bc3f408",
+    "fsbl-objdump.txt": "6200e41fece7683d9fcbd08470fd7d632e7c54bafd32496f1e7e922ea682d724",
+    "fsbl-readelf.txt": "4ec7ebcfe7690608de3056c02eb6a8836301176e4ed790855cb423fd8c1b7614"
+  },
+  "maskdelay_reachable": false,
+  "maskpoll_max_returned_reads": 100000001,
+  "physical_safety_proven": false,
+  "poll_is_time_bound": false,
+  "revisions": {
+    "1": {
+      "bytes": 2432,
+      "counts": {
+        "EXIT": 5,
+        "MASKPOLL": 5,
+        "MASKWRITE": 141,
+        "WRITE": 8
+      },
+      "order": [
+        "ps7_mio_init_data_1_0",
+        "ps7_pll_init_data_1_0",
+        "ps7_clock_init_data_1_0",
+        "ps7_ddr_init_data_1_0",
+        "ps7_peripherals_init_data_1_0"
+      ],
+      "polls": [
+        [
+          4160749836,
+          1
+        ],
+        [
+          4160749836,
+          2
+        ],
+        [
+          4160749836,
+          4
+        ],
+        [
+          4160752500,
+          8192
+        ],
+        [
+          4160774228,
+          7
+        ]
+      ]
+    },
+    "2": {
+      "bytes": 2464,
+      "counts": {
+        "EXIT": 5,
+        "MASKPOLL": 5,
+        "MASKWRITE": 143,
+        "WRITE": 8
+      },
+      "order": [
+        "ps7_mio_init_data_2_0",
+        "ps7_pll_init_data_2_0",
+        "ps7_clock_init_data_2_0",
+        "ps7_ddr_init_data_2_0",
+        "ps7_peripherals_init_data_2_0"
+      ],
+      "polls": [
+        [
+          4160749836,
+          1
+        ],
+        [
+          4160749836,
+          2
+        ],
+        [
+          4160749836,
+          4
+        ],
+        [
+          4160752500,
+          8192
+        ],
+        [
+          4160774228,
+          7
+        ]
+      ]
+    },
+    "3": {
+      "bytes": 2448,
+      "counts": {
+        "EXIT": 5,
+        "MASKPOLL": 5,
+        "MASKWRITE": 142,
+        "WRITE": 8
+      },
+      "order": [
+        "ps7_mio_init_data_3_0",
+        "ps7_pll_init_data_3_0",
+        "ps7_clock_init_data_3_0",
+        "ps7_ddr_init_data_3_0",
+        "ps7_peripherals_init_data_3_0"
+      ],
+      "polls": [
+        [
+          4160749836,
+          1
+        ],
+        [
+          4160749836,
+          2
+        ],
+        [
+          4160749836,
+          4
+        ],
+        [
+          4160752500,
+          8192
+        ],
+        [
+          4160774228,
+          7
+        ]
+      ]
+    }
+  },
+  "segments": [
+    [
+      0,
+      4096,
+      66988,
+      66988,
+      7
+    ],
+    [
+      81920,
+      73728,
+      16400,
+      34016,
+      6
+    ],
+    [
+      4294901760,
+      0,
+      0,
+      54272,
+      6
+    ]
+  ],
+  "startup_mmio_bounded": false,
+  "tables_sha256": "b58ffe1c8ef58bc44952695c9d6672e4a1108d0ecc29e60c946b8ebababcabfa",
+  "tools": {
+    "nm": "7ab9b8d31f486b20618fe3c3f96c9bab5efce82309dad91d1f1255098dadefb7",
+    "objdump": "e3950ce4ea6c8986839f8533a35b1b86906887d0d974a5eb91450d7d06abcc69",
+    "readelf": "69340bb0aacb17436647f58706164e7afb22eada01546598410594721a527bf0"
+  },
+  "xsa_sha256": "29ff9332e5561e1e8ab3d45c145f445d987ae08c724d7906e9eed387744e5d7d"
+}
