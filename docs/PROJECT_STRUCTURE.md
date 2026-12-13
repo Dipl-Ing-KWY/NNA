@@ -382,3 +382,7 @@ P0-002 的目录、文件归属、入口说明及忽略规则子项已建立。P
 ## 领航者 W3-P1 六关独立超时与失联隔离
 
 实机 HOLD，离线验证见[检查表](../reports/P7-003/20261213-w3-ps-containment/checklist.md)、[路径与风险](../reports/P7-003/20261213-w3-ps-containment/review.md)及[复跑](../reports/P7-003/20261213-w3-ps-containment/reproduce.md)。按[六关合同](spec/implementation/NAVIGATOR_W3_PS_CONTAINMENT.md)和[反馈资格](spec/implementation/NAVIGATOR_W3_PS_FEEDBACK.md)复核。`tests/dma/board/w3_standalone/contain/` 内有模拟用 ARM 程序、独立参考域监督器、回执资格和联仿台架，同级 `verify/containment_criteria.md`、`tb_w3_aon_guard.sv` 和 `tb_w3_hold_feedback.sv` 为独立判据与测试。统一入口 `scripts/verification/run_w3_ps_containment.py` 调用 `scripts/build/build_w3_ps_containment.py` 及验证目录下的 `test_w3_aon_guard.py`、`replay_w3_ps_containment.py`、`w3_aon_bridge.py` 和 `check_w3_ps_containment.py`。中间产物在 `build/w3-ps-contain/`。`package_w3_ps_containment.py` 在 `artifacts/local/W3-CONTAIN-<commit>/` 归档纯文本证据和补丁。无板级入口。
+
+## 领航者 W3D1 r02 独立矩阵实测
+
+[诊断版目录与离线复现](../tests/dma/board/w3_standalone/diag/README.md)收录真实使用的 PS7 生成脚本、U18 约束、双 HP 同步桥、原计算核心的诊断顶层及独立台架。[实板证据](../reports/P7-003/20261213-w3d-matrix/summary.md)记录同一次供电的一次易失装载、两个调试连接、实测时钟与两项 M=32 矩阵结果。原始回读和现场专用入口在本地 `artifacts/local/W3D1-9a061c74/`。不替代生产 W3-P1、正式失联保护或 GIC 中断验收。

@@ -1,0 +1,108 @@
+{
+  "CPU_IRQ_delivery_observed": false,
+  "PL_IRQ_observed": true,
+  "acks": 2,
+  "clock_MHz": 99.99172142857144,
+  "deployable": false,
+  "gpio_registers": [
+    57,
+    249
+  ],
+  "host_MHz_bounds": [
+    99.85540783323768,
+    100.0809587801415
+  ],
+  "independently_recomputed_words": 12288,
+  "intervals": [
+    [
+      1759,
+      9999172,
+      1760
+    ],
+    [
+      1762,
+      9999173,
+      1764
+    ],
+    [
+      1766,
+      9999172,
+      1767
+    ],
+    [
+      1769,
+      9999172,
+      1770
+    ],
+    [
+      1772,
+      9999172,
+      1774
+    ],
+    [
+      1776,
+      9999172,
+      1778
+    ],
+    [
+      1780,
+      9999172,
+      1781
+    ]
+  ],
+  "loads": 1,
+  "metrics": {
+    "ffn3": {
+      "K": 640,
+      "M": 32,
+      "N": 192,
+      "Za": 1,
+      "busy": 33947,
+      "gops": 23.163182852665553,
+      "hp0_ar": 600,
+      "hp0_aw": 384,
+      "hp0_read_bytes": 76800,
+      "hp0_write_bytes": 24576,
+      "hp2_ar": 520,
+      "hp2_read_bytes": 66560,
+      "read_MBps": 422.24552075171584,
+      "read_commands": 52,
+      "read_wait": 0,
+      "sha256": "7a43e98330d44143f1725f88043c0c5b6a7670f2d8865105b8aefef1bf81ddcb",
+      "start_to_irq_cycles": 33949,
+      "us": 339.5181072490215,
+      "vectors": 15360,
+      "words": 6144,
+      "write_commands": 384,
+      "write_wait": 0
+    },
+    "out": {
+      "K": 2432,
+      "M": 32,
+      "N": 192,
+      "Za": 114,
+      "busy": 93405,
+      "gops": 31.991116294576884,
+      "hp0_ar": 2280,
+      "hp0_aw": 384,
+      "hp0_read_bytes": 291840,
+      "hp0_write_bytes": 24576,
+      "hp2_ar": 1976,
+      "hp2_read_bytes": 252928,
+      "read_MBps": 583.1713907865578,
+      "read_commands": 150,
+      "read_wait": 0,
+      "sha256": "8c57825ce509ba9c142662fcc1e82ecfa6342996702629a348ff5a9cd71aaab6",
+      "start_to_irq_cycles": 93407,
+      "us": 934.1473340542977,
+      "vectors": 58368,
+      "words": 6144,
+      "write_commands": 384,
+      "write_wait": 0
+    }
+  },
+  "ref_edges_per_window": 5000000,
+  "reference_Hz": 50000000,
+  "starts": 2,
+  "verified": true
+}

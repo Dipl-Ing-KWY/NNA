@@ -1,0 +1,286 @@
+{
+  "audit": "W3D live02 independent read-only arithmetic and evidence audit",
+  "board_script_executed_by_auditor": false,
+  "spec": "docs/spec/implementation/NAVIGATOR_W3_MATRIX_STANDALONE.md S3-S4",
+  "tap_stdout_sha256": "dbcc78b645e362516c34d0ccbe7bdc100fd5c61f948dcb3b0b392680c88c39c2",
+  "tap_session_sha256": "20cca0e1edf21aab4aff502922a9d363eb7570b5de24eada39ee8888b7b66ca6",
+  "tap_session": {
+    "scope": "CONTINUE_CONFIGURED_R02_NO_RELOAD_SAME_POWER_HALTED_CPU0_NO_BOOT_FFN3_OUT",
+    "client_rc": 0,
+    "server_rc": 0,
+    "result": "W3D_SESSION_OK",
+    "observed_stages": [
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "C5",
+      "C6"
+    ],
+    "job_starts_logged": 2,
+    "matrix_jobs": 2,
+    "six_gate_receipt": false,
+    "script_sha256": "e4c06edd511bc78180d7c7d2fbc0d0c6c1468328824aaa56b376e7d0bc24ccba",
+    "bind_sha256": "613573f218950ac4e3a77bb72734ade1f87b0e22419540e07897730837934123",
+    "bit_sha256": "0c5b78ffa0304b0a854bad48ff3021571009507d502c568e9ce2eff009a0de46"
+  },
+  "pins_binding_match": true,
+  "offline_model_only": true,
+  "live_stdout_hash_bound_in_receipt_or_pins": false,
+  "bit_sha256": "0c5b78ffa0304b0a854bad48ff3021571009507d502c568e9ce2eff009a0de46",
+  "clock": {
+    "reference_windows": [
+      9999172,
+      9999173,
+      9999172,
+      9999172,
+      9999172,
+      9999172,
+      9999172
+    ],
+    "low_mhz": 99.85540783323768,
+    "high_mhz": 100.0809587801415,
+    "within_logged_gates": true
+  },
+  "jobs": {
+    "ffn3": {
+      "job": "FFN3",
+      "k": 640,
+      "za": 1,
+      "outputs": 6144,
+      "buffers": {
+        "ffn3_a": {
+          "address": "0x08400000",
+          "span_bytes": 28672,
+          "payload_bytes": 20480,
+          "guard_before_bytes": 4096,
+          "guard_after_bytes": 4096,
+          "initial_sha256": "8fcd8c6245a30fbecbaa47365af4847a845610f25a8bfec3175deaaf85492e02",
+          "result_sha256": "8fcd8c6245a30fbecbaa47365af4847a845610f25a8bfec3175deaaf85492e02",
+          "final_sha256": "8fcd8c6245a30fbecbaa47365af4847a845610f25a8bfec3175deaaf85492e02",
+          "stage_chunks_match": true,
+          "guards_unchanged": true
+        },
+        "ffn3_b": {
+          "address": "0x08500000",
+          "span_bytes": 131072,
+          "payload_bytes": 122880,
+          "guard_before_bytes": 4096,
+          "guard_after_bytes": 4096,
+          "initial_sha256": "1279d6b3d8508696f6c1ba6e190824eb7ae0d6d7c708905305d5b09693d8edd2",
+          "result_sha256": "1279d6b3d8508696f6c1ba6e190824eb7ae0d6d7c708905305d5b09693d8edd2",
+          "final_sha256": "1279d6b3d8508696f6c1ba6e190824eb7ae0d6d7c708905305d5b09693d8edd2",
+          "stage_chunks_match": true,
+          "guards_unchanged": true
+        },
+        "ffn3_c": {
+          "address": "0x08600000",
+          "span_bytes": 32768,
+          "payload_bytes": 24576,
+          "guard_before_bytes": 4096,
+          "guard_after_bytes": 4096,
+          "initial_sha256": "5e4adbd77ea6c43b3ca889ddf00461f72590f5afc9d69d77778da5a4da81f4ef",
+          "result_sha256": "b97ac044a999239aa78a716d5d3a6c48b6216db60d192165cfce912fdec7e52f",
+          "final_sha256": "b97ac044a999239aa78a716d5d3a6c48b6216db60d192165cfce912fdec7e52f",
+          "stage_chunks_match": true,
+          "guards_unchanged": true
+        }
+      },
+      "arithmetic": {
+        "formula": "sum_k((uint8(A[r,k])-Za)*int8(Bpanel[((n//16)*K+k)*16+n%16]))",
+        "int32le_bytes": 24576,
+        "sha256": "7a43e98330d44143f1725f88043c0c5b6a7670f2d8865105b8aefef1bf81ddcb",
+        "int32_min": -47437,
+        "int32_max": 15570,
+        "all_6144_match_result_and_C6": true,
+        "initial_C_was_poison_not_golden": true
+      }
+    },
+    "out": {
+      "job": "OUT",
+      "k": 2432,
+      "za": 114,
+      "outputs": 6144,
+      "buffers": {
+        "out_a": {
+          "address": "0x08800000",
+          "span_bytes": 86016,
+          "payload_bytes": 77824,
+          "guard_before_bytes": 4096,
+          "guard_after_bytes": 4096,
+          "initial_sha256": "27e2478972790ff5ab3d4666ef95321486a9784cf52dd2e04a19517ea084a91c",
+          "result_sha256": "27e2478972790ff5ab3d4666ef95321486a9784cf52dd2e04a19517ea084a91c",
+          "final_sha256": "27e2478972790ff5ab3d4666ef95321486a9784cf52dd2e04a19517ea084a91c",
+          "stage_chunks_match": true,
+          "guards_unchanged": true
+        },
+        "out_b": {
+          "address": "0x08900000",
+          "span_bytes": 475136,
+          "payload_bytes": 466944,
+          "guard_before_bytes": 4096,
+          "guard_after_bytes": 4096,
+          "initial_sha256": "01d562808e11de0354e0f9b804adeef2d08fc262ee6067afe6090d926464ad6e",
+          "result_sha256": "01d562808e11de0354e0f9b804adeef2d08fc262ee6067afe6090d926464ad6e",
+          "final_sha256": "01d562808e11de0354e0f9b804adeef2d08fc262ee6067afe6090d926464ad6e",
+          "stage_chunks_match": true,
+          "guards_unchanged": true
+        },
+        "out_c": {
+          "address": "0x08a00000",
+          "span_bytes": 32768,
+          "payload_bytes": 24576,
+          "guard_before_bytes": 4096,
+          "guard_after_bytes": 4096,
+          "initial_sha256": "5da19e3ea1bdbd91f177e5fa95112d72976910a11a368597958c181ff2ba6138",
+          "result_sha256": "0795ef74b99e6cd850f7c657be343b886874076c8608a5a5c54f110ba9f68198",
+          "final_sha256": "0795ef74b99e6cd850f7c657be343b886874076c8608a5a5c54f110ba9f68198",
+          "stage_chunks_match": true,
+          "guards_unchanged": true
+        }
+      },
+      "arithmetic": {
+        "formula": "sum_k((uint8(A[r,k])-Za)*int8(Bpanel[((n//16)*K+k)*16+n%16]))",
+        "int32le_bytes": 24576,
+        "sha256": "8c57825ce509ba9c142662fcc1e82ecfa6342996702629a348ff5a9cd71aaab6",
+        "int32_min": -86062,
+        "int32_max": 85568,
+        "all_6144_match_result_and_C6": true,
+        "initial_C_was_poison_not_golden": true
+      }
+    }
+  },
+  "s4_counters": {
+    "ffn3": {
+      "cmdr": 52,
+      "cmdw": 384,
+      "bytesr": 143360,
+      "bytesw": 24576,
+      "pending_r": 0,
+      "pending_w": 0,
+      "vectors": 15360,
+      "hp0_beats": 9600,
+      "hp2_beats": 8320,
+      "write_beats": 3072,
+      "hp0_bursts": 600,
+      "hp2_bursts": 520,
+      "write_bursts": 384,
+      "hp0_cmds": 27,
+      "hp2_cmds": 25,
+      "write_cmds": 384,
+      "status": 2,
+      "error": 0,
+      "clock": 9999172,
+      "diag_done": 16709399,
+      "reason": 7,
+      "busy": 33947,
+      "rwait": 0,
+      "wwait": 0,
+      "elapsed": 33949
+    },
+    "out": {
+      "cmdr": 150,
+      "cmdw": 384,
+      "bytesr": 544768,
+      "bytesw": 24576,
+      "pending_r": 0,
+      "pending_w": 0,
+      "vectors": 58368,
+      "hp0_beats": 36480,
+      "hp2_beats": 31616,
+      "write_beats": 3072,
+      "hp0_bursts": 2280,
+      "hp2_bursts": 1976,
+      "write_bursts": 384,
+      "hp0_cmds": 80,
+      "hp2_cmds": 70,
+      "write_cmds": 384,
+      "status": 2,
+      "error": 0,
+      "clock": 9999172,
+      "diag_done": 16709431,
+      "reason": 7,
+      "busy": 93405,
+      "rwait": 0,
+      "wwait": 0,
+      "elapsed": 93407
+    }
+  },
+  "gic_raw_samples": [
+    {
+      "pending": 0,
+      "active": 0,
+      "enable": 0,
+      "route": 0
+    },
+    {
+      "pending": 0,
+      "active": 0,
+      "enable": 0,
+      "route": 0
+    },
+    {
+      "pending": 0,
+      "active": 0,
+      "enable": 0,
+      "route": 0
+    },
+    {
+      "pending": 0,
+      "active": 0,
+      "enable": 0,
+      "route": 0
+    },
+    {
+      "pending": 0,
+      "active": 0,
+      "enable": 0,
+      "route": 0
+    },
+    {
+      "pending": 0,
+      "active": 0,
+      "enable": 0,
+      "route": 0
+    },
+    {
+      "pending": 0,
+      "active": 0,
+      "enable": 0,
+      "route": 0
+    }
+  ],
+  "gic_intid63_delivery_supported": false,
+  "qualification_board_attempt_flag": false,
+  "qualification_flag_stale_vs_live_session": true,
+  "checks": {
+    "all_guards_unchanged": true,
+    "A_B_inputs_unchanged": true,
+    "C_prefill_not_golden": true,
+    "independent_int64_oracle_int32_bounds": true,
+    "all_12288_outputs_match_result_and_C6": true,
+    "counter_expectations_match_S4": true,
+    "start_ack_order_and_cardinality_match": true,
+    "C6_readbacks_logged": true
+  },
+  "limitations": [
+    "The session receipt records six_gate_receipt=false; this audit does not upgrade it to six-gate acceptance.",
+    "tap.stdout and observation file hashes are not included in the live session receipt or pins.json; this audit records their hashes locally but cannot backfill the original receipt.",
+    "qualification.json still reports board_attempt=false while tap-session.json records client_started=true and W3D_SESSION_OK; treat that qualification flag as stale for the completed session.",
+    "GIC samples show INTID63 pending/active/enable all clear (zero); polling IRQ_SOURCE/done cannot establish GIC delivery or CPU interrupt response.",
+    "offline.json is model_only=true and is not live-run evidence.",
+    "No synchronized independent HP-port waveform/handshake trace is present; reported HP0/HP2 counters are aggregate per-path counts from the diagnostic design.",
+    "The board session scope is continued configured R02 on the same power session, not a new bitstream load for this audit.",
+    "The reference panel B payload is what was loaded and independently checked; this audit does not reconstruct panel B from original B[k,n] source material."
+  ],
+  "evidence_sha256": {
+    "ps_tcl": "e4c06edd511bc78180d7c7d2fbc0d0c6c1468328824aaa56b376e7d0bc24ccba",
+    "bind_tcl": "613573f218950ac4e3a77bb72734ade1f87b0e22419540e07897730837934123",
+    "offline_json": "7deddc2466485b34ddb3f6328c3b45f889c965e01c18c5abe36c12ce7b249b94",
+    "pins_json": "6298fbca6fdcb1ea192590429cded473197739e8352f70fa4d3818657bbd017d",
+    "qualification_json": "8bbb7c4dc52372f65207186f5e816a4dcb9b5c582303aa13613d6259f67a5543",
+    "bit": "0c5b78ffa0304b0a854bad48ff3021571009507d502c568e9ce2eff009a0de46"
+  },
+  "script_sha256": "f3af540f11b3e9d2e216c32ebe85aa01108f31ab33283a46f456a5c7e25440ab",
+  "outcome": "DATA_AND_COUNTER_AUDIT_PASS_WITH_INTERRUPT_AND_SIX_GATE_LIMITATIONS"
+}

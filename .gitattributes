@@ -37,3 +37,7 @@
 /tests/dma/board/w3_standalone/verify/tb_w3_aon_guard.sv text eol=lf
 /tests/dma/board/w3_standalone/verify/tb_w3_hold_feedback.sv text eol=lf
 /reports/P7-003/20261213-w3-ps-containment/* text eol=lf
+
+# W3D1 r02 diagnostic RTL and replay files retain the pinned build bytes.
+/tests/dma/board/w3_standalone/diag/** text eol=lf
+/reports/P7-003/20261213-w3d-matrix/* text eol=lf
