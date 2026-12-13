@@ -1,0 +1,74 @@
+{
+  "base": "3fda6fb0b71ff27233eeea06dfbaa5190f19dd84",
+  "board_tested": false,
+  "deployable": false,
+  "emulator": {
+    "unicorn-2.1.4-cp37-abi3-win_amd64.whl": "d7107500c64ce5c168fbff6bef9485b5db1350050036f4cea568650cf8bdbdf5"
+  },
+  "evidence": {
+    "arm-check.json": "9fe0a384abe76b61e81ecb0db31969bf5bdecfb3be989fb2e25195125f9a5132",
+    "build.json": "dd061415784a2ebf3938e5d1b58c2f83d216ba793eb109d5d8d27750cd613ba7",
+    "fsbl-flow.json": "5f4fde78b1e0cdb44b6be9bf3b3573af0a5a2f7c402d1a413d6e99b6e8142507",
+    "guards.json": "e7b596735c9cb2e09f005deb987c5a53ea1734c0a3b8ee39e0a08c117e9e7ca2",
+    "handoff.json": "3a3537bf80baaf2d52f3a8b5c31dc7c86eeaf81dbdffd960aee7789ce74997c4",
+    "host-binding.json": "eb434dfb2cad7adf92be1275493deae464282c00a557a9c97ad58088388050d8",
+    "host.json": "29e249b6da4c67ff410b7ff721e41895a01f4b461f7a7de0aa794fc336b8cbfa",
+    "legacy.json": "ed49cf695e8626e833f64462a5425b1fb57a0297fd406e4f7574bf880e725ef8",
+    "oracle.json": "1cbb910fbaa8c05d3665a099eeefbf568102b1c69c0f0ddf54770ac98930fde7",
+    "reference.json": "5ecc1f60c7ac8c58672ea61adab4a180044eb7c52ee784fc352a96909606d9ad",
+    "rtl.json": "85fca5f4bd9fa1c9a23fcf14ab820742e69f900673fb2bc2bfc9335b7f26f652",
+    "tcl-check.json": "be45fa7f8879b69211a56356eb82ea9ad5ea6dc92b7214f92834a52538704a05"
+  },
+  "implementation": "b7725e5cec43a198a56c055edaeae69d73e58d94",
+  "pl_source": "9eddeb9",
+  "ps_only": {
+    "FFN3-0.bin": "fe530896ef545eb24979a964633447eb3527c215946a7f822dcd775d016ade0a",
+    "FFN3-1.bin": "7b4c16a83598752523350cedde16c1211d58c6dca67c08218344bb4fa11a4136",
+    "FFN3-2.bin": "7c4c2b940c41426e36a4cf6c83afababacfb8bb1a1dc39162a95bb812e1d109f",
+    "FFN3-ps.elf": "11270a7d0fa7900514ca5b6a76913c8359e8ba0a4875eaf333f7cab4c120e89e",
+    "clock-only-fsbl.elf": "a507af4e2ee974594cac4dfa940ce522c18c2180867d4eadfe02cfc3dced1e1f",
+    "observe.tcl": "310fddf75b28caa4085830d9ee45fe80c169732ac49be102888346af57dd7a64"
+  },
+  "reproducible": true,
+  "runs": {
+    "arm": "build/w3-matrix/arm-1797123087085182300",
+    "guard": "build/pd03/w3-matrix-guard-20261213",
+    "host": "build/w3-matrix/verify/20261213-014804-host",
+    "repeat": "build/w3-matrix/arm-1797123079943859400",
+    "sim": "build/w3-matrix/xsim-1797121654191842000"
+  },
+  "scope": "OFFLINE_ONLY",
+  "sources": {
+    "docs/spec/implementation/NAVIGATOR_W3_MATRIX_STANDALONE.md": "21a5bb1dc469441c6e3c4a1ba1acb4914a3d4da7c31c2a50f8aabfaaa5f5592d",
+    "scripts/benchmark/m8_dual_hp.py": "f63182f3b8e9e40cd44f382a3dae17ddfdafc7b06b24b89e34a049d36af7c27f",
+    "scripts/verification/check_navigator_w3.py": "25dd7b97d984625dedcd2b50a9cb46d97af1880e9c839893637e0c2aba0242e9",
+    "scripts/verification/check_w3_matrix_arm.py": "13f74c9b03b3be590b8d978b3ebeb20af622c2f5a9e665e2937df516d4818aaa",
+    "scripts/verification/package_w3_matrix.py": "7e916f39e277137465fce44f6278c2ea9df8370ad1e5ecb1234e187494982c94",
+    "scripts/verification/run_w3_matrix_rtl.py": "87c635621a8557dbde410cda6f7bca940b8689f5301e51b797a973a30a043255",
+    "scripts/verification/stage_w3_matrix_ps.py": "1d6ecc6c7810ae52dc51d1d4cd7c3480fe34b9a4c9a6add1622913bf8c15e574",
+    "scripts/verification/test_w3_matrix_ps.py": "d7f9515c8a3652bb6f8e670ea2ffdfe4d99b9e8fb07998c2e0c4d7bd758ee22d",
+    "scripts/verification/verify_w3_matrix.py": "b78660311dc65be100e30c6fd39d74342ce61e318f7390d25c533fd02e91af29",
+    "scripts/verification/w0_cold_pl_witness.tcl": "78f67ba1e169bd04c470f4352ae530e3ca912208a743bc7cc4f943e9679332d4",
+    "scripts/verification/w0_ps_entry_transition.tcl": "8a8174187dc84dbf7eb9c3f541aba507c2ddee87103366638e6ce68d39b852ad",
+    "scripts/verification/w0_smp_staged_launch.tcl": "2bf5e95d30ef2f0c36967b8b5b7a158d8f4f1a9852de36dedf5ecbe484549e1a",
+    "scripts/verification/w3_matrix_ps.tcl.in": "6b4c0ad84ea200edd8990c6af4291d23d63396e21b0eaeed0f6bc36ee16a1ff0",
+    "tests/dma/board/test_w0_ps_entry_transition.py": "0d35f5d5a9a9d9985d68c56db9309f22ea2805002735a5594a56e8a1b4e6ce3d",
+    "tests/dma/board/w3_standalone/verify/criteria.md": "a1d006e5b78e0e118f59c35d91ac02e487a1625be62b3f451bb0758f30ab31c9",
+    "tests/dma/board/w3_standalone/verify/host_platform.c": "8db57cc63cb8ac6bb58cb32d280997e109a216685dc93eaf43e96ecdf1b35f73",
+    "tests/dma/board/w3_standalone/verify/reference_check.py": "920194a982af95592ed3101820c0b50bdfeb4c89381eaadf3444e835420aa53b",
+    "tests/dma/board/w3_standalone/verify/run_host.py": "2aa8aed82d5151f576516808571bf9bb7279acd0a043245643ed831253f36355"
+  },
+  "tools": {
+    "D:/Python/python.exe": "15b41a488c356c0e331facdea6c836a6cec021f12d5fde9844e7ca4a1aa0361a",
+    "D:/vivado/2025.2/Vivado/bin/xsdb.bat": "2cd1d63586a95fbb00b2badb6652cae485bdd4cbdab612c8a5de0afd7e874f59",
+    "D:/vivado/2025.2/Vivado/scripts/xsdb/xsdb/jtag.tcl": "ac99d5822743db353a2e3f06964a36a7f4f8acdf45d1b0272d1fc31ef4a53703",
+    "D:/vivado/2025.2/Vivado/scripts/xsdb/xsdb/xsdb.tcl": "0b5f6b92455330b3ef2491984f327f49d2e49dea79bd5387c8ed14249247ff09"
+  },
+  "worker_model_roles": [
+    "GPT-6.3 Astra Max specification",
+    "GPT-6.2 Sol Medium supervisor",
+    "GPT-6 Luna High DUT",
+    "GPT-6 Luna High independent verification",
+    "GPT-6.2 Sol High risk review"
+  ]
+}

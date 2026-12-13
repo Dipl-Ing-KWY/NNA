@@ -1,0 +1,111 @@
+{
+  "xsa_sha256": "29ff9332e5561e1e8ab3d45c145f445d987ae08c724d7906e9eed387744e5d7d",
+  "members": {
+    "navigator_ps.hwh": "c6e54f03283d80962fba748db466edca00e95dcf40bc80ead1343845773bc4e1",
+    "ps7_init.c": "de789ae3b9cdbb49b4f01c5ae413517699a8925f4a757837a6e6d8919d414c48",
+    "ps7_init.tcl": "276638a18ce40796c1a2a7fdc45a0eb00f59cf1be7ba9ad1611d3aa2c97ddc65"
+  },
+  "version": "2025.2",
+  "clock_mhz_configured": 100,
+  "ddr_windows": {
+    "hp2_mover": [
+      [
+        "M_AXI_MM2S",
+        "S_AXI_HP2",
+        0,
+        1073741823
+      ]
+    ],
+    "w0_mover": [
+      [
+        "M_AXI_MM2S",
+        "S_AXI_HP0",
+        0,
+        1073741823
+      ],
+      [
+        "M_AXI_S2MM",
+        "S_AXI_HP0",
+        0,
+        1073741823
+      ]
+    ],
+    "audio_dma": [
+      [
+        "M_AXI_S2MM",
+        "S_AXI_HP1",
+        0,
+        1073741823
+      ],
+      [
+        "M_AXI_SG",
+        "S_AXI_HP1",
+        0,
+        1073741823
+      ]
+    ],
+    "tx_dma": [
+      [
+        "M_AXI_MM2S",
+        "S_AXI_HP1",
+        0,
+        1073741823
+      ],
+      [
+        "M_AXI_SG",
+        "S_AXI_HP1",
+        0,
+        1073741823
+      ]
+    ]
+  },
+  "gp_windows": [
+    [
+      "M_AXI_GP0",
+      "M6_AXI",
+      1136918528,
+      1136984063
+    ],
+    [
+      "M_AXI_GP0",
+      "S_AXI",
+      1136721920,
+      1136787455
+    ],
+    [
+      "M_AXI_GP0",
+      "S_AXI",
+      1136787456,
+      1136852991
+    ],
+    [
+      "M_AXI_GP0",
+      "S_AXI",
+      1136852992,
+      1136918527
+    ],
+    [
+      "M_AXI_GP0",
+      "S_AXI_LITE",
+      1078001664,
+      1078067199
+    ],
+    [
+      "M_AXI_GP0",
+      "S_AXI_LITE",
+      1078067200,
+      1078132735
+    ]
+  ],
+  "scope": "generated platform only",
+  "board_tested": false,
+  "deployable": false,
+  "bundle": {
+    "files_matched": [
+      "w3_100mhz.xsa",
+      "navigator_w3_p1.bit",
+      "w3_routed.dcp"
+    ],
+    "manifest_sha256": "44cb5b6b9ad3cd16a5e8dd77c6cdd4d197f4942b0e64c0032efe18980fd62eb8"
+  }
+}

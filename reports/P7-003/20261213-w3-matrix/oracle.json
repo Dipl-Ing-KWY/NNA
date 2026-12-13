@@ -1,0 +1,92 @@
+{
+  "classification": "HOST_REFERENCE_ONLY",
+  "dut_executed": false,
+  "manifest_sha256": "bb074cf8ca7dbb46b04aada927b1cb8b80edf3fa38902ce0c57622d2ed98e7a2",
+  "note": "This checks fixture provenance/arithmetic only; it does not execute matrix.c.",
+  "results": {
+    "FFN3": {
+      "expected_read_bytes": 143360,
+      "expected_read_commands": 52,
+      "expected_vector_handshakes": 15360,
+      "expected_write_bytes": 24576,
+      "expected_write_commands": 384,
+      "files": {
+        "a.u8": {
+          "bytes": 20480,
+          "sha256": "0bf74a4774196a8363057e8e89e73da4f7582cf82a2aa1ebf35b906b993c8a0c"
+        },
+        "b.i8": {
+          "bytes": 122880,
+          "sha256": "3666fad16d5093df478272dabbde67d0745824bea90d5e17b090327bc1c8b8e3"
+        },
+        "bpanel.i8": {
+          "bytes": 122880,
+          "sha256": "3d1f25e2af9b596f2fffe3b0272086eeaff7c3cd30457852204a64754dbf6f36"
+        },
+        "c.i32le": {
+          "bytes": 24576,
+          "sha256": "7a43e98330d44143f1725f88043c0c5b6a7670f2d8865105b8aefef1bf81ddcb"
+        }
+      },
+      "input_bytes": 143360,
+      "outputs_checked": 6144,
+      "physical": {
+        "a": {
+          "base": "0x08401000",
+          "bytes": 20480
+        },
+        "bpanel": {
+          "base": "0x08501000",
+          "bytes": 122880
+        },
+        "c": {
+          "base": "0x08601000",
+          "bytes": 24576
+        }
+      },
+      "status": "PASS"
+    },
+    "OUT": {
+      "expected_read_bytes": 544768,
+      "expected_read_commands": 150,
+      "expected_vector_handshakes": 58368,
+      "expected_write_bytes": 24576,
+      "expected_write_commands": 384,
+      "files": {
+        "a.u8": {
+          "bytes": 77824,
+          "sha256": "7a6034fa5fb4f3fdf197a23fff9330764efcaa7582feb28678ad8d7a44a9f558"
+        },
+        "b.i8": {
+          "bytes": 466944,
+          "sha256": "82f9dd274b298967f2bac24a44be2e8e792a11b43cf518ffec872bc75208f646"
+        },
+        "bpanel.i8": {
+          "bytes": 466944,
+          "sha256": "ccd7e01f087b13ab55d79715ac617e36d23b28cbc79fd6bfa4c64e6292f30c9c"
+        },
+        "c.i32le": {
+          "bytes": 24576,
+          "sha256": "8c57825ce509ba9c142662fcc1e82ecfa6342996702629a348ff5a9cd71aaab6"
+        }
+      },
+      "input_bytes": 544768,
+      "outputs_checked": 6144,
+      "physical": {
+        "a": {
+          "base": "0x08801000",
+          "bytes": 77824
+        },
+        "bpanel": {
+          "base": "0x08901000",
+          "bytes": 466944
+        },
+        "c": {
+          "base": "0x08a01000",
+          "bytes": 24576
+        }
+      },
+      "status": "PASS"
+    }
+  }
+}

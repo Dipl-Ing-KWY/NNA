@@ -1,0 +1,100 @@
+{
+  "scope": "XSIM_LEGACY_UNALIGNED",
+  "source": {
+    "pl/rtl/integration/navigator_matrix_w0_engine.sv": "ca8af28a381d7458e6a28958413cd63df18454f6a2832725d03f50f34c63494b",
+    "pl/rtl/integration/matrix_w0_mmio.sv": "3f341c03ada370f3ff9767e86d66ef378ed248dac91e26621dd5f1102a349c0b",
+    "pl/rtl/integration/matrix_w0_projection.sv": "8ef4ff4da2cd0fa0b4f38e540140636e45cedb325b8932520f6bcfc9960904bc",
+    "pl/rtl/integration/matrix_w0_projection_input.sv": "795b10e25c53b920f8bc2b3083cc536eb1d4b1bd9ef0dd2a10e8f27aa867f10f",
+    "pl/rtl/integration/matrix_w3_projection_input.sv": "401fe586f023b53582f381dad1592dc33a6daef584b3bb57c9426455fc640b7b",
+    "pl/rtl/control/axil_frontend.sv": "7491c30d37741acca1e99a9b8273ccba102bf8a7233b81d0b3286f089d84708c",
+    "pl/rtl/control/matrix_w0_panel_read.sv": "d4c59467744e343b628a6953bb8d0fa028e68c5e7b89bca4bff664f5ec83becf",
+    "pl/rtl/dataflow/matrix_raw_loader.sv": "87927535ee01cc31af16fbd83a509861784456d36fd0e637be50dbb952594402",
+    "pl/rtl/dataflow/m7_a_panel_cache.sv": "d8d27f0324636b54e6578ffe46d61405f5d89188b3c88d70b06f55aa29c9efc5",
+    "pl/rtl/dataflow/matrix_private_c_writer.sv": "84d62883a24477bf026ecda5d07c020093c3260ba1f9848f09d62d6d804fb4f0",
+    "pl/rtl/compute/systolic_array.sv": "ebb44bb184aa349969ba95ad5e13ddb3922199812eab0ee889a814c49c0a6eae",
+    "pl/rtl/compute/compute_engine_top.sv": "d52c14034f077771780d22772e3bd2b9d8f8ef801989fa9f0c605b76de73e3f7",
+    "pl/tb/dataflow/tb_matrix_w3_engine.sv": "10ce2e320f57781a2fe7a1d6bb1438d6f7f09d64f607433f602e562a7173118d",
+    "pl/tb/dataflow/matrix_mmio_driver.svh": "b322baecee5dc094f907cc8f58a918590ca2639e1467e903a8602f84096eda4e",
+    "scripts/verification/run_w3_matrix_rtl.py": "87c635621a8557dbde410cda6f7bca940b8689f5301e51b797a973a30a043255",
+    "scripts/verification/run_matrix_w3_engine.py": "03431b3f96003d65e1103b429763c225ffe0421ed7fdfbb3c0714172385d2278",
+    "reports/P7-003/20261212-w3-asr/reference.json": "bb074cf8ca7dbb46b04aada927b1cb8b80edf3fa38902ce0c57622d2ed98e7a2"
+  },
+  "log_sha256": "23955f69e4ee7fc4d99a5fc869879dc607a10f493dcb7dd11dd338c9f247ecbd",
+  "stages": [
+    {
+      "stage": "legacy-xvlog",
+      "command": [
+        "D:\\vivado\\2025.2\\Vivado\\bin\\xvlog.BAT",
+        "--sv",
+        "--define",
+        "W3_DUAL",
+        "--define",
+        "W3_P1",
+        "--define",
+        "W3_BOARD_P1",
+        "--include",
+        "D:\\Github_Project\\NNA-PD\\pl\\tb\\dataflow",
+        "D:\\Github_Project\\NNA-PD\\pl\\rtl\\integration\\navigator_matrix_w0_engine.sv",
+        "D:\\Github_Project\\NNA-PD\\pl\\rtl\\integration\\matrix_w0_mmio.sv",
+        "D:\\Github_Project\\NNA-PD\\pl\\rtl\\integration\\matrix_w0_projection.sv",
+        "D:\\Github_Project\\NNA-PD\\pl\\rtl\\integration\\matrix_w0_projection_input.sv",
+        "D:\\Github_Project\\NNA-PD\\pl\\rtl\\integration\\matrix_w3_projection_input.sv",
+        "D:\\Github_Project\\NNA-PD\\pl\\rtl\\control\\axil_frontend.sv",
+        "D:\\Github_Project\\NNA-PD\\pl\\rtl\\control\\matrix_w0_panel_read.sv",
+        "D:\\Github_Project\\NNA-PD\\pl\\rtl\\dataflow\\matrix_raw_loader.sv",
+        "D:\\Github_Project\\NNA-PD\\pl\\rtl\\dataflow\\m7_a_panel_cache.sv",
+        "D:\\Github_Project\\NNA-PD\\pl\\rtl\\dataflow\\matrix_private_c_writer.sv",
+        "D:\\Github_Project\\NNA-PD\\pl\\rtl\\compute\\systolic_array.sv",
+        "D:\\Github_Project\\NNA-PD\\pl\\rtl\\compute\\compute_engine_top.sv",
+        "D:\\Github_Project\\NNA-PD\\pl\\tb\\dataflow\\tb_matrix_w3_engine.sv"
+      ],
+      "returncode": 0,
+      "elapsed_s": 1.829,
+      "log": "legacy-xvlog.log"
+    },
+    {
+      "stage": "legacy-xelab",
+      "command": [
+        "D:\\vivado\\2025.2\\Vivado\\bin\\xelab.BAT",
+        "--mt",
+        "2",
+        "--timescale",
+        "1ns/1ps",
+        "--override_timeunit",
+        "--override_timeprecision",
+        "tb_matrix_w3_engine",
+        "-s",
+        "legacy"
+      ],
+      "returncode": 0,
+      "elapsed_s": 13.565,
+      "log": "legacy-xelab.log"
+    },
+    {
+      "stage": "legacy-xsim",
+      "command": [
+        "D:\\vivado\\2025.2\\Vivado\\bin\\xsim.BAT",
+        "legacy",
+        "--runall",
+        "--onerror",
+        "quit"
+      ],
+      "returncode": 0,
+      "elapsed_s": 55.114,
+      "log": "legacy-xsim.log"
+    }
+  ],
+  "metrics": [
+    "W3_IDENTITY board_p1=1 magic=4d4a5631 build=f6060003 config=f6064301 abi=1",
+    "W3_DIAG state=2 error=0 counts=157,390,544768,24576,0,0",
+    "W3_METRIC node=1 cfg=1 overlap_a=1 pace=0 cycles=75133 pre_program=28 start=59 start_issue=56 irq=75192 first_read=61 last_read_sts=66705 first_c_cmd=12312 first_c_data=12314 last_c_data=75155 last_c_sts=75187 done=75189 read_bytes=544768 lane_cmds=86,71 lane_beats=36480,31616 lane_sts=86,71 lane_short=24,24 lane_gaps=0,0 read_pairs=31486 a_b_simul=4844 p1_a_b0=4844 c_cmds=390 c_bytes=24576 c_sts=390 c_stalls=498 c_overlap=2880 c_nextrow_overlap=2880",
+    "W3_RESULT node=1 checked_int32=6144 all_match=1",
+    "W3_DIAG state=2 error=0 counts=59,390,143360,24576,0,0",
+    "W3_METRIC node=2 cfg=1 overlap_a=1 pace=0 cycles=24930 pre_program=75220 start=75251 start_issue=75248 irq=100181 first_read=75253 last_read_sts=97061 first_c_cmd=78516 first_c_data=78517 last_c_data=100144 last_c_sts=100176 done=100178 read_bytes=143360 lane_cmds=33,26 lane_beats=9600,8320 lane_sts=33,26 lane_short=24,24 lane_gaps=0,0 read_pairs=8282 a_b_simul=1274 p1_a_b0=1274 c_cmds=390 c_bytes=24576 c_sts=390 c_stalls=497 c_overlap=2880 c_nextrow_overlap=2880",
+    "W3_RESULT node=2 checked_int32=6144 all_match=1",
+    "W3_PASS cfg=1 overlap_a=1 board_p1=1 nodes=2 private_c_words=12288"
+  ],
+  "status": "PASS",
+  "board_tested": false,
+  "deployable": false
+}

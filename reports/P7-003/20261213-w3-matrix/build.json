@@ -1,0 +1,99 @@
+{
+  "scope": "ARM_PS_OBSERVATION_ONLY",
+  "deployable": false,
+  "board_tested": false,
+  "gcc": "arm-xilinx-eabi-gcc.exe (GCC) 13.3.0",
+  "tools": {
+    "gcc": "5564b16b151c1c8d626531440c538866aa938bdcecd7460be03ab6a43377a72f",
+    "nm": "7ab9b8d31f486b20618fe3c3f96c9bab5efce82309dad91d1f1255098dadefb7",
+    "objdump": "e3950ce4ea6c8986839f8533a35b1b86906887d0d974a5eb91450d7d06abcc69",
+    "readelf": "69340bb0aacb17436647f58706164e7afb22eada01546598410594721a527bf0"
+  },
+  "inputs": {
+    "artifacts/local/W3-P1-9eddeb9/navigator_w3_p1.bit": "4ddf144542ba5bdfa251ba91586ad0b6b7e77ff9d6a78d72618bf4f1ad070a7d",
+    "artifacts/local/W3-P1-9eddeb9/w3_100mhz.xsa": "29ff9332e5561e1e8ab3d45c145f445d987ae08c724d7906e9eed387744e5d7d",
+    "build/w3-asr/sd-w3/inputs/fsbl.elf": "a507af4e2ee974594cac4dfa940ce522c18c2180867d4eadfe02cfc3dced1e1f",
+    "build/w3-asr/sd-w3/rollback/BOOT.BIN": "098eb883b51a82c3353b0214c771bc4fb2b2bd6bd0ab44ae3607d5449d0c9649",
+    "build/w3-asr/sd-w3/rollback/boot.scr": "4c7ed60cad10872084bf727b2c9ab0eca9eab992635cf3abf67dfe7ed9cc7807",
+    "build/w3-asr/sd-w3/rollback/image.ub": "d1a9094765992820d0eaff97ee9a446d337c3c1fe6087db4beb567abffbeb43b",
+    "build/w3-asr/inputs/golden/FFN3.a.u8": "0bf74a4774196a8363057e8e89e73da4f7582cf82a2aa1ebf35b906b993c8a0c",
+    "build/w3-asr/inputs/golden/FFN3.b.i8": "3666fad16d5093df478272dabbde67d0745824bea90d5e17b090327bc1c8b8e3",
+    "build/w3-asr/inputs/golden/FFN3.bpanel.i8": "3d1f25e2af9b596f2fffe3b0272086eeaff7c3cd30457852204a64754dbf6f36",
+    "build/w3-asr/inputs/golden/FFN3.c.i32le": "7a43e98330d44143f1725f88043c0c5b6a7670f2d8865105b8aefef1bf81ddcb",
+    "build/w3-asr/inputs/golden/OUT.a.u8": "7a6034fa5fb4f3fdf197a23fff9330764efcaa7582feb28678ad8d7a44a9f558",
+    "build/w3-asr/inputs/golden/OUT.b.i8": "82f9dd274b298967f2bac24a44be2e8e792a11b43cf518ffec872bc75208f646",
+    "build/w3-asr/inputs/golden/OUT.bpanel.i8": "ccd7e01f087b13ab55d79715ac617e36d23b28cbc79fd6bfa4c64e6292f30c9c",
+    "build/w3-asr/inputs/golden/OUT.c.i32le": "8c57825ce509ba9c142662fcc1e82ecfa6342996702629a348ff5a9cd71aaab6",
+    "tests/dma/board/w3_standalone/matrix.c": "e56c0cedf570c1d24ea55b0f37507b00f59e5c62b5d0ab570ef9a1b0927f44c8",
+    "tests/dma/board/w3_standalone/matrix.h": "866ee422ed2dd6b57caac9d869ebe207ccd327a9c1dcb4e9eb1e6f9807eabf6b",
+    "tests/dma/board/w3_standalone/platform.c": "786dd5fc5b9c874221631ffaf0f7a6ae1bc4094868895dd2ca9a05b8806d0567",
+    "tests/dma/board/w3_standalone/arm_types.h": "a229e7e4e6fcc4f22c801217b93ccdb1bd540768d53b3aa96153e30b03adb651",
+    "tests/dma/board/w3_standalone/standalone.ld": "196fb70ec111899d11ce147afc8133080aada6941a288b4fe096d75ff065559a",
+    "tests/dma/board/w3_standalone/start.S": "779863f6e745b181eba16cc3cdec620496cd2327f3ac08441e4735ea2b9f4e44",
+    "docs/spec/implementation/NAVIGATOR_W3_MATRIX_STANDALONE.md": "21a5bb1dc469441c6e3c4a1ba1acb4914a3d4da7c31c2a50f8aabfaaa5f5592d",
+    "reports/P7-003/20261212-w3-asr/reference.json": "bb074cf8ca7dbb46b04aada927b1cb8b80edf3fa38902ce0c57622d2ed98e7a2",
+    "scripts/build/build_w3_matrix.py": "ecc90dcd24ee0d3115b000974a6ef2918b9b18a054e6479778f103d414eb8958",
+    "ps/driver/asr_w0_linux_sha256.c": "6f8b5c5b459a97c180d1fde823e58353dd4455f091cff953723996a5b1626fa8",
+    "ps/driver/asr_w0_linux_sha256.h": "f1c4bf2cfb419f4d41766f1023bd52b00acb89a0ec0615918404a90eaa54cbbe"
+  },
+  "jobs": {
+    "FFN3": {
+      "file": "FFN3-ps.elf",
+      "sha256": "11270a7d0fa7900514ca5b6a76913c8359e8ba0a4875eaf333f7cab4c120e89e",
+      "segments": [
+        {
+          "file": "FFN3-0.bin",
+          "pa": 134217728,
+          "length": 747296,
+          "flags": 5,
+          "sha256": "fe530896ef545eb24979a964633447eb3527c215946a7f822dcd775d016ade0a"
+        },
+        {
+          "file": "FFN3-1.bin",
+          "pa": 134967296,
+          "length": 70672,
+          "flags": 6,
+          "sha256": "7b4c16a83598752523350cedde16c1211d58c6dca67c08218344bb4fa11a4136"
+        },
+        {
+          "file": "FFN3-2.bin",
+          "pa": 136314880,
+          "length": 464,
+          "flags": 6,
+          "sha256": "7c4c2b940c41426e36a4cf6c83afababacfb8bb1a1dc39162a95bb812e1d109f"
+        }
+      ],
+      "stop": 134217932,
+      "trap_stop": 134218036
+    },
+    "OUT": {
+      "file": "OUT-ps.elf",
+      "sha256": "f33da1a4812aa31835daf9c2809770c5e7145e496a94ded2555377abd6e84985",
+      "segments": [
+        {
+          "file": "OUT-0.bin",
+          "pa": 134217728,
+          "length": 747296,
+          "flags": 5,
+          "sha256": "ba27851f9e5cc5f97e14e778a7ff10eb734a4b1648bd147339af40705a4e5110"
+        },
+        {
+          "file": "OUT-1.bin",
+          "pa": 134967296,
+          "length": 70672,
+          "flags": 6,
+          "sha256": "7b4c16a83598752523350cedde16c1211d58c6dca67c08218344bb4fa11a4136"
+        },
+        {
+          "file": "OUT-2.bin",
+          "pa": 136314880,
+          "length": 464,
+          "flags": 6,
+          "sha256": "7c4c2b940c41426e36a4cf6c83afababacfb8bb1a1dc39162a95bb812e1d109f"
+        }
+      ],
+      "stop": 134217932,
+      "trap_stop": 134218036
+    }
+  }
+}

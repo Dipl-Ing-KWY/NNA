@@ -1,0 +1,54 @@
+{
+  "status": "PASS",
+  "source_sha256": {
+    "pl/rtl/dataflow/m7_a_panel_cache.sv": "d8d27f0324636b54e6578ffe46d61405f5d89188b3c88d70b06f55aa29c9efc5",
+    "pl/rtl/dataflow/matrix_raw_loader.sv": "87927535ee01cc31af16fbd83a509861784456d36fd0e637be50dbb952594402",
+    "pl/rtl/dataflow/matrix_private_c_writer.sv": "84d62883a24477bf026ecda5d07c020093c3260ba1f9848f09d62d6d804fb4f0",
+    "pl/rtl/control/matrix_w0_panel_read.sv": "d4c59467744e343b628a6953bb8d0fa028e68c5e7b89bca4bff664f5ec83becf",
+    "pl/rtl/control/axil_frontend.sv": "7491c30d37741acca1e99a9b8273ccba102bf8a7233b81d0b3286f089d84708c",
+    "pl/rtl/integration/matrix_w3_projection_input.sv": "401fe586f023b53582f381dad1592dc33a6daef584b3bb57c9426455fc640b7b",
+    "pl/rtl/integration/matrix_w0_mmio.sv": "3f341c03ada370f3ff9767e86d66ef378ed248dac91e26621dd5f1102a349c0b",
+    "pl/rtl/integration/matrix_w0_projection.sv": "8ef4ff4da2cd0fa0b4f38e540140636e45cedb325b8932520f6bcfc9960904bc",
+    "pl/rtl/integration/matrix_w0_projection_input.sv": "795b10e25c53b920f8bc2b3083cc536eb1d4b1bd9ef0dd2a10e8f27aa867f10f",
+    "pl/tb/dataflow/tb_matrix_w3_faults.sv": "a5224a25c710a7873a3e84eae8983169c064c14d075cefcf178727c5cd74218d",
+    "pl/tb/dataflow/matrix_mmio_driver.svh": "b322baecee5dc094f907cc8f58a918590ca2639e1467e903a8602f84096eda4e"
+  },
+  "commands": [
+    [
+      "xvlog",
+      "--sv",
+      "-i",
+      "D:\\Github_Project\\NNA-PD\\pl\\tb\\dataflow",
+      "D:\\Github_Project\\NNA-PD\\pl\\rtl\\dataflow\\m7_a_panel_cache.sv",
+      "D:\\Github_Project\\NNA-PD\\pl\\rtl\\dataflow\\matrix_raw_loader.sv",
+      "D:\\Github_Project\\NNA-PD\\pl\\rtl\\dataflow\\matrix_private_c_writer.sv",
+      "D:\\Github_Project\\NNA-PD\\pl\\rtl\\control\\matrix_w0_panel_read.sv",
+      "D:\\Github_Project\\NNA-PD\\pl\\rtl\\control\\axil_frontend.sv",
+      "D:\\Github_Project\\NNA-PD\\pl\\rtl\\integration\\matrix_w3_projection_input.sv",
+      "D:\\Github_Project\\NNA-PD\\pl\\rtl\\integration\\matrix_w0_mmio.sv",
+      "D:\\Github_Project\\NNA-PD\\pl\\rtl\\integration\\matrix_w0_projection.sv",
+      "D:\\Github_Project\\NNA-PD\\pl\\rtl\\integration\\matrix_w0_projection_input.sv",
+      "D:\\Github_Project\\NNA-PD\\pl\\tb\\dataflow\\tb_matrix_w3_faults.sv"
+    ],
+    [
+      "xelab",
+      "--mt",
+      "2",
+      "--timescale",
+      "1ns/1ps",
+      "--override_timeunit",
+      "--override_timeprecision",
+      "tb_matrix_w3_faults",
+      "-s",
+      "guard"
+    ],
+    [
+      "xsim",
+      "guard",
+      "--runall",
+      "--onerror",
+      "quit"
+    ]
+  ],
+  "trace_sha256": "2a23a1b561639366923ac8065f71bdcf5377f216df5ffc073968ddb1575d16d0"
+}

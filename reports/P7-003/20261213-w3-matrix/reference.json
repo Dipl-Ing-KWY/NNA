@@ -1,0 +1,39 @@
+{
+  "source_sha256": "bb074cf8ca7dbb46b04aada927b1cb8b80edf3fa38902ce0c57622d2ed98e7a2",
+  "golden": {
+    "FFN3": {
+      "node": 2,
+      "K": 640,
+      "Za": 1,
+      "M": 32,
+      "N": 192,
+      "hp0_rd_expected": 76800,
+      "hp2_rd_expected": 66560,
+      "hp0_wr_expected": 24576,
+      "outputs": 6144,
+      "sha256": {
+        "a.u8": "0bf74a4774196a8363057e8e89e73da4f7582cf82a2aa1ebf35b906b993c8a0c",
+        "b.i8": "3666fad16d5093df478272dabbde67d0745824bea90d5e17b090327bc1c8b8e3",
+        "bpanel.i8": "3d1f25e2af9b596f2fffe3b0272086eeaff7c3cd30457852204a64754dbf6f36",
+        "c.i32le": "7a43e98330d44143f1725f88043c0c5b6a7670f2d8865105b8aefef1bf81ddcb"
+      }
+    },
+    "OUT": {
+      "node": 1,
+      "K": 2432,
+      "Za": 114,
+      "M": 32,
+      "N": 192,
+      "hp0_rd_expected": 291840,
+      "hp2_rd_expected": 252928,
+      "hp0_wr_expected": 24576,
+      "outputs": 6144,
+      "sha256": {
+        "a.u8": "7a6034fa5fb4f3fdf197a23fff9330764efcaa7582feb28678ad8d7a44a9f558",
+        "b.i8": "82f9dd274b298967f2bac24a44be2e8e792a11b43cf518ffec872bc75208f646",
+        "bpanel.i8": "ccd7e01f087b13ab55d79715ac617e36d23b28cbc79fd6bfa4c64e6292f30c9c",
+        "c.i32le": "8c57825ce509ba9c142662fcc1e82ecfa6342996702629a348ff5a9cd71aaab6"
+      }
+    }
+  }
+}

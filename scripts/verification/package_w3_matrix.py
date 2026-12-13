@@ -90,8 +90,14 @@ def main():
     files["audit/OUT-ps.elf"] = (args.arm / "OUT-ps.elf").read_bytes()
     for name in ("navigator_w3_p1.bit", "w3_100mhz.xsa"):
         files["PL-HOLD/" + name] = (BASE / name).read_bytes()
-    for name in ("summary.md", "reproduce.md", "oracle.json", "traceability.json"):
+    for name in ("summary.md", "reproduce.md", "oracle.json", "traceability.json",
+                 "legacy.json", "fsbl-flow.json"):
         files["evidence/" + name] = (REPORT / name).read_bytes()
+    receipts = json.loads(files["evidence/traceability.json"])
+    for name, digest in receipts["evidence"].items():
+        require(hashlib.sha256(files["evidence/" + name]).hexdigest() == digest, "stale " + name)
+    for name, digest in receipts["sources"].items():
+        require(sha(ROOT / name) == digest, "source changed " + name)
     for job in ("FFN3", "OUT"):
         for ext in ("a.u8", "b.i8", "bpanel.i8", "c.i32le"):
             name = job + "." + ext
