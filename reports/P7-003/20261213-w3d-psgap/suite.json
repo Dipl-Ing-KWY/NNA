@@ -1,0 +1,412 @@
+{
+  "schema": "PSGAP-VERIFY-SUITE-v0.1",
+  "elf_sha256": "de9a10c0994c85b94695ea569e29c250475945fe4cee3534c10796fa869fb8e1",
+  "image_check_sha256": "aa56bd63d3c1d099fa447ca1601c2da79a9372e55fc37a39fbf686f84236c318",
+  "fixture_sha256": {
+    "prior-after-rx.bin": "490c8c5162f6524a34fc611fbd44cc524eef8e32140733715367aee7cbb62b13",
+    "final-ffn3_a.bin": "8fcd8c6245a30fbecbaa47365af4847a845610f25a8bfec3175deaaf85492e02",
+    "final-ffn3_b.bin": "1279d6b3d8508696f6c1ba6e190824eb7ae0d6d7c708905305d5b09693d8edd2",
+    "final-ffn3_c.bin": "b97ac044a999239aa78a716d5d3a6c48b6216db60d192165cfce912fdec7e52f",
+    "final-out_a.bin": "27e2478972790ff5ab3d4666ef95321486a9784cf52dd2e04a19517ea084a91c",
+    "final-out_b.bin": "01d562808e11de0354e0f9b804adeef2d08fc262ee6067afe6090d926464ad6e",
+    "final-out_c.bin": "0795ef74b99e6cd850f7c657be343b886874076c8608a5a5c54f110ba9f68198"
+  },
+  "model_timing": {
+    "simulation_only": true,
+    "ps_clock_hz": 100000000,
+    "gt_clock_hz": 333333333,
+    "gt_ticks_per_ps_cycle": "10/3",
+    "irq_completion_pl_cycles_by_job": [
+      33970,
+      93674
+    ]
+  },
+  "scenarios": [
+    {
+      "scenario": "FULL-start",
+      "input_scenario": "normal",
+      "mode": 0,
+      "irq_timing": "start",
+      "status": "PASS",
+      "path": "results\\de9a10c0994c85b94695ea569e29c250475945fe4cee3534c10796fa869fb8e1\\FULL-start",
+      "report_sha256": "57e7b260f6251ff3b099275128aed20091c2c95124519e32d44b7d3a8674781a",
+      "audit_sha256": "45782acc6300d58493d2cbdf770ce09e13e7f8243fdc01f547d737eaeb95b4b5",
+      "trace_sha256": "e36a843d917bac700c381175182c4879b64759c8cde8756528908db55f14e90e",
+      "checks": {
+        "protocol_frames": 356,
+        "logical_ops": 178,
+        "start_count": 2,
+        "ack_count": 2,
+        "audit_records": 178,
+        "mode": 0,
+        "irq_timing": "start",
+        "scan_words": {
+          "job0_pass0": 48128,
+          "job0_pass1": 48128,
+          "job1_pass0": 148480,
+          "job1_pass1": 148480
+        },
+        "scan_overlap_words": {
+          "job0_pass0": 6144,
+          "job0_pass1": 10240,
+          "job1_pass0": 6144,
+          "job1_pass1": 10240
+        },
+        "sample_words": {
+          "job0_poison1": 0,
+          "job0_poison0": 0,
+          "job1_poison1": 0,
+          "job1_poison0": 0
+        },
+        "poison_words": [
+          6144,
+          6144
+        ],
+        "calibration_gap_count": 4,
+        "job_gap_count": 292,
+        "nonjob_gap_count": 60
+      }
+    },
+    {
+      "scenario": "FULL-wait",
+      "input_scenario": "normal",
+      "mode": 0,
+      "irq_timing": "wait",
+      "status": "PASS",
+      "path": "results\\de9a10c0994c85b94695ea569e29c250475945fe4cee3534c10796fa869fb8e1\\FULL-wait",
+      "report_sha256": "2b264d9ae444d9b7949cdfb15b86ae84ecef0d60863cf8807b9495d121a14ffe",
+      "audit_sha256": "45782acc6300d58493d2cbdf770ce09e13e7f8243fdc01f547d737eaeb95b4b5",
+      "trace_sha256": "9f9c857fed93bfb4f8c2e171074a83b49e46281db57724e1473de34624e50f66",
+      "checks": {
+        "protocol_frames": 356,
+        "logical_ops": 178,
+        "start_count": 2,
+        "ack_count": 2,
+        "audit_records": 178,
+        "mode": 0,
+        "irq_timing": "wait",
+        "scan_words": {
+          "job0_pass0": 48128,
+          "job0_pass1": 48128,
+          "job1_pass0": 148480,
+          "job1_pass1": 148480
+        },
+        "scan_overlap_words": {
+          "job0_pass0": 6144,
+          "job0_pass1": 10240,
+          "job1_pass0": 6144,
+          "job1_pass1": 10240
+        },
+        "sample_words": {
+          "job0_poison1": 0,
+          "job0_poison0": 0,
+          "job1_poison1": 0,
+          "job1_poison0": 0
+        },
+        "poison_words": [
+          6144,
+          6144
+        ],
+        "calibration_gap_count": 4,
+        "job_gap_count": 292,
+        "nonjob_gap_count": 60
+      }
+    },
+    {
+      "scenario": "LIGHT-start",
+      "input_scenario": "normal",
+      "mode": 1,
+      "irq_timing": "start",
+      "status": "PASS",
+      "path": "results\\de9a10c0994c85b94695ea569e29c250475945fe4cee3534c10796fa869fb8e1\\LIGHT-start",
+      "report_sha256": "105a55dc87e29343e40eb16a5bfc539a0136d083505a4a61925eed39ce36514a",
+      "audit_sha256": "f269b78d77346261e92b13fb0142be681c142c663e52fc431e39b3c356eccb87",
+      "trace_sha256": "6649d8c2d8a98523b00900f73b213d70b6208db296d67b0f8c90de7f13c0133a",
+      "checks": {
+        "protocol_frames": 320,
+        "logical_ops": 160,
+        "start_count": 2,
+        "ack_count": 2,
+        "audit_records": 160,
+        "mode": 1,
+        "irq_timing": "start",
+        "scan_words": {
+          "job0_pass0": 0,
+          "job0_pass1": 0,
+          "job1_pass0": 0,
+          "job1_pass1": 0
+        },
+        "scan_overlap_words": {
+          "job0_pass0": 0,
+          "job0_pass1": 0,
+          "job1_pass0": 0,
+          "job1_pass1": 0
+        },
+        "sample_words": {
+          "job0_poison1": 108,
+          "job0_poison0": 108,
+          "job1_poison1": 108,
+          "job1_poison0": 108
+        },
+        "poison_words": [
+          6144,
+          6144
+        ],
+        "calibration_gap_count": 4,
+        "job_gap_count": 256,
+        "nonjob_gap_count": 60
+      }
+    },
+    {
+      "scenario": "LIGHT-wait",
+      "input_scenario": "normal",
+      "mode": 1,
+      "irq_timing": "wait",
+      "status": "PASS",
+      "path": "results\\de9a10c0994c85b94695ea569e29c250475945fe4cee3534c10796fa869fb8e1\\LIGHT-wait",
+      "report_sha256": "0691ed2fe64d4cc13655e1497daf531b5d0ac30184fcc143896e2f5693343faf",
+      "audit_sha256": "f269b78d77346261e92b13fb0142be681c142c663e52fc431e39b3c356eccb87",
+      "trace_sha256": "d1e2b7b6af64df9e9c7af22e2309d5e7558e770b68467c323422b17854f70fba",
+      "checks": {
+        "protocol_frames": 320,
+        "logical_ops": 160,
+        "start_count": 2,
+        "ack_count": 2,
+        "audit_records": 160,
+        "mode": 1,
+        "irq_timing": "wait",
+        "scan_words": {
+          "job0_pass0": 0,
+          "job0_pass1": 0,
+          "job1_pass0": 0,
+          "job1_pass1": 0
+        },
+        "scan_overlap_words": {
+          "job0_pass0": 0,
+          "job0_pass1": 0,
+          "job1_pass0": 0,
+          "job1_pass1": 0
+        },
+        "sample_words": {
+          "job0_poison1": 108,
+          "job0_poison0": 108,
+          "job1_poison1": 108,
+          "job1_poison0": 108
+        },
+        "poison_words": [
+          6144,
+          6144
+        ],
+        "calibration_gap_count": 4,
+        "job_gap_count": 256,
+        "nonjob_gap_count": 60
+      }
+    },
+    {
+      "scenario": "FAST-start",
+      "input_scenario": "normal",
+      "mode": 2,
+      "irq_timing": "start",
+      "status": "PASS",
+      "path": "results\\de9a10c0994c85b94695ea569e29c250475945fe4cee3534c10796fa869fb8e1\\FAST-start",
+      "report_sha256": "eeb14b594658c689f28f2a63b0b6a442f962e21a41d6eb9c1f998b2d60b5c8c3",
+      "audit_sha256": "cf56d38627b12bd109e6136539ded5c9270af2d345c71783b25779dbfe0ee10b",
+      "trace_sha256": "9891117fddc00e6ab613c0f6c8a17d0452999cacf6b6651616e5a226d7a90a77",
+      "checks": {
+        "protocol_frames": 264,
+        "logical_ops": 132,
+        "start_count": 2,
+        "ack_count": 2,
+        "audit_records": 132,
+        "mode": 2,
+        "irq_timing": "start",
+        "scan_words": {
+          "job0_pass0": 0,
+          "job0_pass1": 0,
+          "job1_pass0": 0,
+          "job1_pass1": 0
+        },
+        "scan_overlap_words": {
+          "job0_pass0": 0,
+          "job0_pass1": 0,
+          "job1_pass0": 0,
+          "job1_pass1": 0
+        },
+        "sample_words": {
+          "job0_poison1": 0,
+          "job0_poison0": 0,
+          "job1_poison1": 0,
+          "job1_poison0": 0
+        },
+        "poison_words": [
+          6144,
+          6144
+        ],
+        "calibration_gap_count": 4,
+        "job_gap_count": 200,
+        "nonjob_gap_count": 60
+      }
+    },
+    {
+      "scenario": "FAST-wait",
+      "input_scenario": "normal",
+      "mode": 2,
+      "irq_timing": "wait",
+      "status": "PASS",
+      "path": "results\\de9a10c0994c85b94695ea569e29c250475945fe4cee3534c10796fa869fb8e1\\FAST-wait",
+      "report_sha256": "3b920cce109a8d3c68f365713c6d75e38239ea8a686d88b48bd56fd312ac8332",
+      "audit_sha256": "cf56d38627b12bd109e6136539ded5c9270af2d345c71783b25779dbfe0ee10b",
+      "trace_sha256": "3be04f2e059826ed3d8cce7aab91952eb9814ef7db60999a8480bb94319d34da",
+      "checks": {
+        "protocol_frames": 264,
+        "logical_ops": 132,
+        "start_count": 2,
+        "ack_count": 2,
+        "audit_records": 132,
+        "mode": 2,
+        "irq_timing": "wait",
+        "scan_words": {
+          "job0_pass0": 0,
+          "job0_pass1": 0,
+          "job1_pass0": 0,
+          "job1_pass1": 0
+        },
+        "scan_overlap_words": {
+          "job0_pass0": 0,
+          "job0_pass1": 0,
+          "job1_pass0": 0,
+          "job1_pass1": 0
+        },
+        "sample_words": {
+          "job0_poison1": 0,
+          "job0_poison0": 0,
+          "job1_poison1": 0,
+          "job1_poison0": 0
+        },
+        "poison_words": [
+          6144,
+          6144
+        ],
+        "calibration_gap_count": 4,
+        "job_gap_count": 200,
+        "nonjob_gap_count": 60
+      }
+    },
+    {
+      "scenario": "bad-mode-value",
+      "input_scenario": "bad-mode-value",
+      "mode": 0,
+      "irq_timing": "wait",
+      "status": "PASS",
+      "path": "results\\de9a10c0994c85b94695ea569e29c250475945fe4cee3534c10796fa869fb8e1\\bad-mode-value",
+      "report_sha256": "6c23f11f9f8a343db1d9858c2c559991eab722bc517489ee4484f11d6f80d2b8",
+      "audit_sha256": "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+      "trace_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "checks": {
+        "invalid_prefill_rejected": true,
+        "state": 4,
+        "rc": 2052,
+        "protocol_frames": 0,
+        "logical_ops": 0,
+        "no_gic_emio_or_ddr": true
+      }
+    },
+    {
+      "scenario": "bad-id",
+      "input_scenario": "bad-id",
+      "mode": 0,
+      "irq_timing": "wait",
+      "status": "PASS",
+      "path": "results\\de9a10c0994c85b94695ea569e29c250475945fe4cee3534c10796fa869fb8e1\\bad-id",
+      "report_sha256": "2f45df48aac219d921ab17bee57352a05e8476ff4dd29918fea1c9aa6d261548",
+      "audit_sha256": "668578efe44a5ee0f3112f009a7aaebcbdef9983de46a970b01d514ad4070634",
+      "trace_sha256": "08a97ec0515fff79ef741f70190669ae50a2691116251723a3d2b9d4e6fdf1e7",
+      "checks": {
+        "protocol_frames": 16,
+        "logical_ops": 8,
+        "start_count": 0,
+        "ack_count": 0,
+        "mode": 0,
+        "dangling_frame": null
+      }
+    },
+    {
+      "scenario": "irq-early",
+      "input_scenario": "irq-early",
+      "mode": 0,
+      "irq_timing": "wait",
+      "status": "PASS",
+      "path": "results\\de9a10c0994c85b94695ea569e29c250475945fe4cee3534c10796fa869fb8e1\\irq-early",
+      "report_sha256": "5baa3a27eaad613f125badc2f706927d0930ba69640d18d6e38cbddf66a0e512",
+      "audit_sha256": "e66a5d077c2552779a2656694f0675462dfc70d6add2229715a52f6cad8b8a47",
+      "trace_sha256": "b92bc7f2f7d46ef56ce123ed41c78d7a47ca81d411724b2a8602894e72cf712a",
+      "checks": {
+        "protocol_frames": 118,
+        "logical_ops": 59,
+        "start_count": 0,
+        "ack_count": 0,
+        "mode": 0,
+        "dangling_frame": null
+      }
+    },
+    {
+      "scenario": "LIGHT-blind-spot",
+      "input_scenario": "light-blind-spot",
+      "mode": 1,
+      "irq_timing": "wait",
+      "status": "PASS",
+      "path": "results\\de9a10c0994c85b94695ea569e29c250475945fe4cee3534c10796fa869fb8e1\\LIGHT-blind-spot",
+      "report_sha256": "a31d43f2ab91078f21bd05f48f246248e56bcf32112393865fb00d180f5df0b9",
+      "audit_sha256": "2554570153f9688e962cda30ecba528a7c7489d7e6713ed4e67e2c6daa517ed9",
+      "trace_sha256": "e17e41694b49463cf267f26fd1db8c35d3b66b98c2bb2320f326b53c12418b09",
+      "checks": {
+        "protocol_frames": 178,
+        "logical_ops": 89,
+        "start_count": 1,
+        "ack_count": 1,
+        "mode": 1,
+        "dangling_frame": null
+      }
+    },
+    {
+      "scenario": "FAST-FFN3-corrupt",
+      "input_scenario": "fast-bad-output",
+      "mode": 2,
+      "irq_timing": "wait",
+      "status": "PASS",
+      "path": "results\\de9a10c0994c85b94695ea569e29c250475945fe4cee3534c10796fa869fb8e1\\FAST-FFN3-corrupt",
+      "report_sha256": "ebf5ec091096db2509a72b12b3113c382a5fdc3267a052e19beeb6ee59449ffa",
+      "audit_sha256": "0de90b23a3f11582ec1698fd335c171a7dc4dec77ab9537a4e729f32b2c304c8",
+      "trace_sha256": "104dffe05557c5d745b94415c28917772e4cfe8279bc72038b256224ee7c1299",
+      "checks": {
+        "protocol_frames": 150,
+        "logical_ops": 75,
+        "start_count": 1,
+        "ack_count": 1,
+        "mode": 2,
+        "dangling_frame": null
+      }
+    },
+    {
+      "scenario": "FAST-OUT-corrupt",
+      "input_scenario": "fast-bad-out",
+      "mode": 2,
+      "irq_timing": "wait",
+      "status": "PASS",
+      "path": "results\\de9a10c0994c85b94695ea569e29c250475945fe4cee3534c10796fa869fb8e1\\FAST-OUT-corrupt",
+      "report_sha256": "58cbd5101b0dd4ed051673646e2b65f7ebe82c486ebe8ecb72b64a416741c032",
+      "audit_sha256": "cf56d38627b12bd109e6136539ded5c9270af2d345c71783b25779dbfe0ee10b",
+      "trace_sha256": "3be04f2e059826ed3d8cce7aab91952eb9814ef7db60999a8480bb94319d34da",
+      "checks": {
+        "protocol_frames": 264,
+        "logical_ops": 132,
+        "start_count": 2,
+        "ack_count": 2,
+        "mode": 2,
+        "dangling_frame": null
+      }
+    }
+  ],
+  "elapsed_s": 30.509,
+  "status": "PASS"
+}

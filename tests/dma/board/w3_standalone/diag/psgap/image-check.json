@@ -1,0 +1,75 @@
+{
+  "elf_sha256": "de9a10c0994c85b94695ea569e29c250475945fe4cee3534c10796fa869fb8e1",
+  "entry": "0x9400000",
+  "stop": "0x94000d0",
+  "sp": "0x9433490",
+  "audit": "0x9420050",
+  "vector": "0x94000fc",
+  "loads": [
+    {
+      "pa": "0x9400000",
+      "filesz": 63632,
+      "memsz": 63632,
+      "sha": "934bc6a894049e5e0dd9ef3b58b64c1c9c3149e71f72001523487cd68740bd60",
+      "flags": 5,
+      "blocks": 2
+    },
+    {
+      "pa": "0x9420000",
+      "filesz": 8,
+      "memsz": 78992,
+      "sha": "18a4490fb0993da54a769dbbd373f8e5e6e515494644fba72a217ffa11a61f6b",
+      "flags": 6,
+      "blocks": 3
+    },
+    {
+      "pa": "0x9440000",
+      "filesz": 0,
+      "memsz": 2048,
+      "sha": "e5a00aa9991ac8a5ee3109844d84a55583bd20572ad3ffcd42792f3c36b183ad",
+      "flags": 6,
+      "blocks": 1
+    }
+  ],
+  "deployable": false,
+  "contract": "W3D1 r02 P0/P1 PSGAP 0.1",
+  "gap": {
+    "job_active_min_ticks": 700,
+    "non_job_min_ticks": 350000,
+    "report_words": [
+      423,
+      424,
+      458,
+      459,
+      460,
+      461,
+      462,
+      463
+    ],
+    "job_report_words": [
+      72,
+      73
+    ]
+  },
+  "mode_prefill": {
+    "report_words": [
+      448,
+      449,
+      450
+    ],
+    "magic": "0x4d4f4445",
+    "mode_values": {
+      "FULL": 0,
+      "LIGHT": 1,
+      "FAST": 2
+    },
+    "complement": "~mode"
+  },
+  "source": {
+    "main.c": "978187ce9a81b50c8b145ca06f89f862241a6ed2cda93ce3f5278d7d9b395f56",
+    "start.S": "019feab05a8f2b0c2fa315ee27084b9c8a4fa2966101b06a84a6da4820f70764",
+    "irq.ld": "4282374b66f24ca19fb6388e0892be4de9b6f4b799185bf23532cbd97355a691",
+    "gic.c": "5abc71547319b774990891bea79af1282c49ad281a9498dd87c4a1b902ca7b50",
+    "build.py": "3f9667b6fcfec5e8d5ff5e61f13bb8d15e114f534140454c9f725107a2050149"
+  }
+}

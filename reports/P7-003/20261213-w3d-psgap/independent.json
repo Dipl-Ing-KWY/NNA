@@ -1,0 +1,33 @@
+{
+  "offline": true,
+  "board_test": false,
+  "deployable": false,
+  "part": "independent",
+  "source": {
+    "main.c": "978187ce9a81b50c8b145ca06f89f862241a6ed2cda93ce3f5278d7d9b395f56",
+    "start.S": "019feab05a8f2b0c2fa315ee27084b9c8a4fa2966101b06a84a6da4820f70764",
+    "gic.c": "5abc71547319b774990891bea79af1282c49ad281a9498dd87c4a1b902ca7b50",
+    "irq.ld": "4282374b66f24ca19fb6388e0892be4de9b6f4b799185bf23532cbd97355a691",
+    "build.py": "3f9667b6fcfec5e8d5ff5e61f13bb8d15e114f534140454c9f725107a2050149",
+    "modes.py": "ded047825c457f8a4667c8ea1b800d38b6ac0aea3a423d650147877b60511e89",
+    "contract.txt": "ae13850956479d597152ac4877d894f66851a6d35c1426fd06ed464d4a1d182c",
+    "verify/run_harness.py": "08635d140593a9ebe8bcf4fdb1dd09115b254bc8bc1acb999b2957cb1954c389",
+    "verify/run_suite.py": "72589acf292e09d019e211406eb7d66cc9d4d66196b1d09a008b86237bef933f",
+    "verify/criteria.md": "20365d9678a4c1fd5601831d6bc1de0a1a6117d4e5bad3f203d04febd7dd0444",
+    "verify/compat.py": "9a61f33a83cf5e7bd13ce5934bf77a61384ca155ed40b473c4bade739e81f293"
+  },
+  "elf_sha256": "de9a10c0994c85b94695ea569e29c250475945fe4cee3534c10796fa869fb8e1",
+  "selector_frames": {
+    "FULL": 146,
+    "LIGHT": 128,
+    "FAST": 100
+  },
+  "independent_cases": 12,
+  "compatibility_cases": 9,
+  "logs": {
+    "build.log": "b0a7908534e820cbc622cb39c2daec0143aef212edb4bb98995f0dba5b5e8311",
+    "compat.log": "fc0a55f1ee40c0fa5e92e7e4bfd63e2f8170d98e0d03f5ab8c653e1040224a64",
+    "modes.log": "415007a76ab4bde22d63de5ab7ed6a48ae6059c7947dba547326510f37e709f0",
+    "run_suite.log": "637cff47a19d93a51e064000a5be6df40651ba56353a1d2e1138d6062c6193fe"
+  }
+}

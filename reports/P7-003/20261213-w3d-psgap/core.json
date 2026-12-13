@@ -1,0 +1,86 @@
+{
+  "offline": true,
+  "board_test": false,
+  "deployable": false,
+  "part": "core",
+  "source": {
+    "main.c": "978187ce9a81b50c8b145ca06f89f862241a6ed2cda93ce3f5278d7d9b395f56",
+    "start.S": "019feab05a8f2b0c2fa315ee27084b9c8a4fa2966101b06a84a6da4820f70764",
+    "gic.c": "5abc71547319b774990891bea79af1282c49ad281a9498dd87c4a1b902ca7b50",
+    "irq.ld": "4282374b66f24ca19fb6388e0892be4de9b6f4b799185bf23532cbd97355a691",
+    "build.py": "3f9667b6fcfec5e8d5ff5e61f13bb8d15e114f534140454c9f725107a2050149",
+    "modes.py": "ded047825c457f8a4667c8ea1b800d38b6ac0aea3a423d650147877b60511e89",
+    "contract.txt": "ae13850956479d597152ac4877d894f66851a6d35c1426fd06ed464d4a1d182c",
+    "timing.py": "a41590b694af2b027c8698d6985a5c2db7187f3612b78c8c5e954b0f4b813ecf",
+    "replay.py": "9cbc8c5b5b23dcc2866f15441df7007baf825f87187e700fe8610ce2cc406dcd",
+    "rtl.py": "6bb2ea0a7b78155c646535c9cc556632280483f2dd8ffcda4fc20e7a0a45e98a",
+    "guest_trace.svh": "3572e5fc0abd05baa4c9db762de5e5efbde33c8fd97df4a0321a21cfc15af60a"
+  },
+  "elf_sha256": "de9a10c0994c85b94695ea569e29c250475945fe4cee3534c10796fa869fb8e1",
+  "selector_frames": {
+    "FULL": 146,
+    "LIGHT": 128,
+    "FAST": 100
+  },
+  "guest_ddr_words": {
+    "FULL": [
+      {
+        "in_read": 192512,
+        "out_read": 96256,
+        "in_write": 6144,
+        "out_write": 0,
+        "reference": 174080
+      },
+      {
+        "in_read": 593920,
+        "out_read": 296960,
+        "in_write": 6144,
+        "out_write": 0,
+        "reference": 575488
+      }
+    ],
+    "LIGHT": [
+      {
+        "in_read": 216,
+        "out_read": 192512,
+        "in_write": 0,
+        "out_write": 6144,
+        "reference": 192
+      },
+      {
+        "in_read": 216,
+        "out_read": 445440,
+        "in_write": 0,
+        "out_write": 6144,
+        "reference": 192
+      }
+    ],
+    "FAST": [
+      {
+        "in_read": 0,
+        "out_read": 192512,
+        "in_write": 0,
+        "out_write": 6144,
+        "reference": 0
+      },
+      {
+        "in_read": 0,
+        "out_read": 445440,
+        "in_write": 0,
+        "out_write": 6144,
+        "reference": 0
+      }
+    ]
+  },
+  "timing_cases": 81,
+  "rtl_matched_int32": 36864,
+  "host_negative": 42,
+  "planned_pairs": 9,
+  "logs": {
+    "build.log": "b0a7908534e820cbc622cb39c2daec0143aef212edb4bb98995f0dba5b5e8311",
+    "modes.log": "415007a76ab4bde22d63de5ab7ed6a48ae6059c7947dba547326510f37e709f0",
+    "replay.log": "ca7f72843973efe9f29cea374f3719971cb2f44d515e69727ccdb4af00873ff7",
+    "rtl.log": "c1f61143c014f4d1c867ec8d12867e4a019bd1cb6932b4123d3399ead40443e3",
+    "timing.log": "1b76db418d71f9fa969432b6f24bf26bb909bf619bf016c83518b49b463af675"
+  }
+}

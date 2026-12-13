@@ -1,0 +1,22 @@
+{
+  "source": "ee3684af71917c882b32cc67495ccd1b4f68fdd4e8be5ef1175b9d03162b655f",
+  "session": "94d04f2343ee47399c93caec33c3b766",
+  "offline_only": true,
+  "unchanged_control": "PASS",
+  "rejected": [
+    "broken-warm-continuity",
+    "wrong-selector-readback",
+    "old-program-state-changed",
+    "wrong-new-code",
+    "guard",
+    "dot",
+    "trace",
+    "irq-source",
+    "short-dwell",
+    "wrong-job-limit",
+    "short-idle-dwell",
+    "wrong-frame-count",
+    "lost-full-tail",
+    "gt-control"
+  ]
+}

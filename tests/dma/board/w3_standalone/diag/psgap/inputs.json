@@ -1,0 +1,33 @@
+{
+  "generated": {
+    "samples.h": "a3e244fe64f91232b7829ba721198cdb63025f3b15a10303910ec689a93985c2",
+    "irq-1.bin": "18a4490fb0993da54a769dbbd373f8e5e6e515494644fba72a217ffa11a61f6b",
+    "guards.h": "0b5b0b88d900edfd4c0762d055d0e80bbecc90a68c602a5e8c86d8d8c322ebf8",
+    "irq-2.bin": "e5a00aa9991ac8a5ee3109844d84a55583bd20572ad3ffcd42792f3c36b183ad",
+    "irq-0.bin": "934bc6a894049e5e0dd9ef3b58b64c1c9c3149e71f72001523487cd68740bd60"
+  },
+  "source": {
+    "main.c": "978187ce9a81b50c8b145ca06f89f862241a6ed2cda93ce3f5278d7d9b395f56",
+    "start.S": "019feab05a8f2b0c2fa315ee27084b9c8a4fa2966101b06a84a6da4820f70764",
+    "irq.ld": "4282374b66f24ca19fb6388e0892be4de9b6f4b799185bf23532cbd97355a691",
+    "gic.c": "5abc71547319b774990891bea79af1282c49ad281a9498dd87c4a1b902ca7b50",
+    "build.py": "3f9667b6fcfec5e8d5ff5e61f13bb8d15e114f534140454c9f725107a2050149"
+  },
+  "elf_sha256": "de9a10c0994c85b94695ea569e29c250475945fe4cee3534c10796fa869fb8e1",
+  "contract_sha256": "ae13850956479d597152ac4877d894f66851a6d35c1426fd06ed464d4a1d182c",
+  "members": {
+    "fixture/samples.h": "0f79d033f01ed462f6878e42ce2bbfd56692110278514424d0ec5e83f20fc2fe",
+    "fixture/manifest.json": "77d83b06ce0f487fa9962a963b55983502cf92a35e948a89647a5b5cfa8d5677",
+    "live01/observation/pair1/prior-before-rx.bin": "490c8c5162f6524a34fc611fbd44cc524eef8e32140733715367aee7cbb62b13",
+    "live01/observation/pair1/before-ffn3_a.bin": "8fcd8c6245a30fbecbaa47365af4847a845610f25a8bfec3175deaaf85492e02",
+    "live01/observation/pair1/before-ffn3_b.bin": "1279d6b3d8508696f6c1ba6e190824eb7ae0d6d7c708905305d5b09693d8edd2",
+    "live01/observation/pair1/before-ffn3_c.bin": "b97ac044a999239aa78a716d5d3a6c48b6216db60d192165cfce912fdec7e52f",
+    "live01/observation/pair1/before-out_a.bin": "27e2478972790ff5ab3d4666ef95321486a9784cf52dd2e04a19517ea084a91c",
+    "live01/observation/pair1/before-out_b.bin": "01d562808e11de0354e0f9b804adeef2d08fc262ee6067afe6090d926464ad6e",
+    "live01/observation/pair1/before-out_c.bin": "0795ef74b99e6cd850f7c657be343b886874076c8608a5a5c54f110ba9f68198"
+  },
+  "fixture_packages": [
+    "W3D1-PSMODES-0890f70d",
+    "W3D1-PSBATCH-e694b9a3"
+  ]
+}

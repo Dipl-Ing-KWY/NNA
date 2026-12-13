@@ -1,0 +1,320 @@
+{
+  "model_only": true,
+  "sources": {
+    "ps.tcl": "f86f7158ea7f7546f8e496dab3ae95ecc50858bbde41f1cc80f27039c32d501c",
+    "bind.tcl": "322f1166fc8fadac771155ac490dda0870145ef9dc34e77751daffcd0af3cba0",
+    "stages.tcl": "608d700e90429da6889093defbd202fe5db7365751630bdd7bea3d43a114a8d0",
+    "pair.py": "904437cce05cf84ccf27f8cca93704c78c745b45205911ece161ec12e38e39b2",
+    "offline.py": "3c238307b50b2813cb09730e323121b0825d9575dfc42103f201dddea41ba2e3"
+  },
+  "cases": {
+    "ok": [
+      0,
+      0,
+      54,
+      9,
+      "PSGAP_SESSION_OK"
+    ],
+    "bad_tap": [
+      1,
+      0,
+      0,
+      0,
+      "PS_STOP C1 TAP missing identity property name"
+    ],
+    "wrong_boot": [
+      1,
+      0,
+      0,
+      0,
+      "PS_STOP C1 boot mismatch"
+    ],
+    "wrongpc": [
+      1,
+      0,
+      0,
+      0,
+      "PS_STOP C1 CPU0 not stopped at 093000d0"
+    ],
+    "cpu1": [
+      1,
+      0,
+      0,
+      0,
+      "PS_STOP C1 unexpected isolation or lock state"
+    ],
+    "oldtrace": [
+      1,
+      0,
+      0,
+      0,
+      "PS_STOP C1 short DDR read"
+    ],
+    "oldreply": [
+      1,
+      0,
+      0,
+      0,
+      "PS_STOP C1 PA e000a06c expected 487f0000 got 367f0000"
+    ],
+    "dirty": [
+      1,
+      0,
+      0,
+      0,
+      "PS_STOP C1 GIC enable, active or pending conflict"
+    ],
+    "timer": [
+      1,
+      0,
+      0,
+      0,
+      "PS_STOP C1 GT in use"
+    ],
+    "wrongSP": [
+      1,
+      0,
+      0,
+      0,
+      "PS_STOP C1 unexpected CPU0 mode or SP"
+    ],
+    "clockgate": [
+      1,
+      0,
+      0,
+      0,
+      "PS_STOP C1 DEVCFG or GPIO clock"
+    ],
+    "eos": [
+      1,
+      0,
+      0,
+      0,
+      "PS_STOP C1 unexpected FPGA state"
+    ],
+    "cfg": [
+      1,
+      0,
+      0,
+      0,
+      "PS_STOP C1 isolation lost"
+    ],
+    "legacy": [
+      1,
+      0,
+      0,
+      0,
+      "PS_STOP C2 op=01 expected=f6060003 got=f6060002"
+    ],
+    "freq": [
+      1,
+      0,
+      0,
+      0,
+      "PS_STOP C2 bad clock"
+    ],
+    "hostclock": [
+      1,
+      0,
+      0,
+      0,
+      "PS_STOP C2 host and reference disagree"
+    ],
+    "freeze": [
+      1,
+      0,
+      0,
+      0,
+      "PS_STOP C2 insufficient new frequency windows"
+    ],
+    "stale": [
+      1,
+      0,
+      0,
+      0,
+      "PS_STOP C2 EMIO no stable response op=21 seq=73"
+    ],
+    "stage": [
+      1,
+      0,
+      0,
+      0,
+      "PS_STOP C3 PA byte mismatch: 0x09440000"
+    ],
+    "second": [
+      1,
+      0,
+      0,
+      0,
+      "PS_STOP C3 PA byte mismatch: 0x09420000"
+    ],
+    "prevcycles": [
+      1,
+      0,
+      0,
+      0,
+      "PS_STOP C2 op=25 expected=00016dc6 got=00016df0"
+    ],
+    "cut1": [
+      1,
+      0,
+      1,
+      0,
+      "PS_STOP C4 lost transport after SLCR write 1"
+    ],
+    "cut29": [
+      1,
+      0,
+      29,
+      4,
+      "PS_STOP C4 lost transport after SLCR write 29"
+    ],
+    "cut53": [
+      1,
+      0,
+      53,
+      8,
+      "PS_STOP C4 lost transport after SLCR write 53"
+    ],
+    "reset": [
+      1,
+      0,
+      3,
+      0,
+      "PS_STOP C4 PA e000a06c expected 00000000 got ba7f0000"
+    ],
+    "relock": [
+      1,
+      0,
+      3,
+      0,
+      "PS_STOP C4 PA f800000c expected 00000001 got 00000000"
+    ],
+    "bp": [
+      1,
+      0,
+      6,
+      0,
+      "PS_STOP C5 CPU0 terminal hardware breakpoint unconfirmed"
+    ],
+    "vbar": [
+      1,
+      0,
+      6,
+      0,
+      "PS_STOP C5 not expected active VBAR vbar: 09300000"
+    ],
+    "hp2": [
+      1,
+      0,
+      6,
+      1,
+      "PS_STOP C6 op=27 expected=00007b80 got=00000000"
+    ],
+    "timeout": [
+      1,
+      0,
+      6,
+      1,
+      "PS_STOP C5 timeout"
+    ],
+    "restore": [
+      1,
+      0,
+      6,
+      1,
+      "PS_STOP C5 not prior clean GIC"
+    ],
+    "late": [
+      1,
+      0,
+      6,
+      1,
+      "PS_STOP C6 host observation deadline or clock rollback at response"
+    ],
+    "badmode": [
+      1,
+      0,
+      6,
+      1,
+      "PS_STOP C5 host rejected raw report and trace"
+    ],
+    "gic": [
+      1,
+      0,
+      6,
+      1,
+      "PS_STOP C5 host rejected raw report and trace"
+    ],
+    "early": [
+      1,
+      0,
+      6,
+      1,
+      "PS_STOP C5 host rejected raw report and trace"
+    ],
+    "trace": [
+      1,
+      0,
+      6,
+      1,
+      "PS_STOP C5 host rejected raw report and trace"
+    ],
+    "stats": [
+      1,
+      0,
+      6,
+      1,
+      "PS_STOP C5 host rejected raw report and trace"
+    ],
+    "shortmin": [
+      1,
+      0,
+      6,
+      1,
+      "PS_STOP C5 host rejected raw report and trace"
+    ],
+    "nonjobmin": [
+      1,
+      0,
+      6,
+      1,
+      "PS_STOP C5 host rejected raw report and trace"
+    ],
+    "wrongcount": [
+      1,
+      0,
+      6,
+      1,
+      "PS_STOP C5 host rejected raw report and trace"
+    ],
+    "guard": [
+      1,
+      0,
+      30,
+      5,
+      "PS_STOP C6 file digest mismatch: D:/Github_Project/NNA-PD/build/w3d/psgap/mock-43_92eey/observation/pair5/after-ffn3_b.bin"
+    ],
+    "middle": [
+      1,
+      0,
+      30,
+      5,
+      "PS_STOP C5 timeout 5"
+    ],
+    "last": [
+      1,
+      0,
+      54,
+      9,
+      "PS_STOP C5 timeout 9"
+    ],
+    "ref": [
+      1,
+      0,
+      54,
+      9,
+      "PS_STOP C6 short DDR read"
+    ]
+  }
+}

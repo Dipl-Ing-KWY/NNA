@@ -1,0 +1,159 @@
+{
+  "elf_sha256": "de9a10c0994c85b94695ea569e29c250475945fe4cee3534c10796fa869fb8e1",
+  "simulation_only": true,
+  "scenarios": [
+    {
+      "scenario": "bad-mode-magic",
+      "mode": 0,
+      "rc": 2052,
+      "first_error_stage": 0,
+      "status": "PASS",
+      "terminal_safe": true,
+      "checks": {
+        "invalid_prefill_rejected": true,
+        "state": 4,
+        "rc": 2052,
+        "protocol_frames": 0,
+        "logical_ops": 0,
+        "no_gic_emio_or_ddr": true
+      },
+      "report_sha256": "0926f6b6e88531c91d2421405e3d5dc7c921d0b1406dadc81aaa8b886e68d9dd"
+    },
+    {
+      "scenario": "bad-mode-complement",
+      "mode": 0,
+      "rc": 2052,
+      "first_error_stage": 0,
+      "status": "PASS",
+      "terminal_safe": true,
+      "checks": {
+        "invalid_prefill_rejected": true,
+        "state": 4,
+        "rc": 2052,
+        "protocol_frames": 0,
+        "logical_ops": 0,
+        "no_gic_emio_or_ddr": true
+      },
+      "report_sha256": "34ac52e2a83a0fd7c64dfc890db35e48e5641d43d1cc3e2307b2990beef30507"
+    },
+    {
+      "scenario": "gt-not-enabled",
+      "mode": 0,
+      "rc": 2308,
+      "first_error_stage": 1,
+      "status": "PASS",
+      "terminal_safe": true,
+      "checks": {
+        "protocol_frames": 0,
+        "logical_ops": 0,
+        "start_count": 0,
+        "ack_count": 0,
+        "mode": 0,
+        "dangling_frame": null
+      },
+      "report_sha256": "2684bfdc6fd51f205b98421cdfce3660573e9c1defee4557bda9f092a3a1deef"
+    },
+    {
+      "scenario": "light-sample-hit",
+      "mode": 1,
+      "rc": 2354,
+      "first_error_stage": 264,
+      "status": "PASS",
+      "terminal_safe": true,
+      "checks": {
+        "protocol_frames": 152,
+        "logical_ops": 76,
+        "start_count": 1,
+        "ack_count": 0,
+        "mode": 1,
+        "dangling_frame": null
+      },
+      "report_sha256": "552a1f1fb803d1682a64816829d93bf73918a8c0b56b7790548c8e923cfe4e89"
+    },
+    {
+      "scenario": "bad-iar",
+      "mode": 0,
+      "rc": 4,
+      "first_error_stage": 262,
+      "status": "PASS",
+      "terminal_safe": true,
+      "checks": {
+        "protocol_frames": 120,
+        "logical_ops": 60,
+        "start_count": 1,
+        "ack_count": 0,
+        "mode": 0,
+        "dangling_frame": null
+      },
+      "report_sha256": "200f58f9df2ed08c30ab6ee611e7f03a879083b46acd4bcb809c465be34a0c08"
+    },
+    {
+      "scenario": "irq-undelivered",
+      "mode": 0,
+      "rc": 6,
+      "first_error_stage": 262,
+      "status": "PASS",
+      "terminal_safe": true,
+      "checks": {
+        "protocol_frames": 120,
+        "logical_ops": 60,
+        "start_count": 1,
+        "ack_count": 0,
+        "mode": 0,
+        "dangling_frame": null
+      },
+      "report_sha256": "1977658a3a16905f42977fb6dd6d3c78a11cc14946641a1a2ee0c9f2bbb2ea50"
+    },
+    {
+      "scenario": "hp2-error",
+      "mode": 0,
+      "rc": 815,
+      "first_error_stage": 263,
+      "status": "PASS",
+      "terminal_safe": true,
+      "checks": {
+        "protocol_frames": 130,
+        "logical_ops": 65,
+        "start_count": 1,
+        "ack_count": 0,
+        "mode": 0,
+        "dangling_frame": null
+      },
+      "report_sha256": "9ab5fab996fa9affe418a29022ad3b4b3d467bd1207a1bfb849231b2a4246972"
+    },
+    {
+      "scenario": "ack-stuck",
+      "mode": 0,
+      "rc": 773,
+      "first_error_stage": 266,
+      "status": "PASS",
+      "terminal_safe": true,
+      "checks": {
+        "protocol_frames": 184,
+        "logical_ops": 92,
+        "start_count": 1,
+        "ack_count": 1,
+        "mode": 0,
+        "dangling_frame": null
+      },
+      "report_sha256": "09624d9e410cc13393b3916c3ae64fb20da8a196a50fc100f9ac09f4ab6fc615"
+    },
+    {
+      "scenario": "mode-exit-tamper",
+      "mode": 0,
+      "rc": 2052,
+      "first_error_stage": 770,
+      "status": "PASS",
+      "terminal_safe": true,
+      "checks": {
+        "protocol_frames": 356,
+        "logical_ops": 178,
+        "start_count": 2,
+        "ack_count": 2,
+        "mode": 0,
+        "dangling_frame": null
+      },
+      "report_sha256": "ba640a6b5d40cc3e0d71c38253765951ee5d0f4046749cedc1489632f6b50d01"
+    }
+  ]
+}

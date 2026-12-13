@@ -1,0 +1,962 @@
+[
+  {
+    "mode": "FULL",
+    "timing": "FF",
+    "scenario": "normal",
+    "terminal": true,
+    "report_state": 2,
+    "rc": 0,
+    "first_error_stage": 0,
+    "eoir_tokens": [
+      63,
+      63
+    ],
+    "irq_exception_entries": 2
+  },
+  {
+    "mode": "FULL",
+    "timing": "FF",
+    "scenario": "early",
+    "terminal": true,
+    "report_state": 4,
+    "rc": 2,
+    "first_error_stage": 261,
+    "eoir_tokens": [],
+    "irq_exception_entries": 1
+  },
+  {
+    "mode": "FULL",
+    "timing": "FF",
+    "scenario": "stopped",
+    "terminal": true,
+    "report_state": 4,
+    "rc": 2308,
+    "first_error_stage": 1,
+    "eoir_tokens": [],
+    "irq_exception_entries": 0
+  },
+  {
+    "mode": "FULL",
+    "timing": "FF",
+    "scenario": "bad-id",
+    "terminal": true,
+    "report_state": 4,
+    "rc": 770,
+    "first_error_stage": 2,
+    "eoir_tokens": [],
+    "irq_exception_entries": 0
+  },
+  {
+    "mode": "FULL",
+    "timing": "FF",
+    "scenario": "bad-upper",
+    "terminal": true,
+    "report_state": 4,
+    "rc": 837,
+    "first_error_stage": 259,
+    "eoir_tokens": [],
+    "irq_exception_entries": 0
+  },
+  {
+    "mode": "FULL",
+    "timing": "FF",
+    "scenario": "spoiled-guard",
+    "terminal": true,
+    "report_state": 4,
+    "rc": 2336,
+    "first_error_stage": 264,
+    "eoir_tokens": [],
+    "irq_exception_entries": 1
+  },
+  {
+    "mode": "FULL",
+    "timing": "FF",
+    "scenario": "tail-guard",
+    "terminal": true,
+    "report_state": 4,
+    "rc": 2338,
+    "first_error_stage": 520,
+    "eoir_tokens": [
+      63
+    ],
+    "irq_exception_entries": 2
+  },
+  {
+    "mode": "FULL",
+    "timing": "FF",
+    "scenario": "iar-invalid",
+    "terminal": true,
+    "report_state": 4,
+    "rc": 4,
+    "first_error_stage": 262,
+    "eoir_tokens": [],
+    "irq_exception_entries": 1
+  },
+  {
+    "mode": "FULL",
+    "timing": "FF",
+    "scenario": "wrong-ffn3",
+    "terminal": true,
+    "report_state": 4,
+    "rc": 2337,
+    "first_error_stage": 264,
+    "eoir_tokens": [],
+    "irq_exception_entries": 1
+  },
+  {
+    "mode": "FULL",
+    "timing": "FF",
+    "scenario": "wrong-out",
+    "terminal": true,
+    "report_state": 4,
+    "rc": 2337,
+    "first_error_stage": 520,
+    "eoir_tokens": [
+      63
+    ],
+    "irq_exception_entries": 2
+  },
+  {
+    "mode": "FULL",
+    "timing": "FF",
+    "scenario": "hp2-error",
+    "terminal": true,
+    "report_state": 4,
+    "rc": 815,
+    "first_error_stage": 263,
+    "eoir_tokens": [],
+    "irq_exception_entries": 1
+  },
+  {
+    "mode": "FULL",
+    "timing": "FF",
+    "scenario": "ack-stuck",
+    "terminal": true,
+    "report_state": 4,
+    "rc": 773,
+    "first_error_stage": 266,
+    "eoir_tokens": [],
+    "irq_exception_entries": 1
+  },
+  {
+    "mode": "FULL",
+    "timing": "FF",
+    "scenario": "irq-undelivered",
+    "terminal": true,
+    "report_state": 4,
+    "rc": 6,
+    "first_error_stage": 262,
+    "eoir_tokens": [],
+    "irq_exception_entries": 0
+  },
+  {
+    "mode": "FULL",
+    "timing": "FF",
+    "scenario": "bad-clock",
+    "terminal": true,
+    "report_state": 4,
+    "rc": 1040,
+    "first_error_stage": 2,
+    "eoir_tokens": [],
+    "irq_exception_entries": 0
+  },
+  {
+    "mode": "FULL",
+    "timing": "FF",
+    "scenario": "short-read",
+    "terminal": true,
+    "report_state": 4,
+    "rc": 1794,
+    "first_error_stage": 264,
+    "eoir_tokens": [],
+    "irq_exception_entries": 1
+  },
+  {
+    "mode": "FULL",
+    "timing": "FF",
+    "scenario": "short-write",
+    "terminal": true,
+    "report_state": 4,
+    "rc": 1795,
+    "first_error_stage": 264,
+    "eoir_tokens": [],
+    "irq_exception_entries": 1
+  },
+  {
+    "mode": "FULL",
+    "timing": "FF",
+    "scenario": "pending",
+    "terminal": true,
+    "report_state": 4,
+    "rc": 1796,
+    "first_error_stage": 264,
+    "eoir_tokens": [],
+    "irq_exception_entries": 1
+  },
+  {
+    "mode": "FULL",
+    "timing": "FF",
+    "scenario": "dma-status",
+    "terminal": true,
+    "report_state": 4,
+    "rc": 1797,
+    "first_error_stage": 264,
+    "eoir_tokens": [],
+    "irq_exception_entries": 1
+  },
+  {
+    "mode": "FULL",
+    "timing": "FF",
+    "scenario": "short-cycles",
+    "terminal": true,
+    "report_state": 4,
+    "rc": 1856,
+    "first_error_stage": 264,
+    "eoir_tokens": [],
+    "irq_exception_entries": 1
+  },
+  {
+    "mode": "FULL",
+    "timing": "FF",
+    "scenario": "late-cycles",
+    "terminal": true,
+    "report_state": 4,
+    "rc": 1856,
+    "first_error_stage": 264,
+    "eoir_tokens": [],
+    "irq_exception_entries": 1
+  },
+  {
+    "mode": "FULL",
+    "timing": "FF",
+    "scenario": "blind-spot",
+    "terminal": true,
+    "report_state": 4,
+    "rc": 2337,
+    "first_error_stage": 264,
+    "eoir_tokens": [],
+    "irq_exception_entries": 1
+  },
+  {
+    "mode": "FULL",
+    "timing": "FF",
+    "scenario": "stale-c",
+    "terminal": true,
+    "report_state": 4,
+    "rc": 2337,
+    "first_error_stage": 264,
+    "eoir_tokens": [],
+    "irq_exception_entries": 1
+  },
+  {
+    "mode": "FULL",
+    "timing": "FF",
+    "scenario": "selector-drift",
+    "terminal": true,
+    "report_state": 4,
+    "rc": 2052,
+    "first_error_stage": 770,
+    "eoir_tokens": [
+      63,
+      63
+    ],
+    "irq_exception_entries": 2
+  },
+  {
+    "mode": "FULL",
+    "timing": "FW",
+    "scenario": "normal",
+    "terminal": true,
+    "report_state": 2,
+    "rc": 0,
+    "first_error_stage": 0,
+    "eoir_tokens": [
+      63,
+      63
+    ],
+    "irq_exception_entries": 2
+  },
+  {
+    "mode": "FULL",
+    "timing": "WF",
+    "scenario": "normal",
+    "terminal": true,
+    "report_state": 2,
+    "rc": 0,
+    "first_error_stage": 0,
+    "eoir_tokens": [
+      63,
+      63
+    ],
+    "irq_exception_entries": 2
+  },
+  {
+    "mode": "FULL",
+    "timing": "WW",
+    "scenario": "normal",
+    "terminal": true,
+    "report_state": 2,
+    "rc": 0,
+    "first_error_stage": 0,
+    "eoir_tokens": [
+      63,
+      63
+    ],
+    "irq_exception_entries": 2
+  },
+  {
+    "mode": "FULL",
+    "timing": "FF",
+    "scenario": "wrong-ctrl",
+    "terminal": true,
+    "report_state": 4,
+    "rc": 2306,
+    "first_error_stage": 1,
+    "eoir_tokens": [],
+    "irq_exception_entries": 0
+  },
+  {
+    "mode": "LIGHT",
+    "timing": "FF",
+    "scenario": "normal",
+    "terminal": true,
+    "report_state": 2,
+    "rc": 0,
+    "first_error_stage": 0,
+    "eoir_tokens": [
+      63,
+      63
+    ],
+    "irq_exception_entries": 2
+  },
+  {
+    "mode": "LIGHT",
+    "timing": "FF",
+    "scenario": "early",
+    "terminal": true,
+    "report_state": 4,
+    "rc": 2,
+    "first_error_stage": 261,
+    "eoir_tokens": [],
+    "irq_exception_entries": 1
+  },
+  {
+    "mode": "LIGHT",
+    "timing": "FF",
+    "scenario": "stopped",
+    "terminal": true,
+    "report_state": 4,
+    "rc": 2308,
+    "first_error_stage": 1,
+    "eoir_tokens": [],
+    "irq_exception_entries": 0
+  },
+  {
+    "mode": "LIGHT",
+    "timing": "FF",
+    "scenario": "bad-id",
+    "terminal": true,
+    "report_state": 4,
+    "rc": 770,
+    "first_error_stage": 2,
+    "eoir_tokens": [],
+    "irq_exception_entries": 0
+  },
+  {
+    "mode": "LIGHT",
+    "timing": "FF",
+    "scenario": "bad-upper",
+    "terminal": true,
+    "report_state": 4,
+    "rc": 837,
+    "first_error_stage": 259,
+    "eoir_tokens": [],
+    "irq_exception_entries": 0
+  },
+  {
+    "mode": "LIGHT",
+    "timing": "FF",
+    "scenario": "spoiled-guard",
+    "terminal": true,
+    "report_state": 4,
+    "rc": 2358,
+    "first_error_stage": 264,
+    "eoir_tokens": [],
+    "irq_exception_entries": 1
+  },
+  {
+    "mode": "LIGHT",
+    "timing": "FF",
+    "scenario": "tail-guard",
+    "terminal": true,
+    "report_state": 4,
+    "rc": 2362,
+    "first_error_stage": 520,
+    "eoir_tokens": [
+      63
+    ],
+    "irq_exception_entries": 2
+  },
+  {
+    "mode": "LIGHT",
+    "timing": "FF",
+    "scenario": "iar-invalid",
+    "terminal": true,
+    "report_state": 4,
+    "rc": 4,
+    "first_error_stage": 262,
+    "eoir_tokens": [],
+    "irq_exception_entries": 1
+  },
+  {
+    "mode": "LIGHT",
+    "timing": "FF",
+    "scenario": "wrong-ffn3",
+    "terminal": true,
+    "report_state": 4,
+    "rc": 2354,
+    "first_error_stage": 264,
+    "eoir_tokens": [],
+    "irq_exception_entries": 1
+  },
+  {
+    "mode": "LIGHT",
+    "timing": "FF",
+    "scenario": "wrong-out",
+    "terminal": true,
+    "report_state": 4,
+    "rc": 2354,
+    "first_error_stage": 520,
+    "eoir_tokens": [
+      63
+    ],
+    "irq_exception_entries": 2
+  },
+  {
+    "mode": "LIGHT",
+    "timing": "FF",
+    "scenario": "hp2-error",
+    "terminal": true,
+    "report_state": 4,
+    "rc": 815,
+    "first_error_stage": 263,
+    "eoir_tokens": [],
+    "irq_exception_entries": 1
+  },
+  {
+    "mode": "LIGHT",
+    "timing": "FF",
+    "scenario": "ack-stuck",
+    "terminal": true,
+    "report_state": 4,
+    "rc": 773,
+    "first_error_stage": 266,
+    "eoir_tokens": [],
+    "irq_exception_entries": 1
+  },
+  {
+    "mode": "LIGHT",
+    "timing": "FF",
+    "scenario": "irq-undelivered",
+    "terminal": true,
+    "report_state": 4,
+    "rc": 6,
+    "first_error_stage": 262,
+    "eoir_tokens": [],
+    "irq_exception_entries": 0
+  },
+  {
+    "mode": "LIGHT",
+    "timing": "FF",
+    "scenario": "bad-clock",
+    "terminal": true,
+    "report_state": 4,
+    "rc": 1040,
+    "first_error_stage": 2,
+    "eoir_tokens": [],
+    "irq_exception_entries": 0
+  },
+  {
+    "mode": "LIGHT",
+    "timing": "FF",
+    "scenario": "short-read",
+    "terminal": true,
+    "report_state": 4,
+    "rc": 1794,
+    "first_error_stage": 264,
+    "eoir_tokens": [],
+    "irq_exception_entries": 1
+  },
+  {
+    "mode": "LIGHT",
+    "timing": "FF",
+    "scenario": "short-write",
+    "terminal": true,
+    "report_state": 4,
+    "rc": 1795,
+    "first_error_stage": 264,
+    "eoir_tokens": [],
+    "irq_exception_entries": 1
+  },
+  {
+    "mode": "LIGHT",
+    "timing": "FF",
+    "scenario": "pending",
+    "terminal": true,
+    "report_state": 4,
+    "rc": 1796,
+    "first_error_stage": 264,
+    "eoir_tokens": [],
+    "irq_exception_entries": 1
+  },
+  {
+    "mode": "LIGHT",
+    "timing": "FF",
+    "scenario": "dma-status",
+    "terminal": true,
+    "report_state": 4,
+    "rc": 1797,
+    "first_error_stage": 264,
+    "eoir_tokens": [],
+    "irq_exception_entries": 1
+  },
+  {
+    "mode": "LIGHT",
+    "timing": "FF",
+    "scenario": "short-cycles",
+    "terminal": true,
+    "report_state": 4,
+    "rc": 1856,
+    "first_error_stage": 264,
+    "eoir_tokens": [],
+    "irq_exception_entries": 1
+  },
+  {
+    "mode": "LIGHT",
+    "timing": "FF",
+    "scenario": "late-cycles",
+    "terminal": true,
+    "report_state": 4,
+    "rc": 1856,
+    "first_error_stage": 264,
+    "eoir_tokens": [],
+    "irq_exception_entries": 1
+  },
+  {
+    "mode": "LIGHT",
+    "timing": "FF",
+    "scenario": "blind-spot",
+    "terminal": true,
+    "report_state": 4,
+    "rc": 1290,
+    "first_error_stage": 267,
+    "eoir_tokens": [
+      63
+    ],
+    "irq_exception_entries": 1
+  },
+  {
+    "mode": "LIGHT",
+    "timing": "FF",
+    "scenario": "stale-c",
+    "terminal": true,
+    "report_state": 4,
+    "rc": 2354,
+    "first_error_stage": 264,
+    "eoir_tokens": [],
+    "irq_exception_entries": 1
+  },
+  {
+    "mode": "LIGHT",
+    "timing": "FF",
+    "scenario": "selector-drift",
+    "terminal": true,
+    "report_state": 4,
+    "rc": 2052,
+    "first_error_stage": 770,
+    "eoir_tokens": [
+      63,
+      63
+    ],
+    "irq_exception_entries": 2
+  },
+  {
+    "mode": "LIGHT",
+    "timing": "FW",
+    "scenario": "normal",
+    "terminal": true,
+    "report_state": 2,
+    "rc": 0,
+    "first_error_stage": 0,
+    "eoir_tokens": [
+      63,
+      63
+    ],
+    "irq_exception_entries": 2
+  },
+  {
+    "mode": "LIGHT",
+    "timing": "WF",
+    "scenario": "normal",
+    "terminal": true,
+    "report_state": 2,
+    "rc": 0,
+    "first_error_stage": 0,
+    "eoir_tokens": [
+      63,
+      63
+    ],
+    "irq_exception_entries": 2
+  },
+  {
+    "mode": "LIGHT",
+    "timing": "WW",
+    "scenario": "normal",
+    "terminal": true,
+    "report_state": 2,
+    "rc": 0,
+    "first_error_stage": 0,
+    "eoir_tokens": [
+      63,
+      63
+    ],
+    "irq_exception_entries": 2
+  },
+  {
+    "mode": "LIGHT",
+    "timing": "FF",
+    "scenario": "wrong-ctrl",
+    "terminal": true,
+    "report_state": 4,
+    "rc": 2306,
+    "first_error_stage": 1,
+    "eoir_tokens": [],
+    "irq_exception_entries": 0
+  },
+  {
+    "mode": "FAST",
+    "timing": "FF",
+    "scenario": "normal",
+    "terminal": true,
+    "report_state": 2,
+    "rc": 0,
+    "first_error_stage": 0,
+    "eoir_tokens": [
+      63,
+      63
+    ],
+    "irq_exception_entries": 2
+  },
+  {
+    "mode": "FAST",
+    "timing": "FF",
+    "scenario": "early",
+    "terminal": true,
+    "report_state": 4,
+    "rc": 2,
+    "first_error_stage": 261,
+    "eoir_tokens": [],
+    "irq_exception_entries": 1
+  },
+  {
+    "mode": "FAST",
+    "timing": "FF",
+    "scenario": "stopped",
+    "terminal": true,
+    "report_state": 4,
+    "rc": 2308,
+    "first_error_stage": 1,
+    "eoir_tokens": [],
+    "irq_exception_entries": 0
+  },
+  {
+    "mode": "FAST",
+    "timing": "FF",
+    "scenario": "bad-id",
+    "terminal": true,
+    "report_state": 4,
+    "rc": 770,
+    "first_error_stage": 2,
+    "eoir_tokens": [],
+    "irq_exception_entries": 0
+  },
+  {
+    "mode": "FAST",
+    "timing": "FF",
+    "scenario": "bad-upper",
+    "terminal": true,
+    "report_state": 4,
+    "rc": 837,
+    "first_error_stage": 259,
+    "eoir_tokens": [],
+    "irq_exception_entries": 0
+  },
+  {
+    "mode": "FAST",
+    "timing": "FF",
+    "scenario": "spoiled-guard",
+    "terminal": true,
+    "report_state": 4,
+    "rc": 1282,
+    "first_error_stage": 267,
+    "eoir_tokens": [
+      63
+    ],
+    "irq_exception_entries": 1
+  },
+  {
+    "mode": "FAST",
+    "timing": "FF",
+    "scenario": "tail-guard",
+    "terminal": true,
+    "report_state": 4,
+    "rc": 1286,
+    "first_error_stage": 769,
+    "eoir_tokens": [
+      63,
+      63
+    ],
+    "irq_exception_entries": 2
+  },
+  {
+    "mode": "FAST",
+    "timing": "FF",
+    "scenario": "iar-invalid",
+    "terminal": true,
+    "report_state": 4,
+    "rc": 4,
+    "first_error_stage": 262,
+    "eoir_tokens": [],
+    "irq_exception_entries": 1
+  },
+  {
+    "mode": "FAST",
+    "timing": "FF",
+    "scenario": "wrong-ffn3",
+    "terminal": true,
+    "report_state": 4,
+    "rc": 1290,
+    "first_error_stage": 267,
+    "eoir_tokens": [
+      63
+    ],
+    "irq_exception_entries": 1
+  },
+  {
+    "mode": "FAST",
+    "timing": "FF",
+    "scenario": "wrong-out",
+    "terminal": true,
+    "report_state": 4,
+    "rc": 1290,
+    "first_error_stage": 769,
+    "eoir_tokens": [
+      63,
+      63
+    ],
+    "irq_exception_entries": 2
+  },
+  {
+    "mode": "FAST",
+    "timing": "FF",
+    "scenario": "hp2-error",
+    "terminal": true,
+    "report_state": 4,
+    "rc": 815,
+    "first_error_stage": 263,
+    "eoir_tokens": [],
+    "irq_exception_entries": 1
+  },
+  {
+    "mode": "FAST",
+    "timing": "FF",
+    "scenario": "ack-stuck",
+    "terminal": true,
+    "report_state": 4,
+    "rc": 773,
+    "first_error_stage": 266,
+    "eoir_tokens": [],
+    "irq_exception_entries": 1
+  },
+  {
+    "mode": "FAST",
+    "timing": "FF",
+    "scenario": "irq-undelivered",
+    "terminal": true,
+    "report_state": 4,
+    "rc": 6,
+    "first_error_stage": 262,
+    "eoir_tokens": [],
+    "irq_exception_entries": 0
+  },
+  {
+    "mode": "FAST",
+    "timing": "FF",
+    "scenario": "bad-clock",
+    "terminal": true,
+    "report_state": 4,
+    "rc": 1040,
+    "first_error_stage": 2,
+    "eoir_tokens": [],
+    "irq_exception_entries": 0
+  },
+  {
+    "mode": "FAST",
+    "timing": "FF",
+    "scenario": "short-read",
+    "terminal": true,
+    "report_state": 4,
+    "rc": 1792,
+    "first_error_stage": 264,
+    "eoir_tokens": [],
+    "irq_exception_entries": 1
+  },
+  {
+    "mode": "FAST",
+    "timing": "FF",
+    "scenario": "short-write",
+    "terminal": true,
+    "report_state": 4,
+    "rc": 1793,
+    "first_error_stage": 264,
+    "eoir_tokens": [],
+    "irq_exception_entries": 1
+  },
+  {
+    "mode": "FAST",
+    "timing": "FF",
+    "scenario": "pending",
+    "terminal": true,
+    "report_state": 4,
+    "rc": 1794,
+    "first_error_stage": 264,
+    "eoir_tokens": [],
+    "irq_exception_entries": 1
+  },
+  {
+    "mode": "FAST",
+    "timing": "FF",
+    "scenario": "dma-status",
+    "terminal": true,
+    "report_state": 4,
+    "rc": 1795,
+    "first_error_stage": 264,
+    "eoir_tokens": [],
+    "irq_exception_entries": 1
+  },
+  {
+    "mode": "FAST",
+    "timing": "FF",
+    "scenario": "short-cycles",
+    "terminal": true,
+    "report_state": 4,
+    "rc": 1856,
+    "first_error_stage": 264,
+    "eoir_tokens": [],
+    "irq_exception_entries": 1
+  },
+  {
+    "mode": "FAST",
+    "timing": "FF",
+    "scenario": "late-cycles",
+    "terminal": true,
+    "report_state": 4,
+    "rc": 1856,
+    "first_error_stage": 264,
+    "eoir_tokens": [],
+    "irq_exception_entries": 1
+  },
+  {
+    "mode": "FAST",
+    "timing": "FF",
+    "scenario": "blind-spot",
+    "terminal": true,
+    "report_state": 4,
+    "rc": 1290,
+    "first_error_stage": 267,
+    "eoir_tokens": [
+      63
+    ],
+    "irq_exception_entries": 1
+  },
+  {
+    "mode": "FAST",
+    "timing": "FF",
+    "scenario": "stale-c",
+    "terminal": true,
+    "report_state": 4,
+    "rc": 1290,
+    "first_error_stage": 267,
+    "eoir_tokens": [
+      63
+    ],
+    "irq_exception_entries": 1
+  },
+  {
+    "mode": "FAST",
+    "timing": "FF",
+    "scenario": "selector-drift",
+    "terminal": true,
+    "report_state": 4,
+    "rc": 2052,
+    "first_error_stage": 770,
+    "eoir_tokens": [
+      63,
+      63
+    ],
+    "irq_exception_entries": 2
+  },
+  {
+    "mode": "FAST",
+    "timing": "FW",
+    "scenario": "normal",
+    "terminal": true,
+    "report_state": 2,
+    "rc": 0,
+    "first_error_stage": 0,
+    "eoir_tokens": [
+      63,
+      63
+    ],
+    "irq_exception_entries": 2
+  },
+  {
+    "mode": "FAST",
+    "timing": "WF",
+    "scenario": "normal",
+    "terminal": true,
+    "report_state": 2,
+    "rc": 0,
+    "first_error_stage": 0,
+    "eoir_tokens": [
+      63,
+      63
+    ],
+    "irq_exception_entries": 2
+  },
+  {
+    "mode": "FAST",
+    "timing": "WW",
+    "scenario": "normal",
+    "terminal": true,
+    "report_state": 2,
+    "rc": 0,
+    "first_error_stage": 0,
+    "eoir_tokens": [
+      63,
+      63
+    ],
+    "irq_exception_entries": 2
+  },
+  {
+    "mode": "FAST",
+    "timing": "FF",
+    "scenario": "wrong-ctrl",
+    "terminal": true,
+    "report_state": 4,
+    "rc": 2306,
+    "first_error_stage": 1,
+    "eoir_tokens": [],
+    "irq_exception_entries": 0
+  }
+]

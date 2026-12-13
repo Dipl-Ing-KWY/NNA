@@ -394,3 +394,5 @@ P0-002 的目录、文件归属、入口说明及忽略规则子项已建立。P
 [PS 批量提交和完整内存校验](../tests/dma/board/w3_standalone/diag/psbatch/README.md)与[两轮同供电实测对照](../reports/P7-003/20261213-w3d-psbatch/summary.md)提供每项 146 帧的优化入口、原 202 帧完整路径和回放两份证据包的比较脚本。保留 r02 位流与两项 M=32 矩阵的全部数值检查。
 
 [三模式 PS 离线开发与复现](../tests/dma/board/w3_standalone/diag/psmodes/README.md)及[离线报告](../reports/P7-003/20261213-w3d-psmodes/summary.md)覆盖 FULL、LIGHT、FAST 的 ARM 编译、故障注入和双 HP 矩阵 RTL 回放。保留 PSBATCH 原入口。[九组板测](../reports/P7-003/20261213-w3d-psmodes-board/summary.md)分别记录单项和组级吞吐，可用[离线复算脚本](../tests/dma/board/w3_standalone/diag/psmodes/verify/replay_board.py)核对实板证据包。
+
+[缩短 EMIO 帧间等待](../tests/dma/board/w3_standalone/diag/psgap/README.md)保留既有长等待和完整校验入口。[同次供电实测](../reports/P7-003/20261213-w3d-psgap/summary.md)提供两版 FFN3、OUT 调用与整组数据、IRQ63 轨迹及双归档离线复算。
