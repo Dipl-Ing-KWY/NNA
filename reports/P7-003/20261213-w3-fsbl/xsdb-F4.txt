@@ -1,0 +1,686 @@
+BEGIN CONNECT 1 {connect -url tcp:localhost:3121}
+RESULT CONNECT 11 tcfchan#0
+BEGIN TAP 14 {jtag targets -target-properties}
+RESULT TAP 538 {{target_ctx jsn-JTAG-HS1-210512180081 level 0 node_id 1 is_open 1 is_active 1 is_current 0 name {Digilent JTAG-HS1 210512180081} jtag_cable_name {Digilent JTAG-HS1 210512180081} state {} jtag_cable_manufacturer Digilent jtag_cable_product JTAG-HS1 jtag_cable_serial 210512180081} {target_ctx jsn-JTAG-HS1-210512180081-4ba00477-0 level 1 node_id 2 is_open 1 is_active 1 is_current 0 name arm_dap jtag_cable_name {Digilent JTAG-HS1 210512180081} state {} jtag_cable_manufacturer Digilent jtag_cable_product JTAG-HS1 jtag_cable_serial 210512180081 idcode 4ba00477 irlen 4} {target_ctx jsn-JTAG-HS1-210512180081-23727093-0 level 1 node_id 3 is_open 1 is_active 1 is_current 0 name xc7z020 jtag_cable_name {Digilent JTAG-HS1 210512180081} state {} jtag_cable_manufacturer Digilent jtag_cable_product JTAG-HS1 jtag_cable_serial 210512180081 idcode 23727093 irlen 6 is_fpga 1}}
+BEGIN ALL 539 {targets -target-properties}
+RESULT ALL 546 {{target_ctx JTAG-jsn-JTAG-HS1-210512180081-4ba00477-0 target_id 1 level 0 name APU parent_ctx {} parent {} state_reason {} is_current 0 bscan {} jtag_device_id 2 jtag_device_ctx jsn-JTAG-HS1-210512180081-4ba00477-0 jtag_device_name arm_dap jtag_cable_id 1 jtag_cable_ctx jsn-JTAG-HS1-210512180081 jtag_cable_name {Digilent JTAG-HS1 210512180081} jtag_device_index 0 jtag_cable_manufacturer Digilent jtag_cable_product JTAG-HS1 jtag_cable_serial 210512180081} {target_ctx JTAG-jsn-JTAG-HS1-210512180081-4ba00477-0.0 target_id 2 level 1 name {ARM Cortex-A9 MPCore #0} parent_ctx JTAG-jsn-JTAG-HS1-210512180081-4ba00477-0 parent APU state_reason Running is_current 0 bscan {} jtag_device_id 2 jtag_device_ctx jsn-JTAG-HS1-210512180081-4ba00477-0 jtag_device_name arm_dap jtag_cable_id 1 jtag_cable_ctx jsn-JTAG-HS1-210512180081 jtag_cable_name {Digilent JTAG-HS1 210512180081} jtag_device_index 0 jtag_cable_manufacturer Digilent jtag_cable_product JTAG-HS1 jtag_cable_serial 210512180081 suspended 0} {target_ctx JTAG-jsn-JTAG-HS1-210512180081-4ba00477-0.1 target_id 3 level 1 name {ARM Cortex-A9 MPCore #1} parent_ctx JTAG-jsn-JTAG-HS1-210512180081-4ba00477-0 parent APU state_reason Running is_current 0 bscan {} jtag_device_id 2 jtag_device_ctx jsn-JTAG-HS1-210512180081-4ba00477-0 jtag_device_name arm_dap jtag_cable_id 1 jtag_cable_ctx jsn-JTAG-HS1-210512180081 jtag_cable_name {Digilent JTAG-HS1 210512180081} jtag_device_index 0 jtag_cable_manufacturer Digilent jtag_cable_product JTAG-HS1 jtag_cable_serial 210512180081 suspended 0} {target_ctx JTAG-jsn-JTAG-HS1-210512180081-23727093-0 target_id 4 level 0 name xc7z020 parent_ctx {} parent {} state_reason {} is_current 0 bscan {} jtag_device_id 3 jtag_device_ctx jsn-JTAG-HS1-210512180081-23727093-0 jtag_device_name xc7z020 jtag_cable_id 1 jtag_cable_ctx jsn-JTAG-HS1-210512180081 jtag_cable_name {Digilent JTAG-HS1 210512180081} jtag_device_index 1 jtag_cable_manufacturer Digilent jtag_cable_product JTAG-HS1 jtag_cable_serial 210512180081}}
+COUNT ALL 4
+ROW ALL {name APU jtag_cable_serial 210512180081 target_id 1 state_reason {} jtag_device_ctx jsn-JTAG-HS1-210512180081-4ba00477-0}
+ROW ALL {name {ARM Cortex-A9 MPCore #0} jtag_cable_serial 210512180081 target_id 2 state_reason Running suspended 0 jtag_device_ctx jsn-JTAG-HS1-210512180081-4ba00477-0}
+ROW ALL {name {ARM Cortex-A9 MPCore #1} jtag_cable_serial 210512180081 target_id 3 state_reason Running suspended 0 jtag_device_ctx jsn-JTAG-HS1-210512180081-4ba00477-0}
+ROW ALL {name xc7z020 jtag_cable_serial 210512180081 target_id 4 state_reason {} jtag_device_ctx jsn-JTAG-HS1-210512180081-23727093-0}
+BEGIN CPU0 548 {targets -target-properties -filter {name =~ "*Cortex-A9*#0"}}
+RESULT CPU0 692 {{target_ctx JTAG-jsn-JTAG-HS1-210512180081-4ba00477-0.0 target_id 2 level 1 name {ARM Cortex-A9 MPCore #0} parent_ctx JTAG-jsn-JTAG-HS1-210512180081-4ba00477-0 parent APU state_reason Running is_current 0 bscan {} jtag_device_id 2 jtag_device_ctx jsn-JTAG-HS1-210512180081-4ba00477-0 jtag_device_name arm_dap jtag_cable_id 1 jtag_cable_ctx jsn-JTAG-HS1-210512180081 jtag_cable_name {Digilent JTAG-HS1 210512180081} jtag_device_index 0 jtag_cable_manufacturer Digilent jtag_cable_product JTAG-HS1 jtag_cable_serial 210512180081 suspended 0}}
+COUNT CPU0 1
+ROW CPU0 {name {ARM Cortex-A9 MPCore #0} jtag_cable_serial 210512180081 target_id 2 state_reason Running suspended 0 jtag_device_ctx jsn-JTAG-HS1-210512180081-4ba00477-0}
+BEGIN APU 693 {targets -target-properties -filter {name == "APU"}}
+RESULT APU 702 {{target_ctx JTAG-jsn-JTAG-HS1-210512180081-4ba00477-0 target_id 1 level 0 name APU parent_ctx {} parent {} state_reason {} is_current 0 bscan {} jtag_device_id 2 jtag_device_ctx jsn-JTAG-HS1-210512180081-4ba00477-0 jtag_device_name arm_dap jtag_cable_id 1 jtag_cable_ctx jsn-JTAG-HS1-210512180081 jtag_cable_name {Digilent JTAG-HS1 210512180081} jtag_device_index 0 jtag_cable_manufacturer Digilent jtag_cable_product JTAG-HS1 jtag_cable_serial 210512180081}}
+COUNT APU 1
+ROW APU {name APU jtag_cable_serial 210512180081 target_id 1 state_reason {} jtag_device_ctx jsn-JTAG-HS1-210512180081-4ba00477-0}
+BEGIN PL 702 {targets -target-properties -filter {name =~ "*xc7z020*"}}
+RESULT PL 712 {{target_ctx JTAG-jsn-JTAG-HS1-210512180081-23727093-0 target_id 4 level 0 name xc7z020 parent_ctx {} parent {} state_reason {} is_current 0 bscan {} jtag_device_id 3 jtag_device_ctx jsn-JTAG-HS1-210512180081-23727093-0 jtag_device_name xc7z020 jtag_cable_id 1 jtag_cable_ctx jsn-JTAG-HS1-210512180081 jtag_cable_name {Digilent JTAG-HS1 210512180081} jtag_device_index 1 jtag_cable_manufacturer Digilent jtag_cable_product JTAG-HS1 jtag_cable_serial 210512180081}}
+COUNT PL 1
+ROW PL {name xc7z020 jtag_cable_serial 210512180081 target_id 4 state_reason {} jtag_device_ctx jsn-JTAG-HS1-210512180081-23727093-0}
+BEGIN FORCE 713 {configparams force-mem-accesses}
+RESULT FORCE 715 0
+BEGIN SELECT_PL 715 {targets 4}
+RESULT SELECT_PL 715 {}
+BEGIN EOS 716 {fpga -state}
+RESULT EOS 746 {FPGA is not configured}
+BEGIN SELECT_APU 746 {targets 1}
+RESULT SELECT_APU 747 {}
+BEGIN BOOT 747 {mrd -address-space AP0 -size w 0xf800025c 1}
+RESULT BOOT 761 {F800025C:   00000000
+}
+BEGIN REBOOT 761 {mrd -address-space AP0 -size w 0xf8000258 1}
+RESULT REBOOT 763 {F8000258:   60400002
+}
+BEGIN LOCK 763 {mrd -address-space AP0 -size w 0xf800000c 1}
+RESULT LOCK 765 {F800000C:   00000000
+}
+BEGIN RESET 765 {mrd -address-space AP0 -size w 0xf8000240 1}
+RESULT RESET 766 {F8000240:   01F33F0F
+}
+BEGIN LEVEL 766 {mrd -address-space AP0 -size w 0xf8000900 1}
+RESULT LEVEL 768 {F8000900:   00000000
+}
+BEGIN A9 768 {mrd -address-space AP0 -size w 0xf8000244 1}
+RESULT A9 770 {F8000244:   00000000
+}
+BEGIN OCM 770 {mrd -address-space AP0 -size w 0xf8000910 1}
+RESULT OCM 772 {F8000910:   00000018
+}
+BEGIN IOPLL 773 {mrd -address-space AP0 -size w 0xf8000108 1}
+RESULT IOPLL 774 {F8000108:   00036008
+}
+BEGIN PLL 774 {mrd -address-space AP0 -size w 0xf800010c 1}
+RESULT PLL 775 {F800010C:   0000003F
+}
+BEGIN FCLK 776 {mrd -address-space AP0 -size w 0xf8000170 1}
+RESULT FCLK 777 {F8000170:   00300600
+}
+BEGIN THRCTRL 778 {mrd -address-space AP0 -size w 0xf8000174 1}
+RESULT THRCTRL 779 {F8000174:   00000000
+}
+BEGIN THRCNT 780 {mrd -address-space AP0 -size w 0xf8000178 1}
+RESULT THRCNT 781 {F8000178:   00000000
+}
+BEGIN PCAPCLK 782 {mrd -address-space AP0 -size w 0xf8000168 1}
+RESULT PCAPCLK 784 {F8000168:   00000901
+}
+AFTER_PS lock=00000000 reboot=60400002 reset=01f33f0f level=00000000 a9=00000000 io=00036008 pll=0000003f fclk=00300600
+BEGIN DEVCFG_CTRL 785 {mrd -address-space AP0 -size w 0xf8007000 1}
+RESULT DEVCFG_CTRL 802 {F8007000:   4E00E07F
+}
+BEGIN INT_STS 802 {mrd -address-space AP0 -size w 0xf800700c 1}
+RESULT INT_STS 804 {F800700C:   A802000B
+}
+BEGIN DDR_MODE 804 {mrd -address-space AP0 -size w 0xf8006054 1}
+RESULT DDR_MODE 806 {F8006054:   00000001
+}
+AFTER_PS_STATUS devcfg=4e00e07f int_sts=a802000b ddr=00000001
+BEGIN DDR_PROBE1 807 {mrd -address-space AP0 -size w 0x00100000 1}
+RESULT DDR_PROBE1 809 {  100000:   AA55AA55
+}
+BEGIN DDR_PROBE2 809 {mrd -address-space AP0 -size w 0x00200000 1}
+RESULT DDR_PROBE2 812 {  200000:   AA55AA55
+}
+DDR_WITNESS first=aa55aa55 second=aa55aa55
+BEGIN TARGETS 812 {targets 2}
+RESULT TARGETS 813 {}
+BEGIN BPLIST 813 bplist
+RESULT BPLIST 814 {
+No breakpoints currently set from this session
+}
+BEGIN STATE 1823 state
+RESULT STATE 1842 {Stopped: (Hardware Breakpoint)}
+BEGIN STATE 1843 state
+RESULT STATE 1848 {Stopped: (Hardware Breakpoint)}
+BEGIN RRD 1848 {rrd -no-bits pc}
+RESULT RRD 1861 {pc: 0000e34c
+}
+BEGIN RRD 1862 {rrd -no-bits r3}
+RESULT RRD 1865 {r3: f8007000
+}
+OBSERVED_EXISTING_PC_BEFORE_PCFG_DONE pc=0000e34c
+BEGIN MRD 1866 {mrd -address-space PA 0xf800000c 1}
+RESULT MRD 1869 {F800000C:   00000000
+}
+BEGIN MRD 1869 {mrd -address-space PA 0xf8000258 1}
+RESULT MRD 1871 {F8000258:   60400002
+}
+FSBL_MID REBOOT_STATUS=60400002 LOCKSTA=0
+BEGIN MRD 1871 {mrd -address-space PA 0xf8000174 1}
+RESULT MRD 1892 {F8000174:   00000000
+}
+BEGIN MRD 1892 {mrd -address-space PA 0xf800025c 1}
+RESULT MRD 1898 {F800025C:   00000000
+}
+BEGIN MRD 1899 {mrd -address-space PA 0xf8000244 1}
+RESULT MRD 1900 {F8000244:   00000000
+}
+BEGIN MRD 1900 {mrd -address-space PA 0xf8000170 1}
+RESULT MRD 1902 {F8000170:   00300600
+}
+BEGIN MRD 1902 {mrd -address-space PA 0xf8000108 1}
+RESULT MRD 1904 {F8000108:   00036008
+}
+BEGIN MRD 1905 {mrd -address-space PA 0xf800010c 1}
+RESULT MRD 1907 {F800010C:   0000003F
+}
+BEGIN MRD 1908 {mrd -address-space PA 0xf8000178 1}
+RESULT MRD 1910 {F8000178:   00000000
+}
+BEGIN MRD 1910 {mrd -address-space PA 0xf8006054 1}
+RESULT MRD 1911 {F8006054:   00000001
+}
+BEGIN MRD 1912 {mrd -address-space PA 0xf8000240 1}
+RESULT MRD 1914 {F8000240:   01F33F0F
+}
+BEGIN MRD 1914 {mrd -address-space PA 0xf8000900 1}
+RESULT MRD 1916 {F8000900:   00000000
+}
+BEGIN MRD 1916 {mrd -address-space PA 0xf8007000 1}
+RESULT MRD 1918 {F8007000:   4E00E07F
+}
+BEGIN MRD 1918 {mrd -address-space PA 0xf800700c 1}
+RESULT MRD 1920 {F800700C:   A802000B
+}
+PS_COLD_STAGE reset=01f33f0f shifters=00000000 devcfg_ctrl=4e00e07f int_sts=a802000b fclk0_nominal_hz=99999999
+BEGIN BPLIST 1920 bplist
+RESULT BPLIST 1920 {
+No breakpoints currently set from this session
+}
+BEGIN STATE 1920 state
+RESULT STATE 1940 {Stopped: (Hardware Breakpoint)}
+BEGIN RRD 1940 {rrd -no-bits pc}
+RESULT RRD 1945 {pc: 0000e34c
+}
+BEGIN RRD 1946 {rrd -no-bits r3}
+RESULT RRD 1948 {r3: f8007000
+}
+BEGIN RRD 1948 {rrd -no-bits cp15 2}
+RESULT RRD 1957 {ttbcr: 00000000  ttbr0: 0001405b  ttbr1: 00010000
+}
+BEGIN RRD 1957 {rrd -no-bits cp15 3}
+RESULT RRD 1959 {dacr: ffffffff
+}
+BEGIN RRD 1960 {rrd -no-bits cp15 1}
+RESULT RRD 1967 {actlr: 00000047  cpacr: 00f00000  nsacr: 00000000    scr: 00000000
+sctlr: 08c51879   sder: 00000000    vcr: 00000000
+}
+BEGIN MRD 1968 {mrd -address-space PA 0x00014000 1}
+RESULT MRD 1974 {   14000:   00015DE6
+}
+BEGIN MRD 1975 {mrd -address-space PA 0x00017e00 1}
+RESULT MRD 1980 {   17E00:   F8000C06
+}
+BEGIN MRD 1980 {mrd 0xe34c 1}
+RESULT MRD 1982 {    E34C:   E593300C
+}
+BEGIN MRD 1982 {mrd 0xe350 1}
+RESULT MRD 1983 {    E350:   E3130004
+}
+BEGIN MRD 1984 {mrd 0xe354 1}
+RESULT MRD 1985 {    E354:   1A000015
+}
+BEGIN MRD 1985 {mrd 0xe3b0 1}
+RESULT MRD 1986 {    E3B0:   EBFFD208
+}
+BEGIN MRD 1987 {mrd -address-space PA 0xf800025c 1}
+RESULT MRD 1988 {F800025C:   00000000
+}
+BEGIN MRD 1989 {mrd -address-space PA 0xf8000244 1}
+RESULT MRD 1991 {F8000244:   00000000
+}
+BEGIN MRD 1991 {mrd -address-space PA 0xf8000170 1}
+RESULT MRD 1992 {F8000170:   00300600
+}
+BEGIN MRD 1993 {mrd -address-space PA 0xf8000108 1}
+RESULT MRD 1994 {F8000108:   00036008
+}
+BEGIN MRD 1995 {mrd -address-space PA 0xf800010c 1}
+RESULT MRD 1996 {F800010C:   0000003F
+}
+BEGIN MRD 1997 {mrd -address-space PA 0xf8000178 1}
+RESULT MRD 1999 {F8000178:   00000000
+}
+BEGIN MRD 1999 {mrd -address-space PA 0xf8006054 1}
+RESULT MRD 2000 {F8006054:   00000001
+}
+BEGIN MRD 2001 {mrd -address-space PA 0xf8000240 1}
+RESULT MRD 2002 {F8000240:   01F33F0F
+}
+BEGIN MRD 2003 {mrd -address-space PA 0xf8000900 1}
+RESULT MRD 2013 {F8000900:   00000000
+}
+BEGIN MRD 2014 {mrd -address-space PA 0xf8007000 1}
+RESULT MRD 2015 {F8007000:   4E00E07F
+}
+BEGIN MRD 2016 {mrd -address-space PA 0xf800700c 1}
+RESULT MRD 2017 {F800700C:   A802000B
+}
+PS_COLD_STAGE reset=01f33f0f shifters=00000000 devcfg_ctrl=4e00e07f int_sts=a802000b fclk0_nominal_hz=99999999
+BEGIN BPLIST 2018 bplist
+RESULT BPLIST 2018 {
+No breakpoints currently set from this session
+}
+FSBL_COLD_OK
+BEGIN TARGETS 2019 {targets 4}
+RESULT TARGETS 2019 {}
+BEGIN FPGA 2019 {fpga -state}
+RESULT FPGA 2059 {FPGA is not configured}
+BEGIN TARGETS 2060 {targets 2}
+RESULT TARGETS 2060 {}
+BEGIN BPLIST 2061 bplist
+RESULT BPLIST 2061 {
+No breakpoints currently set from this session
+}
+BEGIN MRD 2061 {mrd -address-space PA 0xf800025c 1}
+RESULT MRD 2075 {F800025C:   00000000
+}
+BEGIN MRD 2075 {mrd -address-space PA 0xf8000170 1}
+RESULT MRD 2081 {F8000170:   00300600
+}
+BEGIN MRD 2081 {mrd -address-space PA 0xf8000108 1}
+RESULT MRD 2083 {F8000108:   00036008
+}
+BEGIN MRD 2083 {mrd -address-space PA 0xf800010c 1}
+RESULT MRD 2085 {F800010C:   0000003F
+}
+BEGIN MRD 2085 {mrd -address-space PA 0xf8000178 1}
+RESULT MRD 2086 {F8000178:   00000000
+}
+BEGIN MRD 2087 {mrd -address-space PA 0xf8006054 1}
+RESULT MRD 2087 {F8006054:   00000001
+}
+BEGIN MRD 2088 {mrd -address-space PA 0xf8000910 1}
+RESULT MRD 2089 {F8000910:   00000018
+}
+BEGIN MRD 2090 {mrd -address-space PA 0xf8005000 1}
+RESULT MRD 2091 {F8005000:   000001C0
+}
+BEGIN MRD 2091 {mrd -address-space PA 0xf800000c 1}
+RESULT MRD 2093 {F800000C:   00000000
+}
+BEGIN MRD 2093 {mrd -address-space PA 0xf8000240 1}
+RESULT MRD 2095 {F8000240:   01F33F0F
+}
+BEGIN MRD 2095 {mrd -address-space PA 0xf8000900 1}
+RESULT MRD 2097 {F8000900:   00000000
+}
+BEGIN MRD 2097 {mrd -address-space PA 0xf800700c 1}
+RESULT MRD 2099 {F800700C:   A802000B
+}
+BEGIN STATE 2099 state
+RESULT STATE 2100 {Stopped: (Hardware Breakpoint)}
+BEGIN RRD 2100 {rrd -no-bits pc}
+RESULT RRD 2101 {pc: 0000e34c
+}
+BEGIN RRD 2102 {rrd -no-bits r3}
+RESULT RRD 2103 {r3: f8007000
+}
+BEGIN RRD 2103 {rrd -no-bits cp15 2}
+RESULT RRD 2127 {ttbcr: 00000000  ttbr0: 0001405b  ttbr1: 00010000
+}
+BEGIN RRD 2128 {rrd -no-bits cp15 3}
+RESULT RRD 2132 {dacr: ffffffff
+}
+BEGIN RRD 2133 {rrd -no-bits cp15 1}
+RESULT RRD 2139 {actlr: 00000047  cpacr: 00f00000  nsacr: 00000000    scr: 00000000
+sctlr: 08c51879   sder: 00000000    vcr: 00000000
+}
+BEGIN MRD 2139 {mrd -address-space PA 0x00014000 1}
+RESULT MRD 2143 {   14000:   00015DE6
+}
+BEGIN MRD 2143 {mrd -address-space PA 0x00017e00 1}
+RESULT MRD 2145 {   17E00:   F8000C06
+}
+BEGIN MRD 2145 {mrd 0xe34c 1}
+RESULT MRD 2147 {    E34C:   E593300C
+}
+BEGIN MRD 2148 {mrd 0xe350 1}
+RESULT MRD 2150 {    E350:   E3130004
+}
+BEGIN MRD 2150 {mrd 0xe354 1}
+RESULT MRD 2151 {    E354:   1A000015
+}
+BEGIN MRD 2151 {mrd 0xe3b0 1}
+RESULT MRD 2153 {    E3B0:   EBFFD208
+}
+BEGIN MRD 2153 {mrd -address-space PA 0xf800025c 1}
+RESULT MRD 2155 {F800025C:   00000000
+}
+BEGIN MRD 2155 {mrd -address-space PA 0xf8000244 1}
+RESULT MRD 2179 {F8000244:   00000000
+}
+BEGIN MRD 2179 {mrd -address-space PA 0xf8000170 1}
+RESULT MRD 2184 {F8000170:   00300600
+}
+BEGIN MRD 2185 {mrd -address-space PA 0xf8000108 1}
+RESULT MRD 2186 {F8000108:   00036008
+}
+BEGIN MRD 2187 {mrd -address-space PA 0xf800010c 1}
+RESULT MRD 2188 {F800010C:   0000003F
+}
+BEGIN MRD 2189 {mrd -address-space PA 0xf8000178 1}
+RESULT MRD 2191 {F8000178:   00000000
+}
+BEGIN MRD 2191 {mrd -address-space PA 0xf8006054 1}
+RESULT MRD 2192 {F8006054:   00000001
+}
+BEGIN MRD 2192 {mrd -address-space PA 0xf8000240 1}
+RESULT MRD 2194 {F8000240:   01F33F0F
+}
+BEGIN MRD 2194 {mrd -address-space PA 0xf8000900 1}
+RESULT MRD 2195 {F8000900:   00000000
+}
+BEGIN MRD 2196 {mrd -address-space PA 0xf8007000 1}
+RESULT MRD 2198 {F8007000:   4E00E07F
+}
+BEGIN MRD 2198 {mrd -address-space PA 0xf800700c 1}
+RESULT MRD 2200 {F800700C:   A802000B
+}
+PS_COLD_STAGE reset=01f33f0f shifters=00000000 devcfg_ctrl=4e00e07f int_sts=a802000b fclk0_nominal_hz=99999999
+BEGIN BPLIST 2200 bplist
+RESULT BPLIST 2200 {
+No breakpoints currently set from this session
+}
+BEGIN MRD 2201 {mrd 0xe358 1}
+RESULT MRD 2202 {    E358:   E3A0333E
+}
+BEGIN MRD 2202 {mrd 0xe35c 1}
+RESULT MRD 2204 {    E35C:   E307167B
+}
+BEGIN MRD 2204 {mrd 0xe360 1}
+RESULT MRD 2205 {    E360:   E5932258
+}
+BEGIN MRD 2206 {mrd 0xe364 1}
+RESULT MRD 2207 {    E364:   E347167B
+}
+BEGIN MRD 2208 {mrd 0xe368 1}
+RESULT MRD 2225 {    E368:   E3C2220F
+}
+BEGIN MRD 2226 {mrd 0xe36c 1}
+RESULT MRD 2231 {    E36C:   E5832258
+}
+BEGIN MRD 2232 {mrd 0xe370 1}
+RESULT MRD 2234 {    E370:   E5831004
+}
+BEGIN MRD 2234 {mrd 0xe374 1}
+RESULT MRD 2235 {    E374:   EB000013
+}
+BEGIN STPI 2236 {stpi -timeout 3000}
+RESULT STPI 2259 {}
+BEGIN STATE 2260 state
+RESULT STATE 2269 {Stopped: (Step)}
+BEGIN RRD 2269 {rrd -no-bits pc}
+RESULT RRD 2270 {pc: 0000e350
+}
+BEGIN RRD 2271 {rrd -no-bits r3}
+RESULT RRD 2273 {r3: a802000b
+}
+FSBL_STEP pc=0000e350 r3=a802000b
+BEGIN STPI 2273 {stpi -timeout 3000}
+RESULT STPI 2309 {}
+BEGIN STATE 2310 state
+RESULT STATE 2310 {Stopped: (Step)}
+BEGIN RRD 2310 {rrd -no-bits pc}
+RESULT RRD 2311 {pc: 0000e354
+}
+BEGIN RRD 2312 {rrd -no-bits cpsr}
+RESULT RRD 2319 {cpsr: 4000005f
+}
+FSBL_STEP pc=0000e354 cpsr=4000005f
+BEGIN STPI 2320 {stpi -timeout 3000}
+RESULT STPI 2377 {}
+BEGIN STATE 2377 state
+RESULT STATE 2377 {Stopped: (Step)}
+BEGIN RRD 2378 {rrd -no-bits pc}
+RESULT RRD 2379 {pc: 0000e358
+}
+FSBL_STEP pc=0000e358
+BEGIN STPI 2379 {stpi -timeout 3000}
+RESULT STPI 2426 {}
+BEGIN STATE 2426 state
+RESULT STATE 2427 {Stopped: (Step)}
+BEGIN RRD 2427 {rrd -no-bits pc}
+RESULT RRD 2428 {pc: 0000e35c
+}
+FSBL_TRACE pc=0000e35c
+BEGIN STPI 2429 {stpi -timeout 3000}
+RESULT STPI 2493 {}
+BEGIN STATE 2493 state
+RESULT STATE 2494 {Stopped: (Step)}
+BEGIN RRD 2494 {rrd -no-bits pc}
+RESULT RRD 2495 {pc: 0000e360
+}
+FSBL_TRACE pc=0000e360
+BEGIN STPI 2496 {stpi -timeout 3000}
+RESULT STPI 2537 {}
+BEGIN STATE 2538 state
+RESULT STATE 2538 {Stopped: (Step)}
+BEGIN RRD 2539 {rrd -no-bits pc}
+RESULT RRD 2540 {pc: 0000e364
+}
+FSBL_TRACE pc=0000e364
+BEGIN STPI 2541 {stpi -timeout 3000}
+RESULT STPI 2574 {}
+BEGIN STATE 2574 state
+RESULT STATE 2575 {Stopped: (Step)}
+BEGIN RRD 2575 {rrd -no-bits pc}
+RESULT RRD 2576 {pc: 0000e368
+}
+FSBL_TRACE pc=0000e368
+BEGIN STPI 2577 {stpi -timeout 3000}
+RESULT STPI 2624 {}
+BEGIN STATE 2624 state
+RESULT STATE 2625 {Stopped: (Step)}
+BEGIN RRD 2625 {rrd -no-bits pc}
+RESULT RRD 2626 {pc: 0000e36c
+}
+FSBL_TRACE pc=0000e36c
+BEGIN RRD 2627 {rrd -no-bits r3}
+RESULT RRD 2628 {r3: f8000000
+}
+BEGIN RRD 2628 {rrd -no-bits r2}
+RESULT RRD 2629 {r2: 00400002
+}
+BEGIN STPI 2630 {stpi -timeout 3000}
+RESULT STPI 2685 {}
+BEGIN STATE 2685 state
+RESULT STATE 2686 {Stopped: (Step)}
+BEGIN RRD 2686 {rrd -no-bits pc}
+RESULT RRD 2687 {pc: 0000e370
+}
+FSBL_TRACE pc=0000e370
+BEGIN RRD 2688 {rrd -no-bits r3}
+RESULT RRD 2689 {r3: f8000000
+}
+BEGIN RRD 2690 {rrd -no-bits r1}
+RESULT RRD 2691 {r1: 767b767b
+}
+BEGIN STPI 2692 {stpi -timeout 3000}
+RESULT STPI 2752 {}
+BEGIN STATE 2752 state
+RESULT STATE 2753 {Stopped: (Step)}
+BEGIN RRD 2754 {rrd -no-bits pc}
+RESULT RRD 2756 {pc: 0000e374
+}
+FSBL_TRACE pc=0000e374
+BEGIN STPI 2757 {stpi -timeout 3000}
+RESULT STPI 2807 {}
+BEGIN STATE 2807 state
+RESULT STATE 2808 {Stopped: (Step)}
+BEGIN RRD 2809 {rrd -no-bits pc}
+RESULT RRD 2811 {pc: 0000e3c8
+}
+FSBL_TRACE pc=0000e3c8
+BEGIN MRD 2812 {mrd -address-space PA 0xf8000258 1}
+RESULT MRD 2816 {F8000258:   00400002
+}
+BEGIN MRD 2817 {mrd -address-space PA 0xf800000c 1}
+RESULT MRD 2820 {F800000C:   00000001
+}
+BEGIN STATE 2821 state
+RESULT STATE 2821 {Stopped: (Step)}
+BEGIN RRD 2822 {rrd -no-bits pc}
+RESULT RRD 2824 {pc: 0000e3c8
+}
+OBSERVED_EXIT_PC_LOCKED pc=0000e3c8 LOCKSTA=1 REBOOT_STATUS=00400002
+BEGIN TARGETS 2825 {targets 4}
+RESULT TARGETS 2825 {}
+BEGIN FPGA 2826 {fpga -state}
+RESULT FPGA 2859 {FPGA is not configured}
+BEGIN TARGETS 2859 {targets 2}
+RESULT TARGETS 2860 {}
+BEGIN BPLIST 2860 bplist
+RESULT BPLIST 2861 {
+No breakpoints currently set from this session
+}
+BEGIN MRD 2862 {mrd -address-space PA 0xf800025c 1}
+RESULT MRD 2877 {F800025C:   00000000
+}
+BEGIN MRD 2878 {mrd -address-space PA 0xf8000170 1}
+RESULT MRD 2884 {F8000170:   00300600
+}
+BEGIN MRD 2884 {mrd -address-space PA 0xf8000108 1}
+RESULT MRD 2886 {F8000108:   00036008
+}
+BEGIN MRD 2886 {mrd -address-space PA 0xf800010c 1}
+RESULT MRD 2889 {F800010C:   0000003F
+}
+BEGIN MRD 2889 {mrd -address-space PA 0xf8000178 1}
+RESULT MRD 2891 {F8000178:   00000000
+}
+BEGIN MRD 2891 {mrd -address-space PA 0xf8006054 1}
+RESULT MRD 2892 {F8006054:   00000001
+}
+BEGIN MRD 2893 {mrd -address-space PA 0xf8000910 1}
+RESULT MRD 2894 {F8000910:   00000018
+}
+BEGIN MRD 2894 {mrd -address-space PA 0xf8005000 1}
+RESULT MRD 2896 {F8005000:   000001C0
+}
+BEGIN MRD 2896 {mrd -address-space PA 0xf800000c 1}
+RESULT MRD 2898 {F800000C:   00000001
+}
+BEGIN MRD 2898 {mrd -address-space PA 0xf8000240 1}
+RESULT MRD 2900 {F8000240:   01F33F0F
+}
+BEGIN MRD 2900 {mrd -address-space PA 0xf8000900 1}
+RESULT MRD 2902 {F8000900:   00000000
+}
+BEGIN MRD 2902 {mrd -address-space PA 0xf800700c 1}
+RESULT MRD 2903 {F800700C:   A802000B
+}
+BEGIN STATE 2904 state
+RESULT STATE 2904 {Stopped: (Step)}
+BEGIN RRD 2904 {rrd -no-bits pc}
+RESULT RRD 2906 {pc: 0000e3c8
+}
+BEGIN RRD 2906 {rrd -no-bits cpsr}
+RESULT RRD 2923 {cpsr: 4000005f
+}
+BEGIN RRD 2924 {rrd -no-bits sp}
+RESULT RRD 2927 {sp: ffff5ff0
+}
+BEGIN RRD 2927 {rrd -no-bits cp15 1}
+RESULT RRD 2932 {actlr: 00000047  cpacr: 00f00000  nsacr: 00000000    scr: 00000000
+sctlr: 08c51879   sder: 00000000    vcr: 00000000
+}
+BEGIN MRD 2933 {mrd -address-space PA 0xe3c8 1}
+RESULT MRD 2935 {    E3C8:   EE070F15
+}
+BEGIN MRD 2935 {mrd -address-space PA 0xe3cc 1}
+RESULT MRD 2937 {    E3CC:   EE070FD5
+}
+BEGIN MRD 2937 {mrd -address-space PA 0xe3d0 1}
+RESULT MRD 2939 {    E3D0:   F57FF04F
+}
+BEGIN MRD 2939 {mrd -address-space PA 0xe3d4 1}
+RESULT MRD 2941 {    E3D4:   F57FF06F
+}
+BEGIN MRD 2941 {mrd -address-space PA 0xe3d8 1}
+RESULT MRD 2942 {    E3D8:   E3A04000
+}
+BEGIN MRD 2943 {mrd -address-space PA 0xe3dc 1}
+RESULT MRD 2944 {    E3DC:   EE014F10
+}
+BEGIN MRD 2944 {mrd -address-space PA 0xe3e0 1}
+RESULT MRD 2946 {    E3E0:   F57FF06F
+}
+BEGIN MRD 2946 {mrd -address-space PA 0xe3e4 1}
+RESULT MRD 2948 {    E3E4:   E320F002
+}
+BEGIN MRD 2948 {mrd 0xf8f02100 1}
+RESULT MRD 2949 {F8F02100:   00000000
+}
+BEGIN RRD 2950 {rrd -no-bits cp15 2}
+RESULT RRD 2956 {ttbcr: 00000000  ttbr0: 0001405b  ttbr1: 00010000
+}
+BEGIN RRD 2957 {rrd -no-bits cp15 3}
+RESULT RRD 2961 {dacr: ffffffff
+}
+BEGIN MRD 2961 {mrd -address-space PA 0x00014000 1}
+RESULT MRD 2964 {   14000:   00015DE6
+}
+TAIL_TRANSLATION ttbr0=0001405b ttbcr=00000000 dacr=ffffffff descriptor=00015de6
+BEGIN MRD 2965 {mrd -address-space PA 0xf8000244 1}
+RESULT MRD 2966 {F8000244:   00000000
+}
+BEGIN RRD 2966 {rrd -no-bits cp15 1}
+RESULT RRD 2970 {actlr: 00000047  cpacr: 00f00000  nsacr: 00000000    scr: 00000000
+sctlr: 08c51879   sder: 00000000    vcr: 00000000
+}
+BEGIN MRD 2970 {mrd -address-space PA 0x00017e3c 1}
+RESULT MRD 2972 {   17E3C:   F8F00C06
+}
+BEGIN MRD 2973 {mrd -address-space PA 0xf800025c 1}
+RESULT MRD 2974 {F800025C:   00000000
+}
+BEGIN MRD 2975 {mrd -address-space PA 0xf8000910 1}
+RESULT MRD 2976 {F8000910:   00000018
+}
+BEGIN MRD 2976 {mrd -address-space PA 0xf8006054 1}
+RESULT MRD 2977 {F8006054:   00000001
+}
+BEGIN MRD 2977 {mrd -address-space PA 0xf8000170 1}
+RESULT MRD 2979 {F8000170:   00300600
+}
+BEGIN MRD 2979 {mrd -address-space PA 0xf8000108 1}
+RESULT MRD 2981 {F8000108:   00036008
+}
+BEGIN MRD 2981 {mrd -address-space PA 0xf800010c 1}
+RESULT MRD 2983 {F800010C:   0000003F
+}
+BEGIN MRD 2983 {mrd -address-space PA 0xf8000178 1}
+RESULT MRD 2984 {F8000178:   00000000
+}
+BEGIN MRD 2984 {mrd 0xf8f00000 1}
+RESULT MRD 2990 {F8F00000:   00000003
+}
+BEGIN MRD 2991 {mrd 0xf8f00004 1}
+RESULT MRD 2996 {F8F00004:   00000511
+}
+BEGIN MRD 2996 {mrd 0xf8f00040 1}
+RESULT MRD 2998 {F8F00040:   00100000
+}
+BEGIN MRD 2998 {mrd 0xf8f00044 1}
+RESULT MRD 2999 {F8F00044:   FFE00000
+}
+BEGIN MRD 3000 {mrd 0xf8f02100 1}
+RESULT MRD 3001 {F8F02100:   00000000
+}
+BEGIN MRD 3001 {mrd -address-space PA 0xf8000244 1}
+RESULT MRD 3002 {F8000244:   00000000
+}
+BEGIN MRD 3003 {mrd -address-space PA 0xf8005000 1}
+RESULT MRD 3004 {F8005000:   000001C0
+}
+BEGIN MRD 3004 {mrd 0xf8f00628 1}
+RESULT MRD 3006 {F8F00628:   00000000
+}
+BEGIN MRD 3006 {mrd -address-space PA 0xf8007014 1}
+RESULT MRD 3008 {F8007014:   40000A30
+}
+BEGIN MRD 3008 {mrd -address-space PA 0xf8003000 1}
+RESULT MRD 3009 {F8003000:   00000000
+}
+BEGIN MRD 3010 {mrd -address-space PA 0xf8003d00 1}
+RESULT MRD 3011 {F8003D00:   00000000
+}
+BEGIN MRD 3011 {mrd -address-space PA 0xf8003e00 1}
+RESULT MRD 3013 {F8003E00:   001E3071
+}
+BEGIN MRD 3013 {mrd -address-space PA 0xf8003100 1}
+RESULT MRD 3015 {F8003100:   00000000
+}
+BEGIN MRD 3015 {mrd -address-space PA 0xf8003108 1}
+RESULT MRD 3016 {F8003108:   00000000
+}
+BEGIN MRD 3017 {mrd -address-space PA 0xf8003110 1}
+RESULT MRD 3018 {F8003110:   00000000
+}
+BEGIN MRD 3018 {mrd -address-space PA 0xf8003118 1}
+RESULT MRD 3032 {F8003118:   00000000
+}
+BEGIN MRD 3033 {mrd -address-space PA 0xf8003120 1}
+RESULT MRD 3038 {F8003120:   00000000
+}
+BEGIN MRD 3038 {mrd -address-space PA 0xf8003128 1}
+RESULT MRD 3040 {F8003128:   00000000
+}
+BEGIN MRD 3041 {mrd -address-space PA 0xf8003130 1}
+RESULT MRD 3043 {F8003130:   00000000
+}
+BEGIN MRD 3043 {mrd -address-space PA 0xf8003138 1}
+RESULT MRD 3044 {F8003138:   00000000
+}
+PS_QUIET_RAW swdt=000001c0 awdt0=00000000 devcfg=40000a30 dmac_ds=00000000 dmac_dbg=00000000 dmac_cr0=001e3071 dmac_cs=00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000
+FSBL_STEP pc=0000e3c8 LOCKSTA=1 REBOOT_STATUS_high=0
+FSBL_EXIT_STOPPED_BEFORE_FIRST_INSTRUCTION pc=0000e3c8
+BEGIN DISCONNECT 3045 disconnect
+RESULT DISCONNECT 3046 {}
+DISCONNECTED
+FSBL_PATH_OK

@@ -1,0 +1,115 @@
+BEGIN CONNECT 1 {connect -url tcp:localhost:3121}
+RESULT CONNECT 22 tcfchan#0
+BEGIN TAP 25 {jtag targets -target-properties}
+RESULT TAP 961 {{target_ctx jsn-JTAG-HS1-210512180081 level 0 node_id 1 is_open 1 is_active 1 is_current 0 name {Digilent JTAG-HS1 210512180081} jtag_cable_name {Digilent JTAG-HS1 210512180081} state {} jtag_cable_manufacturer Digilent jtag_cable_product JTAG-HS1 jtag_cable_serial 210512180081} {target_ctx jsn-JTAG-HS1-210512180081-4ba00477-0 level 1 node_id 2 is_open 1 is_active 1 is_current 0 name arm_dap jtag_cable_name {Digilent JTAG-HS1 210512180081} state {} jtag_cable_manufacturer Digilent jtag_cable_product JTAG-HS1 jtag_cable_serial 210512180081 idcode 4ba00477 irlen 4} {target_ctx jsn-JTAG-HS1-210512180081-23727093-0 level 1 node_id 3 is_open 1 is_active 1 is_current 0 name xc7z020 jtag_cable_name {Digilent JTAG-HS1 210512180081} state {} jtag_cable_manufacturer Digilent jtag_cable_product JTAG-HS1 jtag_cable_serial 210512180081 idcode 23727093 irlen 6 is_fpga 1}}
+BEGIN ALL 962 {targets -target-properties}
+RESULT ALL 969 {{target_ctx JTAG-jsn-JTAG-HS1-210512180081-4ba00477-0 target_id 1 level 0 name APU parent_ctx {} parent {} state_reason {} is_current 0 bscan {} jtag_device_id 2 jtag_device_ctx jsn-JTAG-HS1-210512180081-4ba00477-0 jtag_device_name arm_dap jtag_cable_id 1 jtag_cable_ctx jsn-JTAG-HS1-210512180081 jtag_cable_name {Digilent JTAG-HS1 210512180081} jtag_device_index 0 jtag_cable_manufacturer Digilent jtag_cable_product JTAG-HS1 jtag_cable_serial 210512180081} {target_ctx JTAG-jsn-JTAG-HS1-210512180081-4ba00477-0.0 target_id 2 level 1 name {ARM Cortex-A9 MPCore #0} parent_ctx JTAG-jsn-JTAG-HS1-210512180081-4ba00477-0 parent APU state_reason Running is_current 0 bscan {} jtag_device_id 2 jtag_device_ctx jsn-JTAG-HS1-210512180081-4ba00477-0 jtag_device_name arm_dap jtag_cable_id 1 jtag_cable_ctx jsn-JTAG-HS1-210512180081 jtag_cable_name {Digilent JTAG-HS1 210512180081} jtag_device_index 0 jtag_cable_manufacturer Digilent jtag_cable_product JTAG-HS1 jtag_cable_serial 210512180081 suspended 0} {target_ctx JTAG-jsn-JTAG-HS1-210512180081-4ba00477-0.1 target_id 3 level 1 name {ARM Cortex-A9 MPCore #1} parent_ctx JTAG-jsn-JTAG-HS1-210512180081-4ba00477-0 parent APU state_reason Running is_current 0 bscan {} jtag_device_id 2 jtag_device_ctx jsn-JTAG-HS1-210512180081-4ba00477-0 jtag_device_name arm_dap jtag_cable_id 1 jtag_cable_ctx jsn-JTAG-HS1-210512180081 jtag_cable_name {Digilent JTAG-HS1 210512180081} jtag_device_index 0 jtag_cable_manufacturer Digilent jtag_cable_product JTAG-HS1 jtag_cable_serial 210512180081 suspended 0} {target_ctx JTAG-jsn-JTAG-HS1-210512180081-23727093-0 target_id 4 level 0 name xc7z020 parent_ctx {} parent {} state_reason {} is_current 0 bscan {} jtag_device_id 3 jtag_device_ctx jsn-JTAG-HS1-210512180081-23727093-0 jtag_device_name xc7z020 jtag_cable_id 1 jtag_cable_ctx jsn-JTAG-HS1-210512180081 jtag_cable_name {Digilent JTAG-HS1 210512180081} jtag_device_index 1 jtag_cable_manufacturer Digilent jtag_cable_product JTAG-HS1 jtag_cable_serial 210512180081}}
+COUNT ALL 4
+ROW ALL {name APU jtag_cable_serial 210512180081 target_id 1 state_reason {} jtag_device_ctx jsn-JTAG-HS1-210512180081-4ba00477-0}
+ROW ALL {name {ARM Cortex-A9 MPCore #0} jtag_cable_serial 210512180081 target_id 2 state_reason Running suspended 0 jtag_device_ctx jsn-JTAG-HS1-210512180081-4ba00477-0}
+ROW ALL {name {ARM Cortex-A9 MPCore #1} jtag_cable_serial 210512180081 target_id 3 state_reason Running suspended 0 jtag_device_ctx jsn-JTAG-HS1-210512180081-4ba00477-0}
+ROW ALL {name xc7z020 jtag_cable_serial 210512180081 target_id 4 state_reason {} jtag_device_ctx jsn-JTAG-HS1-210512180081-23727093-0}
+BEGIN CPU0 970 {targets -target-properties -filter {name =~ "*Cortex-A9*#0"}}
+RESULT CPU0 1238 {{target_ctx JTAG-jsn-JTAG-HS1-210512180081-4ba00477-0.0 target_id 2 level 1 name {ARM Cortex-A9 MPCore #0} parent_ctx JTAG-jsn-JTAG-HS1-210512180081-4ba00477-0 parent APU state_reason Running is_current 0 bscan {} jtag_device_id 2 jtag_device_ctx jsn-JTAG-HS1-210512180081-4ba00477-0 jtag_device_name arm_dap jtag_cable_id 1 jtag_cable_ctx jsn-JTAG-HS1-210512180081 jtag_cable_name {Digilent JTAG-HS1 210512180081} jtag_device_index 0 jtag_cable_manufacturer Digilent jtag_cable_product JTAG-HS1 jtag_cable_serial 210512180081 suspended 0}}
+COUNT CPU0 1
+ROW CPU0 {name {ARM Cortex-A9 MPCore #0} jtag_cable_serial 210512180081 target_id 2 state_reason Running suspended 0 jtag_device_ctx jsn-JTAG-HS1-210512180081-4ba00477-0}
+BEGIN APU 1239 {targets -target-properties -filter {name == "APU"}}
+RESULT APU 1251 {{target_ctx JTAG-jsn-JTAG-HS1-210512180081-4ba00477-0 target_id 1 level 0 name APU parent_ctx {} parent {} state_reason {} is_current 0 bscan {} jtag_device_id 2 jtag_device_ctx jsn-JTAG-HS1-210512180081-4ba00477-0 jtag_device_name arm_dap jtag_cable_id 1 jtag_cable_ctx jsn-JTAG-HS1-210512180081 jtag_cable_name {Digilent JTAG-HS1 210512180081} jtag_device_index 0 jtag_cable_manufacturer Digilent jtag_cable_product JTAG-HS1 jtag_cable_serial 210512180081}}
+COUNT APU 1
+ROW APU {name APU jtag_cable_serial 210512180081 target_id 1 state_reason {} jtag_device_ctx jsn-JTAG-HS1-210512180081-4ba00477-0}
+BEGIN PL 1252 {targets -target-properties -filter {name =~ "*xc7z020*"}}
+RESULT PL 1264 {{target_ctx JTAG-jsn-JTAG-HS1-210512180081-23727093-0 target_id 4 level 0 name xc7z020 parent_ctx {} parent {} state_reason {} is_current 0 bscan {} jtag_device_id 3 jtag_device_ctx jsn-JTAG-HS1-210512180081-23727093-0 jtag_device_name xc7z020 jtag_cable_id 1 jtag_cable_ctx jsn-JTAG-HS1-210512180081 jtag_cable_name {Digilent JTAG-HS1 210512180081} jtag_device_index 1 jtag_cable_manufacturer Digilent jtag_cable_product JTAG-HS1 jtag_cable_serial 210512180081}}
+COUNT PL 1
+ROW PL {name xc7z020 jtag_cable_serial 210512180081 target_id 4 state_reason {} jtag_device_ctx jsn-JTAG-HS1-210512180081-23727093-0}
+BEGIN FORCE 1265 {configparams force-mem-accesses}
+RESULT FORCE 1267 0
+BEGIN SELECT_PL 1267 {targets 4}
+RESULT SELECT_PL 1268 {}
+BEGIN EOS 1268 {fpga -state}
+RESULT EOS 1270 {FPGA is not configured}
+BEGIN SELECT_APU 1271 {targets 1}
+RESULT SELECT_APU 1271 {}
+BEGIN BOOT 1272 {mrd -address-space AP0 -size w 0xf800025c 1}
+RESULT BOOT 1287 {F800025C:   00000000
+}
+BEGIN RESET 1287 {mrd -address-space AP0 -size w 0xf8000240 1}
+RESULT RESET 1293 {F8000240:   01F33F0F
+}
+BEGIN LEVEL 1294 {mrd -address-space AP0 -size w 0xf8000900 1}
+RESULT LEVEL 1296 {F8000900:   00000000
+}
+BEGIN A9 1297 {mrd -address-space AP0 -size w 0xf8000244 1}
+RESULT A9 1300 {F8000244:   00000000
+}
+BEGIN REBOOT 1300 {mrd -address-space AP0 -size w 0xf8000258 1}
+RESULT REBOOT 1303 {F8000258:   00400002
+}
+BEGIN LOCK 1303 {mrd -address-space AP0 -size w 0xf800000c 1}
+RESULT LOCK 1306 {F800000C:   00000001
+}
+BEGIN OCM 1306 {mrd -address-space AP0 -size w 0xf8000910 1}
+RESULT OCM 1309 {F8000910:   00000018
+}
+BEGIN IOPLL 1310 {mrd -address-space AP0 -size w 0xf8000108 1}
+RESULT IOPLL 1331 {F8000108:   0001A008
+}
+BEGIN PLL 1332 {mrd -address-space AP0 -size w 0xf800010c 1}
+RESULT PLL 1336 {F800010C:   0000003F
+}
+BEGIN FCLK 1337 {mrd -address-space AP0 -size w 0xf8000170 1}
+RESULT FCLK 1340 {F8000170:   00101800
+}
+BEGIN THRCTRL 1341 {mrd -address-space AP0 -size w 0xf8000174 1}
+RESULT THRCTRL 1343 {F8000174:   00000000
+}
+BEGIN THRCNT 1344 {mrd -address-space AP0 -size w 0xf8000178 1}
+RESULT THRCNT 1348 {F8000178:   00000000
+}
+BEGIN PCAPCLK 1349 {mrd -address-space AP0 -size w 0xf8000168 1}
+RESULT PCAPCLK 1351 {F8000168:   00000F01
+}
+BEGIN TARGETS 1352 {targets 2}
+RESULT TARGETS 1353 {}
+BEGIN BPLIST 1354 bplist
+RESULT BPLIST 1389 {
+No breakpoints currently set from this session
+}
+BEGIN STATE 1390 state
+RESULT STATE 1391 Running
+OBSERVED_COLD_UNCONFIGURED_JTAG
+BEGIN STOP 1391 stop
+RESULT STOP 1419 {}
+BEGIN STATE 1420 state
+RESULT STATE 1436 {Stopped: (Suspended)}
+OBSERVED_COLD_CPU0_STOPPED
+BEGIN BPLIST 1437 bplist
+RESULT BPLIST 1438 {
+No breakpoints currently set from this session
+}
+BEGIN DOW 1438 {dow D:/Github_Project/NNA-PD/build/w3-board-survey/fsbl-20261213135834/W3-PS-BATCH/PS-only/clock-only-fsbl.elf}
+RESULT DOW 3613 {}
+OBSERVED_COLD_FSBL_DOWNLOADED
+BEGIN BPLIST 3622 bplist
+RESULT BPLIST 3623 {
+No breakpoints currently set from this session
+}
+BEGIN BPADD 3623 {bpadd -addr 0xe34c -type hw -temp -target-id 2}
+RESULT BPADD 4750 0
+BEGIN BPSTATUS 4750 {bpstatus 0}
+RESULT BPSTATUS 4765 {target 2: HitCount 0 Address 0xe34c Size 1 BreakpointType Hardware
+}
+BEGIN CON 4765 {con -block -timeout 8}
+RESULT CON 4806 {}
+BEGIN STATE 4807 state
+RESULT STATE 4808 {Stopped: (Breakpoint)}
+BEGIN RRD 4808 {rrd -no-bits pc}
+RESULT RRD 4823 {pc: 0000e34c
+}
+BEGIN BPLIST 4825 bplist
+ERROR BPLIST 4854 {Invalid context}
+BEGIN DISCONNECT 4855 disconnect
+RESULT DISCONNECT 4857 {}
+DISCONNECTED
+
+--- STDERR ---
+SURVEY_STOP Invalid context

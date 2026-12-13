@@ -1,0 +1,106 @@
+{
+  "board_tested_as_one_session": false,
+  "entry_sha256": "89506b35ffa094b6ca623a1a8c1e90706dde55116c0d3e3fbbd8cb6ee5d2b4d2",
+  "modelled": "Persistent breakpoint add/status/remove and join between two sessions",
+  "offline_only": true,
+  "tests": [
+    {
+      "case": "normal",
+      "commands": 256,
+      "return_code": 0,
+      "steps": 11,
+      "trace": "FSBL_PATH_OK"
+    },
+    {
+      "case": "disabled",
+      "commands": 0,
+      "return_code": 2,
+      "steps": 0,
+      "trace": "REFUSED: offline fixture required"
+    },
+    {
+      "case": "other_cpu",
+      "commands": 34,
+      "return_code": 1,
+      "steps": 0,
+      "trace": "SURVEY_STOP CPU0 hardware breakpoint unconfirmed"
+    },
+    {
+      "case": "unbound",
+      "commands": 34,
+      "return_code": 1,
+      "steps": 0,
+      "trace": "SURVEY_STOP CPU0 hardware breakpoint unconfirmed"
+    },
+    {
+      "case": "software_bp",
+      "commands": 34,
+      "return_code": 1,
+      "steps": 0,
+      "trace": "SURVEY_STOP CPU0 hardware breakpoint unconfirmed"
+    },
+    {
+      "case": "wrong_pc",
+      "commands": 37,
+      "return_code": 1,
+      "steps": 0,
+      "trace": "SURVEY_STOP CPU0 did not stop at 0000e34c"
+    },
+    {
+      "case": "remaining_bp",
+      "commands": 39,
+      "return_code": 1,
+      "steps": 0,
+      "trace": "SURVEY_STOP breakpoint remains"
+    },
+    {
+      "case": "wrong_ddr_echo",
+      "commands": 60,
+      "return_code": 1,
+      "steps": 0,
+      "trace": "SURVEY_STOP DDR_PROBE1 invalid single-word reply"
+    },
+    {
+      "case": "wrong_ddr_value",
+      "commands": 61,
+      "return_code": 1,
+      "steps": 0,
+      "trace": "SURVEY_STOP probe 2 mismatch"
+    },
+    {
+      "case": "sticky_done",
+      "commands": 58,
+      "return_code": 1,
+      "steps": 0,
+      "trace": "SURVEY_STOP PCFG_DONE or DEVCFG error seen"
+    },
+    {
+      "case": "latched_done",
+      "commands": 154,
+      "return_code": 1,
+      "steps": 1,
+      "trace": "SURVEY_STOP PCFG_DONE or DEVCFG error loaded"
+    },
+    {
+      "case": "wrong_reboot_operand",
+      "commands": 178,
+      "return_code": 1,
+      "steps": 8,
+      "trace": "SURVEY_STOP unexpected REBOOT_STATUS store operands"
+    },
+    {
+      "case": "wrong_lock_operand",
+      "commands": 183,
+      "return_code": 1,
+      "steps": 9,
+      "trace": "SURVEY_STOP unexpected SLCR lock operands"
+    },
+    {
+      "case": "did_not_relock",
+      "commands": 191,
+      "return_code": 1,
+      "steps": 11,
+      "trace": "SURVEY_STOP PA f800000c expected 00000001 got 00000000"
+    }
+  ]
+}
