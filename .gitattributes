@@ -59,3 +59,13 @@
 /tests/mai_v2/verify.py -text
 /tests/mai_v2/criteria.md -text
 /reports/J1/** text eol=lf
+
+# J1.3 candidate and independent checker, separate from the J1.2 review snapshot.
+/contracts/mai_v2_j13/** text eol=lf
+/contracts/mai_v2_j13/golden/**/*.bin binary
+/contracts/mai_v2_j13/golden/**/*.u8 binary
+/contracts/mai_v2_j13/golden/**/*.i8 binary
+/contracts/mai_v2_j13/golden/**/*.i32le binary
+/scripts/model_preparation/generate_mai_v2_j13.py text eol=lf
+/scripts/model_preparation/mai_golden_j13.py text eol=lf
+/tests/mai_v2_j13/** text eol=lf

@@ -1,0 +1,1689 @@
+{
+  "controls": [
+    {
+      "expected": "OK",
+      "id": "user_valid",
+      "kind": "user",
+      "path": "golden/controls/user_valid.bin"
+    },
+    {
+      "expected": "LENGTH",
+      "id": "user_short",
+      "kind": "user",
+      "path": "golden/controls/user_short.bin"
+    },
+    {
+      "expected": "BAD_FIELD",
+      "id": "user_flag",
+      "kind": "user",
+      "path": "golden/controls/user_flag.bin"
+    },
+    {
+      "expected": "BAD_FIELD",
+      "id": "user_bad_za",
+      "kind": "user",
+      "path": "golden/controls/user_bad_za.bin"
+    },
+    {
+      "expected": "BAD_SHAPE",
+      "id": "user_gemv_m2",
+      "kind": "user",
+      "path": "golden/controls/user_gemv_m2.bin"
+    },
+    {
+      "expected": "OK",
+      "id": "user_gemm_m1",
+      "kind": "user",
+      "path": "golden/controls/user_gemm_m1.bin"
+    },
+    {
+      "expected": "BAD_SHAPE",
+      "id": "user_zero",
+      "kind": "user",
+      "path": "golden/controls/user_zero.bin"
+    },
+    {
+      "expected": "BAD_SHAPE",
+      "id": "user_oversize",
+      "kind": "user",
+      "path": "golden/controls/user_oversize.bin"
+    },
+    {
+      "expected": "BAD_SHAPE",
+      "id": "user_huge",
+      "kind": "user",
+      "path": "golden/controls/user_huge.bin"
+    },
+    {
+      "expected": "LENGTH",
+      "id": "user_bad_size",
+      "kind": "user",
+      "path": "golden/controls/user_bad_size.bin"
+    },
+    {
+      "expected": "OK",
+      "id": "descriptor_valid",
+      "kind": "descriptor",
+      "path": "golden/controls/descriptor_valid.bin"
+    },
+    {
+      "expected": "LENGTH",
+      "id": "descriptor_short",
+      "kind": "descriptor",
+      "path": "golden/controls/descriptor_short.bin"
+    },
+    {
+      "expected": "BAD_FIELD",
+      "id": "descriptor_flag",
+      "kind": "descriptor",
+      "path": "golden/controls/descriptor_flag.bin"
+    },
+    {
+      "expected": "BAD_FIELD",
+      "id": "descriptor_bad_za",
+      "kind": "descriptor",
+      "path": "golden/controls/descriptor_bad_za.bin"
+    },
+    {
+      "expected": "BAD_SHAPE",
+      "id": "descriptor_gemv_m2",
+      "kind": "descriptor",
+      "path": "golden/controls/descriptor_gemv_m2.bin"
+    },
+    {
+      "expected": "OK",
+      "id": "descriptor_gemm_m1",
+      "kind": "descriptor",
+      "path": "golden/controls/descriptor_gemm_m1.bin"
+    },
+    {
+      "expected": "BAD_SHAPE",
+      "id": "descriptor_zero",
+      "kind": "descriptor",
+      "path": "golden/controls/descriptor_zero.bin"
+    },
+    {
+      "expected": "BAD_SHAPE",
+      "id": "descriptor_oversize",
+      "kind": "descriptor",
+      "path": "golden/controls/descriptor_oversize.bin"
+    },
+    {
+      "expected": "BAD_SHAPE",
+      "id": "descriptor_huge",
+      "kind": "descriptor",
+      "path": "golden/controls/descriptor_huge.bin"
+    },
+    {
+      "expected": "LENGTH",
+      "id": "descriptor_bad_size",
+      "kind": "descriptor",
+      "path": "golden/controls/descriptor_bad_size.bin"
+    },
+    {
+      "expected": "BAD_ABI",
+      "id": "user_old_abi",
+      "kind": "user",
+      "path": "golden/controls/user_old_abi.bin"
+    },
+    {
+      "expected": "STALE_HANDLE",
+      "id": "user_old_binding",
+      "kind": "user",
+      "path": "golden/controls/user_old_binding.bin"
+    },
+    {
+      "expected": "LENGTH",
+      "id": "user_padded_output",
+      "kind": "user",
+      "path": "golden/controls/user_padded_output.bin"
+    },
+    {
+      "expected": "LENGTH",
+      "id": "descriptor_compact_output",
+      "kind": "descriptor",
+      "path": "golden/controls/descriptor_compact_output.bin"
+    },
+    {
+      "expected": "STALE_TAG",
+      "id": "descriptor_torn_epoch",
+      "kind": "descriptor",
+      "path": "golden/controls/descriptor_torn_epoch.bin"
+    },
+    {
+      "expected": "STALE_TAG",
+      "id": "descriptor_old_gen",
+      "kind": "descriptor",
+      "path": "golden/controls/descriptor_old_gen.bin"
+    },
+    {
+      "expected": "STALE_TAG",
+      "id": "descriptor_zero_gen",
+      "kind": "descriptor",
+      "path": "golden/controls/descriptor_zero_gen.bin"
+    },
+    {
+      "expected": "OVERLAP",
+      "id": "descriptor_overlap",
+      "kind": "descriptor",
+      "path": "golden/controls/descriptor_overlap.bin"
+    },
+    {
+      "expected": "ALIGN",
+      "id": "descriptor_unaligned",
+      "kind": "descriptor",
+      "path": "golden/controls/descriptor_unaligned.bin"
+    },
+    {
+      "expected": "RANGE",
+      "id": "descriptor_wrap",
+      "kind": "descriptor",
+      "path": "golden/controls/descriptor_wrap.bin"
+    },
+    {
+      "expected": "OK",
+      "id": "descriptor_edge",
+      "kind": "descriptor",
+      "path": "golden/controls/descriptor_edge.bin"
+    },
+    {
+      "expected": "OK",
+      "id": "descriptor_cross_page",
+      "kind": "descriptor",
+      "path": "golden/controls/descriptor_cross_page.bin"
+    }
+  ],
+  "epoch": 4294967303,
+  "fixture": "one_mv",
+  "handles": [
+    38654705665,
+    38654705666,
+    38654705667
+  ],
+  "kind": "simulated_only",
+  "previous_generation": 8589934591,
+  "requests": [
+    {
+      "case": "split_all",
+      "events": [
+        "all",
+        "publish"
+      ],
+      "expect": {
+        "consumed": 8,
+        "discarded": 0,
+        "dma_reissues": 0,
+        "end": "LOGICAL_PUBLISHED",
+        "issues": 8,
+        "merged": 8,
+        "published": 1,
+        "ready": 8,
+        "reusable": true
+      },
+      "id": "split_all",
+      "ops": [
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM"
+      ],
+      "policy": "inherit"
+    },
+    {
+      "case": "prefix_cancel",
+      "events": [
+        "all",
+        "publish"
+      ],
+      "expect": {
+        "consumed": 29,
+        "discarded": 0,
+        "dma_reissues": 0,
+        "end": "LOGICAL_PUBLISHED",
+        "issues": 29,
+        "merged": 29,
+        "published": 1,
+        "ready": 29,
+        "reusable": true
+      },
+      "id": "prefix_cancel",
+      "ops": [
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM"
+      ],
+      "policy": "inherit"
+    },
+    {
+      "case": "pos_over",
+      "events": [
+        "all",
+        "publish"
+      ],
+      "expect": {
+        "consumed": 28,
+        "discarded": 0,
+        "dma_reissues": 0,
+        "end": "OVERFLOW",
+        "issues": 28,
+        "merged": 28,
+        "published": 0,
+        "ready": 28,
+        "reusable": true
+      },
+      "id": "pos_over",
+      "ops": [
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM"
+      ],
+      "policy": "inherit"
+    },
+    {
+      "case": "neg_over",
+      "events": [
+        "all",
+        "publish"
+      ],
+      "expect": {
+        "consumed": 28,
+        "discarded": 0,
+        "dma_reissues": 0,
+        "end": "OVERFLOW",
+        "issues": 28,
+        "merged": 28,
+        "published": 0,
+        "ready": 28,
+        "reusable": true
+      },
+      "id": "neg_over",
+      "ops": [
+        "GEMV",
+        "GEMV",
+        "GEMV",
+        "GEMV",
+        "GEMV",
+        "GEMV",
+        "GEMV",
+        "GEMV",
+        "GEMV",
+        "GEMV",
+        "GEMV",
+        "GEMV",
+        "GEMV",
+        "GEMV",
+        "GEMV",
+        "GEMV",
+        "GEMV",
+        "GEMV",
+        "GEMV",
+        "GEMV",
+        "GEMV",
+        "GEMV",
+        "GEMV",
+        "GEMV",
+        "GEMV",
+        "GEMV",
+        "GEMV",
+        "GEMV"
+      ],
+      "policy": "inherit"
+    },
+    {
+      "case": "seam",
+      "events": [
+        "all",
+        "publish"
+      ],
+      "expect": {
+        "consumed": 2,
+        "discarded": 0,
+        "dma_reissues": 0,
+        "end": "LOGICAL_PUBLISHED",
+        "issues": 2,
+        "merged": 2,
+        "published": 1,
+        "ready": 2,
+        "reusable": true
+      },
+      "id": "seam",
+      "ops": [
+        "GEMV",
+        "GEMV"
+      ],
+      "policy": "inherit"
+    },
+    {
+      "case": "split_all",
+      "events": [
+        "all",
+        "publish"
+      ],
+      "expect": {
+        "consumed": 8,
+        "discarded": 0,
+        "dma_reissues": 0,
+        "end": "LOGICAL_PUBLISHED",
+        "issues": 8,
+        "merged": 8,
+        "published": 1,
+        "ready": 8,
+        "reusable": true
+      },
+      "id": "split_tail",
+      "ops": [
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMV",
+        "GEMV",
+        "GEMV",
+        "GEMV"
+      ],
+      "policy": "gemv_tail"
+    },
+    {
+      "case": "split_all",
+      "events": [
+        "all_but_last",
+        "submit",
+        "rd0",
+        "err2",
+        "idle",
+        "late",
+        "close",
+        "submit",
+        "publish"
+      ],
+      "expect": {
+        "consumed": 7,
+        "discarded": 0,
+        "dma_reissues": 0,
+        "end": "QUARANTINED",
+        "issues": 8,
+        "merged": 7,
+        "published": 0,
+        "ready": 7,
+        "reusable": false
+      },
+      "id": "last_hp2",
+      "ops": [
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM"
+      ],
+      "policy": "inherit"
+    },
+    {
+      "case": "seam",
+      "events": [
+        "normal",
+        "reject",
+        "publish"
+      ],
+      "expect": {
+        "consumed": 1,
+        "discarded": 0,
+        "dma_reissues": 0,
+        "end": "FAILED",
+        "issues": 1,
+        "merged": 1,
+        "published": 0,
+        "ready": 1,
+        "reusable": true
+      },
+      "id": "partial_abort",
+      "ops": [
+        "GEMV",
+        "GEMV"
+      ],
+      "policy": "inherit"
+    },
+    {
+      "case": "min",
+      "events": [
+        "cancel",
+        "submit",
+        "publish"
+      ],
+      "expect": {
+        "consumed": 0,
+        "discarded": 0,
+        "dma_reissues": 0,
+        "end": "CANCELLED",
+        "issues": 0,
+        "merged": 0,
+        "published": 0,
+        "ready": 0,
+        "reusable": true
+      },
+      "id": "cancel_before",
+      "ops": [
+        "GEMV"
+      ],
+      "policy": "inherit"
+    },
+    {
+      "case": "min",
+      "events": [
+        "submit",
+        "cancel",
+        "drain",
+        "discard",
+        "publish"
+      ],
+      "expect": {
+        "consumed": 0,
+        "discarded": 1,
+        "dma_reissues": 0,
+        "end": "CANCELLED",
+        "issues": 1,
+        "merged": 0,
+        "published": 0,
+        "ready": 1,
+        "reusable": true
+      },
+      "id": "cancel_active",
+      "ops": [
+        "GEMV"
+      ],
+      "policy": "inherit"
+    },
+    {
+      "case": "min",
+      "events": [
+        "submit",
+        "drain",
+        "cancel",
+        "discard",
+        "discard",
+        "publish"
+      ],
+      "expect": {
+        "consumed": 0,
+        "discarded": 1,
+        "dma_reissues": 0,
+        "end": "CANCELLED",
+        "issues": 1,
+        "merged": 0,
+        "published": 0,
+        "ready": 1,
+        "reusable": true
+      },
+      "id": "cancel_unread",
+      "ops": [
+        "GEMV"
+      ],
+      "policy": "inherit"
+    },
+    {
+      "case": "seam",
+      "events": [
+        "normal",
+        "cancel",
+        "submit",
+        "publish"
+      ],
+      "expect": {
+        "consumed": 1,
+        "discarded": 0,
+        "dma_reissues": 0,
+        "end": "CANCELLED",
+        "issues": 1,
+        "merged": 1,
+        "published": 0,
+        "ready": 1,
+        "reusable": true
+      },
+      "id": "cancel_between",
+      "ops": [
+        "GEMV",
+        "GEMV"
+      ],
+      "policy": "inherit"
+    },
+    {
+      "case": "min",
+      "events": [
+        "all",
+        "cancel",
+        "publish"
+      ],
+      "expect": {
+        "consumed": 1,
+        "discarded": 0,
+        "dma_reissues": 0,
+        "end": "CANCELLED",
+        "issues": 1,
+        "merged": 1,
+        "published": 0,
+        "ready": 1,
+        "reusable": true
+      },
+      "id": "cancel_race",
+      "ops": [
+        "GEMV"
+      ],
+      "policy": "inherit"
+    },
+    {
+      "case": "min",
+      "events": [
+        "submit",
+        "cancel",
+        "errw",
+        "idle",
+        "close",
+        "publish"
+      ],
+      "expect": {
+        "consumed": 0,
+        "discarded": 0,
+        "dma_reissues": 0,
+        "end": "QUARANTINED",
+        "issues": 1,
+        "merged": 0,
+        "published": 0,
+        "ready": 0,
+        "reusable": false
+      },
+      "id": "cancel_fault",
+      "ops": [
+        "GEMV"
+      ],
+      "policy": "inherit"
+    },
+    {
+      "case": "seam",
+      "events": [
+        "submit",
+        "drain",
+        "discard",
+        "publish"
+      ],
+      "expect": {
+        "consumed": 0,
+        "discarded": 1,
+        "dma_reissues": 0,
+        "end": "FAILED",
+        "issues": 1,
+        "merged": 0,
+        "published": 0,
+        "ready": 1,
+        "reusable": true
+      },
+      "id": "discard_needed",
+      "ops": [
+        "GEMV",
+        "GEMV"
+      ],
+      "policy": "inherit"
+    },
+    {
+      "case": "seam",
+      "events": [
+        "normal",
+        "publish"
+      ],
+      "expect": {
+        "consumed": 1,
+        "discarded": 0,
+        "dma_reissues": 0,
+        "end": "FAILED",
+        "issues": 1,
+        "merged": 1,
+        "published": 0,
+        "ready": 1,
+        "reusable": true
+      },
+      "id": "missing_tile",
+      "ops": [
+        "GEMV",
+        "GEMV"
+      ],
+      "policy": "inherit"
+    },
+    {
+      "case": "min",
+      "events": [
+        "submit",
+        "drain",
+        "copy",
+        "consume_lost",
+        "unknown_record",
+        "publish"
+      ],
+      "expect": {
+        "consumed": 1,
+        "discarded": 0,
+        "dma_reissues": 0,
+        "end": "QUARANTINED",
+        "issues": 1,
+        "merged": 0,
+        "published": 0,
+        "ready": 1,
+        "reusable": false
+      },
+      "id": "lost_record",
+      "ops": [
+        "GEMV"
+      ],
+      "policy": "inherit"
+    },
+    {
+      "case": "min",
+      "events": [
+        "ambiguous",
+        "late",
+        "close",
+        "submit",
+        "publish"
+      ],
+      "expect": {
+        "consumed": 0,
+        "discarded": 0,
+        "dma_reissues": 0,
+        "end": "QUARANTINED",
+        "issues": 1,
+        "merged": 0,
+        "published": 0,
+        "ready": 0,
+        "reusable": false
+      },
+      "id": "unknown_submit",
+      "ops": [
+        "GEMV"
+      ],
+      "policy": "inherit"
+    },
+    {
+      "case": "min",
+      "events": [
+        "submit",
+        "wait",
+        "timeout",
+        "idle",
+        "late",
+        "close",
+        "publish"
+      ],
+      "expect": {
+        "consumed": 0,
+        "discarded": 0,
+        "dma_reissues": 0,
+        "end": "QUARANTINED",
+        "issues": 1,
+        "merged": 0,
+        "published": 0,
+        "ready": 0,
+        "reusable": false
+      },
+      "id": "device_timeout",
+      "ops": [
+        "GEMV"
+      ],
+      "policy": "inherit"
+    },
+    {
+      "case": "min",
+      "events": [
+        "submit",
+        "core",
+        "rd0",
+        "rd2",
+        "wr",
+        "terminal",
+        "ack",
+        "join",
+        "sync",
+        "tie",
+        "tile_ready",
+        "publish"
+      ],
+      "expect": {
+        "consumed": 0,
+        "discarded": 0,
+        "dma_reissues": 0,
+        "end": "QUARANTINED",
+        "issues": 1,
+        "merged": 0,
+        "published": 0,
+        "ready": 0,
+        "reusable": false
+      },
+      "id": "deadline_tie",
+      "ops": [
+        "GEMV"
+      ],
+      "policy": "inherit"
+    },
+    {
+      "case": "seam",
+      "events": [
+        "normal",
+        "submit",
+        "lost_lease",
+        "close",
+        "idle",
+        "publish"
+      ],
+      "expect": {
+        "consumed": 1,
+        "discarded": 0,
+        "dma_reissues": 0,
+        "end": "QUARANTINED",
+        "issues": 2,
+        "merged": 1,
+        "published": 0,
+        "ready": 1,
+        "reusable": false
+      },
+      "id": "lease_lost",
+      "ops": [
+        "GEMV",
+        "GEMV"
+      ],
+      "policy": "inherit"
+    },
+    {
+      "case": "min",
+      "events": [
+        "submit",
+        "drain",
+        "submit",
+        "model_read",
+        "foreign_copy"
+      ],
+      "expect": {
+        "consumed": 0,
+        "discarded": 0,
+        "dma_reissues": 0,
+        "end": "UNREAD",
+        "issues": 1,
+        "merged": 0,
+        "published": 0,
+        "ready": 1,
+        "reusable": false
+      },
+      "id": "slot_busy",
+      "ops": [
+        "GEMV"
+      ],
+      "policy": "inherit"
+    },
+    {
+      "case": "min",
+      "events": [
+        "submit",
+        "drain",
+        "copy_error",
+        "copy",
+        "consume_lost",
+        "query",
+        "consume",
+        "merge",
+        "merge",
+        "publish",
+        "publish"
+      ],
+      "expect": {
+        "consumed": 1,
+        "discarded": 0,
+        "dma_reissues": 0,
+        "end": "LOGICAL_PUBLISHED",
+        "issues": 1,
+        "merged": 1,
+        "published": 1,
+        "ready": 1,
+        "reusable": true
+      },
+      "id": "copy_and_receipt",
+      "ops": [
+        "GEMV"
+      ],
+      "policy": "inherit"
+    },
+    {
+      "case": "min",
+      "events": [
+        "submit",
+        "drain",
+        "copy",
+        "consume_unsent",
+        "query",
+        "consume",
+        "merge",
+        "publish"
+      ],
+      "expect": {
+        "consumed": 1,
+        "discarded": 0,
+        "dma_reissues": 0,
+        "end": "LOGICAL_PUBLISHED",
+        "issues": 1,
+        "merged": 1,
+        "published": 1,
+        "ready": 1,
+        "reusable": true
+      },
+      "id": "unread_retry",
+      "ops": [
+        "GEMV"
+      ],
+      "policy": "inherit"
+    },
+    {
+      "case": "min",
+      "events": [
+        "early_submit",
+        "core",
+        "rd2",
+        "rd0",
+        "wr",
+        "terminal",
+        "readback",
+        "ack",
+        "join",
+        "sync",
+        "tile_ready",
+        "finish",
+        "publish"
+      ],
+      "expect": {
+        "consumed": 1,
+        "discarded": 0,
+        "dma_reissues": 0,
+        "end": "LOGICAL_PUBLISHED",
+        "issues": 1,
+        "merged": 1,
+        "published": 1,
+        "ready": 1,
+        "reusable": true
+      },
+      "id": "early_terminal",
+      "ops": [
+        "GEMV"
+      ],
+      "policy": "inherit"
+    },
+    {
+      "case": "min",
+      "events": [
+        "submit",
+        "mask_injected",
+        "late",
+        "core",
+        "rd2",
+        "rd0",
+        "wr",
+        "terminal",
+        "restore_recheck",
+        "ack",
+        "join",
+        "sync",
+        "tile_ready",
+        "finish",
+        "publish"
+      ],
+      "expect": {
+        "consumed": 1,
+        "discarded": 0,
+        "dma_reissues": 0,
+        "end": "LOGICAL_PUBLISHED",
+        "issues": 1,
+        "merged": 1,
+        "published": 1,
+        "ready": 1,
+        "reusable": true
+      },
+      "id": "late_irq_rearm",
+      "ops": [
+        "GEMV"
+      ],
+      "policy": "inherit"
+    },
+    {
+      "case": "min",
+      "events": [
+        "submit",
+        "wait",
+        "interrupted",
+        "wait",
+        "drain",
+        "finish",
+        "publish"
+      ],
+      "expect": {
+        "consumed": 1,
+        "discarded": 0,
+        "dma_reissues": 0,
+        "end": "LOGICAL_PUBLISHED",
+        "issues": 1,
+        "merged": 1,
+        "published": 1,
+        "ready": 1,
+        "reusable": true
+      },
+      "id": "wait_resume",
+      "ops": [
+        "GEMV"
+      ],
+      "policy": "inherit"
+    },
+    {
+      "case": "min",
+      "events": [
+        "normal",
+        "publish",
+        "cancel",
+        "publish"
+      ],
+      "expect": {
+        "consumed": 1,
+        "discarded": 0,
+        "dma_reissues": 0,
+        "end": "LOGICAL_PUBLISHED",
+        "issues": 1,
+        "merged": 1,
+        "published": 1,
+        "ready": 1,
+        "reusable": true
+      },
+      "id": "too_late",
+      "ops": [
+        "GEMV"
+      ],
+      "policy": "inherit"
+    },
+    {
+      "case": "min",
+      "events": [
+        "submit",
+        "model_read",
+        "drain",
+        "foreign_copy",
+        "wrong_instance",
+        "wrong_epoch",
+        "wrong_gen",
+        "wrong_handle",
+        "model_read",
+        "copy",
+        "foreign_consume",
+        "consume",
+        "merge",
+        "publish"
+      ],
+      "expect": {
+        "consumed": 1,
+        "discarded": 0,
+        "dma_reissues": 0,
+        "end": "LOGICAL_PUBLISHED",
+        "issues": 1,
+        "merged": 1,
+        "published": 1,
+        "ready": 1,
+        "reusable": true
+      },
+      "id": "access_guard",
+      "ops": [
+        "GEMV"
+      ],
+      "policy": "inherit"
+    },
+    {
+      "case": "min",
+      "events": [
+        "submit",
+        "drain",
+        "copy",
+        "consume",
+        "consume",
+        "merge",
+        "publish"
+      ],
+      "expect": {
+        "consumed": 1,
+        "discarded": 0,
+        "dma_reissues": 0,
+        "end": "LOGICAL_PUBLISHED",
+        "issues": 1,
+        "merged": 1,
+        "published": 1,
+        "ready": 1,
+        "reusable": true
+      },
+      "id": "consumed_retry",
+      "ops": [
+        "GEMV"
+      ],
+      "policy": "inherit"
+    },
+    {
+      "case": "min",
+      "events": [
+        "submit",
+        "drain",
+        "deadline_after_ready",
+        "finish",
+        "publish"
+      ],
+      "expect": {
+        "consumed": 1,
+        "discarded": 0,
+        "dma_reissues": 0,
+        "end": "LOGICAL_PUBLISHED",
+        "issues": 1,
+        "merged": 1,
+        "published": 1,
+        "ready": 1,
+        "reusable": true
+      },
+      "id": "post_ready_tick",
+      "ops": [
+        "GEMV"
+      ],
+      "policy": "inherit"
+    },
+    {
+      "case": "seam",
+      "events": [
+        "normal",
+        "submit",
+        "late",
+        "drain",
+        "old_consume",
+        "finish",
+        "publish"
+      ],
+      "expect": {
+        "consumed": 2,
+        "discarded": 0,
+        "dma_reissues": 0,
+        "end": "LOGICAL_PUBLISHED",
+        "issues": 2,
+        "merged": 2,
+        "published": 1,
+        "ready": 2,
+        "reusable": true
+      },
+      "id": "stale_consume",
+      "ops": [
+        "GEMV",
+        "GEMV"
+      ],
+      "policy": "inherit"
+    },
+    {
+      "case": "seam",
+      "events": [
+        "normal",
+        "submit",
+        "drain",
+        "copy",
+        "stale_merge",
+        "consume",
+        "merge",
+        "publish"
+      ],
+      "expect": {
+        "consumed": 2,
+        "discarded": 0,
+        "dma_reissues": 0,
+        "end": "LOGICAL_PUBLISHED",
+        "issues": 2,
+        "merged": 2,
+        "published": 1,
+        "ready": 2,
+        "reusable": true
+      },
+      "id": "old_result",
+      "ops": [
+        "GEMV",
+        "GEMV"
+      ],
+      "policy": "inherit"
+    },
+    {
+      "case": "min",
+      "events": [
+        "submit",
+        "drain",
+        "copy",
+        "read_begin",
+        "consume",
+        "discard",
+        "read_end",
+        "consume",
+        "merge",
+        "publish"
+      ],
+      "expect": {
+        "consumed": 1,
+        "discarded": 0,
+        "dma_reissues": 0,
+        "end": "LOGICAL_PUBLISHED",
+        "issues": 1,
+        "merged": 1,
+        "published": 1,
+        "ready": 1,
+        "reusable": true
+      },
+      "id": "reader_pinned",
+      "ops": [
+        "GEMV"
+      ],
+      "policy": "inherit"
+    },
+    {
+      "case": "min",
+      "events": [
+        "early_submit",
+        "cancel",
+        "readback",
+        "drain",
+        "discard",
+        "publish"
+      ],
+      "expect": {
+        "consumed": 0,
+        "discarded": 1,
+        "dma_reissues": 0,
+        "end": "CANCELLED",
+        "issues": 1,
+        "merged": 0,
+        "published": 0,
+        "ready": 1,
+        "reusable": true
+      },
+      "id": "cancel_posted",
+      "ops": [
+        "GEMV"
+      ],
+      "policy": "inherit"
+    },
+    {
+      "case": "min",
+      "events": [
+        "early_submit",
+        "cancel",
+        "uncertain_readback",
+        "submit",
+        "publish"
+      ],
+      "expect": {
+        "consumed": 0,
+        "discarded": 0,
+        "dma_reissues": 0,
+        "end": "QUARANTINED",
+        "issues": 1,
+        "merged": 0,
+        "published": 0,
+        "ready": 0,
+        "reusable": false
+      },
+      "id": "cancel_unknown",
+      "ops": [
+        "GEMV"
+      ],
+      "policy": "inherit"
+    },
+    {
+      "case": "min",
+      "events": [
+        "early_submit",
+        "cancel",
+        "rejected_readback",
+        "publish"
+      ],
+      "expect": {
+        "consumed": 0,
+        "discarded": 0,
+        "dma_reissues": 0,
+        "end": "CANCELLED",
+        "issues": 1,
+        "merged": 0,
+        "published": 0,
+        "ready": 0,
+        "reusable": true
+      },
+      "id": "cancel_rejected",
+      "ops": [
+        "GEMV"
+      ],
+      "policy": "inherit"
+    }
+  ],
+  "schema_sha256": "6e51f022120b61be2044249f14acee0cc038e6c24c20419bde768ce03b4d388e",
+  "traces": [
+    {
+      "end": "IDLE",
+      "events": [
+        "submit",
+        "core",
+        "rd2",
+        "wr",
+        "rd0",
+        "terminal",
+        "ack",
+        "join",
+        "sync",
+        "tile_ready",
+        "copy",
+        "consume"
+      ],
+      "id": "success",
+      "tile_cpu_ready": 1
+    },
+    {
+      "end": "UNREAD",
+      "events": [
+        "submit",
+        "stall2",
+        "stall2",
+        "rd0",
+        "stallc",
+        "core",
+        "rd2",
+        "stallc",
+        "wr",
+        "terminal",
+        "ack",
+        "join",
+        "sync",
+        "tile_ready"
+      ],
+      "id": "skew",
+      "tile_cpu_ready": 1
+    },
+    {
+      "end": "IDLE",
+      "events": [
+        "submit",
+        "rd2",
+        "rd0",
+        "core",
+        "wr",
+        "terminal",
+        "ack",
+        "join",
+        "sync",
+        "tile_ready",
+        "copy",
+        "consume",
+        "reuse",
+        "submit",
+        "late",
+        "rd0",
+        "rd2",
+        "core",
+        "wr",
+        "terminal",
+        "ack",
+        "join",
+        "sync",
+        "tile_ready",
+        "copy",
+        "consume"
+      ],
+      "id": "consecutive_reuse",
+      "tile_cpu_ready": 2
+    },
+    {
+      "end": "UNREAD",
+      "events": [
+        "submit",
+        "submit",
+        "busy_rebind",
+        "core",
+        "rd0",
+        "rd2",
+        "wr",
+        "terminal",
+        "ack",
+        "join",
+        "sync",
+        "tile_ready",
+        "submit"
+      ],
+      "id": "blocked",
+      "tile_cpu_ready": 1
+    },
+    {
+      "end": "QUARANTINED",
+      "events": [
+        "submit",
+        "rd0",
+        "rd2",
+        "core",
+        "stallc",
+        "timeout",
+        "idle",
+        "close",
+        "recover_without_proof",
+        "submit"
+      ],
+      "id": "partial_write",
+      "tile_cpu_ready": 0
+    },
+    {
+      "end": "QUARANTINED",
+      "events": [
+        "submit",
+        "core",
+        "rd0",
+        "terminal"
+      ],
+      "id": "premature_irq",
+      "tile_cpu_ready": 0
+    },
+    {
+      "end": "QUARANTINED",
+      "events": [
+        "submit",
+        "stale_terminal"
+      ],
+      "id": "wrong_epoch",
+      "tile_cpu_ready": 0
+    },
+    {
+      "end": "QUARANTINED",
+      "events": [
+        "submit",
+        "rd0",
+        "rd2",
+        "core",
+        "wr",
+        "terminal",
+        "wrong_ack"
+      ],
+      "id": "bad_ack",
+      "tile_cpu_ready": 0
+    },
+    {
+      "end": "QUARANTINED",
+      "events": [
+        "submit",
+        "rd0",
+        "rd2",
+        "core",
+        "wr",
+        "terminal",
+        "ack",
+        "join",
+        "cache_error"
+      ],
+      "id": "bad_sync",
+      "tile_cpu_ready": 0
+    },
+    {
+      "end": "QUARANTINED",
+      "events": [
+        "submit",
+        "rd0",
+        "rd2",
+        "core",
+        "wr",
+        "terminal",
+        "ack",
+        "sync"
+      ],
+      "id": "missing_join",
+      "tile_cpu_ready": 0
+    },
+    {
+      "end": "QUARANTINED",
+      "events": [
+        "submit",
+        "rd2",
+        "err0",
+        "idle"
+      ],
+      "id": "hp0",
+      "tile_cpu_ready": 0
+    },
+    {
+      "end": "QUARANTINED",
+      "events": [
+        "submit",
+        "rd0",
+        "err2",
+        "idle"
+      ],
+      "id": "hp2",
+      "tile_cpu_ready": 0
+    },
+    {
+      "end": "QUARANTINED",
+      "events": [
+        "submit",
+        "rd0",
+        "rd2",
+        "core",
+        "errw"
+      ],
+      "id": "write_fault",
+      "tile_cpu_ready": 0
+    },
+    {
+      "end": "QUARANTINED",
+      "events": [
+        "submit",
+        "rd0",
+        "reset",
+        "late",
+        "idle",
+        "submit"
+      ],
+      "id": "reset_late",
+      "tile_cpu_ready": 0
+    },
+    {
+      "end": "IDLE",
+      "events": [
+        "submit",
+        "timeout",
+        "late",
+        "fence",
+        "recover",
+        "rebind",
+        "submit",
+        "late",
+        "core",
+        "rd2",
+        "rd0",
+        "wr",
+        "terminal",
+        "ack",
+        "join",
+        "sync",
+        "tile_ready",
+        "copy",
+        "consume"
+      ],
+      "id": "proven_recovery",
+      "tile_cpu_ready": 1
+    },
+    {
+      "end": "UNREAD",
+      "events": [
+        "submit",
+        "core",
+        "rd2",
+        "rd0",
+        "wr",
+        "terminal",
+        "ack",
+        "join",
+        "sync",
+        "tile_ready",
+        "busy_rebind"
+      ],
+      "id": "unread_rebind",
+      "tile_cpu_ready": 1
+    },
+    {
+      "end": "QUARANTINED",
+      "events": [
+        "submit",
+        "core",
+        "rd2",
+        "wr",
+        "rd0",
+        "timeout",
+        "late",
+        "idle"
+      ],
+      "id": "missing_irq",
+      "tile_cpu_ready": 0
+    },
+    {
+      "end": "IDLE",
+      "events": [
+        "submit",
+        "core",
+        "rd0",
+        "rd2",
+        "wr",
+        "terminal",
+        "ack",
+        "join",
+        "sync",
+        "tile_ready",
+        "copy",
+        "consume",
+        "rebind",
+        "old_handle"
+      ],
+      "id": "stale_rebind",
+      "tile_cpu_ready": 1
+    },
+    {
+      "end": "QUARANTINED",
+      "events": [
+        "submit",
+        "core",
+        "rd2",
+        "rd0",
+        "wr",
+        "terminal",
+        "reset",
+        "late",
+        "recover_without_proof"
+      ],
+      "id": "reset_after_read",
+      "tile_cpu_ready": 0
+    },
+    {
+      "end": "QUARANTINED",
+      "events": [
+        "submit",
+        "core",
+        "rd0",
+        "rd2",
+        "wr",
+        "terminal",
+        "ack",
+        "join",
+        "tile_ready"
+      ],
+      "id": "cpu_before_sync",
+      "tile_cpu_ready": 0
+    },
+    {
+      "end": "UNREAD",
+      "events": [
+        "submit",
+        "core",
+        "rd2",
+        "wr",
+        "rd0",
+        "terminal",
+        "ack",
+        "join",
+        "sync",
+        "tile_ready",
+        "consume",
+        "submit"
+      ],
+      "id": "unread_no_copy",
+      "tile_cpu_ready": 1
+    },
+    {
+      "end": "QUARANTINED",
+      "events": [
+        "submit",
+        "rd2",
+        "err0",
+        "close",
+        "idle",
+        "reset",
+        "recover_without_proof",
+        "rebind",
+        "submit"
+      ],
+      "id": "no_early_reuse",
+      "tile_cpu_ready": 0
+    }
+  ]
+}

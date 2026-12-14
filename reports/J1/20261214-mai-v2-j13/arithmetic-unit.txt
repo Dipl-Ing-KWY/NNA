@@ -1,0 +1,1 @@
+PASS: builder; 17 cases; all legacy binary files byte-identical; 9 seam binaries match review sample; tile OP tags and malformed input rejection.

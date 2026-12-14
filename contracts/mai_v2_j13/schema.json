@@ -1,0 +1,696 @@
+{
+  "format": "nna.mai.contract.v1",
+  "version": "2.0.0-j1.3",
+  "status": "J1_CANDIDATE",
+  "deployable": false,
+  "baseline": "79e33d2d05c1956fb5d36f802d020742c3aed700",
+  "digest": {
+    "algorithm": "SHA-256",
+    "scope": "exact UTF-8 bytes of schema.json including final LF, no BOM, no CR",
+    "mmio": "HASH0 holds digest[0:4] as little-endian u32, through HASH7; SV hex is conventional digest hex, high byte first",
+    "rule": "authoritative SHA pinned out of band by reviewers; exact match required; changing any byte requires new candidate and paired regeneration"
+  },
+  "constants": {
+    "MAGIC": 843661645,
+    "ABI_VERSION": 131072,
+    "WORD_BYTES": 4,
+    "ADDR_BITS": 32,
+    "BEAT_BYTES": 8,
+    "BASE_ALIGN": 64,
+    "REGION_ALIGN": 64,
+    "MAX_M": 32,
+    "MAX_K": 2432,
+    "MAX_N": 192,
+    "MAX_ZA": 255,
+    "PANEL_COLS": 16,
+    "MAX_INFLIGHT": 1,
+    "MAX_A_BYTES": 77824,
+    "MAX_B_BYTES": 466944,
+    "MAX_C_BYTES": 24576,
+    "CLK_HZ_TARGET": 100000000,
+    "DESC_BYTES": 64,
+    "USER_BYTES": 64,
+    "WINDOW_BYTES": 4096,
+    "OP_GEMM": 1,
+    "OP_GEMV": 2,
+    "LAYOUT_BPANEL_V1": 1,
+    "ARM_KEY": 1095912754,
+    "SUBMIT_KEY": 1398096434,
+    "ACK_KEY": 1094929202,
+    "CAP_GEMM": 1,
+    "CAP_GEMV": 2,
+    "CAP_ASYMMETRIC_A": 4,
+    "CAP_BPANEL_V1": 8,
+    "CAP_DUAL_HP": 16,
+    "CAP_LEVEL_IRQ": 32,
+    "CAP_GEN64": 64,
+    "CAP_EPOCH64": 128,
+    "CAP_RETIRE_DETAIL": 256,
+    "REQUIRED_CAPS": 511,
+    "STATE_DISARMED": 0,
+    "STATE_READY": 1,
+    "STATE_BUSY": 2,
+    "STATE_COMPLETE": 3,
+    "STATE_QUARANTINED": 4,
+    "ERR_OK": 0,
+    "ERR_BAD_ABI": 1,
+    "ERR_NO_PROOF": 2,
+    "ERR_BUSY": 3,
+    "ERR_BAD_FIELD": 4,
+    "ERR_STALE_HANDLE": 5,
+    "ERR_BAD_SHAPE": 6,
+    "ERR_LENGTH": 7,
+    "ERR_ALIGN": 8,
+    "ERR_RANGE": 9,
+    "ERR_OVERLAP": 10,
+    "ERR_STALE_TAG": 11,
+    "ERR_PARTIAL": 12,
+    "ERR_TIMEOUT": 13,
+    "ERR_RD0": 14,
+    "ERR_RD2": 15,
+    "ERR_WRITE": 16,
+    "ERR_CORE": 17,
+    "ERR_IRQ": 18,
+    "ERR_CACHE": 19,
+    "ERR_RESET": 20,
+    "ERR_OVERFLOW": 21,
+    "ERR_COUNTS": 22,
+    "ERR_EXHAUSTED": 23,
+    "ERR_TRANSPORT": 24,
+    "ERR_QUARANTINE": 25,
+    "PROOF_CORE_DONE": 1,
+    "PROOF_HP0_READ": 2,
+    "PROOF_HP2_READ": 4,
+    "PROOF_HP0_WRITE": 8,
+    "PROOF_ALL_STATUS": 16,
+    "PROOF_OUTPUT_CLOSED": 32,
+    "SUCCESS_MASK": 63,
+    "STAGE_NONE": 0,
+    "STAGE_ARM": 1,
+    "STAGE_ADMIT": 2,
+    "STAGE_READ0": 3,
+    "STAGE_READ2": 4,
+    "STAGE_COMPUTE": 5,
+    "STAGE_WRITE": 6,
+    "STAGE_TERMINAL": 7,
+    "STAGE_IRQ": 8,
+    "STAGE_CPU_SYNC": 9,
+    "STAGE_RECOVERY": 10
+  },
+  "registers": [
+    {"name":"ID","offset":0,"access":"RO","meaning":"MAGIC"},
+    {"name":"ABI","offset":4,"access":"RO","meaning":"ABI_VERSION"},
+    {"name":"CAPS","offset":8,"access":"RO","meaning":"required feature bits"},
+    {"name":"BUILD_ID","offset":12,"access":"RO","meaning":"nonzero release identity, allowlist required"},
+    {"name":"HASH0","offset":16,"access":"RO","meaning":"LE32 of SHA256 bytes 0..3"},
+    {"name":"HASH1","offset":20,"access":"RO","meaning":"LE32 of SHA256 bytes 4..7"},
+    {"name":"HASH2","offset":24,"access":"RO","meaning":"LE32 of SHA256 bytes 8..11"},
+    {"name":"HASH3","offset":28,"access":"RO","meaning":"LE32 of SHA256 bytes 12..15"},
+    {"name":"HASH4","offset":32,"access":"RO","meaning":"LE32 of SHA256 bytes 16..19"},
+    {"name":"HASH5","offset":36,"access":"RO","meaning":"LE32 of SHA256 bytes 20..23"},
+    {"name":"HASH6","offset":40,"access":"RO","meaning":"LE32 of SHA256 bytes 24..27"},
+    {"name":"HASH7","offset":44,"access":"RO","meaning":"LE32 of SHA256 bytes 28..31"},
+    {"name":"LIMIT_MAX_M","offset":48,"access":"RO","meaning":"max m"},
+    {"name":"LIMIT_MAX_K","offset":52,"access":"RO","meaning":"max k"},
+    {"name":"LIMIT_MAX_N","offset":56,"access":"RO","meaning":"max n"},
+    {"name":"LIMIT_MAX_ZA","offset":60,"access":"RO","meaning":"max za"},
+    {"name":"LIMIT_MAX_A_BYTES","offset":64,"access":"RO","meaning":"max a bytes"},
+    {"name":"LIMIT_MAX_B_BYTES","offset":68,"access":"RO","meaning":"max b bytes"},
+    {"name":"LIMIT_MAX_C_BYTES","offset":72,"access":"RO","meaning":"max c bytes"},
+    {"name":"LIMIT_BASE_ALIGN","offset":76,"access":"RO","meaning":"base align"},
+    {"name":"LIMIT_REGION_ALIGN","offset":80,"access":"RO","meaning":"region align"},
+    {"name":"LIMIT_BEAT_BYTES","offset":84,"access":"RO","meaning":"beat bytes"},
+    {"name":"LIMIT_PANEL_COLS","offset":88,"access":"RO","meaning":"panel cols"},
+    {"name":"LIMIT_MAX_INFLIGHT","offset":92,"access":"RO","meaning":"max inflight"},
+    {"name":"LIMIT_ADDR_BITS","offset":96,"access":"RO","meaning":"addr bits"},
+    {"name":"LIMIT_DESC_BYTES","offset":100,"access":"RO","meaning":"desc bytes"},
+    {"name":"LIMIT_CLK_HZ_TARGET","offset":104,"access":"RO","meaning":"clk hz target"},
+    {"name":"LIMIT_LAYOUT_BPANEL_V1","offset":108,"access":"RO","meaning":"layout bpanel v1"},
+    {"name":"STATE","offset":112,"access":"RO","meaning":"state"},
+    {"name":"IRQ_LEVEL","offset":116,"access":"RO","meaning":"irq level"},
+    {"name":"EPOCH_LO","offset":120,"access":"RO","meaning":"epoch lo"},
+    {"name":"EPOCH_HI","offset":124,"access":"RO","meaning":"epoch hi"},
+    {"name":"HWM_LO","offset":128,"access":"RO","meaning":"hwm lo"},
+    {"name":"HWM_HI","offset":132,"access":"RO","meaning":"hwm hi"},
+    {"name":"CONTROL_RC","offset":136,"access":"RO","meaning":"control rc"},
+    {"name":"DIRTY","offset":140,"access":"RO","meaning":"dirty"},
+    {"name":"ARM_EPOCH_LO","offset":144,"access":"WO","meaning":"epoch lo"},
+    {"name":"ARM_EPOCH_HI","offset":148,"access":"WO","meaning":"epoch hi"},
+    {"name":"ARM_FLOOR_LO","offset":152,"access":"WO","meaning":"floor lo"},
+    {"name":"ARM_FLOOR_HI","offset":156,"access":"WO","meaning":"floor hi"},
+    {"name":"ARM_COMMIT","offset":160,"access":"WO","meaning":"commit"},
+    {"name":"ACK_EPOCH_LO","offset":164,"access":"WO","meaning":"epoch lo"},
+    {"name":"ACK_EPOCH_HI","offset":168,"access":"WO","meaning":"epoch hi"},
+    {"name":"ACK_GEN_LO","offset":172,"access":"WO","meaning":"gen lo"},
+    {"name":"ACK_GEN_HI","offset":176,"access":"WO","meaning":"gen hi"},
+    {"name":"ACK_COMMIT","offset":180,"access":"WO","meaning":"commit"},
+    {"name":"SUBMIT","offset":184,"access":"WO","meaning":"SUBMIT_KEY, atomically validate and latch the full shadow"},
+    {"name":"FAULT_STAGE","offset":188,"access":"RO","meaning":"first fault stage, retained while quarantined"},
+    {"name":"D_EPOCH_LO","offset":192,"access":"WO","meaning":"epoch lo"},
+    {"name":"D_EPOCH_HI","offset":196,"access":"WO","meaning":"epoch hi"},
+    {"name":"D_GEN_LO","offset":200,"access":"WO","meaning":"gen lo"},
+    {"name":"D_GEN_HI","offset":204,"access":"WO","meaning":"gen hi"},
+    {"name":"D_OP","offset":208,"access":"WO","meaning":"op"},
+    {"name":"D_M","offset":212,"access":"WO","meaning":"m"},
+    {"name":"D_K","offset":216,"access":"WO","meaning":"k"},
+    {"name":"D_N","offset":220,"access":"WO","meaning":"n"},
+    {"name":"D_ZA","offset":224,"access":"WO","meaning":"za"},
+    {"name":"D_A_IOVA","offset":228,"access":"WO","meaning":"a iova"},
+    {"name":"D_A_BYTES","offset":232,"access":"WO","meaning":"a bytes"},
+    {"name":"D_B_IOVA","offset":236,"access":"WO","meaning":"b iova"},
+    {"name":"D_B_BYTES","offset":240,"access":"WO","meaning":"b bytes"},
+    {"name":"D_C_IOVA","offset":244,"access":"WO","meaning":"c iova"},
+    {"name":"D_C_BYTES","offset":248,"access":"WO","meaning":"c bytes"},
+    {"name":"D_FLAGS","offset":252,"access":"WO","meaning":"flags"},
+    {"name":"T_EPOCH_LO","offset":256,"access":"RO","meaning":"epoch lo"},
+    {"name":"T_EPOCH_HI","offset":260,"access":"RO","meaning":"epoch hi"},
+    {"name":"T_GEN_LO","offset":264,"access":"RO","meaning":"gen lo"},
+    {"name":"T_GEN_HI","offset":268,"access":"RO","meaning":"gen hi"},
+    {"name":"T_ERROR","offset":272,"access":"RO","meaning":"error"},
+    {"name":"T_PROOF","offset":276,"access":"RO","meaning":"proof"},
+    {"name":"T_RD0_BYTES","offset":280,"access":"RO","meaning":"rd0 bytes"},
+    {"name":"T_RD2_BYTES","offset":284,"access":"RO","meaning":"rd2 bytes"},
+    {"name":"T_WR_BYTES","offset":288,"access":"RO","meaning":"wr bytes"},
+    {"name":"T_RD0_ISSUED","offset":292,"access":"RO","meaning":"rd0 issued"},
+    {"name":"T_RD0_RETIRED","offset":296,"access":"RO","meaning":"rd0 retired"},
+    {"name":"T_RD2_ISSUED","offset":300,"access":"RO","meaning":"rd2 issued"},
+    {"name":"T_RD2_RETIRED","offset":304,"access":"RO","meaning":"rd2 retired"},
+    {"name":"T_WR_ISSUED","offset":308,"access":"RO","meaning":"wr issued"},
+    {"name":"T_WR_RETIRED","offset":312,"access":"RO","meaning":"wr retired"},
+    {"name":"T_VALID","offset":316,"access":"RO","meaning":"immutable terminal bank valid until tagged ACK or external recovery"}
+  ],
+  "numeric": {
+    "equation": "C[r,n] = sum over k of (unsigned(A[r,k]) - Za) * signed(B[k,n])",
+    "a": "u8",
+    "b": "i8_twos_complement",
+    "b_zero": 0,
+    "za": "scalar per logical operation, inclusive 0..MAX_ZA",
+    "c": "i32le_twos_complement",
+    "min_dimension": 1,
+    "logical_dimension_bits": 32,
+    "gemm": "M >= 1. GEMM M=1 has the same value and layout as GEMV. Both use the single-row datapath if PD is reused.",
+    "gemv": "M=1 only; no implicit transpose",
+    "single_tile_max_abs": 79380480,
+    "logical_max_abs": 140187732508800,
+    "reduction": "checked signed 64-bit exact software sum of independent tile i32 outputs for each logical coordinate, same Za on every tile; do not subtract Za twice",
+    "overflow": "test every final element once after all K slices, fail entire logical output with ERR_OVERFLOW if outside signed i32; no wrapping, saturation, bias, scaling or partial publication",
+    "tiling": {
+      "order": [
+        "m0",
+        "n0",
+        "k0"
+      ],
+      "steps": [
+        "MAX_M",
+        "MAX_N",
+        "MAX_K"
+      ],
+      "rule": "clip each remaining axis and repack locally; use a distinct generation per physical operation; logical requests above a limit require software decomposition before physical admission; no implicit split in hardware",
+      "mode": "Each physical OP is explicit and fixed before submit. Default inherit the logical OP. A separately declared gemv_tail plan may preselect GEMV for M=1 only. Preserve the requested wire OP regardless of internal mode. Never retry by changing OP."
+    }
+  },
+  "layout": {
+    "byte_order": "little",
+    "range": "exclusive end, use checked wide arithmetic before all products/roundups and offsets; reject size_t, u64 or aperture overflow. For ADDR_BITS=32 the allocation end may equal 2^32, never exceed it. Every touched address is <=0xffffffff and inside the independently authorized physical pool.",
+    "dma": {
+      "address": "private u32 bus address, not CPU physical or user supplied; a shared B address is valid only after proving both HP address translations",
+      "alignment": "base multiple of BASE_ALIGN, exclusive reservation rounded up to REGION_ALIGN, prove non-alias across mappings and no shared cache lines; over-align allocations to platform cache limits; only padded span is transferred",
+      "segments": "W0 width profile: HP0 reads A and part of B and writes C, HP2 reads B only. Exact aggregate coverage without overlap. Every segment a positive multiple of BEAT_BYTES, page-confined to 4096 B, full strobes, no DRE. No assumed split ratio",
+      "a": {
+        "address": "r*align8(K)+k",
+        "span": "M*align8(K)",
+        "pad": 0
+      },
+      "b": {
+        "address": "((n//16)*K+k)*16+n%16",
+        "span": "ceil(N/16)*K*16",
+        "pad": 0
+      },
+      "c": {
+        "address": "r*align8(4*N)+4*n",
+        "span": "M*align8(4*N)",
+        "pad": 0,
+        "adaptation": "Convert PD panel/tile/row output to row-major offsets. For KEEP=0x0f write zero in upper 32 bits and use a full final beat; no use of masked tail data."
+      },
+      "padding": "producer zeroes transport padding; non-elements are excluded from arithmetic. C writes zero high half on odd N. No K padding in B"
+    },
+    "user": {
+      "a": "M*K row major compact bytes",
+      "b": "K*N signed row major before one-time trusted Bpanel packing; bound B length equals full packed span",
+      "c": "M*N*4 i32le row major compact bytes after removing DMA row tails",
+      "excess": "no hidden bytes in transfer length; handle reservation may exceed active span, slack private and never published"
+    }
+  },
+  "user_record": {
+    "status": "candidate parser fixture only, no ioctl numbers or production UAPI",
+    "words": [
+      "ABI",
+      "OP",
+      "M",
+      "K",
+      "N",
+      "ZA",
+      "A_HANDLE_LO",
+      "A_HANDLE_HI",
+      "B_HANDLE_LO",
+      "B_HANDLE_HI",
+      "C_HANDLE_LO",
+      "C_HANDLE_HI",
+      "A_BYTES",
+      "B_BYTES",
+      "C_BYTES",
+      "FLAGS"
+    ],
+    "encoding": "USER_BYTES exact, little-endian u32 words, 64-bit low then high, FLAGS=0; USER lengths are compact A, bound packed B, compact C. This record accepts one physical tile",
+    "permissions": "opaque nonzero u64 handles scoped to live exclusive file lease, device instance, epoch and binding. A/B device-read only, C device-write only. Require distinct disjoint backing, immutable B exactly keyed to K,N,layout and content version. No model or layer selector, user generation, pointer, bus address or MMIO offset",
+    "lifetime": "Each physical tile has a fresh one-shot C handle, reserved before the submit attempt. No handle recycling in a lease. Eviction, reset or close invalidates access but preserves quarantine and recovery obligations. Never overwrite referenced, in-flight, unread or ambiguously owned B. Single B slot: retire, return ownership, evict and invalidate old token before overwrite. Short write leaves neither token valid. Only an independent staging slot permits sealing a new B before atomic replacement.",
+    "discovery": "read-only, before a lease. Return driver ABI and schema digest, hardware identity and observed build when safe, effective caps/limits/alignments, pool capacity, profile, admission state and missing proofs; no addresses. no-proof can query but cannot submit",
+    "receipt": "Physical tile only. Query admission and delivery separately by the original C handle and authorized lease, even before a generation is known. A success receipt with generation_lo/hi, epoch_lo/hi, compact C length and status is available only from TILE_CPU_READY. Never cast USER into D. No logical completion or model ID on the wire."
+  },
+  "mmio": {
+    "interface": "one dedicated 4 KiB aligned window, base, compatible and build allowlist TBD. Separate from W0, W3 and diagnostic EMIO. AXI-Lite LE u32 naturally aligned WSTRB=0xf only, AW and W independent, one transaction at a time; each pair has exactly one side effect and B response. R/B stable while stalled",
+    "access": "unmapped, misaligned, bad strobe, RO write and WO read return SLVERR, no execution, invalidate fresh staging; legal control rejections return OKAY plus CONTROL_RC. An access error or uncertain write is never permission to retry; isolate until resolved",
+    "discovery": "Before any MMIO require trusted static mapping, loaded device identity chain, safe clocks/reset and bounded GP0 incl. failure containment. Otherwise query software policy only, NO_PROOF with unobserved values absent, no speculative reads. ID, ABI and all digest words exact, BUILD_ID externally approved, (CAPS & REQUIRED_CAPS)==REQUIRED_CAPS, unknown optional bits ignored. This profile requires every LIMIT field equal to its named constant. Limits express target maxima, not admission. Missing owner, device type, reset, clocks, GP0 bounded response, IRQ, isolation, cache or pool proof => ERR_NO_PROOF",
+    "descriptor": {
+      "prefix": "D_",
+      "first": "D_EPOCH_LO",
+      "last": "D_FLAGS",
+      "encoding": "ordered contiguous 32-bit shadow words (not fetched from DDR), low half first, no implicit defaults, FLAGS=0, exact padded spans, no physical dimension over LIMIT; driver-only programming",
+      "fresh": "DIRTY[15:0] D, [19:16] ARM, [23:20] ACK in register order. Other bits zero. Accepted full-word writes set freshness. Every commit attempt, invalid access, reset, terminal or state transition clears all staging. DIRTY[31:24]=0. No mixing banks; wrong-state or mixed write rejected, clears staging. Rewriting a word before commit replaces that word",
+      "admit": "single serialized owner holds lock through all halves, barrier after sync and shadow writes; SUBMIT_KEY atomically snapshots only complete D in READY matching current epoch and GEN > HWM, updates HWM before first DMA, else no DMA; no second acceptance before ACK. Read back CONTROL_RC then HWM and state before any new control write. CONTROL_RC sticky until next commit, rejected shadow write or reset, not overwritten by DMA terminal",
+      "reject": "nonzero CONTROL_RC for rejected ARM, ACK or SUBMIT, preserves active and terminal bank, HWM and IRQ. Never infer rejection from a host timeout. For ambiguous commit quarantine the lease and consume the reserved generation"
+    },
+    "arm": "DISARMED reset default. After external recovery proof, trusted owner writes fresh nonzero epoch and persisted generation floor then ARM_KEY to ARM_COMMIT. Only clean DISARMED can arm; HWM=floor. No register is evidence of external isolation. ARM requires a strictly newer nonzero epoch from the trusted owner, persisted floor and all four ARM words. ACK requires all four ACK words. SUBMIT requires all sixteen D words.",
+    "terminal": "latch immutable T_* with T_VALID=1 before IRQ_LEVEL=1, on success enter COMPLETE, on accepted failure QUARANTINED. First fault blocks new offers; count same-edge handshakes, hold every previously asserted VALID and payload until handshake or proven end-to-end containment. Do not equate cancel with withdrawal. Failed snapshot describes first fault only and cannot certify later drain. IRQ is level notification only; W1C or read-clear forbidden",
+    "retirement": "T_PROOF must include all SUCCESS_MASK bits, T_ERROR=0, counters may not wrap, RD0_BYTES+RD2_BYTES=A_BYTES+B_BYTES, WR_BYTES=C_BYTES. For RD0,RD2,WR, all accepted commands match successful retired statuses, exact per-command DATA, KEEP, LAST and status, no held VALID, in-flight response, queue, packer or future writer. Unused lane requires zero commands and explicit closed proof. Never use IDLE, C stream end, or command counts alone. Independently match each issued segment to its role, exact address, length, route and returned bytes. A and C covered once on HP0, B covered once by the disjoint union. Count each accepted AW and all W beats, match final B responses in addition to mover status. Prove visibility at the CPU point of coherence. No aggregate-counter-only or local-STS-only proof.",
+    "ack": "under same owner verify current epoch and HWM, T_VALID and immutable state around complete T snapshot, match submitted epoch+generation. Mask IRQ source at controller, tagged ACK_EPOCH and ACK_GEN then ACK_KEY to ACK_COMMIT only in COMPLETE. On exact match clear level and T_VALID atomically, READY. Read back deassert and state, fence and synchronize all IRQ handlers and deferred work outside IRQ-held lock. Never ACK a mismatched or uncertain job. Before next submit ensure previous level deasserted at controller, pending and active state reconciled and old workers joined. Re-enable delivery with owner installed, then recheck level and terminal on enable and immediately after submit. No lock needed by handler held across join.",
+    "admission_order": "First applicable rejection wins. Bad bus access SLVERR invalidates staging. Well-formed wrong-state or mixed shadow writes return OKAY plus ERR_BUSY, clear staging. Any terminal or reset wins over concurrent writes. Single trusted producer, ordered completion of each write, read back DIRTY before commit. For legal commit reject by state, bad key, missing fresh words, stale epoch or generation, flags/op/Za, shape, length, alignment, range, overlap in order. Nonzero RC without any uncertain access proves only that attempt was rejected. User parser first checks record size, ABI, lease/proofs, opcode/flags/Za, shape, lengths then handle authorization.",
+    "fault": "FAULT_STAGE and T_ERROR reset to NONE/OK. Latch first accepted-job failure. Same-edge priority HP0 read, HP2 read, core, HP0 write, terminal. Error wins over success. Failed terminal never ACKable or rearmable in band. Driver records separate first software stage and cause including IRQ and CPU_SYNC; a hardware reset loses PL evidence.",
+    "snapshot": "Commit linearizes at the unique accepted full AW/W pair. Latch the descriptor before DMA. All terminal fields latch together; cross clocks as a coherent bank with handshake. Read valid/state/epoch before and after the bank, check immutable tuple, HWM and no reset/identity event. Any instability fails closed. Live multiword reads outside a stable state need explicit snapshot or retry under lock.",
+    "reset_values": "Quiescent reset values after reset release are DISARMED, cleared DIRTY, T_VALID=0, IRQ_LEVEL=0, CONTROL_RC=OK, empty EPOCH/HWM and other dynamic words zero. ROM fields persist. External isolation must precede access. T fields without T_VALID have no meaning. High halves occupy bits 63:32.",
+    "rc": {
+      "state": "BUSY",
+      "key": "BAD_FIELD",
+      "freshness": "PARTIAL",
+      "tag": "STALE_TAG",
+      "flags_op_za": "BAD_FIELD",
+      "shape": "BAD_SHAPE",
+      "length": "LENGTH",
+      "alignment": "ALIGN",
+      "aperture": "RANGE",
+      "overlap": "OVERLAP",
+      "accepted": "OK"
+    }
+  },
+  "lifecycle": {
+    "scope": "One privileged driver programs hardware and validates each physical tile, lease and cache transition. The trusted worker planner holds the exclusive sequence across all tiles, including handoffs and final publication or failure. No interleaving. The driver and PL have no ONNX, logical reduction or model identity. A hardware READY signal alone never permits slot reuse.",
+    "generation": "strictly increasing nonzero u64 reserved before commit, no wrap. Device-wide high-water mark persists across leases, reset, rebind, failure and timeouts in the same instance; consume even ambiguous reservations. At UINT64_MAX refuse new work. Fresh epoch on every recovery; exhaustion or loss of trustworthy floor/epoch requires independently proven full isolation and a new non-aliasing device instance. Prior handles, IRQs and queued work fenced first",
+    "states": [
+      "NO_PROOF",
+      "IDLE",
+      "DEVICE_OWNED",
+      "IRQ_DRAIN",
+      "CPU_SYNC",
+      "UNREAD",
+      "QUARANTINED"
+    ],
+    "ownership": "pin exclusive allocation; validate lengths, permissions, lease and epoch, no aliases. Prepare A and changed B for DMA_TO_DEVICE, C for DMA_FROM_DEVICE; use platform DMA API and device ordering barriers. Reuse unchanged B only while continuously mapped and device-owned for the identical binding in this epoch. No CPU access to device-owned bytes. Keep C inaccessible until TILE_CPU_READY. After retirement, ACK readback and IRQ synchronization, dma_sync_for_cpu on C and returning inputs (or coherent equivalent with barriers). Release-store TILE_CPU_READY, acquire before private copy; unmap only after return of ownership",
+    "complete": "TILE_CPU_READY is the first transition to UNREAD for one authorized physical tile. LOGICAL_PUBLISHED is a separate exactly-once worker event for a full logical result. Both are software events. See delivery for the conjunctive proofs, access rights and failure semantics.",
+    "isolate": "An accepted fault, ambiguous submit, device deadline, uncertain ownership, reset, transport failure, identity change or lost lease with possible exposure causes QUARANTINED. Stop admission. Never ACK a failed terminal, publish, automatically retry or fall back. Preserve first evidence. Mask and join IRQ. Retain all at-risk A/B/C pages, mappings, descriptors, generation floor and isolation records even across close or teardown. A reset disarms hardware and may erase PL evidence. It does not release memory.",
+    "recover": "First fence old GP0 writes, reads, posted requests and downstream register effects in addition to DMA and callbacks. Independently prove all reads/writes retired and no possible delayed access OR isolate both HP0 and HP2 including downstream interconnect/DDR and prove no delayed reads or writes to old pages. Fence old callbacks and IRQ, restore cache ownership, invalidate all tokens, revalidate identity/clock/platform and advance epoch before rearm; absent proof stay offline indefinitely",
+    "persistence": "A trusted platform owner outside PL reset reserves epoch and generation durably before any doorbell. The ARM floor covers all reservations including failed and ambiguous attempts. Risk pages must be protected before the earliest allocator after any reboot, including from unrelated CPU jobs. Forbid unbind or warm reset while exposed if continuity cannot be proven. If unexpected reboot could recycle these pages deny admission from the start. Loss of the ledger, warm reboot or reprobe requires full-path fencing and a fresh non-aliasing device instance. Clean idle close fences callbacks first and releases only demonstrably CPU-owned resources.",
+    "deadlines": "Separate caller WAIT from the platform job deadline and from the independent hardware GP0 response bound. Arm a monotonic device deadline under the submit owner before the doorbell. Require all readiness proofs recorded strictly before expiry, otherwise quarantine including ties and unknown ordering. Do not retroactively time out a safely returned tile. WAIT expiry or interruption only ends that observation. Query the original C without moving deadlines, resubmitting or freeing. Enforcement, units and durations require platform proof. A host timer cannot interrupt a hung bus access.",
+    "fail": "Hardware reports ERR_RD0, ERR_RD2, ERR_CORE, ERR_WRITE or ERR_COUNTS at the matching STAGE. The owner additionally distinguishes ERR_TRANSPORT, ERR_IRQ, ERR_TIMEOUT, ERR_CACHE, ERR_RESET, ERR_NO_PROOF, ERR_EXHAUSTED, ERR_OVERFLOW and ERR_QUARANTINE. Handle or epoch mismatch before submission is a definite rejection. Numeric overflow after full ownership return discards the entire logical result, no quarantine if all other proofs hold."
+  },
+  "golden": {
+    "cases": [
+      {"id":"min","op":"GEMV","m":1,"k":1,"n":1,"za":0,"pattern":"mix"},
+      {"id":"one_mm","op":"GEMM","m":1,"k":9,"n":17,"za":113,"pattern":"mix"},
+      {"id":"one_mv","op":"GEMV","m":1,"k":9,"n":17,"za":113,"pattern":"mix"},
+      {"id":"m02","op":"GEMM","m":2,"k":7,"n":3,"za":255,"pattern":"mix"},
+      {"id":"m15","op":"GEMM","m":15,"k":15,"n":15,"za":127,"pattern":"mix"},
+      {"id":"m16","op":"GEMM","m":16,"k":16,"n":16,"za":128,"pattern":"mix"},
+      {"id":"m17","op":"GEMM","m":17,"k":33,"n":17,"za":1,"pattern":"mix"},
+      {"id":"m31","op":"GEMM","m":31,"k":41,"n":191,"za":254,"pattern":"mix"},
+      {"id":"m32","op":"GEMM","m":32,"k":1,"n":2,"za":2,"pattern":"mix"},
+      {"id":"p2","op":"GEMM","m":32,"k":640,"n":192,"za":1,"pattern":"p2"},
+      {"id":"p1","op":"GEMM","m":32,"k":2432,"n":192,"za":114,"pattern":"p1"},
+      {"id":"split_all","op":"GEMM","m":33,"k":2433,"n":193,"za":129,"pattern":"mix"},
+      {"id":"pos_edge","op":"GEMM","m":1,"k":65793,"n":1,"za":255,"pattern":"positive"},
+      {"id":"pos_over","op":"GEMM","m":1,"k":65794,"n":1,"za":255,"pattern":"positive"},
+      {"id":"neg_over","op":"GEMV","m":1,"k":65794,"n":1,"za":0,"pattern":"negative"},
+      {"id":"prefix_cancel","op":"GEMM","m":1,"k":70528,"n":1,"za":255,"pattern":"cancel"},
+      {"id":"seam","op":"GEMV","m":1,"k":2433,"n":17,"za":131,"pattern":"seam"}
+    ],
+    "fixtures": {
+      "p1": {
+        "a_sha256": "7a6034fa5fb4f3fdf197a23fff9330764efcaa7582feb28678ad8d7a44a9f558",
+        "b_sha256": "82f9dd274b298967f2bac24a44be2e8e792a11b43cf518ffec872bc75208f646",
+        "c_sha256": "8c57825ce509ba9c142662fcc1e82ecfa6342996702629a348ff5a9cd71aaab6"
+      },
+      "p2": {
+        "a_sha256": "0bf74a4774196a8363057e8e89e73da4f7582cf82a2aa1ebf35b906b993c8a0c",
+        "b_sha256": "3666fad16d5093df478272dabbde67d0745824bea90d5e17b090327bc1c8b8e3",
+        "c_sha256": "7a43e98330d44143f1725f88043c0c5b6a7670f2d8865105b8aefef1bf81ddcb"
+      }
+    },
+    "source": "reports/P7-001/20261201-u2-t5-byte-02/{pattern}.{a,b}.bin, Za per case; independent output SHA from reports/P7-003/20261213-w3d-psgap/verified.json",
+    "patterns": {
+      "mix": "A[r,k]=(73*r+29*k+11)%256; B[k,n]=s8((151*k+47*n+128)%256)",
+      "positive": "A=0,B=-128",
+      "negative": "A=255,B=-128",
+      "cancel": "A=0,B=-128 for k<68096, B=127 thereafter",
+      "seam": "Start with zeros. Apply A entries by index. B runs are [k0,k_end_exclusive,n,value]. B points are [k,n,value]. Require exact little-endian i32 both sides of the K and panel boundary."
+    },
+    "protocol_context": "Controls are synthetic 32-bit apertures with ERR_ suffixes. Traces inspect a single physical slot only, starting IDLE with current binding. Requests additionally inspect the trusted logical sequence. Each starts independently with proven prerequisites. An injected fence is external proof assumed only by this offline model.",
+    "seam": {
+      "a": {
+        "2431": 255,
+        "2432": 132
+      },
+      "b_runs": [
+        [
+          1,
+          2431,
+          0,
+          -128
+        ]
+      ],
+      "b_points": [
+        [
+          0,
+          0,
+          -127
+        ],
+        [
+          2431,
+          0,
+          127
+        ],
+        [
+          2432,
+          0,
+          2
+        ],
+        [
+          0,
+          15,
+          7
+        ],
+        [
+          2431,
+          15,
+          -3
+        ],
+        [
+          2432,
+          15,
+          9
+        ],
+        [
+          0,
+          16,
+          -5
+        ],
+        [
+          2431,
+          16,
+          2
+        ],
+        [
+          2432,
+          16,
+          -11
+        ]
+      ]
+    }
+  },
+  "traces": [
+    {"id":"success","events":["submit","core","rd2","wr","rd0","terminal","ack","join","sync","tile_ready","copy","consume"],"end":"IDLE","tile_cpu_ready":1},
+    {"id":"skew","events":["submit","stall2","stall2","rd0","stallc","core","rd2","stallc","wr","terminal","ack","join","sync","tile_ready"],"end":"UNREAD","tile_cpu_ready":1},
+    {"id":"consecutive_reuse","events":["submit","rd2","rd0","core","wr","terminal","ack","join","sync","tile_ready","copy","consume","reuse","submit","late","rd0","rd2","core","wr","terminal","ack","join","sync","tile_ready","copy","consume"],"end":"IDLE","tile_cpu_ready":2},
+    {"id":"blocked","events":["submit","submit","busy_rebind","core","rd0","rd2","wr","terminal","ack","join","sync","tile_ready","submit"],"end":"UNREAD","tile_cpu_ready":1},
+    {"id":"partial_write","events":["submit","rd0","rd2","core","stallc","timeout","idle","close","recover_without_proof","submit"],"end":"QUARANTINED","tile_cpu_ready":0},
+    {"id":"premature_irq","events":["submit","core","rd0","terminal"],"end":"QUARANTINED","tile_cpu_ready":0},
+    {"id":"wrong_epoch","events":["submit","stale_terminal"],"end":"QUARANTINED","tile_cpu_ready":0},
+    {"id":"bad_ack","events":["submit","rd0","rd2","core","wr","terminal","wrong_ack"],"end":"QUARANTINED","tile_cpu_ready":0},
+    {"id":"bad_sync","events":["submit","rd0","rd2","core","wr","terminal","ack","join","cache_error"],"end":"QUARANTINED","tile_cpu_ready":0},
+    {"id":"missing_join","events":["submit","rd0","rd2","core","wr","terminal","ack","sync"],"end":"QUARANTINED","tile_cpu_ready":0},
+    {"id":"hp0","events":["submit","rd2","err0","idle"],"end":"QUARANTINED","tile_cpu_ready":0},
+    {"id":"hp2","events":["submit","rd0","err2","idle"],"end":"QUARANTINED","tile_cpu_ready":0},
+    {"id":"write_fault","events":["submit","rd0","rd2","core","errw"],"end":"QUARANTINED","tile_cpu_ready":0},
+    {"id":"reset_late","events":["submit","rd0","reset","late","idle","submit"],"end":"QUARANTINED","tile_cpu_ready":0},
+    {"id":"proven_recovery","events":["submit","timeout","late","fence","recover","rebind","submit","late","core","rd2","rd0","wr","terminal","ack","join","sync","tile_ready","copy","consume"],"end":"IDLE","tile_cpu_ready":1},
+    {"id":"unread_rebind","events":["submit","core","rd2","rd0","wr","terminal","ack","join","sync","tile_ready","busy_rebind"],"end":"UNREAD","tile_cpu_ready":1},
+    {"id":"missing_irq","events":["submit","core","rd2","wr","rd0","timeout","late","idle"],"end":"QUARANTINED","tile_cpu_ready":0},
+    {"id":"stale_rebind","events":["submit","core","rd0","rd2","wr","terminal","ack","join","sync","tile_ready","copy","consume","rebind","old_handle"],"end":"IDLE","tile_cpu_ready":1},
+    {"id":"reset_after_read","events":["submit","core","rd2","rd0","wr","terminal","reset","late","recover_without_proof"],"end":"QUARANTINED","tile_cpu_ready":0},
+    {"id":"cpu_before_sync","events":["submit","core","rd0","rd2","wr","terminal","ack","join","tile_ready"],"end":"QUARANTINED","tile_cpu_ready":0},
+    {"id":"unread_no_copy","events":["submit","core","rd2","wr","rd0","terminal","ack","join","sync","tile_ready","consume","submit"],"end":"UNREAD","tile_cpu_ready":1},
+    {"id":"no_early_reuse","events":["submit","rd2","err0","close","idle","reset","recover_without_proof","rebind","submit"],"end":"QUARANTINED","tile_cpu_ready":0}
+  ],
+  "predecessor": {
+    "version": "2.0.0-j1.2",
+    "schema_sha256": "0d9af9717a1dda8f95576d53a1ab289d64a137c766fa86fb0d516dbf79fcd4be",
+    "manifest_sha256": "88eb88a582cc4f36f4dbef8b4298e61591f2a9cec66c036f238a7187cb9a1331",
+    "compatibility": "Same proposed wire symbols, different exact digest. Never mix versions or borrow a live device identity."
+  },
+  "delivery": {
+    "boundary": "Software review vocabulary only. Enforce an authorized worker trust domain. A shared library inside an untrusted address space is insufficient. Prevent FD transfer, inherited access, private-buffer aliasing and unauthorized model reads. Deny admission if this boundary cannot be enforced.",
+    "physical_key": [
+      "lease",
+      "device_instance",
+      "epoch",
+      "generation",
+      "c_handle"
+    ],
+    "private_binding": [
+      "logical_request",
+      "m0",
+      "n0",
+      "k0",
+      "m",
+      "n",
+      "k",
+      "op"
+    ],
+    "admission": [
+      "NEVER_ACCEPTED",
+      "ACCEPTED",
+      "UNKNOWN"
+    ],
+    "delivery_state": [
+      "NOT_READY",
+      "UNREAD",
+      "CONSUMED",
+      "DISCARDED"
+    ],
+    "TILE_CPU_READY": {
+      "producer": "driver",
+      "reader": "authorized trusted worker for the bound request only",
+      "state": "UNREAD",
+      "count": "once per physical_key",
+      "requires_all": [
+        "verified_admission_readback",
+        "current_identity_and_tag",
+        "stable_success_terminal",
+        "compute_done",
+        "hp0_read_closed",
+        "hp2_read_closed",
+        "hp0_write_closed",
+        "all_dma_retired_and_visible",
+        "tagged_ack_readback_and_level_low",
+        "irq_and_deferred_work_joined",
+        "cpu_cache_sync_and_barriers",
+        "proof_before_device_deadline"
+      ],
+      "meaning": "No public model visibility. A release to UNREAD can occur only after the whole success predicate. Hardware ACK frees only the hardware bank. UNREAD blocks rebind and new physical submission until confirmed CONSUME or safe DISCARD."
+    },
+    "irq": "For every tile install the owner, full tag and waiter while masked, reconcile old pending/active state, re-enable and immediately resample, then resample again after submit. An early terminal may be latched but no ACK before current CONTROL_RC, HWM and identity confirm admission. A stale callback cannot mask, ACK or complete a newer job. The current owner repairs any injected mask imbalance and resamples on enable. Synchronize outside locks needed by handlers. An IRQ is only notification.",
+    "handoff": "READ is a private compact copy only. A copy failure discards the incomplete copy and keeps UNREAD. Verify and retain a complete private copy before CONSUME. Transition UNREAD to CONSUMED once, retaining a tombstone bound to physical_key until ambiguity is resolved. DISCARD transitions UNREAD to DISCARDED once and aborts the logical result. A and C may be returned for reuse only with proven CPU ownership and confirmed consumption or discard. Retained B stays under its own binding rules. No other sequence may intervene.",
+    "lost_receipt": "Only query the original lease and C. If UNREAD, retry the same consumption only. If CONSUMED, advance only with the verified complete private copy. If the record is lost or consumption is indeterminate stop the sequence, withhold publication, preserve resources and quarantine until independent proof. Never reissue DMA, repeat a reduction or double free.",
+    "LOGICAL_PUBLISHED": {
+      "producer": "trusted worker",
+      "reader": "model caller, complete compact C only",
+      "count": "at most once per logical request",
+      "requires_all": [
+        "exact_nonoverlapping_full_tile_plan",
+        "every_tile_ready_and_consumed",
+        "one_verified_private_copy_per_tile",
+        "exactly_once_private_i64_reduction",
+        "final_i32_range_all_elements",
+        "no_fault_discard_or_winning_cancel"
+      ],
+      "meaning": "Only after confirmed consumption, sign-extend each i32 partial and merge it once at its bound coordinates in k0 order. Keep the full logical output inaccessible until all checks pass and a single release publishes it. Model consumers acquire before reading. No intermediate FP32 conversion. A final overflow discards all output without quarantining safely returned pages."
+    },
+    "cancellation": "The worker serializes cancellation against the publication point. After publication return TOO_LATE without retracting it. Before submission stop with no device work. After acceptance stop future tiles, hold all offered VALID and complete retirement under the original deadline. On proven clean completion count TILE_CPU_READY then explicitly DISCARD. Discard any required UNREAD tile. Never release a consumed tile twice. Abort all private results. Faults, lost ownership or uncertain outcomes take precedence and quarantine.",
+    "failure": "A failed, missing or discarded part invalidates the entire logical result, including prior successful tiles. Only a separate CPU choice before any accepted or ambiguous tile and before cancellation is permissible. Never auto-retry, change mode or launch a CPU fallback following acceptance or uncertainty.",
+    "execution": "GEMM/GEMV requests are general integer matrix operations. The trusted worker alone maps each physical_key to its private_binding before accepting a result. A logical plan never appears in D, hardware registers or a driver job.",
+    "reader_exclusion": "Serialize READ, CONSUME, DISCARD and CLOSE on the same slot. Pin an active read until its full copy finishes or fails. No handoff, invalidation of the backing store or reuse while any reader remains. Deny new reads after handoff begins. Lease loss with uncertain reader or DMA ownership quarantines the resources.",
+    "ordering": "The worker serializes cancellation with each submit attempt as well as publication. If cancellation wins before issue, post nothing. After the write has been issued, while readback is pending keep the slot pinned and block any successor. Resolve the original write as NEVER_ACCEPTED by positive rejection proof, ACCEPTED by verified readback, or UNKNOWN by failure or ambiguity. A proven rejection has no DMA. Drain and discard an accepted cancellation. Quarantine an uncertain outcome. No new doorbell on any branch.",
+    "commit_points": "The driver serializes the last required proof, deadline decision and first UNREAD transition as one record before expiry. Commit the consumption tombstone once before returning success. Until the trusted worker confirms that handoff, prevent admission or reuse of the slot even when the driver has recorded CONSUMED. A query may confirm an existing handoff, never repeat it."
+  },
+  "open_choices": [
+    {
+      "topic": "trusted worker",
+      "options": [
+        "isolated service with controlled FD access",
+        "protected reduction domain with a different handoff"
+      ],
+      "impact": "No shared untrusted mapping. Moving reduction into the kernel would require a separately reviewed interface."
+    },
+    {
+      "topic": "Linux control transport",
+      "options": [
+        "versioned copy-only control frames",
+        "equivalent protected copy API"
+      ],
+      "impact": "Keep USER and D distinct. Tombstone storage must span all ambiguous receipt queries. No ioctl, device path or errno mapping allocated."
+    },
+    {
+      "topic": "B binding",
+      "options": [
+        "single-slot eviction",
+        "separate staging reservation"
+      ],
+      "impact": "Memory budget and availability on interrupted upload differ. Discovery must expose effective capacity."
+    },
+    {
+      "topic": "isolation and timing",
+      "options": [
+        "end-to-end retirement proof",
+        "independent full-path isolation and state restoration"
+      ],
+      "impact": "Platform owner, early boot reservations, non-aliasing instance, trusted ledger, deadline enforcement, actual clocks, IRQ, bus mappings and GP0 fault bounds remain unproven. No admission."
+    },
+    {
+      "topic": "AXI-Lite reset and terminal race",
+      "options": [
+        "bounded completion with explicit rejection evidence",
+        "containment with uncertain commit and recovery"
+      ],
+      "impact": "Half AW/W and pending B handling, exact RC, approved build, base and compatible await review. No retry on uncertainty."
+    }
+  ],
+  "replay": {
+    "scope": "Expected software behavior. Each row is independent. A request represents a single logical sequence. Physical traces never assert model visibility. A valid consumed or discarded slot may be physically free while the worker still owns the sequence. A retained read-only B is never implied to be CPU accessible.",
+    "macros": {
+      "drain": [
+        "core",
+        "rd0",
+        "rd2",
+        "wr",
+        "terminal",
+        "ack",
+        "join",
+        "sync",
+        "tile_ready"
+      ],
+      "finish": [
+        "copy",
+        "consume",
+        "merge"
+      ],
+      "normal": [
+        "submit",
+        "drain",
+        "finish"
+      ]
+    },
+    "repeat": {
+      "all": "normal once per planned tile",
+      "all_but_last": "normal on all tiles except the final one"
+    },
+    "meaning": {
+      "submit": "one installed owner and waiter, enable and sample, submit once, sample, and confirm the current acceptance",
+      "early_submit": "same sequence with the admission readback deferred until readback",
+      "core": "compute certified",
+      "rd0": "all HP0 read obligations closed",
+      "rd2": "all HP2 read obligations closed",
+      "wr": "all HP0 write obligations closed and visible",
+      "terminal": "stable tagged terminal, all DMA and output proofs",
+      "ack": "verified tagged ACK readback with source low",
+      "join": "IRQ and deferred work reconciled",
+      "sync": "CPU cache sync and barriers",
+      "tile_ready": "TILE_CPU_READY once before deadline",
+      "consume_lost": "CONSUME took effect but return was lost",
+      "consume_unsent": "CONSUME result lost before any state change",
+      "query": "resolve the original C without resubmission",
+      "merge": "after confirmed consume accumulate exactly once",
+      "publish": "attempt LOGICAL_PUBLISHED",
+      "fence": "assumed independent full external recovery proof for the model only",
+      "mask_injected": "controller temporarily masked independently of a stale callback",
+      "restore_recheck": "current owner repairs delivery and observes the pending level",
+      "late": "old callback for a different tag is ignored",
+      "readback": "confirm original submit with matching HWM, CONTROL_RC, owner and identity",
+      "ambiguous": "uncertain doorbell consumed a generation, force isolation",
+      "reject": "definite refusal before any doorbell on the current tile",
+      "wait": "caller budget expired, device deadline unchanged",
+      "interrupted": "caller wait interrupted, device deadline unchanged",
+      "timeout": "device deadline elapsed without all TILE_CPU_READY proofs",
+      "tie": "readiness proof cannot be established strictly before device deadline",
+      "deadline_after_ready": "deadline observation after a proven return has no effect",
+      "cancel": "serialize cancellation with publication",
+      "copy": "owner reads and validates a private compact copy",
+      "copy_error": "incomplete copy discarded while UNREAD persists",
+      "consume": "original key with a complete verified copy and no readers. Confirm a single handoff, or deny until safe.",
+      "discard": "abort the logical request and retire an UNREAD result once",
+      "unknown_record": "receipt ambiguity is no longer resolvable",
+      "model_read": "attempt by the model to access a physical tile",
+      "foreign_copy": "other lease requests a tile",
+      "foreign_consume": "other lease tries to release a tile",
+      "wrong_instance": "copy with a different device instance",
+      "wrong_epoch": "copy with a different epoch",
+      "wrong_gen": "copy with another generation",
+      "wrong_handle": "copy with a different C handle",
+      "old_consume": "attempt to consume a new tile using the previous C",
+      "stale_merge": "offer a previously reduced tile under the current plan",
+      "lost_lease": "owner lost while device access may be possible",
+      "read_begin": "additional private READ pins the slot until read_end",
+      "read_end": "finish the additional copy and retire the read reference",
+      "uncertain_readback": "definitive admission proof unavailable, must quarantine",
+      "rejected_readback": "positive proof the posted attempt was not accepted, no DMA"
+    },
+    "counters": "issues counts unique doorbell attempts including uncertain attempts. ready counts first TILE_CPU_READY. consumed and discarded count successful one-way handoffs, merged counts unique partials. published counts LOGICAL_PUBLISHED. reusable refers to a safely handed-back A/C slot only. dma_reissues must be zero. All result comparisons are exact integers.",
+    "physical": "On physical-only traces consume includes the successful software handoff without a logical merge. A failed transfer means isolate, while early or foreign read and consume attempts are denied without handing over ownership. A proven recovery starts a new epoch with no binding and a persistent high-water mark."
+  },
+  "requests": [
+    {"id":"split_all","case":"split_all","policy":"inherit","events":["all","publish"],"expect":{"issues":8,"ready":8,"consumed":8,"discarded":0,"merged":8,"published":1,"end":"LOGICAL_PUBLISHED","reusable":true,"dma_reissues":0}},
+    {"id":"prefix_cancel","case":"prefix_cancel","policy":"inherit","events":["all","publish"],"expect":{"issues":29,"ready":29,"consumed":29,"discarded":0,"merged":29,"published":1,"end":"LOGICAL_PUBLISHED","reusable":true,"dma_reissues":0}},
+    {"id":"pos_over","case":"pos_over","policy":"inherit","events":["all","publish"],"expect":{"issues":28,"ready":28,"consumed":28,"discarded":0,"merged":28,"published":0,"end":"OVERFLOW","reusable":true,"dma_reissues":0}},
+    {"id":"neg_over","case":"neg_over","policy":"inherit","events":["all","publish"],"expect":{"issues":28,"ready":28,"consumed":28,"discarded":0,"merged":28,"published":0,"end":"OVERFLOW","reusable":true,"dma_reissues":0}},
+    {"id":"seam","case":"seam","policy":"inherit","events":["all","publish"],"expect":{"issues":2,"ready":2,"consumed":2,"discarded":0,"merged":2,"published":1,"end":"LOGICAL_PUBLISHED","reusable":true,"dma_reissues":0}},
+    {"id":"split_tail","case":"split_all","policy":"gemv_tail","events":["all","publish"],"expect":{"issues":8,"ready":8,"consumed":8,"discarded":0,"merged":8,"published":1,"end":"LOGICAL_PUBLISHED","reusable":true,"dma_reissues":0}},
+    {"id":"last_hp2","case":"split_all","policy":"inherit","events":["all_but_last","submit","rd0","err2","idle","late","close","submit","publish"],"expect":{"issues":8,"ready":7,"consumed":7,"discarded":0,"merged":7,"published":0,"end":"QUARANTINED","reusable":false,"dma_reissues":0}},
+    {"id":"partial_abort","case":"seam","policy":"inherit","events":["normal","reject","publish"],"expect":{"issues":1,"ready":1,"consumed":1,"discarded":0,"merged":1,"published":0,"end":"FAILED","reusable":true,"dma_reissues":0}},
+    {"id":"cancel_before","case":"min","policy":"inherit","events":["cancel","submit","publish"],"expect":{"issues":0,"ready":0,"consumed":0,"discarded":0,"merged":0,"published":0,"end":"CANCELLED","reusable":true,"dma_reissues":0}},
+    {"id":"cancel_active","case":"min","policy":"inherit","events":["submit","cancel","drain","discard","publish"],"expect":{"issues":1,"ready":1,"consumed":0,"discarded":1,"merged":0,"published":0,"end":"CANCELLED","reusable":true,"dma_reissues":0}},
+    {"id":"cancel_unread","case":"min","policy":"inherit","events":["submit","drain","cancel","discard","discard","publish"],"expect":{"issues":1,"ready":1,"consumed":0,"discarded":1,"merged":0,"published":0,"end":"CANCELLED","reusable":true,"dma_reissues":0}},
+    {"id":"cancel_between","case":"seam","policy":"inherit","events":["normal","cancel","submit","publish"],"expect":{"issues":1,"ready":1,"consumed":1,"discarded":0,"merged":1,"published":0,"end":"CANCELLED","reusable":true,"dma_reissues":0}},
+    {"id":"cancel_race","case":"min","policy":"inherit","events":["all","cancel","publish"],"expect":{"issues":1,"ready":1,"consumed":1,"discarded":0,"merged":1,"published":0,"end":"CANCELLED","reusable":true,"dma_reissues":0}},
+    {"id":"cancel_fault","case":"min","policy":"inherit","events":["submit","cancel","errw","idle","close","publish"],"expect":{"issues":1,"ready":0,"consumed":0,"discarded":0,"merged":0,"published":0,"end":"QUARANTINED","reusable":false,"dma_reissues":0}},
+    {"id":"discard_needed","case":"seam","policy":"inherit","events":["submit","drain","discard","publish"],"expect":{"issues":1,"ready":1,"consumed":0,"discarded":1,"merged":0,"published":0,"end":"FAILED","reusable":true,"dma_reissues":0}},
+    {"id":"missing_tile","case":"seam","policy":"inherit","events":["normal","publish"],"expect":{"issues":1,"ready":1,"consumed":1,"discarded":0,"merged":1,"published":0,"end":"FAILED","reusable":true,"dma_reissues":0}},
+    {"id":"lost_record","case":"min","policy":"inherit","events":["submit","drain","copy","consume_lost","unknown_record","publish"],"expect":{"issues":1,"ready":1,"consumed":1,"discarded":0,"merged":0,"published":0,"end":"QUARANTINED","reusable":false,"dma_reissues":0}},
+    {"id":"unknown_submit","case":"min","policy":"inherit","events":["ambiguous","late","close","submit","publish"],"expect":{"issues":1,"ready":0,"consumed":0,"discarded":0,"merged":0,"published":0,"end":"QUARANTINED","reusable":false,"dma_reissues":0}},
+    {"id":"device_timeout","case":"min","policy":"inherit","events":["submit","wait","timeout","idle","late","close","publish"],"expect":{"issues":1,"ready":0,"consumed":0,"discarded":0,"merged":0,"published":0,"end":"QUARANTINED","reusable":false,"dma_reissues":0}},
+    {"id":"deadline_tie","case":"min","policy":"inherit","events":["submit","core","rd0","rd2","wr","terminal","ack","join","sync","tie","tile_ready","publish"],"expect":{"issues":1,"ready":0,"consumed":0,"discarded":0,"merged":0,"published":0,"end":"QUARANTINED","reusable":false,"dma_reissues":0}},
+    {"id":"lease_lost","case":"seam","policy":"inherit","events":["normal","submit","lost_lease","close","idle","publish"],"expect":{"issues":2,"ready":1,"consumed":1,"discarded":0,"merged":1,"published":0,"end":"QUARANTINED","reusable":false,"dma_reissues":0}},
+    {"id":"slot_busy","case":"min","policy":"inherit","events":["submit","drain","submit","model_read","foreign_copy"],"expect":{"issues":1,"ready":1,"consumed":0,"discarded":0,"merged":0,"published":0,"end":"UNREAD","reusable":false,"dma_reissues":0}},
+    {"id":"copy_and_receipt","case":"min","policy":"inherit","events":["submit","drain","copy_error","copy","consume_lost","query","consume","merge","merge","publish","publish"],"expect":{"issues":1,"ready":1,"consumed":1,"discarded":0,"merged":1,"published":1,"end":"LOGICAL_PUBLISHED","reusable":true,"dma_reissues":0}},
+    {"id":"unread_retry","case":"min","policy":"inherit","events":["submit","drain","copy","consume_unsent","query","consume","merge","publish"],"expect":{"issues":1,"ready":1,"consumed":1,"discarded":0,"merged":1,"published":1,"end":"LOGICAL_PUBLISHED","reusable":true,"dma_reissues":0}},
+    {"id":"early_terminal","case":"min","policy":"inherit","events":["early_submit","core","rd2","rd0","wr","terminal","readback","ack","join","sync","tile_ready","finish","publish"],"expect":{"issues":1,"ready":1,"consumed":1,"discarded":0,"merged":1,"published":1,"end":"LOGICAL_PUBLISHED","reusable":true,"dma_reissues":0}},
+    {"id":"late_irq_rearm","case":"min","policy":"inherit","events":["submit","mask_injected","late","core","rd2","rd0","wr","terminal","restore_recheck","ack","join","sync","tile_ready","finish","publish"],"expect":{"issues":1,"ready":1,"consumed":1,"discarded":0,"merged":1,"published":1,"end":"LOGICAL_PUBLISHED","reusable":true,"dma_reissues":0}},
+    {"id":"wait_resume","case":"min","policy":"inherit","events":["submit","wait","interrupted","wait","drain","finish","publish"],"expect":{"issues":1,"ready":1,"consumed":1,"discarded":0,"merged":1,"published":1,"end":"LOGICAL_PUBLISHED","reusable":true,"dma_reissues":0}},
+    {"id":"too_late","case":"min","policy":"inherit","events":["normal","publish","cancel","publish"],"expect":{"issues":1,"ready":1,"consumed":1,"discarded":0,"merged":1,"published":1,"end":"LOGICAL_PUBLISHED","reusable":true,"dma_reissues":0}},
+    {"id":"access_guard","case":"min","policy":"inherit","events":["submit","model_read","drain","foreign_copy","wrong_instance","wrong_epoch","wrong_gen","wrong_handle","model_read","copy","foreign_consume","consume","merge","publish"],"expect":{"issues":1,"ready":1,"consumed":1,"discarded":0,"merged":1,"published":1,"end":"LOGICAL_PUBLISHED","reusable":true,"dma_reissues":0}},
+    {"id":"consumed_retry","case":"min","policy":"inherit","events":["submit","drain","copy","consume","consume","merge","publish"],"expect":{"issues":1,"ready":1,"consumed":1,"discarded":0,"merged":1,"published":1,"end":"LOGICAL_PUBLISHED","reusable":true,"dma_reissues":0}},
+    {"id":"post_ready_tick","case":"min","policy":"inherit","events":["submit","drain","deadline_after_ready","finish","publish"],"expect":{"issues":1,"ready":1,"consumed":1,"discarded":0,"merged":1,"published":1,"end":"LOGICAL_PUBLISHED","reusable":true,"dma_reissues":0}},
+    {"id":"stale_consume","case":"seam","policy":"inherit","events":["normal","submit","late","drain","old_consume","finish","publish"],"expect":{"issues":2,"ready":2,"consumed":2,"discarded":0,"merged":2,"published":1,"end":"LOGICAL_PUBLISHED","reusable":true,"dma_reissues":0}},
+    {"id":"old_result","case":"seam","policy":"inherit","events":["normal","submit","drain","copy","stale_merge","consume","merge","publish"],"expect":{"issues":2,"ready":2,"consumed":2,"discarded":0,"merged":2,"published":1,"end":"LOGICAL_PUBLISHED","reusable":true,"dma_reissues":0}},
+    {"id":"reader_pinned","case":"min","policy":"inherit","events":["submit","drain","copy","read_begin","consume","discard","read_end","consume","merge","publish"],"expect":{"issues":1,"ready":1,"consumed":1,"discarded":0,"merged":1,"published":1,"end":"LOGICAL_PUBLISHED","reusable":true,"dma_reissues":0}},
+    {"id":"cancel_posted","case":"min","policy":"inherit","events":["early_submit","cancel","readback","drain","discard","publish"],"expect":{"issues":1,"ready":1,"consumed":0,"discarded":1,"merged":0,"published":0,"end":"CANCELLED","reusable":true,"dma_reissues":0}},
+    {"id":"cancel_unknown","case":"min","policy":"inherit","events":["early_submit","cancel","uncertain_readback","submit","publish"],"expect":{"issues":1,"ready":0,"consumed":0,"discarded":0,"merged":0,"published":0,"end":"QUARANTINED","reusable":false,"dma_reissues":0}},
+    {"id":"cancel_rejected","case":"min","policy":"inherit","events":["early_submit","cancel","rejected_readback","publish"],"expect":{"issues":1,"ready":0,"consumed":0,"discarded":0,"merged":0,"published":0,"end":"CANCELLED","reusable":true,"dma_reissues":0}}
+  ]
+}

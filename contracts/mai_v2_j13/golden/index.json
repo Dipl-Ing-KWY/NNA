@@ -1,0 +1,1549 @@
+{
+  "cases": [
+    {
+      "id": "min",
+      "k": 1,
+      "m": 1,
+      "n": 1,
+      "op": "GEMV",
+      "pattern": "mix",
+      "result": "OK",
+      "tiles": [
+        {
+          "k": 1,
+          "k0": 0,
+          "m": 1,
+          "m0": 0,
+          "n": 1,
+          "n0": 0,
+          "op": "GEMV",
+          "path": "golden/min/t000"
+        }
+      ],
+      "za": 0
+    },
+    {
+      "id": "one_mm",
+      "k": 9,
+      "m": 1,
+      "n": 17,
+      "op": "GEMM",
+      "pattern": "mix",
+      "result": "OK",
+      "tiles": [
+        {
+          "k": 9,
+          "k0": 0,
+          "m": 1,
+          "m0": 0,
+          "n": 17,
+          "n0": 0,
+          "op": "GEMM",
+          "path": "golden/one_mm/t000"
+        }
+      ],
+      "za": 113
+    },
+    {
+      "id": "one_mv",
+      "k": 9,
+      "m": 1,
+      "n": 17,
+      "op": "GEMV",
+      "pattern": "mix",
+      "result": "OK",
+      "tiles": [
+        {
+          "k": 9,
+          "k0": 0,
+          "m": 1,
+          "m0": 0,
+          "n": 17,
+          "n0": 0,
+          "op": "GEMV",
+          "path": "golden/one_mv/t000"
+        }
+      ],
+      "za": 113
+    },
+    {
+      "id": "m02",
+      "k": 7,
+      "m": 2,
+      "n": 3,
+      "op": "GEMM",
+      "pattern": "mix",
+      "result": "OK",
+      "tiles": [
+        {
+          "k": 7,
+          "k0": 0,
+          "m": 2,
+          "m0": 0,
+          "n": 3,
+          "n0": 0,
+          "op": "GEMM",
+          "path": "golden/m02/t000"
+        }
+      ],
+      "za": 255
+    },
+    {
+      "id": "m15",
+      "k": 15,
+      "m": 15,
+      "n": 15,
+      "op": "GEMM",
+      "pattern": "mix",
+      "result": "OK",
+      "tiles": [
+        {
+          "k": 15,
+          "k0": 0,
+          "m": 15,
+          "m0": 0,
+          "n": 15,
+          "n0": 0,
+          "op": "GEMM",
+          "path": "golden/m15/t000"
+        }
+      ],
+      "za": 127
+    },
+    {
+      "id": "m16",
+      "k": 16,
+      "m": 16,
+      "n": 16,
+      "op": "GEMM",
+      "pattern": "mix",
+      "result": "OK",
+      "tiles": [
+        {
+          "k": 16,
+          "k0": 0,
+          "m": 16,
+          "m0": 0,
+          "n": 16,
+          "n0": 0,
+          "op": "GEMM",
+          "path": "golden/m16/t000"
+        }
+      ],
+      "za": 128
+    },
+    {
+      "id": "m17",
+      "k": 33,
+      "m": 17,
+      "n": 17,
+      "op": "GEMM",
+      "pattern": "mix",
+      "result": "OK",
+      "tiles": [
+        {
+          "k": 33,
+          "k0": 0,
+          "m": 17,
+          "m0": 0,
+          "n": 17,
+          "n0": 0,
+          "op": "GEMM",
+          "path": "golden/m17/t000"
+        }
+      ],
+      "za": 1
+    },
+    {
+      "id": "m31",
+      "k": 41,
+      "m": 31,
+      "n": 191,
+      "op": "GEMM",
+      "pattern": "mix",
+      "result": "OK",
+      "tiles": [
+        {
+          "k": 41,
+          "k0": 0,
+          "m": 31,
+          "m0": 0,
+          "n": 191,
+          "n0": 0,
+          "op": "GEMM",
+          "path": "golden/m31/t000"
+        }
+      ],
+      "za": 254
+    },
+    {
+      "id": "m32",
+      "k": 1,
+      "m": 32,
+      "n": 2,
+      "op": "GEMM",
+      "pattern": "mix",
+      "result": "OK",
+      "tiles": [
+        {
+          "k": 1,
+          "k0": 0,
+          "m": 32,
+          "m0": 0,
+          "n": 2,
+          "n0": 0,
+          "op": "GEMM",
+          "path": "golden/m32/t000"
+        }
+      ],
+      "za": 2
+    },
+    {
+      "id": "p2",
+      "k": 640,
+      "m": 32,
+      "n": 192,
+      "op": "GEMM",
+      "pattern": "p2",
+      "result": "OK",
+      "tiles": [
+        {
+          "k": 640,
+          "k0": 0,
+          "m": 32,
+          "m0": 0,
+          "n": 192,
+          "n0": 0,
+          "op": "GEMM",
+          "path": "golden/p2/t000"
+        }
+      ],
+      "za": 1
+    },
+    {
+      "id": "p1",
+      "k": 2432,
+      "m": 32,
+      "n": 192,
+      "op": "GEMM",
+      "pattern": "p1",
+      "result": "OK",
+      "tiles": [
+        {
+          "k": 2432,
+          "k0": 0,
+          "m": 32,
+          "m0": 0,
+          "n": 192,
+          "n0": 0,
+          "op": "GEMM",
+          "path": "golden/p1/t000"
+        }
+      ],
+      "za": 114
+    },
+    {
+      "id": "split_all",
+      "k": 2433,
+      "m": 33,
+      "n": 193,
+      "op": "GEMM",
+      "pattern": "mix",
+      "result": "OK",
+      "tiles": [
+        {
+          "k": 2432,
+          "k0": 0,
+          "m": 32,
+          "m0": 0,
+          "n": 192,
+          "n0": 0,
+          "op": "GEMM",
+          "path": "golden/split_all/t000"
+        },
+        {
+          "k": 1,
+          "k0": 2432,
+          "m": 32,
+          "m0": 0,
+          "n": 192,
+          "n0": 0,
+          "op": "GEMM",
+          "path": "golden/split_all/t001"
+        },
+        {
+          "k": 2432,
+          "k0": 0,
+          "m": 32,
+          "m0": 0,
+          "n": 1,
+          "n0": 192,
+          "op": "GEMM",
+          "path": "golden/split_all/t002"
+        },
+        {
+          "k": 1,
+          "k0": 2432,
+          "m": 32,
+          "m0": 0,
+          "n": 1,
+          "n0": 192,
+          "op": "GEMM",
+          "path": "golden/split_all/t003"
+        },
+        {
+          "k": 2432,
+          "k0": 0,
+          "m": 1,
+          "m0": 32,
+          "n": 192,
+          "n0": 0,
+          "op": "GEMM",
+          "path": "golden/split_all/t004"
+        },
+        {
+          "k": 1,
+          "k0": 2432,
+          "m": 1,
+          "m0": 32,
+          "n": 192,
+          "n0": 0,
+          "op": "GEMM",
+          "path": "golden/split_all/t005"
+        },
+        {
+          "k": 2432,
+          "k0": 0,
+          "m": 1,
+          "m0": 32,
+          "n": 1,
+          "n0": 192,
+          "op": "GEMM",
+          "path": "golden/split_all/t006"
+        },
+        {
+          "k": 1,
+          "k0": 2432,
+          "m": 1,
+          "m0": 32,
+          "n": 1,
+          "n0": 192,
+          "op": "GEMM",
+          "path": "golden/split_all/t007"
+        }
+      ],
+      "za": 129
+    },
+    {
+      "id": "pos_edge",
+      "k": 65793,
+      "m": 1,
+      "n": 1,
+      "op": "GEMM",
+      "pattern": "positive",
+      "result": "OK",
+      "tiles": [
+        {
+          "k": 2432,
+          "k0": 0,
+          "m": 1,
+          "m0": 0,
+          "n": 1,
+          "n0": 0,
+          "op": "GEMM",
+          "path": "golden/pos_edge/t000"
+        },
+        {
+          "k": 2432,
+          "k0": 2432,
+          "m": 1,
+          "m0": 0,
+          "n": 1,
+          "n0": 0,
+          "op": "GEMM",
+          "path": "golden/pos_edge/t001"
+        },
+        {
+          "k": 2432,
+          "k0": 4864,
+          "m": 1,
+          "m0": 0,
+          "n": 1,
+          "n0": 0,
+          "op": "GEMM",
+          "path": "golden/pos_edge/t002"
+        },
+        {
+          "k": 2432,
+          "k0": 7296,
+          "m": 1,
+          "m0": 0,
+          "n": 1,
+          "n0": 0,
+          "op": "GEMM",
+          "path": "golden/pos_edge/t003"
+        },
+        {
+          "k": 2432,
+          "k0": 9728,
+          "m": 1,
+          "m0": 0,
+          "n": 1,
+          "n0": 0,
+          "op": "GEMM",
+          "path": "golden/pos_edge/t004"
+        },
+        {
+          "k": 2432,
+          "k0": 12160,
+          "m": 1,
+          "m0": 0,
+          "n": 1,
+          "n0": 0,
+          "op": "GEMM",
+          "path": "golden/pos_edge/t005"
+        },
+        {
+          "k": 2432,
+          "k0": 14592,
+          "m": 1,
+          "m0": 0,
+          "n": 1,
+          "n0": 0,
+          "op": "GEMM",
+          "path": "golden/pos_edge/t006"
+        },
+        {
+          "k": 2432,
+          "k0": 17024,
+          "m": 1,
+          "m0": 0,
+          "n": 1,
+          "n0": 0,
+          "op": "GEMM",
+          "path": "golden/pos_edge/t007"
+        },
+        {
+          "k": 2432,
+          "k0": 19456,
+          "m": 1,
+          "m0": 0,
+          "n": 1,
+          "n0": 0,
+          "op": "GEMM",
+          "path": "golden/pos_edge/t008"
+        },
+        {
+          "k": 2432,
+          "k0": 21888,
+          "m": 1,
+          "m0": 0,
+          "n": 1,
+          "n0": 0,
+          "op": "GEMM",
+          "path": "golden/pos_edge/t009"
+        },
+        {
+          "k": 2432,
+          "k0": 24320,
+          "m": 1,
+          "m0": 0,
+          "n": 1,
+          "n0": 0,
+          "op": "GEMM",
+          "path": "golden/pos_edge/t010"
+        },
+        {
+          "k": 2432,
+          "k0": 26752,
+          "m": 1,
+          "m0": 0,
+          "n": 1,
+          "n0": 0,
+          "op": "GEMM",
+          "path": "golden/pos_edge/t011"
+        },
+        {
+          "k": 2432,
+          "k0": 29184,
+          "m": 1,
+          "m0": 0,
+          "n": 1,
+          "n0": 0,
+          "op": "GEMM",
+          "path": "golden/pos_edge/t012"
+        },
+        {
+          "k": 2432,
+          "k0": 31616,
+          "m": 1,
+          "m0": 0,
+          "n": 1,
+          "n0": 0,
+          "op": "GEMM",
+          "path": "golden/pos_edge/t013"
+        },
+        {
+          "k": 2432,
+          "k0": 34048,
+          "m": 1,
+          "m0": 0,
+          "n": 1,
+          "n0": 0,
+          "op": "GEMM",
+          "path": "golden/pos_edge/t014"
+        },
+        {
+          "k": 2432,
+          "k0": 36480,
+          "m": 1,
+          "m0": 0,
+          "n": 1,
+          "n0": 0,
+          "op": "GEMM",
+          "path": "golden/pos_edge/t015"
+        },
+        {
+          "k": 2432,
+          "k0": 38912,
+          "m": 1,
+          "m0": 0,
+          "n": 1,
+          "n0": 0,
+          "op": "GEMM",
+          "path": "golden/pos_edge/t016"
+        },
+        {
+          "k": 2432,
+          "k0": 41344,
+          "m": 1,
+          "m0": 0,
+          "n": 1,
+          "n0": 0,
+          "op": "GEMM",
+          "path": "golden/pos_edge/t017"
+        },
+        {
+          "k": 2432,
+          "k0": 43776,
+          "m": 1,
+          "m0": 0,
+          "n": 1,
+          "n0": 0,
+          "op": "GEMM",
+          "path": "golden/pos_edge/t018"
+        },
+        {
+          "k": 2432,
+          "k0": 46208,
+          "m": 1,
+          "m0": 0,
+          "n": 1,
+          "n0": 0,
+          "op": "GEMM",
+          "path": "golden/pos_edge/t019"
+        },
+        {
+          "k": 2432,
+          "k0": 48640,
+          "m": 1,
+          "m0": 0,
+          "n": 1,
+          "n0": 0,
+          "op": "GEMM",
+          "path": "golden/pos_edge/t020"
+        },
+        {
+          "k": 2432,
+          "k0": 51072,
+          "m": 1,
+          "m0": 0,
+          "n": 1,
+          "n0": 0,
+          "op": "GEMM",
+          "path": "golden/pos_edge/t021"
+        },
+        {
+          "k": 2432,
+          "k0": 53504,
+          "m": 1,
+          "m0": 0,
+          "n": 1,
+          "n0": 0,
+          "op": "GEMM",
+          "path": "golden/pos_edge/t022"
+        },
+        {
+          "k": 2432,
+          "k0": 55936,
+          "m": 1,
+          "m0": 0,
+          "n": 1,
+          "n0": 0,
+          "op": "GEMM",
+          "path": "golden/pos_edge/t023"
+        },
+        {
+          "k": 2432,
+          "k0": 58368,
+          "m": 1,
+          "m0": 0,
+          "n": 1,
+          "n0": 0,
+          "op": "GEMM",
+          "path": "golden/pos_edge/t024"
+        },
+        {
+          "k": 2432,
+          "k0": 60800,
+          "m": 1,
+          "m0": 0,
+          "n": 1,
+          "n0": 0,
+          "op": "GEMM",
+          "path": "golden/pos_edge/t025"
+        },
+        {
+          "k": 2432,
+          "k0": 63232,
+          "m": 1,
+          "m0": 0,
+          "n": 1,
+          "n0": 0,
+          "op": "GEMM",
+          "path": "golden/pos_edge/t026"
+        },
+        {
+          "k": 129,
+          "k0": 65664,
+          "m": 1,
+          "m0": 0,
+          "n": 1,
+          "n0": 0,
+          "op": "GEMM",
+          "path": "golden/pos_edge/t027"
+        }
+      ],
+      "za": 255
+    },
+    {
+      "id": "pos_over",
+      "k": 65794,
+      "m": 1,
+      "n": 1,
+      "op": "GEMM",
+      "pattern": "positive",
+      "result": "OVERFLOW",
+      "tiles": [
+        {
+          "k": 2432,
+          "k0": 0,
+          "m": 1,
+          "m0": 0,
+          "n": 1,
+          "n0": 0,
+          "op": "GEMM",
+          "path": "golden/pos_over/t000"
+        },
+        {
+          "k": 2432,
+          "k0": 2432,
+          "m": 1,
+          "m0": 0,
+          "n": 1,
+          "n0": 0,
+          "op": "GEMM",
+          "path": "golden/pos_over/t001"
+        },
+        {
+          "k": 2432,
+          "k0": 4864,
+          "m": 1,
+          "m0": 0,
+          "n": 1,
+          "n0": 0,
+          "op": "GEMM",
+          "path": "golden/pos_over/t002"
+        },
+        {
+          "k": 2432,
+          "k0": 7296,
+          "m": 1,
+          "m0": 0,
+          "n": 1,
+          "n0": 0,
+          "op": "GEMM",
+          "path": "golden/pos_over/t003"
+        },
+        {
+          "k": 2432,
+          "k0": 9728,
+          "m": 1,
+          "m0": 0,
+          "n": 1,
+          "n0": 0,
+          "op": "GEMM",
+          "path": "golden/pos_over/t004"
+        },
+        {
+          "k": 2432,
+          "k0": 12160,
+          "m": 1,
+          "m0": 0,
+          "n": 1,
+          "n0": 0,
+          "op": "GEMM",
+          "path": "golden/pos_over/t005"
+        },
+        {
+          "k": 2432,
+          "k0": 14592,
+          "m": 1,
+          "m0": 0,
+          "n": 1,
+          "n0": 0,
+          "op": "GEMM",
+          "path": "golden/pos_over/t006"
+        },
+        {
+          "k": 2432,
+          "k0": 17024,
+          "m": 1,
+          "m0": 0,
+          "n": 1,
+          "n0": 0,
+          "op": "GEMM",
+          "path": "golden/pos_over/t007"
+        },
+        {
+          "k": 2432,
+          "k0": 19456,
+          "m": 1,
+          "m0": 0,
+          "n": 1,
+          "n0": 0,
+          "op": "GEMM",
+          "path": "golden/pos_over/t008"
+        },
+        {
+          "k": 2432,
+          "k0": 21888,
+          "m": 1,
+          "m0": 0,
+          "n": 1,
+          "n0": 0,
+          "op": "GEMM",
+          "path": "golden/pos_over/t009"
+        },
+        {
+          "k": 2432,
+          "k0": 24320,
+          "m": 1,
+          "m0": 0,
+          "n": 1,
+          "n0": 0,
+          "op": "GEMM",
+          "path": "golden/pos_over/t010"
+        },
+        {
+          "k": 2432,
+          "k0": 26752,
+          "m": 1,
+          "m0": 0,
+          "n": 1,
+          "n0": 0,
+          "op": "GEMM",
+          "path": "golden/pos_over/t011"
+        },
+        {
+          "k": 2432,
+          "k0": 29184,
+          "m": 1,
+          "m0": 0,
+          "n": 1,
+          "n0": 0,
+          "op": "GEMM",
+          "path": "golden/pos_over/t012"
+        },
+        {
+          "k": 2432,
+          "k0": 31616,
+          "m": 1,
+          "m0": 0,
+          "n": 1,
+          "n0": 0,
+          "op": "GEMM",
+          "path": "golden/pos_over/t013"
+        },
+        {
+          "k": 2432,
+          "k0": 34048,
+          "m": 1,
+          "m0": 0,
+          "n": 1,
+          "n0": 0,
+          "op": "GEMM",
+          "path": "golden/pos_over/t014"
+        },
+        {
+          "k": 2432,
+          "k0": 36480,
+          "m": 1,
+          "m0": 0,
+          "n": 1,
+          "n0": 0,
+          "op": "GEMM",
+          "path": "golden/pos_over/t015"
+        },
+        {
+          "k": 2432,
+          "k0": 38912,
+          "m": 1,
+          "m0": 0,
+          "n": 1,
+          "n0": 0,
+          "op": "GEMM",
+          "path": "golden/pos_over/t016"
+        },
+        {
+          "k": 2432,
+          "k0": 41344,
+          "m": 1,
+          "m0": 0,
+          "n": 1,
+          "n0": 0,
+          "op": "GEMM",
+          "path": "golden/pos_over/t017"
+        },
+        {
+          "k": 2432,
+          "k0": 43776,
+          "m": 1,
+          "m0": 0,
+          "n": 1,
+          "n0": 0,
+          "op": "GEMM",
+          "path": "golden/pos_over/t018"
+        },
+        {
+          "k": 2432,
+          "k0": 46208,
+          "m": 1,
+          "m0": 0,
+          "n": 1,
+          "n0": 0,
+          "op": "GEMM",
+          "path": "golden/pos_over/t019"
+        },
+        {
+          "k": 2432,
+          "k0": 48640,
+          "m": 1,
+          "m0": 0,
+          "n": 1,
+          "n0": 0,
+          "op": "GEMM",
+          "path": "golden/pos_over/t020"
+        },
+        {
+          "k": 2432,
+          "k0": 51072,
+          "m": 1,
+          "m0": 0,
+          "n": 1,
+          "n0": 0,
+          "op": "GEMM",
+          "path": "golden/pos_over/t021"
+        },
+        {
+          "k": 2432,
+          "k0": 53504,
+          "m": 1,
+          "m0": 0,
+          "n": 1,
+          "n0": 0,
+          "op": "GEMM",
+          "path": "golden/pos_over/t022"
+        },
+        {
+          "k": 2432,
+          "k0": 55936,
+          "m": 1,
+          "m0": 0,
+          "n": 1,
+          "n0": 0,
+          "op": "GEMM",
+          "path": "golden/pos_over/t023"
+        },
+        {
+          "k": 2432,
+          "k0": 58368,
+          "m": 1,
+          "m0": 0,
+          "n": 1,
+          "n0": 0,
+          "op": "GEMM",
+          "path": "golden/pos_over/t024"
+        },
+        {
+          "k": 2432,
+          "k0": 60800,
+          "m": 1,
+          "m0": 0,
+          "n": 1,
+          "n0": 0,
+          "op": "GEMM",
+          "path": "golden/pos_over/t025"
+        },
+        {
+          "k": 2432,
+          "k0": 63232,
+          "m": 1,
+          "m0": 0,
+          "n": 1,
+          "n0": 0,
+          "op": "GEMM",
+          "path": "golden/pos_over/t026"
+        },
+        {
+          "k": 130,
+          "k0": 65664,
+          "m": 1,
+          "m0": 0,
+          "n": 1,
+          "n0": 0,
+          "op": "GEMM",
+          "path": "golden/pos_over/t027"
+        }
+      ],
+      "za": 255
+    },
+    {
+      "id": "neg_over",
+      "k": 65794,
+      "m": 1,
+      "n": 1,
+      "op": "GEMV",
+      "pattern": "negative",
+      "result": "OVERFLOW",
+      "tiles": [
+        {
+          "k": 2432,
+          "k0": 0,
+          "m": 1,
+          "m0": 0,
+          "n": 1,
+          "n0": 0,
+          "op": "GEMV",
+          "path": "golden/neg_over/t000"
+        },
+        {
+          "k": 2432,
+          "k0": 2432,
+          "m": 1,
+          "m0": 0,
+          "n": 1,
+          "n0": 0,
+          "op": "GEMV",
+          "path": "golden/neg_over/t001"
+        },
+        {
+          "k": 2432,
+          "k0": 4864,
+          "m": 1,
+          "m0": 0,
+          "n": 1,
+          "n0": 0,
+          "op": "GEMV",
+          "path": "golden/neg_over/t002"
+        },
+        {
+          "k": 2432,
+          "k0": 7296,
+          "m": 1,
+          "m0": 0,
+          "n": 1,
+          "n0": 0,
+          "op": "GEMV",
+          "path": "golden/neg_over/t003"
+        },
+        {
+          "k": 2432,
+          "k0": 9728,
+          "m": 1,
+          "m0": 0,
+          "n": 1,
+          "n0": 0,
+          "op": "GEMV",
+          "path": "golden/neg_over/t004"
+        },
+        {
+          "k": 2432,
+          "k0": 12160,
+          "m": 1,
+          "m0": 0,
+          "n": 1,
+          "n0": 0,
+          "op": "GEMV",
+          "path": "golden/neg_over/t005"
+        },
+        {
+          "k": 2432,
+          "k0": 14592,
+          "m": 1,
+          "m0": 0,
+          "n": 1,
+          "n0": 0,
+          "op": "GEMV",
+          "path": "golden/neg_over/t006"
+        },
+        {
+          "k": 2432,
+          "k0": 17024,
+          "m": 1,
+          "m0": 0,
+          "n": 1,
+          "n0": 0,
+          "op": "GEMV",
+          "path": "golden/neg_over/t007"
+        },
+        {
+          "k": 2432,
+          "k0": 19456,
+          "m": 1,
+          "m0": 0,
+          "n": 1,
+          "n0": 0,
+          "op": "GEMV",
+          "path": "golden/neg_over/t008"
+        },
+        {
+          "k": 2432,
+          "k0": 21888,
+          "m": 1,
+          "m0": 0,
+          "n": 1,
+          "n0": 0,
+          "op": "GEMV",
+          "path": "golden/neg_over/t009"
+        },
+        {
+          "k": 2432,
+          "k0": 24320,
+          "m": 1,
+          "m0": 0,
+          "n": 1,
+          "n0": 0,
+          "op": "GEMV",
+          "path": "golden/neg_over/t010"
+        },
+        {
+          "k": 2432,
+          "k0": 26752,
+          "m": 1,
+          "m0": 0,
+          "n": 1,
+          "n0": 0,
+          "op": "GEMV",
+          "path": "golden/neg_over/t011"
+        },
+        {
+          "k": 2432,
+          "k0": 29184,
+          "m": 1,
+          "m0": 0,
+          "n": 1,
+          "n0": 0,
+          "op": "GEMV",
+          "path": "golden/neg_over/t012"
+        },
+        {
+          "k": 2432,
+          "k0": 31616,
+          "m": 1,
+          "m0": 0,
+          "n": 1,
+          "n0": 0,
+          "op": "GEMV",
+          "path": "golden/neg_over/t013"
+        },
+        {
+          "k": 2432,
+          "k0": 34048,
+          "m": 1,
+          "m0": 0,
+          "n": 1,
+          "n0": 0,
+          "op": "GEMV",
+          "path": "golden/neg_over/t014"
+        },
+        {
+          "k": 2432,
+          "k0": 36480,
+          "m": 1,
+          "m0": 0,
+          "n": 1,
+          "n0": 0,
+          "op": "GEMV",
+          "path": "golden/neg_over/t015"
+        },
+        {
+          "k": 2432,
+          "k0": 38912,
+          "m": 1,
+          "m0": 0,
+          "n": 1,
+          "n0": 0,
+          "op": "GEMV",
+          "path": "golden/neg_over/t016"
+        },
+        {
+          "k": 2432,
+          "k0": 41344,
+          "m": 1,
+          "m0": 0,
+          "n": 1,
+          "n0": 0,
+          "op": "GEMV",
+          "path": "golden/neg_over/t017"
+        },
+        {
+          "k": 2432,
+          "k0": 43776,
+          "m": 1,
+          "m0": 0,
+          "n": 1,
+          "n0": 0,
+          "op": "GEMV",
+          "path": "golden/neg_over/t018"
+        },
+        {
+          "k": 2432,
+          "k0": 46208,
+          "m": 1,
+          "m0": 0,
+          "n": 1,
+          "n0": 0,
+          "op": "GEMV",
+          "path": "golden/neg_over/t019"
+        },
+        {
+          "k": 2432,
+          "k0": 48640,
+          "m": 1,
+          "m0": 0,
+          "n": 1,
+          "n0": 0,
+          "op": "GEMV",
+          "path": "golden/neg_over/t020"
+        },
+        {
+          "k": 2432,
+          "k0": 51072,
+          "m": 1,
+          "m0": 0,
+          "n": 1,
+          "n0": 0,
+          "op": "GEMV",
+          "path": "golden/neg_over/t021"
+        },
+        {
+          "k": 2432,
+          "k0": 53504,
+          "m": 1,
+          "m0": 0,
+          "n": 1,
+          "n0": 0,
+          "op": "GEMV",
+          "path": "golden/neg_over/t022"
+        },
+        {
+          "k": 2432,
+          "k0": 55936,
+          "m": 1,
+          "m0": 0,
+          "n": 1,
+          "n0": 0,
+          "op": "GEMV",
+          "path": "golden/neg_over/t023"
+        },
+        {
+          "k": 2432,
+          "k0": 58368,
+          "m": 1,
+          "m0": 0,
+          "n": 1,
+          "n0": 0,
+          "op": "GEMV",
+          "path": "golden/neg_over/t024"
+        },
+        {
+          "k": 2432,
+          "k0": 60800,
+          "m": 1,
+          "m0": 0,
+          "n": 1,
+          "n0": 0,
+          "op": "GEMV",
+          "path": "golden/neg_over/t025"
+        },
+        {
+          "k": 2432,
+          "k0": 63232,
+          "m": 1,
+          "m0": 0,
+          "n": 1,
+          "n0": 0,
+          "op": "GEMV",
+          "path": "golden/neg_over/t026"
+        },
+        {
+          "k": 130,
+          "k0": 65664,
+          "m": 1,
+          "m0": 0,
+          "n": 1,
+          "n0": 0,
+          "op": "GEMV",
+          "path": "golden/neg_over/t027"
+        }
+      ],
+      "za": 0
+    },
+    {
+      "id": "prefix_cancel",
+      "k": 70528,
+      "m": 1,
+      "n": 1,
+      "op": "GEMM",
+      "pattern": "cancel",
+      "result": "OK",
+      "tiles": [
+        {
+          "k": 2432,
+          "k0": 0,
+          "m": 1,
+          "m0": 0,
+          "n": 1,
+          "n0": 0,
+          "op": "GEMM",
+          "path": "golden/prefix_cancel/t000"
+        },
+        {
+          "k": 2432,
+          "k0": 2432,
+          "m": 1,
+          "m0": 0,
+          "n": 1,
+          "n0": 0,
+          "op": "GEMM",
+          "path": "golden/prefix_cancel/t001"
+        },
+        {
+          "k": 2432,
+          "k0": 4864,
+          "m": 1,
+          "m0": 0,
+          "n": 1,
+          "n0": 0,
+          "op": "GEMM",
+          "path": "golden/prefix_cancel/t002"
+        },
+        {
+          "k": 2432,
+          "k0": 7296,
+          "m": 1,
+          "m0": 0,
+          "n": 1,
+          "n0": 0,
+          "op": "GEMM",
+          "path": "golden/prefix_cancel/t003"
+        },
+        {
+          "k": 2432,
+          "k0": 9728,
+          "m": 1,
+          "m0": 0,
+          "n": 1,
+          "n0": 0,
+          "op": "GEMM",
+          "path": "golden/prefix_cancel/t004"
+        },
+        {
+          "k": 2432,
+          "k0": 12160,
+          "m": 1,
+          "m0": 0,
+          "n": 1,
+          "n0": 0,
+          "op": "GEMM",
+          "path": "golden/prefix_cancel/t005"
+        },
+        {
+          "k": 2432,
+          "k0": 14592,
+          "m": 1,
+          "m0": 0,
+          "n": 1,
+          "n0": 0,
+          "op": "GEMM",
+          "path": "golden/prefix_cancel/t006"
+        },
+        {
+          "k": 2432,
+          "k0": 17024,
+          "m": 1,
+          "m0": 0,
+          "n": 1,
+          "n0": 0,
+          "op": "GEMM",
+          "path": "golden/prefix_cancel/t007"
+        },
+        {
+          "k": 2432,
+          "k0": 19456,
+          "m": 1,
+          "m0": 0,
+          "n": 1,
+          "n0": 0,
+          "op": "GEMM",
+          "path": "golden/prefix_cancel/t008"
+        },
+        {
+          "k": 2432,
+          "k0": 21888,
+          "m": 1,
+          "m0": 0,
+          "n": 1,
+          "n0": 0,
+          "op": "GEMM",
+          "path": "golden/prefix_cancel/t009"
+        },
+        {
+          "k": 2432,
+          "k0": 24320,
+          "m": 1,
+          "m0": 0,
+          "n": 1,
+          "n0": 0,
+          "op": "GEMM",
+          "path": "golden/prefix_cancel/t010"
+        },
+        {
+          "k": 2432,
+          "k0": 26752,
+          "m": 1,
+          "m0": 0,
+          "n": 1,
+          "n0": 0,
+          "op": "GEMM",
+          "path": "golden/prefix_cancel/t011"
+        },
+        {
+          "k": 2432,
+          "k0": 29184,
+          "m": 1,
+          "m0": 0,
+          "n": 1,
+          "n0": 0,
+          "op": "GEMM",
+          "path": "golden/prefix_cancel/t012"
+        },
+        {
+          "k": 2432,
+          "k0": 31616,
+          "m": 1,
+          "m0": 0,
+          "n": 1,
+          "n0": 0,
+          "op": "GEMM",
+          "path": "golden/prefix_cancel/t013"
+        },
+        {
+          "k": 2432,
+          "k0": 34048,
+          "m": 1,
+          "m0": 0,
+          "n": 1,
+          "n0": 0,
+          "op": "GEMM",
+          "path": "golden/prefix_cancel/t014"
+        },
+        {
+          "k": 2432,
+          "k0": 36480,
+          "m": 1,
+          "m0": 0,
+          "n": 1,
+          "n0": 0,
+          "op": "GEMM",
+          "path": "golden/prefix_cancel/t015"
+        },
+        {
+          "k": 2432,
+          "k0": 38912,
+          "m": 1,
+          "m0": 0,
+          "n": 1,
+          "n0": 0,
+          "op": "GEMM",
+          "path": "golden/prefix_cancel/t016"
+        },
+        {
+          "k": 2432,
+          "k0": 41344,
+          "m": 1,
+          "m0": 0,
+          "n": 1,
+          "n0": 0,
+          "op": "GEMM",
+          "path": "golden/prefix_cancel/t017"
+        },
+        {
+          "k": 2432,
+          "k0": 43776,
+          "m": 1,
+          "m0": 0,
+          "n": 1,
+          "n0": 0,
+          "op": "GEMM",
+          "path": "golden/prefix_cancel/t018"
+        },
+        {
+          "k": 2432,
+          "k0": 46208,
+          "m": 1,
+          "m0": 0,
+          "n": 1,
+          "n0": 0,
+          "op": "GEMM",
+          "path": "golden/prefix_cancel/t019"
+        },
+        {
+          "k": 2432,
+          "k0": 48640,
+          "m": 1,
+          "m0": 0,
+          "n": 1,
+          "n0": 0,
+          "op": "GEMM",
+          "path": "golden/prefix_cancel/t020"
+        },
+        {
+          "k": 2432,
+          "k0": 51072,
+          "m": 1,
+          "m0": 0,
+          "n": 1,
+          "n0": 0,
+          "op": "GEMM",
+          "path": "golden/prefix_cancel/t021"
+        },
+        {
+          "k": 2432,
+          "k0": 53504,
+          "m": 1,
+          "m0": 0,
+          "n": 1,
+          "n0": 0,
+          "op": "GEMM",
+          "path": "golden/prefix_cancel/t022"
+        },
+        {
+          "k": 2432,
+          "k0": 55936,
+          "m": 1,
+          "m0": 0,
+          "n": 1,
+          "n0": 0,
+          "op": "GEMM",
+          "path": "golden/prefix_cancel/t023"
+        },
+        {
+          "k": 2432,
+          "k0": 58368,
+          "m": 1,
+          "m0": 0,
+          "n": 1,
+          "n0": 0,
+          "op": "GEMM",
+          "path": "golden/prefix_cancel/t024"
+        },
+        {
+          "k": 2432,
+          "k0": 60800,
+          "m": 1,
+          "m0": 0,
+          "n": 1,
+          "n0": 0,
+          "op": "GEMM",
+          "path": "golden/prefix_cancel/t025"
+        },
+        {
+          "k": 2432,
+          "k0": 63232,
+          "m": 1,
+          "m0": 0,
+          "n": 1,
+          "n0": 0,
+          "op": "GEMM",
+          "path": "golden/prefix_cancel/t026"
+        },
+        {
+          "k": 2432,
+          "k0": 65664,
+          "m": 1,
+          "m0": 0,
+          "n": 1,
+          "n0": 0,
+          "op": "GEMM",
+          "path": "golden/prefix_cancel/t027"
+        },
+        {
+          "k": 2432,
+          "k0": 68096,
+          "m": 1,
+          "m0": 0,
+          "n": 1,
+          "n0": 0,
+          "op": "GEMM",
+          "path": "golden/prefix_cancel/t028"
+        }
+      ],
+      "za": 255
+    },
+    {
+      "id": "seam",
+      "k": 2433,
+      "m": 1,
+      "n": 17,
+      "op": "GEMV",
+      "pattern": "seam",
+      "result": "OK",
+      "tiles": [
+        {
+          "k": 2432,
+          "k0": 0,
+          "m": 1,
+          "m0": 0,
+          "n": 17,
+          "n0": 0,
+          "op": "GEMV",
+          "path": "golden/seam/t000"
+        },
+        {
+          "k": 1,
+          "k0": 2432,
+          "m": 1,
+          "m0": 0,
+          "n": 17,
+          "n0": 0,
+          "op": "GEMV",
+          "path": "golden/seam/t001"
+        }
+      ],
+      "za": 131
+    }
+  ],
+  "schema_sha256": "6e51f022120b61be2044249f14acee0cc038e6c24c20419bde768ce03b4d388e"
+}

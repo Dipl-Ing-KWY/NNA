@@ -1,0 +1,1222 @@
+{
+  "deployable": false,
+  "physical": {
+    "bad_ack": {
+      "consumed": 0,
+      "denied": 0,
+      "end": "QUARANTINED",
+      "epoch": 4294967303,
+      "first_error": "wrong_ack",
+      "generation": 8589934592,
+      "ready": 0
+    },
+    "bad_sync": {
+      "consumed": 0,
+      "denied": 0,
+      "end": "QUARANTINED",
+      "epoch": 4294967303,
+      "first_error": "cache_error",
+      "generation": 8589934592,
+      "ready": 0
+    },
+    "blocked": {
+      "consumed": 0,
+      "denied": 3,
+      "end": "UNREAD",
+      "epoch": 4294967303,
+      "first_error": "",
+      "generation": 8589934592,
+      "ready": 1
+    },
+    "consecutive_reuse": {
+      "consumed": 2,
+      "denied": 1,
+      "end": "IDLE",
+      "epoch": 4294967303,
+      "first_error": "",
+      "generation": 8589934593,
+      "ready": 2
+    },
+    "cpu_before_sync": {
+      "consumed": 0,
+      "denied": 0,
+      "end": "QUARANTINED",
+      "epoch": 4294967303,
+      "first_error": "unproven tile",
+      "generation": 8589934592,
+      "ready": 0
+    },
+    "hp0": {
+      "consumed": 0,
+      "denied": 1,
+      "end": "QUARANTINED",
+      "epoch": 4294967303,
+      "first_error": "err0",
+      "generation": 8589934592,
+      "ready": 0
+    },
+    "hp2": {
+      "consumed": 0,
+      "denied": 1,
+      "end": "QUARANTINED",
+      "epoch": 4294967303,
+      "first_error": "err2",
+      "generation": 8589934592,
+      "ready": 0
+    },
+    "missing_irq": {
+      "consumed": 0,
+      "denied": 2,
+      "end": "QUARANTINED",
+      "epoch": 4294967303,
+      "first_error": "timeout",
+      "generation": 8589934592,
+      "ready": 0
+    },
+    "missing_join": {
+      "consumed": 0,
+      "denied": 0,
+      "end": "QUARANTINED",
+      "epoch": 4294967303,
+      "first_error": "invalid CPU sync",
+      "generation": 8589934592,
+      "ready": 0
+    },
+    "no_early_reuse": {
+      "consumed": 0,
+      "denied": 6,
+      "end": "QUARANTINED",
+      "epoch": 4294967303,
+      "first_error": "err0",
+      "generation": 8589934592,
+      "ready": 0
+    },
+    "partial_write": {
+      "consumed": 0,
+      "denied": 4,
+      "end": "QUARANTINED",
+      "epoch": 4294967303,
+      "first_error": "timeout",
+      "generation": 8589934592,
+      "ready": 0
+    },
+    "premature_irq": {
+      "consumed": 0,
+      "denied": 0,
+      "end": "QUARANTINED",
+      "epoch": 4294967303,
+      "first_error": "incomplete terminal",
+      "generation": 8589934592,
+      "ready": 0
+    },
+    "proven_recovery": {
+      "consumed": 1,
+      "denied": 2,
+      "end": "IDLE",
+      "epoch": 4294967304,
+      "first_error": "timeout",
+      "generation": 8589934593,
+      "ready": 1
+    },
+    "reset_after_read": {
+      "consumed": 0,
+      "denied": 2,
+      "end": "QUARANTINED",
+      "epoch": 4294967303,
+      "first_error": "reset",
+      "generation": 8589934592,
+      "ready": 0
+    },
+    "reset_late": {
+      "consumed": 0,
+      "denied": 3,
+      "end": "QUARANTINED",
+      "epoch": 4294967303,
+      "first_error": "reset",
+      "generation": 8589934592,
+      "ready": 0
+    },
+    "skew": {
+      "consumed": 0,
+      "denied": 0,
+      "end": "UNREAD",
+      "epoch": 4294967303,
+      "first_error": "",
+      "generation": 8589934592,
+      "ready": 1
+    },
+    "stale_rebind": {
+      "consumed": 1,
+      "denied": 1,
+      "end": "IDLE",
+      "epoch": 4294967303,
+      "first_error": "",
+      "generation": 8589934592,
+      "ready": 1
+    },
+    "success": {
+      "consumed": 1,
+      "denied": 0,
+      "end": "IDLE",
+      "epoch": 4294967303,
+      "first_error": "",
+      "generation": 8589934592,
+      "ready": 1
+    },
+    "unread_no_copy": {
+      "consumed": 0,
+      "denied": 2,
+      "end": "UNREAD",
+      "epoch": 4294967303,
+      "first_error": "",
+      "generation": 8589934592,
+      "ready": 1
+    },
+    "unread_rebind": {
+      "consumed": 0,
+      "denied": 1,
+      "end": "UNREAD",
+      "epoch": 4294967303,
+      "first_error": "",
+      "generation": 8589934592,
+      "ready": 1
+    },
+    "write_fault": {
+      "consumed": 0,
+      "denied": 0,
+      "end": "QUARANTINED",
+      "epoch": 4294967303,
+      "first_error": "errw",
+      "generation": 8589934592,
+      "ready": 0
+    },
+    "wrong_epoch": {
+      "consumed": 0,
+      "denied": 0,
+      "end": "QUARANTINED",
+      "epoch": 4294967303,
+      "first_error": "stale_terminal",
+      "generation": 8589934592,
+      "ready": 0
+    }
+  },
+  "proof_injections": {
+    "early_ack_blocked": true,
+    "exhausted_generation_blocked": true,
+    "omitted": [
+      "core",
+      "rd0",
+      "rd2",
+      "wr",
+      "terminal",
+      "ack",
+      "join",
+      "sync"
+    ],
+    "reader_prevents_retirement": true,
+    "unresolved_blocks_rebind_and_close": true,
+    "unresolved_blocks_reuse": true
+  },
+  "records": {
+    "descriptor_bad_size": "LENGTH",
+    "descriptor_bad_za": "BAD_FIELD",
+    "descriptor_compact_output": "LENGTH",
+    "descriptor_cross_page": "OK",
+    "descriptor_edge": "OK",
+    "descriptor_flag": "BAD_FIELD",
+    "descriptor_gemm_m1": "OK",
+    "descriptor_gemv_m2": "BAD_SHAPE",
+    "descriptor_huge": "BAD_SHAPE",
+    "descriptor_old_gen": "STALE_TAG",
+    "descriptor_overlap": "OVERLAP",
+    "descriptor_oversize": "BAD_SHAPE",
+    "descriptor_short": "LENGTH",
+    "descriptor_torn_epoch": "STALE_TAG",
+    "descriptor_unaligned": "ALIGN",
+    "descriptor_valid": "OK",
+    "descriptor_wrap": "RANGE",
+    "descriptor_zero": "BAD_SHAPE",
+    "descriptor_zero_gen": "STALE_TAG",
+    "user_bad_size": "LENGTH",
+    "user_bad_za": "BAD_FIELD",
+    "user_flag": "BAD_FIELD",
+    "user_gemm_m1": "OK",
+    "user_gemv_m2": "BAD_SHAPE",
+    "user_huge": "BAD_SHAPE",
+    "user_old_abi": "BAD_ABI",
+    "user_old_binding": "STALE_HANDLE",
+    "user_oversize": "BAD_SHAPE",
+    "user_padded_output": "LENGTH",
+    "user_short": "LENGTH",
+    "user_valid": "OK",
+    "user_zero": "BAD_SHAPE"
+  },
+  "requests": {
+    "access_guard": {
+      "case": "min",
+      "consumed": 1,
+      "discarded": 0,
+      "dma_reissues": 0,
+      "end": "LOGICAL_PUBLISHED",
+      "first_error": "",
+      "generations": [
+        8589934592
+      ],
+      "issues": 1,
+      "merged": 1,
+      "ops": [
+        "GEMV"
+      ],
+      "output_sha256": "e4b067cf6fd37e2ed336392e54eb97b836e13e2d6ad1109772e0109b3abfab5b",
+      "published": 1,
+      "ready": 1,
+      "reusable": true
+    },
+    "cancel_active": {
+      "case": "min",
+      "consumed": 0,
+      "discarded": 1,
+      "dma_reissues": 0,
+      "end": "CANCELLED",
+      "first_error": "",
+      "generations": [
+        8589934592
+      ],
+      "issues": 1,
+      "merged": 0,
+      "ops": [
+        "GEMV"
+      ],
+      "output_sha256": null,
+      "published": 0,
+      "ready": 1,
+      "reusable": true
+    },
+    "cancel_before": {
+      "case": "min",
+      "consumed": 0,
+      "discarded": 0,
+      "dma_reissues": 0,
+      "end": "CANCELLED",
+      "first_error": "",
+      "generations": [],
+      "issues": 0,
+      "merged": 0,
+      "ops": [
+        "GEMV"
+      ],
+      "output_sha256": null,
+      "published": 0,
+      "ready": 0,
+      "reusable": true
+    },
+    "cancel_between": {
+      "case": "seam",
+      "consumed": 1,
+      "discarded": 0,
+      "dma_reissues": 0,
+      "end": "CANCELLED",
+      "first_error": "",
+      "generations": [
+        8589934592
+      ],
+      "issues": 1,
+      "merged": 1,
+      "ops": [
+        "GEMV",
+        "GEMV"
+      ],
+      "output_sha256": null,
+      "published": 0,
+      "ready": 1,
+      "reusable": true
+    },
+    "cancel_fault": {
+      "case": "min",
+      "consumed": 0,
+      "discarded": 0,
+      "dma_reissues": 0,
+      "end": "QUARANTINED",
+      "first_error": "errw",
+      "generations": [
+        8589934592
+      ],
+      "issues": 1,
+      "merged": 0,
+      "ops": [
+        "GEMV"
+      ],
+      "output_sha256": null,
+      "published": 0,
+      "ready": 0,
+      "reusable": false
+    },
+    "cancel_posted": {
+      "case": "min",
+      "consumed": 0,
+      "discarded": 1,
+      "dma_reissues": 0,
+      "end": "CANCELLED",
+      "first_error": "",
+      "generations": [
+        8589934592
+      ],
+      "issues": 1,
+      "merged": 0,
+      "ops": [
+        "GEMV"
+      ],
+      "output_sha256": null,
+      "published": 0,
+      "ready": 1,
+      "reusable": true
+    },
+    "cancel_race": {
+      "case": "min",
+      "consumed": 1,
+      "discarded": 0,
+      "dma_reissues": 0,
+      "end": "CANCELLED",
+      "first_error": "",
+      "generations": [
+        8589934592
+      ],
+      "issues": 1,
+      "merged": 1,
+      "ops": [
+        "GEMV"
+      ],
+      "output_sha256": null,
+      "published": 0,
+      "ready": 1,
+      "reusable": true
+    },
+    "cancel_rejected": {
+      "case": "min",
+      "consumed": 0,
+      "discarded": 0,
+      "dma_reissues": 0,
+      "end": "CANCELLED",
+      "first_error": "",
+      "generations": [
+        8589934592
+      ],
+      "issues": 1,
+      "merged": 0,
+      "ops": [
+        "GEMV"
+      ],
+      "output_sha256": null,
+      "published": 0,
+      "ready": 0,
+      "reusable": true
+    },
+    "cancel_unknown": {
+      "case": "min",
+      "consumed": 0,
+      "discarded": 0,
+      "dma_reissues": 0,
+      "end": "QUARANTINED",
+      "first_error": "unconfirmed submit",
+      "generations": [
+        8589934592
+      ],
+      "issues": 1,
+      "merged": 0,
+      "ops": [
+        "GEMV"
+      ],
+      "output_sha256": null,
+      "published": 0,
+      "ready": 0,
+      "reusable": false
+    },
+    "cancel_unread": {
+      "case": "min",
+      "consumed": 0,
+      "discarded": 1,
+      "dma_reissues": 0,
+      "end": "CANCELLED",
+      "first_error": "",
+      "generations": [
+        8589934592
+      ],
+      "issues": 1,
+      "merged": 0,
+      "ops": [
+        "GEMV"
+      ],
+      "output_sha256": null,
+      "published": 0,
+      "ready": 1,
+      "reusable": true
+    },
+    "consumed_retry": {
+      "case": "min",
+      "consumed": 1,
+      "discarded": 0,
+      "dma_reissues": 0,
+      "end": "LOGICAL_PUBLISHED",
+      "first_error": "",
+      "generations": [
+        8589934592
+      ],
+      "issues": 1,
+      "merged": 1,
+      "ops": [
+        "GEMV"
+      ],
+      "output_sha256": "e4b067cf6fd37e2ed336392e54eb97b836e13e2d6ad1109772e0109b3abfab5b",
+      "published": 1,
+      "ready": 1,
+      "reusable": true
+    },
+    "copy_and_receipt": {
+      "case": "min",
+      "consumed": 1,
+      "discarded": 0,
+      "dma_reissues": 0,
+      "end": "LOGICAL_PUBLISHED",
+      "first_error": "",
+      "generations": [
+        8589934592
+      ],
+      "issues": 1,
+      "merged": 1,
+      "ops": [
+        "GEMV"
+      ],
+      "output_sha256": "e4b067cf6fd37e2ed336392e54eb97b836e13e2d6ad1109772e0109b3abfab5b",
+      "published": 1,
+      "ready": 1,
+      "reusable": true
+    },
+    "deadline_tie": {
+      "case": "min",
+      "consumed": 0,
+      "discarded": 0,
+      "dma_reissues": 0,
+      "end": "QUARANTINED",
+      "first_error": "tie",
+      "generations": [
+        8589934592
+      ],
+      "issues": 1,
+      "merged": 0,
+      "ops": [
+        "GEMV"
+      ],
+      "output_sha256": null,
+      "published": 0,
+      "ready": 0,
+      "reusable": false
+    },
+    "device_timeout": {
+      "case": "min",
+      "consumed": 0,
+      "discarded": 0,
+      "dma_reissues": 0,
+      "end": "QUARANTINED",
+      "first_error": "timeout",
+      "generations": [
+        8589934592
+      ],
+      "issues": 1,
+      "merged": 0,
+      "ops": [
+        "GEMV"
+      ],
+      "output_sha256": null,
+      "published": 0,
+      "ready": 0,
+      "reusable": false
+    },
+    "discard_needed": {
+      "case": "seam",
+      "consumed": 0,
+      "discarded": 1,
+      "dma_reissues": 0,
+      "end": "FAILED",
+      "first_error": "",
+      "generations": [
+        8589934592
+      ],
+      "issues": 1,
+      "merged": 0,
+      "ops": [
+        "GEMV",
+        "GEMV"
+      ],
+      "output_sha256": null,
+      "published": 0,
+      "ready": 1,
+      "reusable": true
+    },
+    "early_terminal": {
+      "case": "min",
+      "consumed": 1,
+      "discarded": 0,
+      "dma_reissues": 0,
+      "end": "LOGICAL_PUBLISHED",
+      "first_error": "",
+      "generations": [
+        8589934592
+      ],
+      "issues": 1,
+      "merged": 1,
+      "ops": [
+        "GEMV"
+      ],
+      "output_sha256": "e4b067cf6fd37e2ed336392e54eb97b836e13e2d6ad1109772e0109b3abfab5b",
+      "published": 1,
+      "ready": 1,
+      "reusable": true
+    },
+    "last_hp2": {
+      "case": "split_all",
+      "consumed": 7,
+      "discarded": 0,
+      "dma_reissues": 0,
+      "end": "QUARANTINED",
+      "first_error": "err2",
+      "generations": [
+        8589934592,
+        8589934593,
+        8589934594,
+        8589934595,
+        8589934596,
+        8589934597,
+        8589934598,
+        8589934599
+      ],
+      "issues": 8,
+      "merged": 7,
+      "ops": [
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM"
+      ],
+      "output_sha256": null,
+      "published": 0,
+      "ready": 7,
+      "reusable": false
+    },
+    "late_irq_rearm": {
+      "case": "min",
+      "consumed": 1,
+      "discarded": 0,
+      "dma_reissues": 0,
+      "end": "LOGICAL_PUBLISHED",
+      "first_error": "",
+      "generations": [
+        8589934592
+      ],
+      "issues": 1,
+      "merged": 1,
+      "ops": [
+        "GEMV"
+      ],
+      "output_sha256": "e4b067cf6fd37e2ed336392e54eb97b836e13e2d6ad1109772e0109b3abfab5b",
+      "published": 1,
+      "ready": 1,
+      "reusable": true
+    },
+    "lease_lost": {
+      "case": "seam",
+      "consumed": 1,
+      "discarded": 0,
+      "dma_reissues": 0,
+      "end": "QUARANTINED",
+      "first_error": "lost_lease",
+      "generations": [
+        8589934592,
+        8589934593
+      ],
+      "issues": 2,
+      "merged": 1,
+      "ops": [
+        "GEMV",
+        "GEMV"
+      ],
+      "output_sha256": null,
+      "published": 0,
+      "ready": 1,
+      "reusable": false
+    },
+    "lost_record": {
+      "case": "min",
+      "consumed": 1,
+      "discarded": 0,
+      "dma_reissues": 0,
+      "end": "QUARANTINED",
+      "first_error": "unknown_record",
+      "generations": [
+        8589934592
+      ],
+      "issues": 1,
+      "merged": 0,
+      "ops": [
+        "GEMV"
+      ],
+      "output_sha256": null,
+      "published": 0,
+      "ready": 1,
+      "reusable": false
+    },
+    "missing_tile": {
+      "case": "seam",
+      "consumed": 1,
+      "discarded": 0,
+      "dma_reissues": 0,
+      "end": "FAILED",
+      "first_error": "",
+      "generations": [
+        8589934592
+      ],
+      "issues": 1,
+      "merged": 1,
+      "ops": [
+        "GEMV",
+        "GEMV"
+      ],
+      "output_sha256": null,
+      "published": 0,
+      "ready": 1,
+      "reusable": true
+    },
+    "neg_over": {
+      "case": "neg_over",
+      "consumed": 28,
+      "discarded": 0,
+      "dma_reissues": 0,
+      "end": "OVERFLOW",
+      "first_error": "",
+      "generations": [
+        8589934592,
+        8589934593,
+        8589934594,
+        8589934595,
+        8589934596,
+        8589934597,
+        8589934598,
+        8589934599,
+        8589934600,
+        8589934601,
+        8589934602,
+        8589934603,
+        8589934604,
+        8589934605,
+        8589934606,
+        8589934607,
+        8589934608,
+        8589934609,
+        8589934610,
+        8589934611,
+        8589934612,
+        8589934613,
+        8589934614,
+        8589934615,
+        8589934616,
+        8589934617,
+        8589934618,
+        8589934619
+      ],
+      "issues": 28,
+      "merged": 28,
+      "ops": [
+        "GEMV",
+        "GEMV",
+        "GEMV",
+        "GEMV",
+        "GEMV",
+        "GEMV",
+        "GEMV",
+        "GEMV",
+        "GEMV",
+        "GEMV",
+        "GEMV",
+        "GEMV",
+        "GEMV",
+        "GEMV",
+        "GEMV",
+        "GEMV",
+        "GEMV",
+        "GEMV",
+        "GEMV",
+        "GEMV",
+        "GEMV",
+        "GEMV",
+        "GEMV",
+        "GEMV",
+        "GEMV",
+        "GEMV",
+        "GEMV",
+        "GEMV"
+      ],
+      "output_sha256": null,
+      "published": 0,
+      "ready": 28,
+      "reusable": true
+    },
+    "old_result": {
+      "case": "seam",
+      "consumed": 2,
+      "discarded": 0,
+      "dma_reissues": 0,
+      "end": "LOGICAL_PUBLISHED",
+      "first_error": "",
+      "generations": [
+        8589934592,
+        8589934593
+      ],
+      "issues": 2,
+      "merged": 2,
+      "ops": [
+        "GEMV",
+        "GEMV"
+      ],
+      "output_sha256": "c9154c969d389810c17aedcba2012c5173b0a490967cb286724e5a4576d221a3",
+      "published": 1,
+      "ready": 2,
+      "reusable": true
+    },
+    "partial_abort": {
+      "case": "seam",
+      "consumed": 1,
+      "discarded": 0,
+      "dma_reissues": 0,
+      "end": "FAILED",
+      "first_error": "",
+      "generations": [
+        8589934592
+      ],
+      "issues": 1,
+      "merged": 1,
+      "ops": [
+        "GEMV",
+        "GEMV"
+      ],
+      "output_sha256": null,
+      "published": 0,
+      "ready": 1,
+      "reusable": true
+    },
+    "pos_over": {
+      "case": "pos_over",
+      "consumed": 28,
+      "discarded": 0,
+      "dma_reissues": 0,
+      "end": "OVERFLOW",
+      "first_error": "",
+      "generations": [
+        8589934592,
+        8589934593,
+        8589934594,
+        8589934595,
+        8589934596,
+        8589934597,
+        8589934598,
+        8589934599,
+        8589934600,
+        8589934601,
+        8589934602,
+        8589934603,
+        8589934604,
+        8589934605,
+        8589934606,
+        8589934607,
+        8589934608,
+        8589934609,
+        8589934610,
+        8589934611,
+        8589934612,
+        8589934613,
+        8589934614,
+        8589934615,
+        8589934616,
+        8589934617,
+        8589934618,
+        8589934619
+      ],
+      "issues": 28,
+      "merged": 28,
+      "ops": [
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM"
+      ],
+      "output_sha256": null,
+      "published": 0,
+      "ready": 28,
+      "reusable": true
+    },
+    "post_ready_tick": {
+      "case": "min",
+      "consumed": 1,
+      "discarded": 0,
+      "dma_reissues": 0,
+      "end": "LOGICAL_PUBLISHED",
+      "first_error": "",
+      "generations": [
+        8589934592
+      ],
+      "issues": 1,
+      "merged": 1,
+      "ops": [
+        "GEMV"
+      ],
+      "output_sha256": "e4b067cf6fd37e2ed336392e54eb97b836e13e2d6ad1109772e0109b3abfab5b",
+      "published": 1,
+      "ready": 1,
+      "reusable": true
+    },
+    "prefix_cancel": {
+      "case": "prefix_cancel",
+      "consumed": 29,
+      "discarded": 0,
+      "dma_reissues": 0,
+      "end": "LOGICAL_PUBLISHED",
+      "first_error": "",
+      "generations": [
+        8589934592,
+        8589934593,
+        8589934594,
+        8589934595,
+        8589934596,
+        8589934597,
+        8589934598,
+        8589934599,
+        8589934600,
+        8589934601,
+        8589934602,
+        8589934603,
+        8589934604,
+        8589934605,
+        8589934606,
+        8589934607,
+        8589934608,
+        8589934609,
+        8589934610,
+        8589934611,
+        8589934612,
+        8589934613,
+        8589934614,
+        8589934615,
+        8589934616,
+        8589934617,
+        8589934618,
+        8589934619,
+        8589934620
+      ],
+      "issues": 29,
+      "merged": 29,
+      "ops": [
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM"
+      ],
+      "output_sha256": "3f646b8fc0270c7e77ada88abd2fe0cbbc2f3bd12e421d71522bf496ee16fb47",
+      "published": 1,
+      "ready": 29,
+      "reusable": true
+    },
+    "reader_pinned": {
+      "case": "min",
+      "consumed": 1,
+      "discarded": 0,
+      "dma_reissues": 0,
+      "end": "LOGICAL_PUBLISHED",
+      "first_error": "",
+      "generations": [
+        8589934592
+      ],
+      "issues": 1,
+      "merged": 1,
+      "ops": [
+        "GEMV"
+      ],
+      "output_sha256": "e4b067cf6fd37e2ed336392e54eb97b836e13e2d6ad1109772e0109b3abfab5b",
+      "published": 1,
+      "ready": 1,
+      "reusable": true
+    },
+    "seam": {
+      "case": "seam",
+      "consumed": 2,
+      "discarded": 0,
+      "dma_reissues": 0,
+      "end": "LOGICAL_PUBLISHED",
+      "first_error": "",
+      "generations": [
+        8589934592,
+        8589934593
+      ],
+      "issues": 2,
+      "merged": 2,
+      "ops": [
+        "GEMV",
+        "GEMV"
+      ],
+      "output_sha256": "c9154c969d389810c17aedcba2012c5173b0a490967cb286724e5a4576d221a3",
+      "published": 1,
+      "ready": 2,
+      "reusable": true
+    },
+    "slot_busy": {
+      "case": "min",
+      "consumed": 0,
+      "discarded": 0,
+      "dma_reissues": 0,
+      "end": "UNREAD",
+      "first_error": "",
+      "generations": [
+        8589934592
+      ],
+      "issues": 1,
+      "merged": 0,
+      "ops": [
+        "GEMV"
+      ],
+      "output_sha256": null,
+      "published": 0,
+      "ready": 1,
+      "reusable": false
+    },
+    "split_all": {
+      "case": "split_all",
+      "consumed": 8,
+      "discarded": 0,
+      "dma_reissues": 0,
+      "end": "LOGICAL_PUBLISHED",
+      "first_error": "",
+      "generations": [
+        8589934592,
+        8589934593,
+        8589934594,
+        8589934595,
+        8589934596,
+        8589934597,
+        8589934598,
+        8589934599
+      ],
+      "issues": 8,
+      "merged": 8,
+      "ops": [
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM"
+      ],
+      "output_sha256": "d6e3fa3d0bef39338c7649426138d604793a1d2dda9aa904113a0b8b81de9f06",
+      "published": 1,
+      "ready": 8,
+      "reusable": true
+    },
+    "split_tail": {
+      "case": "split_all",
+      "consumed": 8,
+      "discarded": 0,
+      "dma_reissues": 0,
+      "end": "LOGICAL_PUBLISHED",
+      "first_error": "",
+      "generations": [
+        8589934592,
+        8589934593,
+        8589934594,
+        8589934595,
+        8589934596,
+        8589934597,
+        8589934598,
+        8589934599
+      ],
+      "issues": 8,
+      "merged": 8,
+      "ops": [
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMM",
+        "GEMV",
+        "GEMV",
+        "GEMV",
+        "GEMV"
+      ],
+      "output_sha256": "d6e3fa3d0bef39338c7649426138d604793a1d2dda9aa904113a0b8b81de9f06",
+      "published": 1,
+      "ready": 8,
+      "reusable": true
+    },
+    "stale_consume": {
+      "case": "seam",
+      "consumed": 2,
+      "discarded": 0,
+      "dma_reissues": 0,
+      "end": "LOGICAL_PUBLISHED",
+      "first_error": "",
+      "generations": [
+        8589934592,
+        8589934593
+      ],
+      "issues": 2,
+      "merged": 2,
+      "ops": [
+        "GEMV",
+        "GEMV"
+      ],
+      "output_sha256": "c9154c969d389810c17aedcba2012c5173b0a490967cb286724e5a4576d221a3",
+      "published": 1,
+      "ready": 2,
+      "reusable": true
+    },
+    "too_late": {
+      "case": "min",
+      "consumed": 1,
+      "discarded": 0,
+      "dma_reissues": 0,
+      "end": "LOGICAL_PUBLISHED",
+      "first_error": "",
+      "generations": [
+        8589934592
+      ],
+      "issues": 1,
+      "merged": 1,
+      "ops": [
+        "GEMV"
+      ],
+      "output_sha256": "e4b067cf6fd37e2ed336392e54eb97b836e13e2d6ad1109772e0109b3abfab5b",
+      "published": 1,
+      "ready": 1,
+      "reusable": true
+    },
+    "unknown_submit": {
+      "case": "min",
+      "consumed": 0,
+      "discarded": 0,
+      "dma_reissues": 0,
+      "end": "QUARANTINED",
+      "first_error": "ambiguous",
+      "generations": [
+        8589934592
+      ],
+      "issues": 1,
+      "merged": 0,
+      "ops": [
+        "GEMV"
+      ],
+      "output_sha256": null,
+      "published": 0,
+      "ready": 0,
+      "reusable": false
+    },
+    "unread_retry": {
+      "case": "min",
+      "consumed": 1,
+      "discarded": 0,
+      "dma_reissues": 0,
+      "end": "LOGICAL_PUBLISHED",
+      "first_error": "",
+      "generations": [
+        8589934592
+      ],
+      "issues": 1,
+      "merged": 1,
+      "ops": [
+        "GEMV"
+      ],
+      "output_sha256": "e4b067cf6fd37e2ed336392e54eb97b836e13e2d6ad1109772e0109b3abfab5b",
+      "published": 1,
+      "ready": 1,
+      "reusable": true
+    },
+    "wait_resume": {
+      "case": "min",
+      "consumed": 1,
+      "discarded": 0,
+      "dma_reissues": 0,
+      "end": "LOGICAL_PUBLISHED",
+      "first_error": "",
+      "generations": [
+        8589934592
+      ],
+      "issues": 1,
+      "merged": 1,
+      "ops": [
+        "GEMV"
+      ],
+      "output_sha256": "e4b067cf6fd37e2ed336392e54eb97b836e13e2d6ad1109772e0109b3abfab5b",
+      "published": 1,
+      "ready": 1,
+      "reusable": true
+    }
+  },
+  "schema_sha256": "6e51f022120b61be2044249f14acee0cc038e6c24c20419bde768ce03b4d388e",
+  "scope": "offline proof-event model only",
+  "shadow": {
+    "carry_32": true,
+    "exhausted": true,
+    "missing_closures": 4,
+    "missing_words": 16,
+    "replay": true,
+    "stale_epoch": true
+  }
+}

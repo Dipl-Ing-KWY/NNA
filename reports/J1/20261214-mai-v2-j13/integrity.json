@@ -1,0 +1,41 @@
+{
+  "baseline": "79e33d2d05c1956fb5d36f802d020742c3aed700",
+  "dma_reissues": 0,
+  "final_protocol_checker_sha256": "a80678829668b6e9b25997deec6b9d6191c0d03802efd6f7ce54a47a7fe8655f",
+  "final_protocol_report_sha256": "13831c0b6b6cbea1ed37500c06f58726082968390ce2614dd3bc6a165f8a36ce",
+  "implementation_initial_sha256": "7ab368a1f6a4b12be6655b217c218d39ec39d8bbb54dfdbd8ba3841e6abf0ced",
+  "implementation_lf_sha256": "f54619cc283f0455d9f93b16ffedbaaea28d6135cac6924680af87a301a7322c",
+  "original_linux_review_hashes_verified": 22,
+  "outcomes": {
+    "CANCELLED": 7,
+    "FAILED": 3,
+    "LOGICAL_PUBLISHED": 16,
+    "OVERFLOW": 2,
+    "QUARANTINED": 8,
+    "UNREAD": 1
+  },
+  "prior_git_tree": "10dbeae2395c0aa98e73e6bd75c7a8ac3ee2aef5",
+  "prior_manifest_sha256": "88eb88a582cc4f36f4dbef8b4298e61591f2a9cec66c036f238a7187cb9a1331",
+  "prior_paths_unchanged": true,
+  "prior_schema_sha256": "0d9af9717a1dda8f95576d53a1ab289d64a137c766fa86fb0d516dbf79fcd4be",
+  "prior_version": "2.0.0-j1.2",
+  "prior_zip_files_verified": 480,
+  "prior_zip_sha256": "a44c269b91a71cd6d5b0d5899c1f54f746e7d769e648ee50c9bdde47b39f1c94",
+  "slot_probes": {
+    "early_ack_blocked": true,
+    "exhausted_generation_blocked": true,
+    "omitted": [
+      "core",
+      "rd0",
+      "rd2",
+      "wr",
+      "terminal",
+      "ack",
+      "join",
+      "sync"
+    ],
+    "reader_prevents_retirement": true,
+    "unresolved_blocks_rebind_and_close": true,
+    "unresolved_blocks_reuse": true
+  }
+}
