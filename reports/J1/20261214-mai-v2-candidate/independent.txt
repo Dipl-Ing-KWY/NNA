@@ -1,0 +1,10 @@
+snapshot=bd2334bb37870d9af237bbb138f402863557ffc2
+schema_sha256=0d9af9717a1dda8f95576d53a1ab289d64a137c766fa86fb0d516dbf79fcd4be
+manifest_sha256=88eb88a582cc4f36f4dbef8b4298e61591f2a9cec66c036f238a7187cb9a1331
+command=python -I -B tests/mai_v2/verify.py --bundle contracts/mai_v2 --self-test
+started_local=2026-12-14T13:09:56.3851671+01:00
+PASS independent MAI v2 bundle validation: D:\Github_Project\NNA-J1\contracts\mai_v2
+schema_sha256=0d9af9717a1dda8f95576d53a1ab289d64a137c766fa86fb0d516dbf79fcd4be
+SELF-TEST PASS: manifest/schema tamper, missing payload, C/SV generation mismatch, truncated source payload, arithmetic corruption with refreshed hashes, illegal GEMV shape, missing successful output
+exit_code=0
+finished_local=2026-12-14T13:10:14.9163665+01:00

@@ -1,0 +1,74 @@
+{
+  "baseline": "bd2334bb37870d9af237bbb138f402863557ffc2",
+  "commands": [
+    {
+      "command": "python -I -B scripts/model_preparation/generate_mai_v2.py --check --zip build/export.zip",
+      "exit": 0,
+      "stdout": [
+        "zip_sha256 a44c269b91a71cd6d5b0d5899c1f54f746e7d769e648ee50c9bdde47b39f1c94",
+        "schema_sha256 0d9af9717a1dda8f95576d53a1ab289d64a137c766fa86fb0d516dbf79fcd4be",
+        "manifest_sha256 88eb88a582cc4f36f4dbef8b4298e61591f2a9cec66c036f238a7187cb9a1331",
+        "MAI_J1_REPRODUCED 480 files, deployable=false"
+      ]
+    },
+    {
+      "command": "python -I -B tests/mai_v2/verify.py --bundle contracts/mai_v2 --self-test",
+      "exit": 0,
+      "stdout": [
+        "PASS independent MAI v2 bundle validation: D:\\Github_Project\\NNA-J1\\build\\j1\\checkout-02\\contracts\\mai_v2",
+        "schema_sha256=0d9af9717a1dda8f95576d53a1ab289d64a137c766fa86fb0d516dbf79fcd4be",
+        "SELF-TEST PASS: manifest/schema tamper, missing payload, C/SV generation mismatch, truncated source payload, arithmetic corruption with refreshed hashes, illegal GEMV shape, missing successful output"
+      ]
+    },
+    {
+      "command": "python -I -B tests/mai_v2/consumers.py --bundle contracts/mai_v2",
+      "exit": 0,
+      "identical_to": "consumers.json",
+      "sha256": "0ade04c0af1e0bca5a03bd3666859d777fad1ab24c42ea0d44afa870f2add8f8"
+    },
+    {
+      "command": "python -I -B tests/mai_v2/protocol_model.py --bundle contracts/mai_v2",
+      "exit": 0,
+      "identical_to": "protocol.json",
+      "sha256": "69099407efeba61992733954264027d435b9b8b4e12196615ddc59b4e030bd4a"
+    },
+    {
+      "command": "python -I -B tests/mai_v2/proposed_seam.py",
+      "exit": 0,
+      "identical_to": "seam-proposal.json",
+      "sha256": "8a160b69404a1602b5dcb3548d77cd8984e9d411723f9b677c8f2461a497f52c"
+    }
+  ],
+  "deployable": false,
+  "exported_index_files": 504,
+  "inputs_sha256": {
+    ".gitattributes": "49e0c037b3a5d0e922e674baa80eb743e6ef09a51dfd3e6fb357fd618ac7bfa9",
+    "docs/spec/implementation/M8_DUAL_HP_V03.md": "f08913aa455cd489264d9f27ea7b1c3c3b9be06a00cf8e06e687315f5028b2d3",
+    "docs/spec/implementation/M8_PREFILL_DECODE_V01.md": "22b7b79807863ee929f03170418bdd719f8b1764274e0ec870f775d39874c3b2",
+    "pl/rtl/integration/m8_pd_hp_top.sv": "a0d63e5f70b64bc61f783244374805cbb3f1b63b1fa8776d6fa278693fc0bfbb",
+    "reports/J1/20261214-mai-v2-candidate/consumers.json": "0ade04c0af1e0bca5a03bd3666859d777fad1ab24c42ea0d44afa870f2add8f8",
+    "reports/J1/20261214-mai-v2-candidate/generate.txt": "114c3efcf885b8cf8e19fa66f09eb1c92cbca128d1d16ea3a37e086d5e6be75b",
+    "reports/J1/20261214-mai-v2-candidate/protocol.json": "69099407efeba61992733954264027d435b9b8b4e12196615ddc59b4e030bd4a",
+    "reports/J1/20261214-mai-v2-candidate/rebuild.txt": "114c3efcf885b8cf8e19fa66f09eb1c92cbca128d1d16ea3a37e086d5e6be75b",
+    "reports/P4-001/20261212-pd03/summary.md": "fcbd39d0e7f842fe12d6aee1a6148d8b7cbdbe4e10654590284a29c3c42ab771",
+    "reports/P7-001/20261201-u2-t5-byte-02/p1.a.bin": "7a6034fa5fb4f3fdf197a23fff9330764efcaa7582feb28678ad8d7a44a9f558",
+    "reports/P7-001/20261201-u2-t5-byte-02/p1.b.bin": "82f9dd274b298967f2bac24a44be2e8e792a11b43cf518ffec872bc75208f646",
+    "reports/P7-001/20261201-u2-t5-byte-02/p2.a.bin": "0bf74a4774196a8363057e8e89e73da4f7582cf82a2aa1ebf35b906b993c8a0c",
+    "reports/P7-001/20261201-u2-t5-byte-02/p2.b.bin": "3666fad16d5093df478272dabbde67d0745824bea90d5e17b090327bc1c8b8e3",
+    "reports/P7-003/20261212-w3-p1/summary.md": "a034e298e6d90c29b00e41931243651ccb75af8ece53e4f81865485b5f3d55cf",
+    "reports/P7-003/20261213-w3d-psgap/summary.md": "1629032bce6a823d2e65220b8846c42f339b63150571f6848a91ce2694e7acdd",
+    "reports/P7-003/20261213-w3d-psgap/verified.json": "7c0720abd46cb7f13a445a8c895de76702094dbb4abdd7b2ed6daed085845711",
+    "scripts/model_preparation/generate_mai_v2.py": "1641a8605907b4580f62e1b7da3a0b068a1afdf0a729e78cdcf3eb20b428dd4a",
+    "scripts/model_preparation/mai_golden.py": "8af0777e3f945b8d6a29ee5c41fbf9053b643bcfcf7e9ca46c45b8108af9fba2",
+    "tests/mai_v2/consumers.py": "77c74222046cceec2b7da9a19e46ee1831871cc08919e3b923c756e7c35e4a9d",
+    "tests/mai_v2/criteria.md": "71b0d8f1a911b99683981efcf8819ea960ee602eed229ad5492cc9628df37417",
+    "tests/mai_v2/proposed_seam.py": "5913d0c6b7a29924151ddcad87a6f12d9b647b8c96c5f8f2605d985fff468e47",
+    "tests/mai_v2/protocol_model.py": "31b7b8055093d121ce255cd9d20053066d5a85712d14ce00f8bf25ccc9567751",
+    "tests/mai_v2/verify.py": "c757d77292c276be87af53e48ddebd0c3fb13ec0e12eccb9721b069ce0432dec"
+  },
+  "machine_files_checked": 480,
+  "peer_hashes_matched": 22,
+  "regenerated_archive_identical": true,
+  "scope": "D: isolated git index checkout of the contract, sources, tests, five arithmetic inputs and other peer-pinned paths with core.autocrlf=true",
+  "zip_sha256": "a44c269b91a71cd6d5b0d5899c1f54f746e7d769e648ee50c9bdde47b39f1c94"
+}

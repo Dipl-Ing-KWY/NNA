@@ -1,0 +1,10 @@
+{
+  "c": "C_OK 0d9af9717a1dda8f95576d53a1ab289d64a137c766fa86fb0d516dbf79fcd4be",
+  "sv": "SV_OK 0d9af9717a1dda8f95576d53a1ab289d64a137c766fa86fb0d516dbf79fcd4be",
+  "tools": {
+    "gcc": "gcc.EXE",
+    "iverilog": "iverilog.EXE",
+    "vvp": "vvp.EXE"
+  },
+  "interface_only": true
+}

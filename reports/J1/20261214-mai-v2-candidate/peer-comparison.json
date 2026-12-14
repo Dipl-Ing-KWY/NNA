@@ -1,0 +1,34 @@
+{
+  "compared_nna_files": 22,
+  "linux_files_sha256": {
+    "Baseline_and_Delta.md": "2c8909e017aafd4e3c16797c3ba058af7c3257c48bb933cdac560f58ded45203",
+    "J1_Linux_Integration.md": "bcc18ce7ebc9b4f1dded9c10d606ceb70145a5e35c395841276a817529daaec4"
+  },
+  "linux_review_dir": "D:/Github_Project/Bienenstock/build/j1/linux-review-r01",
+  "matching_sha256": {
+    "artifacts/local/MAI-v2-J1-0d9af971/MAI-v2-2.0.0-j1.2-0d9af971.zip": "a44c269b91a71cd6d5b0d5899c1f54f746e7d769e648ee50c9bdde47b39f1c94",
+    "contracts/mai_v2/generated/mai_v2.h": "c70b9733333e58c54004aa3411f62e9e37809880ce4dbc8edeb36799b3d37485",
+    "contracts/mai_v2/generated/mai_v2_pkg.sv": "53900641aa7cae12c8a81e768565a522b27a00dfd12be8e37b95640240a30e25",
+    "contracts/mai_v2/golden/index.json": "e50f5577a178f05a0b5c2f3e16f1a9733d9a4e297c8adf3a03356025c7958125",
+    "contracts/mai_v2/golden/protocol.json": "3fa829b1a8c021a776acb1eb0618040dd2c8ea6a4f6fa4cf251635da74a590fd",
+    "contracts/mai_v2/manifest.json": "88eb88a582cc4f36f4dbef8b4298e61591f2a9cec66c036f238a7187cb9a1331",
+    "contracts/mai_v2/schema.json": "0d9af9717a1dda8f95576d53a1ab289d64a137c766fa86fb0d516dbf79fcd4be",
+    "docs/spec/implementation/M8_DUAL_HP_V03.md": "f08913aa455cd489264d9f27ea7b1c3c3b9be06a00cf8e06e687315f5028b2d3",
+    "docs/spec/implementation/M8_PREFILL_DECODE_V01.md": "22b7b79807863ee929f03170418bdd719f8b1764274e0ec870f775d39874c3b2",
+    "pl/rtl/integration/m8_pd_hp_top.sv": "a0d63e5f70b64bc61f783244374805cbb3f1b63b1fa8776d6fa278693fc0bfbb",
+    "reports/J1/20261214-mai-v2-candidate/consumers.json": "0ade04c0af1e0bca5a03bd3666859d777fad1ab24c42ea0d44afa870f2add8f8",
+    "reports/J1/20261214-mai-v2-candidate/generate.txt": "114c3efcf885b8cf8e19fa66f09eb1c92cbca128d1d16ea3a37e086d5e6be75b",
+    "reports/J1/20261214-mai-v2-candidate/protocol.json": "69099407efeba61992733954264027d435b9b8b4e12196615ddc59b4e030bd4a",
+    "reports/J1/20261214-mai-v2-candidate/rebuild.txt": "114c3efcf885b8cf8e19fa66f09eb1c92cbca128d1d16ea3a37e086d5e6be75b",
+    "reports/P4-001/20261212-pd03/summary.md": "fcbd39d0e7f842fe12d6aee1a6148d8b7cbdbe4e10654590284a29c3c42ab771",
+    "reports/P7-003/20261212-w3-p1/summary.md": "a034e298e6d90c29b00e41931243651ccb75af8ece53e4f81865485b5f3d55cf",
+    "reports/P7-003/20261213-w3d-psgap/summary.md": "1629032bce6a823d2e65220b8846c42f339b63150571f6848a91ce2694e7acdd",
+    "scripts/model_preparation/generate_mai_v2.py": "1641a8605907b4580f62e1b7da3a0b068a1afdf0a729e78cdcf3eb20b428dd4a",
+    "scripts/model_preparation/mai_golden.py": "8af0777e3f945b8d6a29ee5c41fbf9053b643bcfcf7e9ca46c45b8108af9fba2",
+    "tests/mai_v2/criteria.md": "71b0d8f1a911b99683981efcf8819ea960ee602eed229ad5492cc9628df37417",
+    "tests/mai_v2/protocol_model.py": "31b7b8055093d121ce255cd9d20053066d5a85712d14ce00f8bf25ccc9567751",
+    "tests/mai_v2/verify.py": "c757d77292c276be87af53e48ddebd0c3fb13ec0e12eccb9721b069ce0432dec"
+  },
+  "mismatches": [],
+  "scope": "Local read-only cross-check against BS-J1-LINUX r0.1. No user acceptance or new protocol revision."
+}

@@ -1,0 +1,2 @@
+PASS independent MAI v2 bundle validation: D:\Github_Project\NNA-J1\build\j1\from-zip
+schema_sha256=0d9af9717a1dda8f95576d53a1ab289d64a137c766fa86fb0d516dbf79fcd4be

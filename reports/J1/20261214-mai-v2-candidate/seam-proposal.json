@@ -1,0 +1,120 @@
+{
+  "column0_fp32_roundtrip": [
+    40778624,
+    2,
+    40778628
+  ],
+  "existing_split_all": {
+    "elements": 6369,
+    "exact_fp32": true,
+    "max_abs": 575936
+  },
+  "files": {
+    "a.u8": {
+      "bytes": 2433,
+      "sha256": "2c797bf075012c672cbd1cec3d89ba1cc0c5b244269e1e1401ac9000f0266b83"
+    },
+    "b.i8": {
+      "bytes": 41361,
+      "sha256": "b041fedd65c37e7fe09a7297e2c223256499d89e230277be31429a39f7a12dda"
+    },
+    "c.i32le": {
+      "bytes": 68,
+      "sha256": "c9154c969d389810c17aedcba2012c5173b0a490967cb286724e5a4576d221a3"
+    },
+    "t000/a.bin": {
+      "bytes": 2432,
+      "sha256": "092e05098be50356bfa0d768bdc534cff539266f85b94f573b47b9470ae8348f"
+    },
+    "t000/b.bin": {
+      "bytes": 77824,
+      "sha256": "afa05d1f271d1227d1dd725f94d335eca43962093f4d8b0d0837c1c64fa57946"
+    },
+    "t000/c.bin": {
+      "bytes": 72,
+      "sha256": "416d0f97f613664571d1093a14d32ada751ed64f516f1f1d63967a0e0efd4e82"
+    },
+    "t001/a.bin": {
+      "bytes": 8,
+      "sha256": "5a092879c557d027c6355ae11272ae8f1055adc6235b6cebd54aa2855dcec928"
+    },
+    "t001/b.bin": {
+      "bytes": 32,
+      "sha256": "8187471a5060d12619e3e5a16b15fe59bbd0259fb2cc9dbdde689a349a5225d0"
+    },
+    "t001/c.bin": {
+      "bytes": 72,
+      "sha256": "0bed8a6f0168fef70a0c82ece7770c4c9efba84b962d70ff271094800a484f48"
+    }
+  },
+  "final_i32": [
+    40778627,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    -1280,
+    892
+  ],
+  "k": 2433,
+  "k_lengths": [
+    2432,
+    1
+  ],
+  "m": 1,
+  "n": 17,
+  "op": "GEMV",
+  "partials_i32": [
+    [
+      40778625,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      -1289,
+      903
+    ],
+    [
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      9,
+      -11
+    ]
+  ],
+  "reviewed_schema_sha256": "0d9af9717a1dda8f95576d53a1ab289d64a137c766fa86fb0d516dbf79fcd4be",
+  "status": "proposal_only_outside_j1.2",
+  "za": 131
+}

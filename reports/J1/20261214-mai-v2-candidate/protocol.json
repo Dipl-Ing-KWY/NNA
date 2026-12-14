@@ -1,0 +1,208 @@
+{
+  "candidate_model_only": true,
+  "records": {
+    "descriptor_bad_size": "LENGTH",
+    "descriptor_bad_za": "BAD_FIELD",
+    "descriptor_compact_output": "LENGTH",
+    "descriptor_cross_page": "OK",
+    "descriptor_edge": "OK",
+    "descriptor_flag": "BAD_FIELD",
+    "descriptor_gemm_m1": "OK",
+    "descriptor_gemv_m2": "BAD_SHAPE",
+    "descriptor_huge": "BAD_SHAPE",
+    "descriptor_old_gen": "STALE_TAG",
+    "descriptor_overlap": "OVERLAP",
+    "descriptor_oversize": "BAD_SHAPE",
+    "descriptor_short": "LENGTH",
+    "descriptor_torn_epoch": "STALE_TAG",
+    "descriptor_unaligned": "ALIGN",
+    "descriptor_valid": "OK",
+    "descriptor_wrap": "RANGE",
+    "descriptor_zero": "BAD_SHAPE",
+    "descriptor_zero_gen": "STALE_TAG",
+    "user_bad_size": "LENGTH",
+    "user_bad_za": "BAD_FIELD",
+    "user_flag": "BAD_FIELD",
+    "user_gemm_m1": "OK",
+    "user_gemv_m2": "BAD_SHAPE",
+    "user_huge": "BAD_SHAPE",
+    "user_old_abi": "BAD_ABI",
+    "user_old_binding": "STALE_HANDLE",
+    "user_oversize": "BAD_SHAPE",
+    "user_padded_output": "LENGTH",
+    "user_short": "LENGTH",
+    "user_valid": "OK",
+    "user_zero": "BAD_SHAPE"
+  },
+  "schema_sha256": "0d9af9717a1dda8f95576d53a1ab289d64a137c766fa86fb0d516dbf79fcd4be",
+  "shadows": {
+    "carry_32": true,
+    "exhausted": true,
+    "missing_closures": 4,
+    "missing_words": 16,
+    "replay": true,
+    "stale_epoch": true
+  },
+  "traces": {
+    "bad_ack": {
+      "denied": 0,
+      "epoch": 4294967303,
+      "first_error": "wrong_ack",
+      "generation": 8589934592,
+      "published": 0,
+      "state": "QUARANTINED"
+    },
+    "bad_sync": {
+      "denied": 0,
+      "epoch": 4294967303,
+      "first_error": "cache_error",
+      "generation": 8589934592,
+      "published": 0,
+      "state": "QUARANTINED"
+    },
+    "blocked": {
+      "denied": 3,
+      "epoch": 4294967303,
+      "first_error": "",
+      "generation": 8589934592,
+      "published": 1,
+      "state": "UNREAD"
+    },
+    "consecutive_reuse": {
+      "denied": 1,
+      "epoch": 4294967303,
+      "first_error": "",
+      "generation": 8589934593,
+      "published": 2,
+      "state": "IDLE"
+    },
+    "cpu_before_sync": {
+      "denied": 0,
+      "epoch": 4294967303,
+      "first_error": "misordered publish",
+      "generation": 8589934592,
+      "published": 0,
+      "state": "QUARANTINED"
+    },
+    "hp0": {
+      "denied": 1,
+      "epoch": 4294967303,
+      "first_error": "err0",
+      "generation": 8589934592,
+      "published": 0,
+      "state": "QUARANTINED"
+    },
+    "hp2": {
+      "denied": 1,
+      "epoch": 4294967303,
+      "first_error": "err2",
+      "generation": 8589934592,
+      "published": 0,
+      "state": "QUARANTINED"
+    },
+    "missing_irq": {
+      "denied": 2,
+      "epoch": 4294967303,
+      "first_error": "timeout",
+      "generation": 8589934592,
+      "published": 0,
+      "state": "QUARANTINED"
+    },
+    "missing_join": {
+      "denied": 0,
+      "epoch": 4294967303,
+      "first_error": "misordered sync",
+      "generation": 8589934592,
+      "published": 0,
+      "state": "QUARANTINED"
+    },
+    "partial_write": {
+      "denied": 4,
+      "epoch": 4294967303,
+      "first_error": "timeout",
+      "generation": 8589934592,
+      "published": 0,
+      "state": "QUARANTINED"
+    },
+    "premature_irq": {
+      "denied": 0,
+      "epoch": 4294967303,
+      "first_error": "incomplete terminal",
+      "generation": 8589934592,
+      "published": 0,
+      "state": "QUARANTINED"
+    },
+    "proven_recovery": {
+      "denied": 2,
+      "epoch": 4294967304,
+      "first_error": "timeout",
+      "generation": 8589934593,
+      "published": 1,
+      "state": "IDLE"
+    },
+    "reset_after_read": {
+      "denied": 2,
+      "epoch": 4294967303,
+      "first_error": "reset",
+      "generation": 8589934592,
+      "published": 0,
+      "state": "QUARANTINED"
+    },
+    "reset_late": {
+      "denied": 3,
+      "epoch": 4294967303,
+      "first_error": "reset",
+      "generation": 8589934592,
+      "published": 0,
+      "state": "QUARANTINED"
+    },
+    "skew": {
+      "denied": 0,
+      "epoch": 4294967303,
+      "first_error": "",
+      "generation": 8589934592,
+      "published": 1,
+      "state": "UNREAD"
+    },
+    "stale_rebind": {
+      "denied": 1,
+      "epoch": 4294967303,
+      "first_error": "",
+      "generation": 8589934592,
+      "published": 1,
+      "state": "IDLE"
+    },
+    "success": {
+      "denied": 0,
+      "epoch": 4294967303,
+      "first_error": "",
+      "generation": 8589934592,
+      "published": 1,
+      "state": "IDLE"
+    },
+    "unread_rebind": {
+      "denied": 1,
+      "epoch": 4294967303,
+      "first_error": "",
+      "generation": 8589934592,
+      "published": 1,
+      "state": "UNREAD"
+    },
+    "write_fault": {
+      "denied": 0,
+      "epoch": 4294967303,
+      "first_error": "errw",
+      "generation": 8589934592,
+      "published": 0,
+      "state": "QUARANTINED"
+    },
+    "wrong_epoch": {
+      "denied": 0,
+      "epoch": 4294967303,
+      "first_error": "stale_terminal",
+      "generation": 8589934592,
+      "published": 0,
+      "state": "QUARANTINED"
+    }
+  }
+}

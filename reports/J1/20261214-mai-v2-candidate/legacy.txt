@@ -1,0 +1,22 @@
+HP_METRIC case=one m=1 n=1 k=1 pace=0 first=39 last=39 sts=5 done=41 cmd0=1 cmd2=1 words0=1 words2=2 both=1 ab=1 stalls=0
+HP_METRIC case=cross_page m=2 n=17 k=33 pace=2 first=124 last=223 sts=102 done=225 cmd0=3 cmd2=3 words0=74 words2=68 both=49 ab=2 stalls=20
+HP_FAULT_PASS case=reject_stalled_c fault=5
+HP_METRIC case=late_success m=1 n=9 k=47 pace=4 first=118 last=125 sts=364 done=366 cmd0=3 cmd2=2 words0=36 words2=64 both=34 ab=4 stalls=0
+HP_FAULT_PASS case=late_failure fault=1
+HP_FAULT_PASS case=bad_frame fault=2
+HP_RESET_PASS case=reset_active
+HP_FAULT_PASS case=bad_range fault=4
+HP_METRIC case=ring_wrap m=1 n=191 k=131 pace=2 first=244 last=2241 sts=2158 done=2243 cmd0=27 cmd2=32 words0=1561 words2=1600 both=1116 ab=7 stalls=120
+HP_METRIC case=odd_tail m=17 n=49 k=37 pace=3 first=166 last=3982 sts=160 done=3984 cmd0=4 cmd2=4 words0=213 words2=168 both=160 ab=81 stalls=3397
+HP_METRIC case=backpressure m=32 n=35 k=29 pace=3 first=203 last=5378 sts=136 done=5380 cmd0=3 cmd2=3 words0=192 words2=110 both=108 ab=108 stalls=4607
+HP_METRIC case=extremes m=1 n=17 k=47 pace=0 first=118 last=213 sts=133 done=215 cmd0=3 cmd2=3 words0=70 words2=124 both=64 ab=4 stalls=0
+HP_METRIC case=real_ffn3_m1_mode2_pace0 m=1 n=192 k=640 pace=0 first=799 last=8392 sts=8245 done=8394 cmd0=122 cmd2=150 words0=7760 words2=7680 both=7234 ab=74 stalls=0
+HP_ALL_PASS cases=13 dual=1 early=1
+W3_IDENTITY board_p1=1 magic=4d4a5631 build=f6060003 config=f6064301 abi=1
+W3_DIAG state=2 error=0 counts=157,390,544768,24576,0,0
+W3_METRIC node=1 cfg=1 overlap_a=1 pace=0 cycles=75133 pre_program=28 start=59 start_issue=56 irq=75192 first_read=61 last_read_sts=66705 first_c_cmd=12312 first_c_data=12314 last_c_data=75155 last_c_sts=75187 done=75189 read_bytes=544768 lane_cmds=86,71 lane_beats=36480,31616 lane_sts=86,71 lane_short=24,24 lane_gaps=0,0 read_pairs=31486 a_b_simul=4844 p1_a_b0=4844 c_cmds=390 c_bytes=24576 c_sts=390 c_stalls=498 c_overlap=2880 c_nextrow_overlap=2880
+W3_RESULT node=1 checked_int32=6144 all_match=1
+W3_DIAG state=2 error=0 counts=59,390,143360,24576,0,0
+W3_METRIC node=2 cfg=1 overlap_a=1 pace=0 cycles=24930 pre_program=75220 start=75251 start_issue=75248 irq=100181 first_read=75253 last_read_sts=97061 first_c_cmd=78516 first_c_data=78517 last_c_data=100144 last_c_sts=100176 done=100178 read_bytes=143360 lane_cmds=33,26 lane_beats=9600,8320 lane_sts=33,26 lane_short=24,24 lane_gaps=0,0 read_pairs=8282 a_b_simul=1274 p1_a_b0=1274 c_cmds=390 c_bytes=24576 c_sts=390 c_stalls=497 c_overlap=2880 c_nextrow_overlap=2880
+W3_RESULT node=2 checked_int32=6144 all_match=1
+W3_PASS cfg=1 overlap_a=1 board_p1=1 nodes=2 private_c_words=12288

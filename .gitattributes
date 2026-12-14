@@ -45,3 +45,17 @@
 /reports/P7-003/20261213-w3d-pstime/* text eol=lf
 /reports/P7-003/20261213-w3d-psbatch/* text eol=lf
 /reports/P7-003/20261213-w3d-psmodes/* text eol=lf
+
+# Keep exact MAI digest inputs, verification sources and vectors stable across checkout.
+/contracts/mai_v2/** text eol=lf
+/contracts/mai_v2/golden/**/*.bin binary
+/contracts/mai_v2/golden/**/*.u8 binary
+/contracts/mai_v2/golden/**/*.i8 binary
+/contracts/mai_v2/golden/**/*.i32le binary
+/scripts/model_preparation/generate_mai_v2.py text eol=lf
+/scripts/model_preparation/mai_golden.py text eol=lf
+/tests/mai_v2/** text eol=lf
+# Preserve both reviewers' exact pre-existing final line endings.
+/tests/mai_v2/verify.py -text
+/tests/mai_v2/criteria.md -text
+/reports/J1/** text eol=lf

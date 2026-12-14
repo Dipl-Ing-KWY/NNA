@@ -1,0 +1,537 @@
+{
+  "controls": [
+    {
+      "expected": "OK",
+      "id": "user_valid",
+      "kind": "user",
+      "path": "golden/controls/user_valid.bin"
+    },
+    {
+      "expected": "LENGTH",
+      "id": "user_short",
+      "kind": "user",
+      "path": "golden/controls/user_short.bin"
+    },
+    {
+      "expected": "BAD_FIELD",
+      "id": "user_flag",
+      "kind": "user",
+      "path": "golden/controls/user_flag.bin"
+    },
+    {
+      "expected": "BAD_FIELD",
+      "id": "user_bad_za",
+      "kind": "user",
+      "path": "golden/controls/user_bad_za.bin"
+    },
+    {
+      "expected": "BAD_SHAPE",
+      "id": "user_gemv_m2",
+      "kind": "user",
+      "path": "golden/controls/user_gemv_m2.bin"
+    },
+    {
+      "expected": "OK",
+      "id": "user_gemm_m1",
+      "kind": "user",
+      "path": "golden/controls/user_gemm_m1.bin"
+    },
+    {
+      "expected": "BAD_SHAPE",
+      "id": "user_zero",
+      "kind": "user",
+      "path": "golden/controls/user_zero.bin"
+    },
+    {
+      "expected": "BAD_SHAPE",
+      "id": "user_oversize",
+      "kind": "user",
+      "path": "golden/controls/user_oversize.bin"
+    },
+    {
+      "expected": "BAD_SHAPE",
+      "id": "user_huge",
+      "kind": "user",
+      "path": "golden/controls/user_huge.bin"
+    },
+    {
+      "expected": "LENGTH",
+      "id": "user_bad_size",
+      "kind": "user",
+      "path": "golden/controls/user_bad_size.bin"
+    },
+    {
+      "expected": "OK",
+      "id": "descriptor_valid",
+      "kind": "descriptor",
+      "path": "golden/controls/descriptor_valid.bin"
+    },
+    {
+      "expected": "LENGTH",
+      "id": "descriptor_short",
+      "kind": "descriptor",
+      "path": "golden/controls/descriptor_short.bin"
+    },
+    {
+      "expected": "BAD_FIELD",
+      "id": "descriptor_flag",
+      "kind": "descriptor",
+      "path": "golden/controls/descriptor_flag.bin"
+    },
+    {
+      "expected": "BAD_FIELD",
+      "id": "descriptor_bad_za",
+      "kind": "descriptor",
+      "path": "golden/controls/descriptor_bad_za.bin"
+    },
+    {
+      "expected": "BAD_SHAPE",
+      "id": "descriptor_gemv_m2",
+      "kind": "descriptor",
+      "path": "golden/controls/descriptor_gemv_m2.bin"
+    },
+    {
+      "expected": "OK",
+      "id": "descriptor_gemm_m1",
+      "kind": "descriptor",
+      "path": "golden/controls/descriptor_gemm_m1.bin"
+    },
+    {
+      "expected": "BAD_SHAPE",
+      "id": "descriptor_zero",
+      "kind": "descriptor",
+      "path": "golden/controls/descriptor_zero.bin"
+    },
+    {
+      "expected": "BAD_SHAPE",
+      "id": "descriptor_oversize",
+      "kind": "descriptor",
+      "path": "golden/controls/descriptor_oversize.bin"
+    },
+    {
+      "expected": "BAD_SHAPE",
+      "id": "descriptor_huge",
+      "kind": "descriptor",
+      "path": "golden/controls/descriptor_huge.bin"
+    },
+    {
+      "expected": "LENGTH",
+      "id": "descriptor_bad_size",
+      "kind": "descriptor",
+      "path": "golden/controls/descriptor_bad_size.bin"
+    },
+    {
+      "expected": "BAD_ABI",
+      "id": "user_old_abi",
+      "kind": "user",
+      "path": "golden/controls/user_old_abi.bin"
+    },
+    {
+      "expected": "STALE_HANDLE",
+      "id": "user_old_binding",
+      "kind": "user",
+      "path": "golden/controls/user_old_binding.bin"
+    },
+    {
+      "expected": "LENGTH",
+      "id": "user_padded_output",
+      "kind": "user",
+      "path": "golden/controls/user_padded_output.bin"
+    },
+    {
+      "expected": "LENGTH",
+      "id": "descriptor_compact_output",
+      "kind": "descriptor",
+      "path": "golden/controls/descriptor_compact_output.bin"
+    },
+    {
+      "expected": "STALE_TAG",
+      "id": "descriptor_torn_epoch",
+      "kind": "descriptor",
+      "path": "golden/controls/descriptor_torn_epoch.bin"
+    },
+    {
+      "expected": "STALE_TAG",
+      "id": "descriptor_old_gen",
+      "kind": "descriptor",
+      "path": "golden/controls/descriptor_old_gen.bin"
+    },
+    {
+      "expected": "STALE_TAG",
+      "id": "descriptor_zero_gen",
+      "kind": "descriptor",
+      "path": "golden/controls/descriptor_zero_gen.bin"
+    },
+    {
+      "expected": "OVERLAP",
+      "id": "descriptor_overlap",
+      "kind": "descriptor",
+      "path": "golden/controls/descriptor_overlap.bin"
+    },
+    {
+      "expected": "ALIGN",
+      "id": "descriptor_unaligned",
+      "kind": "descriptor",
+      "path": "golden/controls/descriptor_unaligned.bin"
+    },
+    {
+      "expected": "RANGE",
+      "id": "descriptor_wrap",
+      "kind": "descriptor",
+      "path": "golden/controls/descriptor_wrap.bin"
+    },
+    {
+      "expected": "OK",
+      "id": "descriptor_edge",
+      "kind": "descriptor",
+      "path": "golden/controls/descriptor_edge.bin"
+    },
+    {
+      "expected": "OK",
+      "id": "descriptor_cross_page",
+      "kind": "descriptor",
+      "path": "golden/controls/descriptor_cross_page.bin"
+    }
+  ],
+  "epoch": 4294967303,
+  "fixture": "one_mv",
+  "handles": [
+    38654705665,
+    38654705666,
+    38654705667
+  ],
+  "kind": "simulated_only",
+  "previous_generation": 8589934591,
+  "schema_sha256": "0d9af9717a1dda8f95576d53a1ab289d64a137c766fa86fb0d516dbf79fcd4be",
+  "traces": [
+    {
+      "end": "IDLE",
+      "events": [
+        "submit",
+        "core",
+        "rd2",
+        "wr",
+        "rd0",
+        "terminal",
+        "ack",
+        "join",
+        "sync",
+        "publish",
+        "consume"
+      ],
+      "id": "success",
+      "published": 1
+    },
+    {
+      "end": "UNREAD",
+      "events": [
+        "submit",
+        "stall2",
+        "stall2",
+        "rd0",
+        "stallc",
+        "core",
+        "rd2",
+        "stallc",
+        "wr",
+        "terminal",
+        "ack",
+        "join",
+        "sync",
+        "publish"
+      ],
+      "id": "skew",
+      "published": 1
+    },
+    {
+      "end": "IDLE",
+      "events": [
+        "submit",
+        "rd2",
+        "rd0",
+        "core",
+        "wr",
+        "terminal",
+        "ack",
+        "join",
+        "sync",
+        "publish",
+        "consume",
+        "reuse",
+        "submit",
+        "late",
+        "rd0",
+        "rd2",
+        "core",
+        "wr",
+        "terminal",
+        "ack",
+        "join",
+        "sync",
+        "publish",
+        "consume"
+      ],
+      "id": "consecutive_reuse",
+      "published": 2
+    },
+    {
+      "end": "UNREAD",
+      "events": [
+        "submit",
+        "submit",
+        "busy_rebind",
+        "core",
+        "rd0",
+        "rd2",
+        "wr",
+        "terminal",
+        "ack",
+        "join",
+        "sync",
+        "publish",
+        "submit"
+      ],
+      "id": "blocked",
+      "published": 1
+    },
+    {
+      "end": "QUARANTINED",
+      "events": [
+        "submit",
+        "rd0",
+        "rd2",
+        "core",
+        "stallc",
+        "timeout",
+        "idle",
+        "close",
+        "recover_without_proof",
+        "submit"
+      ],
+      "id": "partial_write",
+      "published": 0
+    },
+    {
+      "end": "QUARANTINED",
+      "events": [
+        "submit",
+        "core",
+        "rd0",
+        "terminal"
+      ],
+      "id": "premature_irq",
+      "published": 0
+    },
+    {
+      "end": "QUARANTINED",
+      "events": [
+        "submit",
+        "stale_terminal"
+      ],
+      "id": "wrong_epoch",
+      "published": 0
+    },
+    {
+      "end": "QUARANTINED",
+      "events": [
+        "submit",
+        "rd0",
+        "rd2",
+        "core",
+        "wr",
+        "terminal",
+        "wrong_ack"
+      ],
+      "id": "bad_ack",
+      "published": 0
+    },
+    {
+      "end": "QUARANTINED",
+      "events": [
+        "submit",
+        "rd0",
+        "rd2",
+        "core",
+        "wr",
+        "terminal",
+        "ack",
+        "join",
+        "cache_error"
+      ],
+      "id": "bad_sync",
+      "published": 0
+    },
+    {
+      "end": "QUARANTINED",
+      "events": [
+        "submit",
+        "rd0",
+        "rd2",
+        "core",
+        "wr",
+        "terminal",
+        "ack",
+        "sync"
+      ],
+      "id": "missing_join",
+      "published": 0
+    },
+    {
+      "end": "QUARANTINED",
+      "events": [
+        "submit",
+        "rd2",
+        "err0",
+        "idle"
+      ],
+      "id": "hp0",
+      "published": 0
+    },
+    {
+      "end": "QUARANTINED",
+      "events": [
+        "submit",
+        "rd0",
+        "err2",
+        "idle"
+      ],
+      "id": "hp2",
+      "published": 0
+    },
+    {
+      "end": "QUARANTINED",
+      "events": [
+        "submit",
+        "rd0",
+        "rd2",
+        "core",
+        "errw"
+      ],
+      "id": "write_fault",
+      "published": 0
+    },
+    {
+      "end": "QUARANTINED",
+      "events": [
+        "submit",
+        "rd0",
+        "reset",
+        "late",
+        "idle",
+        "submit"
+      ],
+      "id": "reset_late",
+      "published": 0
+    },
+    {
+      "end": "IDLE",
+      "events": [
+        "submit",
+        "timeout",
+        "late",
+        "fence",
+        "recover",
+        "rebind",
+        "submit",
+        "late",
+        "core",
+        "rd2",
+        "rd0",
+        "wr",
+        "terminal",
+        "ack",
+        "join",
+        "sync",
+        "publish",
+        "consume"
+      ],
+      "id": "proven_recovery",
+      "published": 1
+    },
+    {
+      "end": "UNREAD",
+      "events": [
+        "submit",
+        "core",
+        "rd2",
+        "rd0",
+        "wr",
+        "terminal",
+        "ack",
+        "join",
+        "sync",
+        "publish",
+        "busy_rebind"
+      ],
+      "id": "unread_rebind",
+      "published": 1
+    },
+    {
+      "end": "QUARANTINED",
+      "events": [
+        "submit",
+        "core",
+        "rd2",
+        "wr",
+        "rd0",
+        "timeout",
+        "late",
+        "idle"
+      ],
+      "id": "missing_irq",
+      "published": 0
+    },
+    {
+      "end": "IDLE",
+      "events": [
+        "submit",
+        "core",
+        "rd0",
+        "rd2",
+        "wr",
+        "terminal",
+        "ack",
+        "join",
+        "sync",
+        "publish",
+        "consume",
+        "rebind",
+        "old_handle"
+      ],
+      "id": "stale_rebind",
+      "published": 1
+    },
+    {
+      "end": "QUARANTINED",
+      "events": [
+        "submit",
+        "core",
+        "rd2",
+        "rd0",
+        "wr",
+        "terminal",
+        "reset",
+        "late",
+        "recover_without_proof"
+      ],
+      "id": "reset_after_read",
+      "published": 0
+    },
+    {
+      "end": "QUARANTINED",
+      "events": [
+        "submit",
+        "core",
+        "rd0",
+        "rd2",
+        "wr",
+        "terminal",
+        "ack",
+        "join",
+        "publish"
+      ],
+      "id": "cpu_before_sync",
+      "published": 0
+    }
+  ]
+}

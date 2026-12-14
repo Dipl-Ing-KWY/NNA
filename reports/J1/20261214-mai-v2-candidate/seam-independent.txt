@@ -1,0 +1,32 @@
+MAI v2 J1.3 supplementary integer seam check (not a formal vector)
+
+Snapshot checked read-only
+- Repository HEAD: bd2334bb37870d9af237bbb138f402863557ffc2 (detached)
+- schema.json SHA-256: 0d9af9717a1dda8f95576d53a1ab289d64a137c766fa86fb0d516dbf79fcd4be
+- manifest.json SHA-256: 88eb88a582cc4f36f4dbef8b4298e61591f2a9cec66c036f238a7187cb9a1331
+- Arithmetic was independently calculated with Python standard-library integer loops; no implementation modules were imported.
+
+j1.2 split_all
+- Shape 33x193 => 6,369 final elements.
+- Formula used: A[r,k]=(73*r+29*k+11)%256; signed B[k,n]=s8((151*k+47*n+128)%256); Za=129; K=2433.
+- Independently calculated max absolute C = 575,936 at (r=6,n=4), value +575,936.
+- All 6,369 values fit signed i32 and are exactly representable in binary32; FP32 round-trip exact count 6,369/6,369.
+- Independent compact c.i32le SHA-256 = d6e3fa3d0bef39338c7649426138d604793a1d2dda9aa904113a0b8b81de9f06; equals contracts/mai_v2/golden/split_all/c.i32le byte-for-byte.
+
+Proposed M=1,K=2433,N=17,Za=131 seam (supplemental only)
+- Independent per-element formula: sum_k (A[k]-131)*B[k,n], accumulating exact integers; slice 0 is k=0..2431, slice 1 is k=2432.
+- Slice 0 C: [40778625, 0,0,0,0,0,0,0,0,0,0,0,0,0,0, -1289, 903].
+- Slice 1 C: [2, 0,0,0,0,0,0,0,0,0,0,0,0,0,0, 9, -11].
+- Logical compact C (17 signed i32): [40778627, 0,0,0,0,0,0,0,0,0,0,0,0,0,0, -1280, 892]. All fit signed i32.
+- Compact row is 68 bytes; exact LE hex:
+  833b6e02000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000fbffff7c030000
+- Compact c.i32le SHA-256: c9154c969d389810c17aedcba2012c5173b0a490967cb286724e5a4576d221a3.
+- FP32 round-trip: [40778628, 0,0,0,0,0,0,0,0,0,0,0,0,0,0, -1280, 892]. The first element rounds up by 1; the remaining values are exact.
+
+Two-slice transport packing checks (Bpanel-v1, N=17)
+- Slice 0 (K=2432): A packed length/stride 2432 bytes; final byte is ff (A[2431]=255). B packed length is 2*2432*16=77,824 bytes. Panel 0, k=0 row begins 81000000000000000000000000000007 (B[0,0]=-127; B[0,15]=7). Panel 1, k=0 row is fb followed by 15 zero bytes (B[0,16]=-5). All panel-1 padding lanes are zero. C partial row stride is 72 bytes: 68 data bytes plus 00000000 tail.
+- Slice 1 (K=1, k=2432): A physical stride is 8 bytes, 8400000000000000 (A=132 plus seven zero pad bytes). B packed length is 2*1*16=32 bytes. Panel 0 row begins 02000000000000000000000000000009 (B[2432,0]=2; B[2432,15]=9). Panel 1 row is f5 followed by 15 zero bytes (B[2432,16]=-11). All panel-1 padding lanes are zero. C partial row stride is 72 bytes with four zero tail bytes.
+
+Conclusion
+- The seam correctly exercises the K=2432/1 boundary and N=16/1 panel boundary in one logical row. Integer cross-slice accumulation matches the listed output. FP32 conversion is not bit-exact for C[0,0], so any FP32 consumer must account for that precision loss.
+- This is arithmetic/layout observation only. It is not a formal golden vector, RTL, driver, control-protocol, timing, or hardware result. No repository files outside build/j1-independent were written or modified.

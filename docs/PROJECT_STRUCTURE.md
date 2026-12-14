@@ -114,6 +114,8 @@ M1 的采集顶层位于 `pl/rtl/audio/audio_capture_top.sv`。M2 的组合入�
 
 ### 3.3 M3 — 模型准备
 
+[MAI v2 联合候选](../contracts/mai_v2/README.md)由 [generate_mai_v2.py](../scripts/model_preparation/generate_mai_v2.py) 和 [mai_golden.py](../scripts/model_preparation/mai_golden.py) 生成 C、SV 和矩阵参考包。[独立判据与测试](../tests/mai_v2/criteria.md) · [J1 复核记录](../reports/J1/20261214-mai-v2-candidate/summary.md)。现行硬件和驱动接口保持原样。
+
 [实现规格](spec/implementation/03_MODEL_PREPARATION_IMPL.md) · 任务：P1-001/002/005/006。验证开发位置：`tests/ps_only/model_preparation/`、`tests/ps_only/custom_op/`。
 
 | 子模块 | 源码位置 | 文件责任 |
