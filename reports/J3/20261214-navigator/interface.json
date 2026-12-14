@@ -1,0 +1,106 @@
+{
+  "version": "NNA-J3-Navigator-r1",
+  "stage": "J3 offline candidate",
+  "deployable": false,
+  "production_build_allowlist": [],
+  "input_commit": "529a92a8f082f9286797dd9920a738831ae54671",
+  "input_rtl": "71631c9011c88254c13f431a04c24780215c308d",
+  "contract": {
+    "record": "reports/J2/20261214-pd03-rtl/freeze.json",
+    "version": "MAI v2 2.0.0-j1.3 + E1",
+    "source_commit": "c1ca43ffdb18b22a1b57797d225c7460b0be5e5b",
+    "schema": "contracts/mai_v2_j13/schema.json",
+    "binding": "reports/J1/20261214-j13-errata/binding.json",
+    "errata": "reports/J1/20261214-j13-errata/MAI-v2-J1.3-E1.md",
+    "constants_c": "contracts/mai_v2_j13/generated/mai_v2.h",
+    "constants_sv": "contracts/mai_v2_j13/generated/mai_v2_pkg.sv",
+    "golden_index": "contracts/mai_v2_j13/golden/index.json",
+    "sha256": {
+      "contracts/mai_v2_j13/schema.json": "6e51f022120b61be2044249f14acee0cc038e6c24c20419bde768ce03b4d388e",
+      "contracts/mai_v2_j13/manifest.json": "cad54c7c6846bb4b4d61e3232734ee6c09dad45e8572e0fd4390528c4147f016",
+      "artifacts/local/MAI-v2-J1-6e51f022/MAI-v2-2.0.0-j1.3-6e51f022.zip": "6b3ab0fbd9c9feed673ddfb4d514321b452eabffc9cbcbc531c16848f6cfac4e",
+      "reports/J1/20261214-j13-errata/MAI-v2-J1.3-E1.md": "c779346e362e149c01820a992337eef5ee2df62cf8bcb2b446de3d890d64b62d",
+      "reports/J1/20261214-j13-errata/binding.json": "a90ebdaeb4be956206a9bc33409ca4c00832b3e8a0a7cbb25d51d35984a461eb"
+    }
+  },
+  "platform": {
+    "board": "Navigator Zynq-7020, 1 GiB DDR3",
+    "part": "xc7z020clg400-2",
+    "ps": "processing_system7:5.5",
+    "ddr_bytes": 1073741824,
+    "uart0_mio": [
+      14,
+      15
+    ],
+    "sd0_mio": [
+      40,
+      45
+    ],
+    "sd_cd": 10,
+    "gem0_mio": [
+      16,
+      27
+    ],
+    "mdio_mio": [
+      52,
+      53
+    ],
+    "required_clock_hz": 100000000,
+    "clock": "FCLK_CLK0",
+    "actual_frequency_hz": null,
+    "reset": "FCLK_RESET0_N -> proc_sys_reset -> common peripheral_aresetn. No HP-only reset or automatic recovery."
+  },
+  "device": {
+    "compatible_candidate": "nna,mai-v2-j3",
+    "status": "disabled",
+    "base": "0x43c00000",
+    "size_bytes": 4096,
+    "simulation_build_id": "0x4a320002",
+    "candidate_build_id": "0x4a330001",
+    "mmio": "PS M_AXI_GP0 -> AXI3/AXI4-Lite bridge -> LE32. All addresses outside the 4 KiB window rejected.",
+    "irq": {
+      "pin": "IRQ_F2P[2]",
+      "intid": 63,
+      "dt_interrupts": [
+        0,
+        31,
+        4
+      ],
+      "level": "high"
+    },
+    "memory": {
+      "hp0": "AXI3 64-bit A + odd B stripes + C write",
+      "hp2": "AXI3 64-bit even B stripes, read only",
+      "dma_address_bits": 32,
+      "coherent": false,
+      "exclusive_pool": null
+    },
+    "gate": "External platform proof sideband, no automatic ARM or visibility acknowledgement. Endpoint must stay disabled without externally verified evidence."
+  },
+  "handoff": {
+    "expected_relative_paths": [
+      "artifacts/local/J3/navigator_mai_j3.xsa",
+      "artifacts/local/J3/navigator_mai_j3.bit"
+    ],
+    "paired_manifest": "reports/J3/20261214-navigator/paired-manifest.json",
+    "linux_candidate": null,
+    "required_inputs": [
+      "schema",
+      "E1",
+      "source",
+      "XSA",
+      "bitstream",
+      "DTB",
+      "kernel",
+      "driver",
+      "FSBL",
+      "boot image"
+    ],
+    "not_proven": [
+      "bounded GP0 end to end",
+      "DDR to CPU visibility",
+      "HP2 independent reset containment #27",
+      "real GIC interrupt and DMA/cache synchronization"
+    ]
+  }
+}

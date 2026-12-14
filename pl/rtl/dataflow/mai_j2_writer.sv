@@ -24,8 +24,13 @@ module mai_j2_writer (
     logic exhausted, pending, b_seen;
     logic [31:0] aw_count;
     wire [31:0] row_bytes = (({24'd0, n} + 32'd1) >> 1) << 3;
-    wire [31:0] offset = {26'd0, row} * row_bytes + {22'd0, col, 2'd0};
-    wire [32:0] addr = {1'b0, c_base} + {1'b0, offset};
+    // Advance a byte cursor in the panel-major output stream. C remains
+    // row-major in memory. Issued and accepted addresses cannot drift
+    // during AW/W stalls, including a B before the address.
+    logic [31:0] offset;
+    logic [32:0] addr;
+    wire [31:0] next_panel = {22'b0,col[7:4],6'b0} + 32'd64;
+    wire [31:0] row_step = row_bytes - {26'b0,col[3:0],2'b0};
     wire [7:0] first_col = {col[7:4], 4'd0};
     wire odd_end = col + 8'd1 == n;
     wire row_end = col[3:0] == 4'd14 || col + 8'd2 >= n;
@@ -51,13 +56,18 @@ module mai_j2_writer (
     wire accept_b = bvalid && bready && !bad_b;
     wire finish_write = pending && (!awvalid || awready) && (b_seen || accept_b);
     assign fault = running && (bad_b || (m_valid && bad_pair));
-    assign m_ready = allow_new && !pending && !exhausted;
+    // An internal beat can be discarded on the first failure edge. No
+    // external AW/W or counter credit is created unless allow_new holds.
+    // Avoid feeding the entire fault cone into the compute array's READY.
+    assign m_ready = running && !pending && !exhausted;
     assign closed = exhausted && !pending && !awvalid && !wvalid && !bvalid && !m_valid;
     assign counts_ok = (issued == retired) && (issued == aw_count) &&
                        (issued == (c_bytes >> 3)) && (transferred == c_bytes);
 
     always_ff @(posedge clk) begin
         if (!rstn || start) begin
+            offset <= 0;
+            addr <= {1'b0,c_base};
             row <= '0;
             col <= '0;
             exhausted <= 1'b0;
@@ -72,7 +82,7 @@ module mai_j2_writer (
             transferred <= '0;
             aw_count <= '0;
         end else begin
-            if (m_valid && m_ready) begin
+            if (m_valid && m_ready && allow_new) begin
                 issued <= issued + 1'b1;
                 pending <= 1'b1;
                 awvalid <= 1'b1;
@@ -84,6 +94,13 @@ module mai_j2_writer (
                     row <= final_row ? 6'd0 : row + 6'd1;
                     col <= final_row ? first_col + 8'd16 : first_col;
                 end else col <= col + 8'd2;
+                if (row_end && final_row) begin
+                    offset <= next_panel;
+                    addr <= {1'b0,c_base} + next_panel;
+                end else begin
+                    offset <= offset + (row_end ? row_step : 32'd8);
+                    addr <= addr + (row_end ? row_step : 32'd8);
+                end
             end
             if (awvalid && awready) begin
                 awvalid <= 1'b0;

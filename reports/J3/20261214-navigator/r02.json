@@ -1,0 +1,21 @@
+{
+  "stage": "J3 offline",
+  "revision": "r02",
+  "deployable": false,
+  "production_build_allowlist": [],
+  "input_interface_sha256": "e3bba26f3056fb8d529c43595f3f9f08f323deaff8c47ec73c4ea060b41793e7",
+  "candidate_build_id": "0x4a330002",
+  "supersedes_id": "0x4a330001",
+  "changes": [
+    "EMIO stable setup echo then strobe. Reject a missing echo setup or mismatched payload observed at the acceptance sample.",
+    "Precomputed AXI predictions and incremental writer address",
+    "Registered length check before PD launch"
+  ],
+  "unchanged": [
+    "MAI v2 2.0.0-j1.3 + E1",
+    "PS7 BD parameters",
+    "disabled Linux node and no exclusive DMA pool"
+  ],
+  "hardware_attestation_provider": null,
+  "clock_assumption": "Trusted sender checks the entire stable echo before changing only the strobe and holds data through the acknowledgement. If bits change late after acceptance, an old staged word can be accepted. Neither physical skew nor a faulty sender is covered."
+}

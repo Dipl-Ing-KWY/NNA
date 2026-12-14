@@ -6,7 +6,10 @@ module m8_pd_hp_top #(
     parameter bit DUAL_HP = 1'b0,
     parameter bit OVERLAP_A = 1'b0,
     // J2 must block new external offers on the PD detection edge.
-    parameter bit EARLY_FAULT = 1'b0
+    parameter bit EARLY_FAULT = 1'b0,
+    // Requires stable descriptor inputs one full cycle before cmd_valid.
+    // The J2/J3 owner holds the sealed job through the terminal.
+    parameter bit STAGED_LENGTHS = 1'b0
 ) (
     input wire clk, rstn, ack, cmd_valid,
     output wire cmd_ready,
@@ -22,8 +25,15 @@ module m8_pd_hp_top #(
     output wire m_valid, input wire m_ready, output wire [63:0] m_data,
     output wire [7:0] m_keep, output wire m_last, busy, done, error, irq
 );
-    wire [31:0] a_size = (({20'd0,cmd_k}+7) >> 3) * cmd_m * 8;
-    wire [31:0] b_size = (({24'd0,cmd_n}+15) >> 4) * cmd_k * 16;
+    wire [31:0] a_size_d = (({20'd0,cmd_k}+7) >> 3) * cmd_m * 8;
+    wire [31:0] b_size_d = (({24'd0,cmd_n}+15) >> 4) * cmd_k * 16;
+    logic [31:0] a_size_q, b_size_q;
+    always_ff @(posedge clk) begin
+        a_size_q <= a_size_d;
+        b_size_q <= b_size_d;
+    end
+    wire [31:0] a_size = STAGED_LENGTHS ? a_size_q : a_size_d;
+    wire [31:0] b_size = STAGED_LENGTHS ? b_size_q : b_size_d;
     wire [32:0] a_end = {1'b0,a_base} + a_size;
     wire [32:0] b_end = {1'b0,b_base} + b_size;
     wire legal = ((cmd_mode==2 && cmd_m==1) || (cmd_mode==1 && cmd_m>=2 && cmd_m<=32)) &&
@@ -106,7 +116,7 @@ module m8_pd_hp_top #(
         // reject_now is independent of ready. Cut off the peer on the
         // rejecting edge. The rejecting reader handles its own bad frame.
         wire cancel_lane = isolated || core_error || (|lane_fault) || reject_now[1-l];
-        matrix_w0_panel_read reader (
+        matrix_w0_panel_read #(.PREDECODE_LAST(EARLY_FAULT)) reader (
             .clk(clk), .rstn(rstn), .cancel(cancel_lane),
             .req_valid(eligible), .req_ready(),
             .base_addr(reading_a ? base_a : base_b+offset[l]), .byte_count(extent),

@@ -92,3 +92,16 @@
 /scripts/verification/run_mai_j2_link.py text eol=lf
 /docs/spec/implementation/MAI_V2_J2_FENCED.md text eol=lf
 /tests/mai_j2_fenced/** text eol=lf
+
+# Keep the J3 build pins and independent evidence stable across checkouts.
+/pl/rtl/integration/m8_pd_hp_top.sv text eol=lf
+/pl/rtl/integration/mai_j3*.sv text eol=lf
+/pl/rtl/integration/navigator_mai_j3.sv text eol=lf
+/pl/tb/integration/mai_j3_transport.svh text eol=lf
+/scripts/build/*mai_j3* text eol=lf
+/scripts/verification/*mai_j3* text eol=lf
+/docs/j3/** text eol=lf
+/tests/mai_j3/** text eol=lf
+/reports/J3/** text eol=lf
+# Preserve exact Vivado input bytes for the board script used by the reviewed build.
+/scripts/build/mai_j3_bd.tcl -text

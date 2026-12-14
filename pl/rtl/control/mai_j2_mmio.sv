@@ -1,6 +1,9 @@
 `default_nettype none
 
-module mai_j2_mmio #(parameter bit GUARDED = 1'b0) (
+module mai_j2_mmio #(
+    parameter bit GUARDED = 1'b0,
+    parameter logic [31:0] GUARDED_BUILD_ID = 32'h4a320002
+) (
     input  wire logic    clk,
     input  wire logic    rstn,
     input  wire logic    arm_proven,
@@ -52,7 +55,7 @@ module mai_j2_mmio #(parameter bit GUARDED = 1'b0) (
 
     localparam logic [1:0] AXI_OKAY  = 2'b00;
     localparam logic [1:0] AXI_SLVERR = 2'b10;
-    localparam logic [31:0] LOCAL_BUILD_ID = GUARDED ? 32'h4a320002 : 32'h4a320001;
+    localparam logic [31:0] LOCAL_BUILD_ID = GUARDED ? GUARDED_BUILD_ID : 32'h4a320001;
 
     logic aw_full_q, w_full_q;
     logic write_poison_q, read_poison_q;
@@ -77,6 +80,7 @@ module mai_j2_mmio #(parameter bit GUARDED = 1'b0) (
     logic t_valid_q, irq_q, irq_pending_q;
 
     logic wr_pair_commit;
+    logic [2:0] settled;
     logic wr_address_is_arm, wr_address_is_ack, wr_address_is_d;
     logic [3:0] dirty_arm, dirty_ack;
     logic [15:0] dirty_d;
@@ -93,7 +97,8 @@ module mai_j2_mmio #(parameter bit GUARDED = 1'b0) (
         s_axi_wready  = rstn && (axi_state_q == AXI_WRITE) && !s_axi_bvalid && !w_full_q;
         s_axi_arready = rstn && (axi_state_q == AXI_READ) && !s_axi_rvalid;
     end
-    assign wr_pair_commit = rstn && (axi_state_q == AXI_WRITE) && aw_full_q && w_full_q && !s_axi_bvalid;
+    assign wr_pair_commit = rstn && (axi_state_q == AXI_WRITE) && aw_full_q && w_full_q && !s_axi_bvalid &&
+                            (awaddr_q[11:0] != MAI_REG_SUBMIT || (&settled));
 
     always_comb begin
         wr_address_is_arm = (awaddr_q[11:0] >= MAI_REG_ARM_EPOCH_LO && awaddr_q[11:0] <= MAI_REG_ARM_FLOOR_HI);
@@ -247,63 +252,68 @@ module mai_j2_mmio #(parameter bit GUARDED = 1'b0) (
         end
     endfunction
 
+    // Pre-validate during the AXI response, arbitration and channel capture.
+    // Full-width shape checks take precedence over bounded products.
+    // End positions are exclusive 64-byte units, including 2^32 exactly.
+    wire [31:0] dm = d_shadow[MAI_DW_M], dk = d_shadow[MAI_DW_K];
+    wire [31:0] dn = d_shadow[MAI_DW_N], dop = d_shadow[MAI_DW_OP];
+    wire [63:0] dgen = {d_shadow[MAI_DW_GEN_HI], d_shadow[MAI_DW_GEN_LO]};
+    wire [63:0] dep = {d_shadow[MAI_DW_EPOCH_HI], d_shadow[MAI_DW_EPOCH_LO]};
+    wire [31:0] da = d_shadow[MAI_DW_A_BYTES], db = d_shadow[MAI_DW_B_BYTES];
+    wire [31:0] dc = d_shadow[MAI_DW_C_BYTES];
+    wire [31:0] aa = d_shadow[MAI_DW_A_IOVA], ab = d_shadow[MAI_DW_B_IOVA];
+    wire [31:0] ac = d_shadow[MAI_DW_C_IOVA];
+    wire [12:0] kpad = {1'b0,dk[11:0]} + 13'd7;
+    wire [8:0] npad = {1'b0,dn[7:0]} + 9'd15;
+    wire [8:0] neven = {1'b0,dn[7:0]} + 9'd1;
+    logic [19:0] size_a, size_b, size_c;
+    logic [26:0] end_a, end_b, end_c;
+    logic stale, bad_field, bad_shape, bad_align;
+    logic [31:0] prefix_rc, descriptor_rc;
+    logic bad_length, misaligned, bad_range, overlap;
+
+    function automatic logic [26:0] last_unit(input logic [31:0] addr, length);
+        last_unit = {1'b0,addr[31:6]} + {1'b0,length[31:6]} + (|length[5:0]);
+    endfunction
+
+    always_ff @(posedge clk) begin
+        // Every shadow/HWM write invalidates all three stages.
+        if (!rstn || wr_pair_commit) settled <= 0;
+        else settled <= {settled[1:0],1'b1};
+        stale <= dep != {epoch_hi_q,epoch_lo_q} || dgen == 0 || dgen <= {hwm_hi_q,hwm_lo_q};
+        bad_field <= d_shadow[MAI_DW_FLAGS] != 0 || (dop != MAI_OP_GEMM && dop != MAI_OP_GEMV) ||
+                     d_shadow[MAI_DW_ZA] > MAI_MAX_ZA;
+        bad_shape <= dm == 0 || dm > MAI_MAX_M || dk == 0 || dk > MAI_MAX_K ||
+                     dn == 0 || dn > MAI_MAX_N || (dop == MAI_OP_GEMV && dm != 1);
+        size_a <= (dm[5:0] * kpad[12:3]) << 3;
+        size_b <= (npad[8:4] * dk[11:0]) << 4;
+        size_c <= (dm[5:0] * neven[8:1]) << 3;
+        bad_align <= |(aa[5:0] | ab[5:0] | ac[5:0]);
+        end_a <= last_unit(aa,da);
+        end_b <= last_unit(ab,db);
+        end_c <= last_unit(ac,dc);
+
+        prefix_rc <= stale ? MAI_ERR_STALE_TAG : bad_field ? MAI_ERR_BAD_FIELD :
+                     bad_shape ? MAI_ERR_BAD_SHAPE : MAI_ERR_OK;
+        bad_length <= da != {12'b0,size_a} || db != {12'b0,size_b} || dc != {12'b0,size_c};
+        misaligned <= bad_align;
+        bad_range <= end_a > 27'h4000000 || end_b > 27'h4000000 || end_c > 27'h4000000;
+        overlap <= (aa[31:6] < end_b && ab[31:6] < end_a) ||
+                   (aa[31:6] < end_c && ac[31:6] < end_a) ||
+                   (ab[31:6] < end_c && ac[31:6] < end_b);
+
+        descriptor_rc <= prefix_rc != MAI_ERR_OK ? prefix_rc :
+                         bad_length ? MAI_ERR_LENGTH : misaligned ? MAI_ERR_ALIGN :
+                         bad_range ? MAI_ERR_RANGE : overlap ? MAI_ERR_OVERLAP : MAI_ERR_OK;
+    end
+
     function automatic logic [31:0] validate_submit(input logic [31:0] commit_key);
-        logic [63:0] expected_a, expected_b, expected_c;
-        logic [63:0] a_res, b_res, c_res;
-        logic [63:0] a_end, b_end, c_end;
-        logic [63:0] a_base, b_base, c_base;
-        logic [63:0] gen, req_epoch;
-        logic [31:0] op, m, k, n, za;
-        logic overlap;
         begin
-            op = d_shadow[MAI_DW_OP]; m = d_shadow[MAI_DW_M]; k = d_shadow[MAI_DW_K];
-            n = d_shadow[MAI_DW_N]; za = d_shadow[MAI_DW_ZA];
-            req_epoch = {d_shadow[MAI_DW_EPOCH_HI], d_shadow[MAI_DW_EPOCH_LO]};
-            gen = {d_shadow[MAI_DW_GEN_HI], d_shadow[MAI_DW_GEN_LO]};
-            expected_a = 64'b0; expected_b = 64'b0; expected_c = 64'b0;
-            a_res = 64'b0; b_res = 64'b0; c_res = 64'b0;
-            a_end = 64'b0; b_end = 64'b0; c_end = 64'b0;
-            a_base = {32'b0,d_shadow[MAI_DW_A_IOVA]};
-            b_base = {32'b0,d_shadow[MAI_DW_B_IOVA]};
-            c_base = {32'b0,d_shadow[MAI_DW_C_IOVA]};
-            overlap = 1'b0;
             if (state_q != MAI_STATE_READY) validate_submit = MAI_ERR_BUSY;
             else if (commit_key != MAI_SUBMIT_KEY) validate_submit = MAI_ERR_BAD_FIELD;
             else if (d_fresh_q != 16'hffff || arm_fresh_q != 0 || ack_fresh_q != 0)
                 validate_submit = MAI_ERR_PARTIAL;
-            else if (req_epoch != {epoch_hi_q,epoch_lo_q} || gen == 0 || gen <= {hwm_hi_q,hwm_lo_q})
-                validate_submit = MAI_ERR_STALE_TAG;
-            else if (d_shadow[MAI_DW_FLAGS] != 0 || (op != MAI_OP_GEMM && op != MAI_OP_GEMV) || za > MAI_MAX_ZA)
-                validate_submit = MAI_ERR_BAD_FIELD;
-            else if (m == 0 || m > MAI_MAX_M || k == 0 || k > MAI_MAX_K || n == 0 || n > MAI_MAX_N ||
-                     (op == MAI_OP_GEMV && m != 1))
-                validate_submit = MAI_ERR_BAD_SHAPE;
-            else begin
-                expected_a = m * ((k + 7) & 32'hfffffff8);
-                expected_b = ((n + MAI_PANEL_COLS - 1) / MAI_PANEL_COLS) * k * MAI_PANEL_COLS;
-                expected_c = m * ((4 * n + 7) & 32'hfffffff8);
-                if ({32'b0,d_shadow[MAI_DW_A_BYTES]} != expected_a ||
-                    {32'b0,d_shadow[MAI_DW_B_BYTES]} != expected_b ||
-                    {32'b0,d_shadow[MAI_DW_C_BYTES]} != expected_c)
-                    validate_submit = MAI_ERR_LENGTH;
-                else if (a_base[5:0] != 0 || b_base[5:0] != 0 || c_base[5:0] != 0)
-                    validate_submit = MAI_ERR_ALIGN;
-                else begin
-                    a_res = (expected_a + MAI_REGION_ALIGN - 1) & 64'hffffffffffffffc0;
-                    b_res = (expected_b + MAI_REGION_ALIGN - 1) & 64'hffffffffffffffc0;
-                    c_res = (expected_c + MAI_REGION_ALIGN - 1) & 64'hffffffffffffffc0;
-                    a_end = a_base + a_res; b_end = b_base + b_res; c_end = c_base + c_res;
-                    if (a_end > 64'h0000000100000000 || b_end > 64'h0000000100000000 || c_end > 64'h0000000100000000)
-                        validate_submit = MAI_ERR_RANGE;
-                    else begin
-                        overlap = ((a_base < b_end) && (b_base < a_end)) ||
-                                  ((a_base < c_end) && (c_base < a_end)) ||
-                                  ((b_base < c_end) && (c_base < b_end));
-                        if (overlap) validate_submit = MAI_ERR_OVERLAP;
-                        else validate_submit = MAI_ERR_OK;
-                    end
-                end
-            end
+            else validate_submit = descriptor_rc;
         end
     endfunction
 

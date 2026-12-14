@@ -37,16 +37,22 @@ module mai_j2_mm2s #(
     wire [31:0] b_left = b_bytes - b_pos;
     wire [31:0] extent = in_a ? a_bytes - a_pos :
                          (b_left < stripe_room ? b_left : stripe_room);
-    wire [12:0] page_room = 13'd4096 - {1'b0, expected_addr[11:0]};
-    wire [12:0] size = extent < {19'd0, page_room} ? extent[12:0] : page_room;
+    // Prepare the next command in parallel with the current AXI burst.
+    // After start or acceptance, block admission until the new independent
+    // prediction has reached both registers. Malformed commands never issue.
+    logic [31:0] addr_q, extent_q, checked_addr;
+    logic [12:0] size;
+    logic [1:0] predicted;
+    logic ended_q, checked_end;
+    wire [12:0] page_q = 13'd4096 - {1'b0,addr_q[11:0]};
     wire [31:0] advance = {19'd0, size};
-    wire [71:0] expected_cmd = {8'h05, expected_addr, 8'h40, 1'b1, 10'd0, size};
-    wire bad_cmd = state == IDLE && cmd_valid &&
-                   (at_end || cmd != expected_cmd || !size || |size[2:0]);
+    wire [71:0] expected_cmd = {8'h05, checked_addr, 8'h40, 1'b1, 10'd0, size};
+    wire bad_cmd = state == IDLE && predicted[1] && cmd_valid &&
+                   (checked_end || cmd != expected_cmd || !size || |size[2:0]);
     wire bad_r = rvalid && (state != DATA || rid != 0 || rresp != 0 ||
                            rlast != (burst_left == 5'd1));
     assign fault = running && (bad_cmd || bad_r);
-    assign cmd_ready = allow_new && state == IDLE;
+    assign cmd_ready = allow_new && state == IDLE && predicted[1];
     assign closed = at_end && state == IDLE && !buf_valid && !cmd_valid && !rvalid;
 
     assign arid = 6'd0;
@@ -72,6 +78,17 @@ module mai_j2_mm2s #(
     wire take_status = sts_valid && sts_ready;
 
     always_ff @(posedge clk) begin
+        if (!rstn || start || take_cmd) predicted <= 0;
+        else predicted <= {predicted[0],1'b1};
+        addr_q <= expected_addr;
+        extent_q <= extent;
+        ended_q <= at_end;
+        checked_addr <= addr_q;
+        checked_end <= ended_q;
+        size <= extent_q < {19'd0, page_q} ? extent_q[12:0] : page_q;
+    end
+
+    always_ff @(posedge clk) begin
         if (!rstn || start) begin
             state <= IDLE;
             a_pos <= '0;
@@ -94,7 +111,7 @@ module mai_j2_mm2s #(
             if (take_data) buf_valid <= 1'b0;
             case (state)
                 IDLE: if (take_cmd) begin
-                    addr <= expected_addr;
+                    addr <= checked_addr;
                     remaining <= size;
                     state <= ADDR;
                     if (in_a) a_pos <= a_pos + advance;

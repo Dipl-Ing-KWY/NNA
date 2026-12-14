@@ -1,7 +1,10 @@
 `default_nettype none
 // Offline, common-clock integration. The production mapping, reset guard,
 // coherency witness and interrupt controller remain external obligations.
-module mai_j2_engine #(parameter bit GUARDED = 1'b0) (
+module mai_j2_engine #(
+    parameter bit GUARDED = 1'b0,
+    parameter logic [31:0] GUARDED_BUILD_ID = 32'h4a320002
+) (
     input wire clk, rstn, arm_proven,
     input wire guard_stop, guard_online,
     input wire [63:0] guard_epoch, guard_floor,
@@ -90,7 +93,13 @@ module mai_j2_engine #(parameter bit GUARDED = 1'b0) (
     wire counts_fault = running && pd_done &&
                         ((!m_valid && wr_issued != (c_bytes >> 3)) ||
                          (local_closed && (!wr_counts_ok || !read_counts_ok)));
-    wire core_fault = (job_start && !pd_ready) || (running && pd_error);
+    // One cycle for the sealed descriptor's independent PD size checks.
+    logic pd_launch;
+    always_ff @(posedge clk) begin
+        if (!rstn) pd_launch <= 0;
+        else pd_launch <= job_start;
+    end
+    wire core_fault = (running && pd_launch && !pd_ready) || (running && pd_error);
     wire fail_now = (|rd_fault) || core_fault || wr_fault || counts_fault;
     wire allow_new = running && !fail_now && !(GUARDED && guard_stop);
     wire success = allow_new && local_closed && vis_req && vis_armed &&
@@ -150,7 +159,7 @@ module mai_j2_engine #(parameter bit GUARDED = 1'b0) (
         end
     end
 
-    mai_j2_mmio #(.GUARDED(GUARDED)) control (
+    mai_j2_mmio #(.GUARDED(GUARDED), .GUARDED_BUILD_ID(GUARDED_BUILD_ID)) control (
         .clk(clk), .rstn(rstn), .arm_proven(arm_proven),
         .guard_stop(guard_stop), .guard_online(guard_online),
         .guard_epoch(guard_epoch), .guard_floor(guard_floor), .irq(irq),
@@ -172,8 +181,8 @@ module mai_j2_engine #(parameter bit GUARDED = 1'b0) (
         .wr_retired(wr_retired)
     );
 
-    m8_pd_hp_top #(.DUAL_HP(1'b1), .OVERLAP_A(1'b1), .EARLY_FAULT(1'b1)) pd (
-        .clk(clk), .rstn(rstn), .ack(job_ack), .cmd_valid(job_start), .cmd_ready(pd_ready),
+    m8_pd_hp_top #(.DUAL_HP(1'b1), .OVERLAP_A(1'b1), .EARLY_FAULT(1'b1), .STAGED_LENGTHS(1'b1)) pd (
+        .clk(clk), .rstn(rstn), .ack(job_ack), .cmd_valid(pd_launch && running), .cmd_ready(pd_ready),
         .cmd_mode(m == 1 ? 2'd2 : 2'd1), .cmd_m(m), .cmd_k(k), .cmd_n(n), .cmd_za(za),
         .a_base(a_base), .b_base(b_base), .read_cmd_valid(cmd_valid),
         .read_cmd_ready(cmd_ready), .read_cmd(cmd),

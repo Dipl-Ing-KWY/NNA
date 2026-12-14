@@ -1,0 +1,180 @@
+#!/usr/bin/env python3
+"""Bind a single disabled local hardware/Linux record. Never deploy or enable."""
+from pathlib import Path
+import argparse
+import hashlib
+import json
+import os
+import re
+import sys
+import zipfile
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "scripts/build"))
+import run_mai_j3 as hw
+
+REPORT = ROOT / "reports/J3/20261214-navigator"
+BEE = ROOT.parent / "Bienenstock-J3"
+LINUX = BEE / REPORT.relative_to(ROOT) / "linux-candidate.json"
+STAGE = ROOT / "artifacts/local/J3"
+OUTPUT = REPORT / "paired-manifest.json"
+IFACE_SHA = "e3bba26f3056fb8d529c43595f3f9f08f323deaff8c47ec73c4ea060b41793e7"
+PS_SHA = "3b261fbe098730bb323d24d70b401f551ffc435444d240343b6682f755101aee"
+require, sha = hw.require, hw.sha
+
+
+def read(p):
+    return json.loads(p.read_bytes())
+
+
+def ref(path):
+    return dict(path=os.path.relpath(path, ROOT).replace("\\", "/"), sha256=sha(path), bytes=path.stat().st_size)
+
+
+def digest_member(z, name):
+    return hashlib.sha256(z.read(name)).hexdigest()
+
+
+def topology(z):
+    raw = z.read("j3_ps.hwh")
+    stripped, n = re.subn(rb'(<EDKSYSTEM [^>]*?) TIMESTAMP="[^"]+"', rb'\1', raw, count=1)
+    require(n == 1, "unexpected HWH root")
+    return {"sha256": hashlib.sha256(raw).hexdigest(),
+            "exclude_root_timestamp_only": hashlib.sha256(stripped).hexdigest()}
+
+
+def linux_file(entry):
+    path = (BEE / entry["path"]).resolve(strict=True)
+    require(any(base.resolve() in path.parents for base in (BEE, ROOT.parent / "Bienenstock-J2")),
+            "unexpected Linux input location")
+    require(sha(path) == entry["sha256"] and entry.get("bytes", path.stat().st_size) == path.stat().st_size,
+            f"Linux bytes changed: {path}")
+    return {**entry, **ref(path)}
+
+
+def bind_linux(record, linux):
+    require(linux["stage"] == "J3" and linux["deployable"] is False and
+            linux["production_build_allowlist"] == [] and linux["user_accepted"] is False and
+            linux["hardware_executed"] is False and linux["boot_image"] is None, "unsafe Linux record")
+    require(linux["interface"]["sha256"] == IFACE_SHA and linux["nna_base"] == record["source"]["base"] and
+            linux["contract"] == record["contract"] and linux["ps_only"]["sha256"] == PS_SHA and
+            linux["ps7_init_sha256"] == record["ps_only"]["members"]["ps7_init.c"], "different inputs")
+    require(linux["dtb"]["status"] == "disabled" and linux["driver"]["state"] == "NO_PROOF" and
+            linux["driver"]["compatible_allowlist"] == [] and
+            linux["driver"]["kernel_release"] == linux["kernel"]["release"], "unsafe driver or wrong kernel")
+    for key in ("dtb", "kernel", "driver", "ps_only_fsbl"):
+        record[key] = linux_file(linux[key])
+    record["sdk"] = {k: linux_file(linux["sdk"][k]) for k in ("library", "probe", "receipt")}
+    require(bool(linux.get("xsa")) == bool(linux.get("bitstream")), "incomplete peer hardware hashes")
+    if linux.get("xsa"):
+        for key in ("xsa", "bitstream"):
+            require(record[key] and linux[key]["sha256"] == record[key]["sha256"] and
+                    linux[key]["path"] == record[key]["path"], "peer hardware mismatch: " + key)
+        record["fsbl"] = linux_file(linux["fsbl"])
+        require(record["fsbl"]["sha256"] == record["ps_only_fsbl"]["sha256"], "unexpected FSBL")
+        record["cross_checked"] = True
+    else:
+        require(linux.get("fsbl") is None, "unpaired boot firmware")
+    record["linux_candidate"] = {**ref(LINUX), "status": linux["status"]}
+    require(read(LINUX) == linux, "Linux contribution changed during pairing")
+
+
+def make(run, include_hw, include_linux, publish):
+    iface = REPORT / "interface.json"
+    ps = STAGE / "navigator_mai_j3_ps_only.xsa"
+    require(sha(iface) == IFACE_SHA and sha(ps) == PS_SHA, "unexpected PS handoff")
+    data = read(iface)
+    delta = REPORT / (run + ".json")
+    update = read(delta)
+    require(update["input_interface_sha256"] == IFACE_SHA and update["revision"] == run and
+            update["deployable"] is False and update["production_build_allowlist"] == [], "invalid revision")
+    folder = ROOT / "build/j3" / run
+    sources = hw.inputs()
+    require(sources == read(folder / "rtl.json"), "different hardware sources")
+    build_id = update["candidate_build_id"]
+    text = (ROOT / "pl/rtl/integration/mai_j3_plane.sv").read_text()
+    require(re.findall(r"GUARDED_BUILD_ID\(32'h([0-9a-f]{8})\)", text) == [build_id[2:]], "BUILD_ID mismatch")
+    with zipfile.ZipFile(ps) as z:
+        require(z.testzip() is None and not any(k.endswith(".bit") for k in z.namelist()), "PS-only archive")
+        members = {k: digest_member(z, k) for k in z.namelist()}
+        topology_hashes = {"shared_preview":topology(z)}
+    with zipfile.ZipFile(folder / "ps_only.xsa") as z:
+        for k in ("ps7_init.c", "ps7_init.h", "ps7_init.tcl"):
+            require(members[k] == digest_member(z, k), "different PS initialization")
+    record = dict(stage="J3", revision=run, status="PS_METADATA_ONLY", deployable=False, user_accepted=False,
+                  hardware_executed=False, cross_checked=False, production_build_allowlist=[],
+                  contract=data["contract"], interface={"path": iface.relative_to(ROOT).as_posix(), "sha256": IFACE_SHA},
+                  revision_record=ref(delta), candidate_build_id=build_id, handoff=ref(ROOT / "docs/j3/HANDOFF.md"),
+                  source=dict(base=data["input_commit"], sha256=sources, command=ref(folder / "command.json"),
+                              verifier=ref(Path(__file__)), launcher=ref(ROOT / "scripts/build/run_mai_j3.py")),
+                  rtl=ref(REPORT/(run+"-rtl-ordered.json")), topology=topology_hashes,
+                  build_preview=ref(folder/"ps_only.xsa"), vivado="2025.2 SW 6299465", ps_only={**ref(ps), "members": members, "has_bitstream": False},
+                  xsa=None, bitstream=None, dtb=None, kernel=None, driver=None, fsbl=None, boot_image=None,
+                  linux_candidate=None, linux_expected=os.path.relpath(LINUX,ROOT).replace("\\","/"),
+                  blockers=data["handoff"]["not_proven"] + ["exclusive pool, persistent epoch and trusted platform",
+                      "boot image, recovery and joint user acceptance"],
+                  rollback=["unchanged CPU-only dual-core GE_PS and SSH", "separate W3-P1 and WR4.5"],
+                  j4_plan=ref(ROOT / "docs/j3/J4_CHECKLIST.md"))
+    regression = read(REPORT / (run+"-rtl-ordered.json"))
+    require(regression["build_id"] == build_id and regression["source_sha256"] == sources and
+            regression["deployable"] is False, "simulation/hardware mismatch")
+    for name, value in data["contract"]["sha256"].items():
+        require(sha(ROOT / name) == value, "contract drift")
+    require(read(folder / "command.json")["script"] == record["source"]["launcher"]["sha256"], "launcher drift")
+    if include_hw:
+        summary = hw.inspect(folder)
+        require(summary == read(folder / "hardware.json"), "hardware evidence mismatch")
+        for key in ("ps7_init.c", "ps7_init.h", "ps7_init.tcl"):
+            require(members[key] == summary["xsa_members"][key], "PS-only and implemented XSA mismatch")
+        with zipfile.ZipFile(folder / (hw.TOP+".xsa")) as z:
+            topology_hashes["with_bit"] = topology(z)
+        for key, name in (("xsa", hw.TOP + ".xsa"), ("bitstream", hw.TOP + ".bit")):
+            out = STAGE / name
+            if publish and not out.exists():
+                with out.open("xb") as f:
+                    f.write((folder / name).read_bytes())
+            require(sha(out) == summary["sha256"][name], "staged file mismatch: " + name)
+            record[key] = ref(out)
+        record["hardware"] = ref(folder / "hardware.json")
+        record["timing"] = summary["timing"]
+        record["status"] = "HARDWARE_ONLY_DISABLED"
+        if not summary["path_slacks_nonnegative"]:
+            record["blockers"].append("negative routed timing slack at 100 MHz")
+    require(len({x["exclude_root_timestamp_only"] for x in topology_hashes.values()}) == 1,
+            "HWH differs beyond root timestamp")
+    if include_linux:
+        bind_linux(record, read(LINUX))
+        if record["cross_checked"]:
+            record["status"] = "MATCHED_DISABLED_OFFLINE"
+        elif record["xsa"]:
+            record["status"] = "PENDING_LINUX_HARDWARE_RECHECK"
+    return record
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--run", default="r02")
+    parser.add_argument("--hardware", action="store_true")
+    parser.add_argument("--linux", action="store_true")
+    parser.add_argument("--publish-local", action="store_true",
+                        help="stage immutable hardware files and update only the local disabled manifest")
+    args = parser.parse_args()
+    require(re.fullmatch("r[0-9]{2}", args.run) and args.run >= "r02", "invalid revision")
+    require(ROOT.drive.upper() == "D:" and ROOT in STAGE.resolve().parents and
+            ROOT in REPORT.resolve().parents, "unexpected output location")
+    result = make(args.run, args.hardware, args.linux, args.publish_local)
+    if args.publish_local:
+        previous = read(OUTPUT) if OUTPUT.exists() else {}
+        require(not previous or (previous.get("deployable") is False and
+                previous["interface"]["sha256"] == IFACE_SHA and
+                all(not previous.get(k) or result.get(k) for k in ("xsa","linux_candidate","cross_checked"))),
+                "refuse to overwrite another candidate or regress an established pairing")
+        tmp = OUTPUT.with_suffix(".json.new")
+        hw.save(tmp, result)
+        os.replace(tmp, OUTPUT)
+    require(read(OUTPUT) == result, "manifest drift")
+    print("J3_PAIR", result["status"], "cross_checked", result["cross_checked"], "deployable=false", sha(OUTPUT))
+
+
+if __name__ == "__main__":
+    main()

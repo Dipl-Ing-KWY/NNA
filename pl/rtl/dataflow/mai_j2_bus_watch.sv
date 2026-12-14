@@ -20,14 +20,25 @@ module mai_j2_read_watch #(parameter bit SECOND = 1'b0) (
     wire more_b = b_next < (b_bytes >> 3);
     wire [31:0] addr = reading_a ? a_base + (a_next << 3) : b_base + (b_next << 3);
     wire [31:0] remaining = reading_a ? (a_bytes >> 3) - a_next : (b_bytes >> 3) - b_next;
-    wire [31:0] page = 32'd512 - {23'd0, addr[11:3]};
-    wire [31:0] stripe = 32'd64 - {26'd0, b_next[5:0]};
-    wire [31:0] to_page = remaining < page ? remaining : page;
-    wire [31:0] run = !reading_a && stripe < to_page ? stripe : to_page;
-    wire [4:0] count = run > 16 ? 5'd16 : run[4:0];
+    // Cap each limit at AXI3's 16 beats independently before taking
+    // the minimum. The next AR can follow only after at least one R.
+    wire [4:0] page = &addr[11:7] ? 5'd16 - {1'b0,addr[6:3]} : 5'd16;
+    wire [4:0] stripe = !reading_a && &b_next[5:4] ?
+                        5'd16 - {1'b0,b_next[3:0]} : 5'd16;
+    wire [4:0] cap = |remaining[31:4] ? 5'd16 : {1'b0,remaining[3:0]};
+    wire [4:0] room = page < stripe ? page : stripe;
+    logic [4:0] count;
+    logic [31:0] expected_addr;
+    logic have_range, end_stripe;
+    always_ff @(posedge clk) begin
+        have_range <= rstn && !start && (reading_a || more_b);
+        expected_addr <= addr;
+        count <= cap < room ? cap : room;
+        end_stripe <= !reading_a && (&b_next[5:4]) && stripe <= page && stripe <= cap;
+    end
     wire [31:0] step = {27'd0, count};
-    wire unexpected_ar = arvalid && (!active || debt != 0 || !(reading_a || more_b) ||
-                          arid != 0 || arsize != 3 || arburst != 1 || araddr != addr ||
+    wire unexpected_ar = arvalid && (!active || debt != 0 || !have_range ||
+                          arid != 0 || arsize != 3 || arburst != 1 || araddr != expected_addr ||
                           {1'b0, arlen} + 5'd1 != count);
     // Inspect even unaccepted/unsolicited responses. They cannot carry over
     // into the next generation or win a race against a visibility witness.
@@ -47,7 +58,7 @@ module mai_j2_read_watch #(parameter bit SECOND = 1'b0) (
                 bursts <= bursts + 1'b1;
                 debt <= {1'b0, arlen} + 5'd1;
                 if (reading_a) a_next <= a_next + step;
-                else b_next <= b_next + step + (step == stripe ? 32'd64 : 32'd0);
+                else b_next <= b_next + step + (end_stripe ? 32'd64 : 32'd0);
             end
             if (rvalid && rready) begin
                 beats <= beats + 1'b1;
@@ -77,7 +88,9 @@ module mai_j2_write_watch (
     logic [2:0] pair_in_panel;
     wire [31:0] pairs = ({24'd0, n} + 1'b1) >> 1;
     wire [31:0] pair_number = {25'd0, panel} + {29'd0, pair_in_panel};
-    wire [31:0] expected = c_base + ((row * pairs + pair_number) << 3);
+    // Independent row base, indexed in beats. Advance only with AW.
+    logic [31:0] row_start;
+    wire [31:0] expected = row_start + (pair_number << 3);
     wire [31:0] total = c_bytes >> 3;
     // At most one command. Neither a second W nor an AW of the next
     // command may slip through a missing address, data beat or response.
@@ -93,6 +106,7 @@ module mai_j2_write_watch (
     always_ff @(posedge clk) begin
         if (!rstn || start) begin
             row <= 0;
+            row_start <= c_base;
             panel <= 0;
             pair_in_panel <= 0;
             addresses <= 0;
@@ -105,8 +119,12 @@ module mai_j2_write_watch (
                     pair_in_panel <= 0;
                     if (row + 1'b1 == m) begin
                         row <= 0;
+                        row_start <= c_base;
                         panel <= panel + 7'd8;
-                    end else row <= row + 1'b1;
+                    end else begin
+                        row <= row + 1'b1;
+                        row_start <= row_start + (pairs << 3);
+                    end
                 end else pair_in_panel <= pair_in_panel + 1'b1;
             end
             if (wvalid && wready) words <= words + 1'b1;

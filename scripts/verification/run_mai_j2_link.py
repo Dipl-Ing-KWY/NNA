@@ -121,7 +121,36 @@ def build_worker(bee, folder):
     return exe, list(map(str, argv))
 
 
-def bench(bee, folder):
+J3_RTL = ["pl/rtl/integration/mai_j3_platform.sv", "pl/rtl/integration/mai_j3_plane.sv"]
+J3_DRIVER = "pl/tb/integration/mai_j3_transport.svh"
+
+
+def board_bench(top, trace, tail):
+    """Replace only the transport in the generated bench, keeping the worker protocol."""
+    first = top.index("  task automatic fence_open(")
+    top = top[:first] + (ROOT / J3_DRIVER).read_text(encoding="utf-8") + "\n" + top[top.index("  task automatic axil_write(", first):]
+    for old, new in [
+        ("  mai_j2_fenced_top dut (.*);", ""),
+        ("32'h4a320002", "32'h4a330002"),
+        ("s_axi_awaddr=addr;", "s_axi_awaddr=32'h43c00000+addr;"),
+        ("s_axi_araddr=addr;s_axi_arvalid=1;s_axi_rready=0;\n    do",
+         "s_axi_araddr=32'h43c00000+addr;s_axi_arvalid=1;s_axi_rready=0;\n    do"),
+    ]:
+        require(top.count(old) == 1, "J3 unexpected fixture " + old)
+        top = top.replace(old, new)
+    # A bad proof now latches permanent isolation. Exercise it separately
+    # in tb_platform. The live path must remain stalled until all 9 words.
+    start = tail.index("vis_ack_epoch=ep;")
+    end = tail.index("cycles=0;", start)
+    tail = tail[:start] + """repeat(8) begin
+          @(posedge clk); check(vis_req && !irq,"published without visibility");
+        end
+        emio_proof(ep,tag,9);
+        """ + tail[end:]
+    return top, trace.replace("dut.", "dut.accelerator."), tail
+
+
+def bench(bee, folder, board=False):
     # Compose two reviewed pin drivers in build/, without importing any Bee
     # program or modifying a Bee checkout. The extra audit precedes C export.
     tb = (ROOT / sim.TB).read_text(encoding="utf-8")
@@ -159,7 +188,10 @@ def bench(bee, folder):
         require(tail.count(anchor) == 1, "unexpected SV transport driver")
         tail = tail.replace(anchor, call + "\n        " + anchor)
     bench_file = folder / "link.sv"
-    bench_file.write_text(top + (ROOT / TRACE).read_text(encoding="utf-8") + tail, encoding="utf-8", newline="\n")
+    trace = (ROOT / TRACE).read_text(encoding="utf-8")
+    if board:
+        top, trace, tail = board_bench(top, trace, tail)
+    bench_file.write_text(top + trace + tail, encoding="utf-8", newline="\n")
     return bench_file
 
 
@@ -221,20 +253,23 @@ def audit(folder, label, c, data, aa, bb, gold, proc, log):
     return dict(worker=worker, output_sha256=digest(logical), tiles=receipts)
 
 
-def run(bee, link, label, folder):
+def run(bee, link, label, folder, board=False):
     c = json.loads((base.CONTRACT / "schema.json").read_bytes())["constants"]
     verified = base.verify_inputs()
     before = sim.snapshot() | {key: base.sha(ROOT/key) for key in (SELF, TRACE)}
+    if board:
+        before.update({p: base.sha(ROOT/p) for p in [*J3_RTL, J3_DRIVER]})
     table = bind(bee, link)
     data, a, b, gold, info = fixture(label, link, table, c)
     folder.mkdir(parents=True)
     exe, build = build_worker(bee, folder)
-    tb = bench(bee, folder)
+    tb = bench(bee, folder, board)
+    rtl = sim.RTL + (J3_RTL if board else [])
     programs = {tool: shutil.which(tool) for tool in ("xvlog", "xelab", "xsim")}
     require(all(programs.values()), "missing XSim")
     commands = {
         "build": build,
-        "xvlog": [programs["xvlog"], "--sv", *[str(ROOT / r) for r in sim.RTL], str(tb)],
+        "xvlog": [programs["xvlog"], "--sv", *[str(ROOT / r) for r in rtl], str(tb)],
         "xelab": [programs["xelab"], "--mt", "2", "--timescale", "1ns/1ps",
                   "--override_timeunit", "--override_timeprecision", "tb_mai_j2_fenced", "-s", "linked"],
         "xsim": [programs["xsim"], "linked", "--runall", "--onerror", "quit"],
@@ -249,6 +284,9 @@ def run(bee, link, label, folder):
                   label=label, inputs=info, cli=args, commands=commands, source_sha256=before,
                   receipt=BIND, workload=INDEX, handoff=HANDOFF, worker_sha256=base.sha(exe),
                   generated_bench_sha256=base.sha(tb))
+    if board:
+        report.update(scope="J3 plane with PS/DDR/attestation BFMs and real Bee dispatcher",
+                      candidate_id="0x4a330002", not_simulated=["PS7", "GIC", "real DDR", "Linux cache"])
     base.save(folder / "inputs.json", report)
     for key in ("xvlog", "xelab"):
         base.invoke(key, commands[key], folder, folder, 300)
@@ -267,6 +305,13 @@ def run(bee, link, label, folder):
             if proc.poll() is None:
                 proc.kill()
                 proc.wait()
+    if board:
+        count = len(data["tiles"]) - int(label == "last_hp2")
+        proofs = re.findall(r"^J3_EMIO op=9 ep=1 gen=(\d+)", log, re.M)
+        require(log.count("J3_IDENTITY pre_write=1 hashes=8 limits=16 disarmed=1") == 1 and
+                log.count("J3_WINDOW closed/relative/page/unaligned rejected") == 1 and
+                log.count("J3_EMIO op=8 ep=1 gen=0") == 1 and
+                list(map(int, proofs)) == list(range(1, count+1)), "incomplete J3 EMIO proof trace")
     report.update(audit(folder, label, c, data, a.read_bytes(), b.read_bytes(), gold, proc, log))
     require(bind(bee, link) == table and base.verify_inputs() == verified and
             fixture(label, link, table, c)[4] == info and all(base.sha(ROOT / p) == h for p, h in before.items())
@@ -274,7 +319,7 @@ def run(bee, link, label, folder):
             "unstable simulation inputs")
     report.update(status="PASS", log_sha256={p.name: base.sha(p) for p in sorted(folder.glob("*.log"))})
     base.save(folder / "result.json", report)
-    print("J2_LINK_OK", label, report["worker"], report["output_sha256"], flush=True)
+    print("J3_LINK_OK" if board else "J2_LINK_OK", label, report["worker"], report["output_sha256"], flush=True)
 
 
 def main():
@@ -282,13 +327,14 @@ def main():
     parser.add_argument("--out", type=Path, required=True, help="new directory under build/j2-verify")
     parser.add_argument("--bee", type=Path, default=ROOT.parent / "Bienenstock-J2")
     parser.add_argument("--link", type=Path, default=ROOT.parent / "Bienenstock-J2-Link")
+    parser.add_argument("--board-plane", action="store_true", help="J3 PL with simulated PS pins and EMIO")
     parser.add_argument("--cases", choices=LABELS, nargs="+", default=LABELS)
     args = parser.parse_args()
     folder = args.out.resolve()
     require(base.ALLOWED in folder.parents and ROOT in base.ALLOWED.parents and not folder.exists() and
             re.fullmatch(r"[a-zA-Z0-9_./-]+", folder.relative_to(base.ALLOWED).as_posix()), "select a fresh run")
     for label in args.cases:
-        run(args.bee.resolve(), args.link.resolve(), label, folder / label)
+        run(args.bee.resolve(), args.link.resolve(), label, folder / label, args.board_plane)
 
 
 if __name__ == "__main__":
