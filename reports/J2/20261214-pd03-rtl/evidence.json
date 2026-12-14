@@ -1,0 +1,59 @@
+{
+  "archive": {
+    "bytes": 1586270,
+    "members": 157,
+    "path": "artifacts/local/MAI-v2-J2-b365db54/J2-offline-evidence.zip",
+    "sha256": "a79494393cebd0f624dbdd3ccf66ecc5eed6e0eac877415d31caacc70cc62d7a"
+  },
+  "communications": "Local RTL simulation only. No board, VM, synthesis, push or merge.",
+  "deployable": false,
+  "evidence_files": {
+    "audit.txt": "fb510a2e766015455db7e3f838374e197312208bb13dd993fb13808294fe9ef5",
+    "device-profile.json": "729c4a1cc9a1ac1e0c284ef58e9f4c877df33b1240e4ec8ec29f2afbf8201cfc",
+    "e1.txt": "3f96058425522ade021b583b4a7e6eebb4da1992602ef25c2416f1a335eec7de",
+    "freeze.json": "0542037e0d9d646430a1a43d67ab56b9bcb89c02828c779852f1b93b6d53b671",
+    "frozen-consumers.json": "c8528696ca37b00eaf238d1f4a1b1d605f48a430989619606a9360a5b21df16b",
+    "run.json": "996a70319bf99d4e6b6c575b69b6287e9fcb50dec2acf4e6961f5c44019b24a2"
+  },
+  "full_runs": [
+    {
+      "path": "build/j2-verify/luna-final-04",
+      "result_sha256": "996a70319bf99d4e6b6c575b69b6287e9fcb50dec2acf4e6961f5c44019b24a2",
+      "xsim_sha256": "626fcaaeeaf43e20fbbae1f196f82b24cb5e5bc834f251f37f8f7889f9f9f55d"
+    },
+    {
+      "path": "build/j2-verify/j2-bound-03",
+      "result_sha256": "57b6cdc44dc5a340658661ad5fe93d30032f9e4ae11e0bf2e3c30e99fcb79c8f",
+      "xsim_sha256": "d265683ea5bd49ed3a2d5d816bd830c2d87d1de86737964bdc3a06f7435df7d3"
+    }
+  ],
+  "legacy": [
+    {
+      "marker": "HP_ALL_PASS cases=12 dual=0 early=0",
+      "path": "build/pd03/j2-single-edges",
+      "sha256": "5bf4456cb8a0a3a310f3f8c32d434b420481025830743ce09aebb71f501aa6be"
+    },
+    {
+      "marker": "HP_ALL_PASS cases=13 dual=1 early=1",
+      "path": "build/pd03/j2-p1-smoke",
+      "sha256": "ece3909ce181af0309698663bd9ade003eec118bb49c842ec00746dbb60392ff"
+    }
+  ],
+  "negative_control": {
+    "delta": "EARLY_FAULT set to 0 only",
+    "expected_failure": "new AR after PD first fault",
+    "log": "build/j2/early-off-final/guard.log"
+  },
+  "physical": {
+    "a_b_read_bytes": 781544,
+    "c_padding": 280,
+    "c_write_bytes": 76752,
+    "int32": 19118,
+    "tiles": 13
+  },
+  "profile": "MAI v2 2.0.0-j1.3 + E1 offline PD-03",
+  "restore_check": "git cat-file --filters for every tracked simulation input matched its run SHA-256",
+  "simulator": "Vivado XSim v2025.2, Icarus Verilog 12.0 (devel s20150603-1539-g2693dd32b)",
+  "source_commit": "b365db54d07f378284d6844de90646241f02bc2d",
+  "tree": "82d49452ae66977dd9a23649f5a3aa9a27b89147"
+}

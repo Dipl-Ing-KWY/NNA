@@ -1,0 +1,15 @@
+BOUND build/j2-verify/luna-final-04 996a70319bf99d4e6b6c575b69b6287e9fcb50dec2acf4e6961f5c44019b24a2
+BOUND build/j2-verify/j2-bound-03 57b6cdc44dc5a340658661ad5fe93d30032f9e4ae11e0bf2e3c30e99fcb79c8f
+REJECTED missing_tile
+REJECTED repeated_tile
+REJECTED wrong_lane_bytes
+REJECTED wrong_generation
+REJECTED missing_fault
+REJECTED rounded_seam
+REJECTED missing_finish
+REJECTED repeated_terminal
+REJECTED late_fatal
+REJECTED duplicate_probe
+REJECTED missing_descriptor
+MATCH source_map_sha256=9575660379eb53519e3e5fad8657841f4277f5e0ef127367c82da1ee0a20d3cb
+MAI_J2_AUDIT_PASS runs=2 rejected=11

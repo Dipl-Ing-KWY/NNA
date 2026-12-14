@@ -1,0 +1,43 @@
+{
+  "title": "MAI v2 / J2 offline PD-03 integration",
+  "scope": "simulation-only register/transport integration for a single physical operation",
+  "deployable": false,
+  "production_mmio_base": null,
+  "production_irq": null,
+  "production_compatible": null,
+  "production_build_allowlist": [],
+  "inputs": {
+    "record": "reports/J2/20261214-pd03-rtl/freeze.json",
+    "version": "MAI v2 2.0.0-j1.3 + E1",
+    "source_commit": "c1ca43ffdb18b22a1b57797d225c7460b0be5e5b",
+    "schema": "contracts/mai_v2_j13/schema.json",
+    "binding": "reports/J1/20261214-j13-errata/binding.json",
+    "errata": "reports/J1/20261214-j13-errata/MAI-v2-J1.3-E1.md",
+    "constants_c": "contracts/mai_v2_j13/generated/mai_v2.h",
+    "constants_sv": "contracts/mai_v2_j13/generated/mai_v2_pkg.sv",
+    "golden_index": "contracts/mai_v2_j13/golden/index.json"
+  },
+  "simulation": {
+    "integration_spec": "docs/spec/implementation/MAI_V2_J2_RTL.md",
+    "top": "pl/rtl/integration/mai_j2_top.sv",
+    "build_id": "0x4a320001",
+    "clock": "one common clock, period from J1.3 CLK_HZ_TARGET",
+    "mapping": "offsets from schema, no physical mapping",
+    "controls": "s_axi_* AXI-Lite",
+    "memory": "m_hp0_* AXI3 read/write and m_hp2_* AXI3 read, one shared behavioral DDR",
+    "job_boundary": "one sealed physical descriptor and tagged terminal, IRQ level until matching success ACK",
+    "arm_input": "arm_proven required by ARM only, external prerequisites assumed",
+    "visibility": "vis_req, vis_epoch and vis_gen request an external proof. Low then matching vis_ack is a testbench witness only.",
+    "runner": "scripts/verification/run_mai_j2.py",
+    "audit": "tests/mai_j2/audit_run.py"
+  },
+  "excluded": [
+    "production platform identification, trusted reset, DMA address translations, exclusive buffer pools and clocks",
+    "bounded GP0 with posted-request containment",
+    "HP0/HP2 isolation and DDR coherence beyond modeled endpoints",
+    "GIC, DMA API, Linux UAPI, job deadline, persistence and recovery",
+    "worker-owned private copy, E1 CONFIRM_HANDOFF and logical publication",
+    "synthesis, timing, bitstream and board validation"
+  ],
+  "source_commit": "b365db54d07f378284d6844de90646241f02bc2d"
+}
