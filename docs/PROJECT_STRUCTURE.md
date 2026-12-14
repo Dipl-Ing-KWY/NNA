@@ -10,6 +10,8 @@
 
 2026-11-29 排程变更：取消此前 INT4 I0～I7；旧计划撤回，实验与报告保留。当前以项目 v0.6 和主开发计划 §29 为准。
 
+[J2 离线 RTL 接口](spec/implementation/MAI_V2_J2_RTL.md)记录 MAI v2 到 PD-03 的单槽控制、双 HP 读和 HP0 写回。[仿真入口](../scripts/verification/run_mai_j2.py)使用[独立判据](../tests/mai_j2/criteria.md)与[冻结输入和结果](../reports/J2/20261214-pd03-rtl/summary.md)。
+
 ## 1. 目录权威与边界
 
 本文负责目录、文件归属和产物流向；公共接口与模块规格继续负责行为、时序和验收，不在目录说明中重定义。沿用原计划 `ps/`、`pl/`、`model/`、`scripts/` 名称。既有 M1–M8 的 53 个 S 单元保持原归属；2026-11-26 新增 M9 的 8 个计划单元和 P8 上层应用任务，见 §3.9。

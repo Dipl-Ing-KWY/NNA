@@ -69,3 +69,15 @@
 /scripts/model_preparation/generate_mai_v2_j13.py text eol=lf
 /scripts/model_preparation/mai_golden_j13.py text eol=lf
 /tests/mai_v2_j13/** text eol=lf
+
+# J2 offline PD-03 integration evidence.
+/pl/rtl/control/mai_j2_mmio.sv text eol=lf
+/pl/rtl/dataflow/mai_j2_mm2s.sv text eol=lf
+/pl/rtl/dataflow/mai_j2_writer.sv text eol=lf
+/pl/rtl/integration/mai_j2_top.sv text eol=lf
+/pl/tb/integration/tb_mai_j2.sv text eol=lf
+/scripts/verification/run_mai_j2.py text eol=lf
+/docs/spec/implementation/MAI_V2_J2_RTL.md text eol=lf
+/tests/mai_j2/** text eol=lf
+/reports/J2/** text eol=lf
+/pl/tb/integration/tb_mai_j2_guard.sv text eol=lf

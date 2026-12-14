@@ -1,0 +1,19 @@
+{
+  "frozen": "MAI v2 2.0.0-j1.3 + E1",
+  "source_commit": "c1ca43ffdb18b22a1b57797d225c7460b0be5e5b",
+  "approval": {
+    "when": "2026-12-14T16:59:00+01:00",
+    "timezone": "Europe/Berlin",
+    "via": "Komma",
+    "decision": "批准冻结 J1，启动离线 J2"
+  },
+  "scope": "NNA offline RTL only, no J3/J4, no board approval",
+  "deployable": false,
+  "files": {
+    "contracts/mai_v2_j13/schema.json": "6e51f022120b61be2044249f14acee0cc038e6c24c20419bde768ce03b4d388e",
+    "contracts/mai_v2_j13/manifest.json": "cad54c7c6846bb4b4d61e3232734ee6c09dad45e8572e0fd4390528c4147f016",
+    "artifacts/local/MAI-v2-J1-6e51f022/MAI-v2-2.0.0-j1.3-6e51f022.zip": "6b3ab0fbd9c9feed673ddfb4d514321b452eabffc9cbcbc531c16848f6cfac4e",
+    "reports/J1/20261214-j13-errata/MAI-v2-J1.3-E1.md": "c779346e362e149c01820a992337eef5ee2df62cf8bcb2b446de3d890d64b62d",
+    "reports/J1/20261214-j13-errata/binding.json": "a90ebdaeb4be956206a9bc33409ca4c00832b3e8a0a7cbb25d51d35984a461eb"
+  }
+}

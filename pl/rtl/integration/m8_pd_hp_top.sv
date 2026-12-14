@@ -4,7 +4,9 @@
 // Each 512-byte stripe is contiguous in the existing Bpanel-v1 allocation.
 module m8_pd_hp_top #(
     parameter bit DUAL_HP = 1'b0,
-    parameter bit OVERLAP_A = 1'b0
+    parameter bit OVERLAP_A = 1'b0,
+    // J2 must block new external offers on the PD detection edge.
+    parameter bit EARLY_FAULT = 1'b0
 ) (
     input wire clk, rstn, ack, cmd_valid,
     output wire cmd_ready,
@@ -44,7 +46,7 @@ module m8_pd_hp_top #(
     assign cmd_ready = rstn && !active && !isolated && !invalid && core_ready;
     wire launch = cmd_valid && cmd_ready;
     assign done = rstn && run && core_done && read_complete;
-    assign error = rstn && (isolated || invalid);
+    assign error = rstn && (isolated || invalid || (EARLY_FAULT && active && fail_now));
     assign irq = done || error;
     assign busy = rstn && active && !done && !error;
     // A read rejection cancels the job at the sampling edge. A previously
