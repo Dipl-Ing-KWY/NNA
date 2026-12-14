@@ -3,6 +3,7 @@
 // coherency witness and interrupt controller remain external obligations.
 module mai_j2_engine #(
     parameter bit GUARDED = 1'b0,
+    parameter bit STAGED_W0 = 1'b0,
     parameter logic [31:0] GUARDED_BUILD_ID = 32'h4a320002
 ) (
     input wire clk, rstn, arm_proven,
@@ -181,7 +182,8 @@ module mai_j2_engine #(
         .wr_retired(wr_retired)
     );
 
-    m8_pd_hp_top #(.DUAL_HP(1'b1), .OVERLAP_A(1'b1), .EARLY_FAULT(1'b1), .STAGED_LENGTHS(1'b1)) pd (
+    m8_pd_hp_top #(.DUAL_HP(1'b1), .OVERLAP_A(1'b1), .EARLY_FAULT(1'b1), .STAGED_LENGTHS(1'b1),
+                   .STAGED_W0(STAGED_W0)) pd (
         .clk(clk), .rstn(rstn), .ack(job_ack), .cmd_valid(pd_launch && running), .cmd_ready(pd_ready),
         .cmd_mode(m == 1 ? 2'd2 : 2'd1), .cmd_m(m), .cmd_k(k), .cmd_n(n), .cmd_za(za),
         .a_base(a_base), .b_base(b_base), .read_cmd_valid(cmd_valid),

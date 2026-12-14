@@ -2,6 +2,7 @@
 // Common-clock offline boundary. No asynchronous reset/isolation circuit,
 // external visibility provider or Linux-visible sideband is implied here.
 module mai_j2_fenced_top #(
+    parameter bit STAGED_W0 = 1'b0,
     parameter logic [31:0] GUARDED_BUILD_ID = 32'h4a320002
 ) (
     input wire fence_valid, platform_trip, hp0_up, hp2_up,
@@ -188,7 +189,7 @@ module mai_j2_fenced_top #(
         end
     end
 
-    mai_j2_engine #(.GUARDED(1'b1), .GUARDED_BUILD_ID(GUARDED_BUILD_ID)) engine (
+    mai_j2_engine #(.GUARDED(1'b1), .STAGED_W0(STAGED_W0), .GUARDED_BUILD_ID(GUARDED_BUILD_ID)) engine (
         .guard_online(online), .guard_stop(stop),
         .guard_epoch(epoch_q), .guard_floor(floor_q),
         .mon_start(start), .mon_ack(ack), .mon_term(terminal),

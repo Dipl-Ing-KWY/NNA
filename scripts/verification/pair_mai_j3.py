@@ -12,6 +12,7 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts/build"))
 import run_mai_j3 as hw
+import package_mai_j3 as pkg
 
 REPORT = ROOT / "reports/J3/20261214-navigator"
 BEE = ROOT.parent / "Bienenstock-J3"
@@ -59,17 +60,28 @@ def bind_linux(record, linux):
     require(linux["interface"]["sha256"] == IFACE_SHA and linux["nna_base"] == record["source"]["base"] and
             linux["contract"] == record["contract"] and linux["ps_only"]["sha256"] == PS_SHA and
             linux["ps7_init_sha256"] == record["ps_only"]["members"]["ps7_init.c"], "different inputs")
+    require(linux["nna_revision"] == record["revision"] and
+            linux["candidate_build_id"] == record["candidate_build_id"], "Linux targets another candidate")
     require(linux["dtb"]["status"] == "disabled" and linux["driver"]["state"] == "NO_PROOF" and
             linux["driver"]["compatible_allowlist"] == [] and
             linux["driver"]["kernel_release"] == linux["kernel"]["release"], "unsafe driver or wrong kernel")
     for key in ("dtb", "kernel", "driver", "ps_only_fsbl"):
         record[key] = linux_file(linux[key])
     record["sdk"] = {k: linux_file(linux["sdk"][k]) for k in ("library", "probe", "receipt")}
+    record["linux_source_snapshot"] = linux_file(linux["source_snapshot"])
+    record["software_revision"] = linux["software_revision"]
+    record["linux_source_base"] = linux["bienenstock_base"]
+    record["linux_source_tree"] = linux["input_tree"]
+    record["j4_offline_preview"] = linux_file(linux["j4"]["offline_preview"])
+    record["build_inputs"] = linux_file(linux["dependencies"]["build_inputs"])
+    require(linux["j4"]["executed"] is False, "non-offline manifest")
+    record["qemu_evidence"] = {k: linux_file(linux["qemu"][k]) for k in ("receipt","log","module_build")}
     require(bool(linux.get("xsa")) == bool(linux.get("bitstream")), "incomplete peer hardware hashes")
     if linux.get("xsa"):
         for key in ("xsa", "bitstream"):
             require(record[key] and linux[key]["sha256"] == record[key]["sha256"] and
                     linux[key]["path"] == record[key]["path"], "peer hardware mismatch: " + key)
+        require(linux.get("pl_timing") == record["timing"], "timing mismatch")
         record["fsbl"] = linux_file(linux["fsbl"])
         require(record["fsbl"]["sha256"] == record["ps_only_fsbl"]["sha256"], "unexpected FSBL")
         record["cross_checked"] = True
@@ -120,22 +132,36 @@ def make(run, include_hw, include_linux, publish):
             regression["deployable"] is False, "simulation/hardware mismatch")
     for name, value in data["contract"]["sha256"].items():
         require(sha(ROOT / name) == value, "contract drift")
-    require(read(folder / "command.json")["script"] == record["source"]["launcher"]["sha256"], "launcher drift")
+    record["source"]["packager"] = ref(pkg.PACKAGE)
+    record["source"]["export_tcl"] = ref(pkg.EXPORT)
+    require(read(folder / "command.json")["script"] in {record["source"][k]["sha256"]
+            for k in ("launcher", "packager")}, "launcher drift")
     if include_hw:
-        summary = hw.inspect(folder)
+        summary = pkg.inspect(folder)
         require(summary == read(folder / "hardware.json"), "hardware evidence mismatch")
         for key in ("ps7_init.c", "ps7_init.h", "ps7_init.tcl"):
             require(members[key] == summary["xsa_members"][key], "PS-only and implemented XSA mismatch")
-        with zipfile.ZipFile(folder / (hw.TOP+".xsa")) as z:
+        active = folder / summary["artifact_dir"]
+        record["physical_variant"] = summary["artifact_dir"]
+        with zipfile.ZipFile(active / "export" / (hw.TOP+".xsa")) as z:
             topology_hashes["with_bit"] = topology(z)
         for key, name in (("xsa", hw.TOP + ".xsa"), ("bitstream", hw.TOP + ".bit")):
             out = STAGE / name
             if publish and not out.exists():
                 with out.open("xb") as f:
-                    f.write((folder / name).read_bytes())
+                    f.write((active / "export" / name).read_bytes())
             require(sha(out) == summary["sha256"][name], "staged file mismatch: " + name)
             record[key] = ref(out)
         record["hardware"] = ref(folder / "hardware.json")
+        record["routed_dcp_sha256"] = summary["sha256"]["routed.dcp"]
+        record["path_slacks_nonnegative"] = summary["path_slacks_nonnegative"]
+        record["verified_on_board"] = False
+        record["configuration"] = summary["configuration"]
+        record["source"]["checkpoint_export_command"] = ref(active / "export/command.json")
+        if "refinement" in summary:
+            record["source"]["refine_tcl"] = ref(pkg.REFINE)
+            record["source"]["refine_command"] = ref(folder / "post/command.json")
+        record["source"]["export_recovered"] = bool(summary["original_export_error"])
         record["timing"] = summary["timing"]
         record["status"] = "HARDWARE_ONLY_DISABLED"
         if not summary["path_slacks_nonnegative"]:
@@ -145,7 +171,8 @@ def make(run, include_hw, include_linux, publish):
     if include_linux:
         bind_linux(record, read(LINUX))
         if record["cross_checked"]:
-            record["status"] = "MATCHED_DISABLED_OFFLINE"
+            record["status"] = ("MATCHED_DISABLED_OFFLINE" if record["path_slacks_nonnegative"]
+                                else "MATCHED_DISABLED_TIMING_FAILED")
         elif record["xsa"]:
             record["status"] = "PENDING_LINUX_HARDWARE_RECHECK"
     return record
@@ -153,7 +180,7 @@ def make(run, include_hw, include_linux, publish):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--run", default="r02")
+    parser.add_argument("--run", default="r03")
     parser.add_argument("--hardware", action="store_true")
     parser.add_argument("--linux", action="store_true")
     parser.add_argument("--publish-local", action="store_true",

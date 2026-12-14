@@ -105,3 +105,4 @@
 /reports/J3/** text eol=lf
 # Preserve exact Vivado input bytes for the board script used by the reviewed build.
 /scripts/build/mai_j3_bd.tcl -text
+/pl/rtl/control/matrix_w0_panel_read.sv text eol=lf

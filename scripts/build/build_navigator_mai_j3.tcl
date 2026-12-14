@@ -5,7 +5,7 @@ if {[file dirname $out] ne [file join $repo build j3] || [file exists [file join
     error "expect fresh build/j3/<tag>"
 }
 if {[version -short] ne "2025.2"} {error "Vivado 2025.2 required"}
-set_param general.maxThreads 4
+set_param general.maxThreads 2
 set part xc7z020clg400-2
 set top navigator_mai_j3
 create_project j3 [file join $out p] -part $part
@@ -57,12 +57,15 @@ proc snapshot {stage} {
 }
 synth_design -top $top -part $part
 report_clocks -file synth_clocks.rpt
-if {![llength [get_clocks -quiet -filter {PERIOD == 10.000}]]} {error "FCLK0 constraint missing"}
+set c [get_clocks -quiet clk_fpga_0]
+if {[llength $c] != 1 || abs([get_property PERIOD $c] - 10.0) > 0.0001} {
+    error "FCLK0 constraint missing or outside 10ns"
+}
 write_checkpoint synth.dcp
 snapshot synth
 opt_design
 place_design -directive Explore
-phys_opt_design -directive Explore
+phys_opt_design -directive Default
 write_checkpoint placed.dcp
 snapshot placed
 route_design -directive Explore

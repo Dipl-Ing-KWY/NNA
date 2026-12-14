@@ -59,7 +59,7 @@ module mai_j3_plane (
     mai_j3_platform platform (.*);
     // Convert physical addresses to window-relative offsets. XOR of the
     // complete address preserves every wrong high bit for SLVERR rejection.
-    mai_j2_fenced_top #(.GUARDED_BUILD_ID(32'h4a330002)) accelerator (
+    mai_j2_fenced_top #(.STAGED_W0(1'b1), .GUARDED_BUILD_ID(32'h4a330003)) accelerator (
         .s_axi_awaddr(s_axi_awaddr ^ 32'h43c00000),
         .s_axi_araddr(s_axi_araddr ^ 32'h43c00000), .*
     );

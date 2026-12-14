@@ -9,7 +9,8 @@ module m8_pd_hp_top #(
     parameter bit EARLY_FAULT = 1'b0,
     // Requires stable descriptor inputs one full cycle before cmd_valid.
     // The J2/J3 owner holds the sealed job through the terminal.
-    parameter bit STAGED_LENGTHS = 1'b0
+    parameter bit STAGED_LENGTHS = 1'b0,
+    parameter bit STAGED_W0 = 1'b0
 ) (
     input wire clk, rstn, ack, cmd_valid,
     output wire cmd_ready,
@@ -116,7 +117,7 @@ module m8_pd_hp_top #(
         // reject_now is independent of ready. Cut off the peer on the
         // rejecting edge. The rejecting reader handles its own bad frame.
         wire cancel_lane = isolated || core_error || (|lane_fault) || reject_now[1-l];
-        matrix_w0_panel_read #(.PREDECODE_LAST(EARLY_FAULT)) reader (
+        matrix_w0_panel_read #(.PREDECODE_LAST(EARLY_FAULT), .PREPARE_SIZE(STAGED_W0)) reader (
             .clk(clk), .rstn(rstn), .cancel(cancel_lane),
             .req_valid(eligible), .req_ready(),
             .base_addr(reading_a ? base_a : base_b+offset[l]), .byte_count(extent),

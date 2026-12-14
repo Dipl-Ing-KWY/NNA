@@ -131,7 +131,7 @@ def board_bench(top, trace, tail):
     top = top[:first] + (ROOT / J3_DRIVER).read_text(encoding="utf-8") + "\n" + top[top.index("  task automatic axil_write(", first):]
     for old, new in [
         ("  mai_j2_fenced_top dut (.*);", ""),
-        ("32'h4a320002", "32'h4a330002"),
+        ("32'h4a320002", "32'h4a330003"),
         ("s_axi_awaddr=addr;", "s_axi_awaddr=32'h43c00000+addr;"),
         ("s_axi_araddr=addr;s_axi_arvalid=1;s_axi_rready=0;\n    do",
          "s_axi_araddr=32'h43c00000+addr;s_axi_arvalid=1;s_axi_rready=0;\n    do"),
@@ -286,7 +286,7 @@ def run(bee, link, label, folder, board=False):
                   generated_bench_sha256=base.sha(tb))
     if board:
         report.update(scope="J3 plane with PS/DDR/attestation BFMs and real Bee dispatcher",
-                      candidate_id="0x4a330002", not_simulated=["PS7", "GIC", "real DDR", "Linux cache"])
+                      candidate_id="0x4a330003", not_simulated=["PS7", "GIC", "real DDR", "Linux cache"])
     base.save(folder / "inputs.json", report)
     for key in ("xvlog", "xelab"):
         base.invoke(key, commands[key], folder, folder, 300)

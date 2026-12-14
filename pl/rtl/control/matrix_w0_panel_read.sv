@@ -1,6 +1,7 @@
 // Single outstanding sealed read range; upstream supplies a validated DMA base.
 module matrix_w0_panel_read #(
-    parameter bit PREDECODE_LAST = 1'b0
+    parameter bit PREDECODE_LAST = 1'b0,
+    parameter bit PREPARE_SIZE = 1'b0
 ) (
     input logic clk,rstn,cancel,req_valid, input logic [31:0] base_addr, byte_count,
     output logic req_ready, committed, offline,
@@ -10,7 +11,7 @@ module matrix_w0_panel_read #(
     output logic sts_ready, payload_valid,input logic payload_ready,output logic [63:0] payload,
     output logic reject_now
 );
-    typedef enum logic [2:0] {IDLE,CMD,DATA,COMMIT,STOP} state_t;
+    typedef enum logic [2:0] {IDLE,CMD,DATA,COMMIT,STOP,PREP} state_t;
     state_t state;
     logic [31:0] addr,remaining;
     logic [12:0] received;
@@ -22,7 +23,11 @@ module matrix_w0_panel_read #(
     logic [12:0] accepted_bytes;
     logic last_q, empty_q;
     wire [12:0] room=13'd4096-{1'b0,addr[11:0]};
-    wire [12:0] size=remaining<room ? remaining[12:0] : room;
+    // Optional registered command boundary. Both acceptance accounting
+    // and the emitted command use the same 4 KiB-limited byte count.
+    wire [12:0] next_size=remaining<room ? remaining[12:0] : room;
+    logic [12:0] prepared_size;
+    wire [12:0] size=PREPARE_SIZE ? prepared_size : next_size;
     wire [31:0] chunk_bytes={19'b0,(PREDECODE_LAST ? accepted_bytes : size)};
     wire empty=PREDECODE_LAST ? empty_q : (received==size);
     wire excess=PREDECODE_LAST ? empty_q : (received>=size);
@@ -50,8 +55,16 @@ module matrix_w0_panel_read #(
             case(state)
             IDLE: if(req_valid && req_ready) begin
                 addr<=base_addr; remaining<=byte_count;
-                if(legal) state<=CMD;
+                if(legal) begin
+                    if(PREPARE_SIZE) state<=PREP;
+                    else state<=CMD;
+                end
                 else begin state<=STOP;offline<=1;end
+            end
+            PREP: begin
+                prepared_size<=next_size;
+                if(cancel || offline) state<=STOP;
+                else state<=CMD;
             end
             CMD: if(cmd_ready) begin
                 received<=0;status_seen<=0;
@@ -75,7 +88,9 @@ module matrix_w0_panel_read #(
                 if(sts_valid) status_seen<=1;
                 if((empty || (beat && expected_last)) && (status_seen || sts_valid)) begin
                     addr<=addr+chunk_bytes;remaining<=remaining-chunk_bytes;
-                    state<=remaining==chunk_bytes ? COMMIT : CMD;
+                    if(remaining==chunk_bytes) state<=COMMIT;
+                    else if(PREPARE_SIZE) state<=PREP;
+                    else state<=CMD;
                 end
             end
             COMMIT: state<=cancel ? STOP : IDLE;
