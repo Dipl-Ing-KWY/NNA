@@ -1,9 +1,13 @@
 `default_nettype none
 
-module mai_j2_mmio (
+module mai_j2_mmio #(parameter bit GUARDED = 1'b0) (
     input  wire logic    clk,
     input  wire logic    rstn,
     input  wire logic    arm_proven,
+    input  wire logic    guard_stop,
+    input  wire logic    guard_online,
+    input  wire logic [63:0] guard_epoch,
+    input  wire logic [63:0] guard_floor,
 
     input  wire logic [31:0] s_axi_awaddr,
     input  wire logic [2:0]  s_axi_awprot,
@@ -48,9 +52,10 @@ module mai_j2_mmio (
 
     localparam logic [1:0] AXI_OKAY  = 2'b00;
     localparam logic [1:0] AXI_SLVERR = 2'b10;
-    localparam logic [31:0] LOCAL_BUILD_ID = 32'h4a320001;
+    localparam logic [31:0] LOCAL_BUILD_ID = GUARDED ? 32'h4a320002 : 32'h4a320001;
 
     logic aw_full_q, w_full_q;
+    logic write_poison_q, read_poison_q;
     typedef enum logic [1:0] {AXI_IDLE, AXI_READ, AXI_WRITE} axi_state_t;
     axi_state_t axi_state_q;
     logic last_read_q;
@@ -219,6 +224,9 @@ module mai_j2_mmio (
             else if (commit_key != MAI_ARM_KEY) validate_arm = MAI_ERR_BAD_FIELD;
             else if (arm_fresh_q != 4'hf || ack_fresh_q != 0 || d_fresh_q != 0) validate_arm = MAI_ERR_PARTIAL;
             else if (!arm_proven) validate_arm = MAI_ERR_NO_PROOF;
+            else if (GUARDED && (requested_epoch != guard_epoch ||
+                                 {arm_shadow[3], arm_shadow[2]} != guard_floor))
+                validate_arm = MAI_ERR_NO_PROOF;
             else if (requested_epoch == 0 || requested_epoch <= current_epoch) validate_arm = MAI_ERR_STALE_TAG;
             else validate_arm = MAI_ERR_OK;
         end
@@ -301,7 +309,7 @@ module mai_j2_mmio (
 
     always_ff @(posedge clk) begin
         if (!rstn) begin
-            aw_full_q <= 1'b0; w_full_q <= 1'b0;
+            aw_full_q <= 1'b0; w_full_q <= 1'b0; write_poison_q <= 1'b0; read_poison_q <= 1'b0;
             axi_state_q <= AXI_IDLE; last_read_q <= 1'b0; drop_pair_q <= 1'b0;
             awaddr_q <= 32'b0; wdata_q <= 32'b0; wstrb_q <= 4'b0;
             s_axi_bvalid <= 1'b0; s_axi_bresp <= AXI_OKAY;
@@ -327,6 +335,11 @@ module mai_j2_mmio (
                 irq_pending_q <= 1'b0;
                 if (t_valid_q) irq_q <= 1'b1;
             end
+            if (GUARDED && (!guard_online || guard_stop) && axi_state_q == AXI_WRITE &&
+                (aw_full_q || w_full_q || (s_axi_awvalid && s_axi_awready) ||
+                 (s_axi_wvalid && s_axi_wready)))
+                write_poison_q <= 1'b1;
+
             if (s_axi_bvalid && s_axi_bready) begin
                 s_axi_bvalid <= 1'b0;
                 axi_state_q <= AXI_IDLE;
@@ -341,17 +354,29 @@ module mai_j2_mmio (
             // Fair, registered read/write arbitration. A request is selected
             // here and can handshake only in the following cycle.
             if (axi_state_q == AXI_IDLE && !term_valid) begin
-                if (s_axi_arvalid && (!(s_axi_awvalid || s_axi_wvalid) || !last_read_q))
+                if (s_axi_arvalid && (!(s_axi_awvalid || s_axi_wvalid) || !last_read_q)) begin
                     axi_state_q <= AXI_READ;
-                else if (s_axi_awvalid || s_axi_wvalid)
+                    read_poison_q <= GUARDED && !guard_online;
+                end
+                else if (s_axi_awvalid || s_axi_wvalid) begin
                     axi_state_q <= AXI_WRITE;
-                else if (s_axi_arvalid)
+                    write_poison_q <= GUARDED && (!guard_online || guard_stop);
+                end
+                else if (s_axi_arvalid) begin
                     axi_state_q <= AXI_READ;
+                    read_poison_q <= GUARDED && !guard_online;
+                end
             end
 
+            if (GUARDED && !guard_online && axi_state_q == AXI_READ && s_axi_arvalid)
+                read_poison_q <= 1'b1;
             if (s_axi_arvalid && s_axi_arready) begin
+                read_poison_q <= 1'b0;
                 s_axi_rvalid <= 1'b1;
-                if (valid_read_addr(s_axi_araddr)) begin
+                if (GUARDED && (read_poison_q || !guard_online)) begin
+                    s_axi_rdata <= 32'b0;
+                    s_axi_rresp <= AXI_SLVERR;
+                end else if (valid_read_addr(s_axi_araddr)) begin
                     s_axi_rdata <= read_register(s_axi_araddr);
                     s_axi_rresp <= AXI_OKAY;
                 end else begin
@@ -430,13 +455,18 @@ module mai_j2_mmio (
                     aw_full_q <= 1'b0; w_full_q <= 1'b0;
                     s_axi_bvalid <= 1'b1;
                     s_axi_bresp <= AXI_OKAY;
-                    if (drop_pair_q) begin
+                    if (drop_pair_q || (GUARDED &&
+                        (write_poison_q || !guard_online || guard_stop))) begin
                         s_axi_bresp <= AXI_SLVERR;
                         drop_pair_q <= 1'b0;
+                        write_poison_q <= 1'b0;
+                        arm_fresh_q <= 0; ack_fresh_q <= 0; d_fresh_q <= 0;
                     end else if (wstrb_q != 4'hf || !valid_write_addr(awaddr_q)) begin
                         s_axi_bresp <= AXI_SLVERR;
+                        write_poison_q <= 1'b0;
                         arm_fresh_q <= 0; ack_fresh_q <= 0; d_fresh_q <= 0;
                     end else begin
+                        write_poison_q <= 1'b0;
                         case (awaddr_q[11:0])
                             MAI_REG_ARM_EPOCH_LO, MAI_REG_ARM_EPOCH_HI,
                             MAI_REG_ARM_FLOOR_LO, MAI_REG_ARM_FLOOR_HI,

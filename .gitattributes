@@ -81,3 +81,14 @@
 /tests/mai_j2/** text eol=lf
 /reports/J2/** text eol=lf
 /pl/tb/integration/tb_mai_j2_guard.sv text eol=lf
+
+# J2 common-clock platform isolation and offline C/RTL exchange.
+/pl/rtl/dataflow/mai_j2_bus_watch.sv text eol=lf
+/pl/rtl/integration/mai_j2_fenced_top.sv text eol=lf
+/pl/tb/integration/tb_mai_j2_fence_edges.sv text eol=lf
+/pl/tb/integration/mai_j2_link_trace.svh text eol=lf
+/pl/tb/integration/tb_mai_j2_fenced.sv text eol=lf
+/scripts/verification/run_mai_j2_fenced.py text eol=lf
+/scripts/verification/run_mai_j2_link.py text eol=lf
+/docs/spec/implementation/MAI_V2_J2_FENCED.md text eol=lf
+/tests/mai_j2_fenced/** text eol=lf

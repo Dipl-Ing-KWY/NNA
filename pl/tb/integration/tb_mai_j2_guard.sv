@@ -420,12 +420,12 @@ module tb_mai_j2_guard;
                 for (j=0; j<8; j=j+1) m_hp2_rdata[8*j+:8] = packed_b[i*8+j];
                 m_hp2_rvalid = 1;
                 m_hp2_rlast = i == 15;
-                if (i == 15) force dut.pd.core_error = 1'b1;
+                if (i == 15) force dut.engine.pd.core_error = 1'b1;
                 @(posedge clk);
                 if (m_hp2_rready !== 1'b1) $fatal(1,"read did not handshake on PD error edge");
                 tick();
             end
-            release dut.pd.core_error;
+            release dut.engine.pd.core_error;
             if (m_hp2_arvalid) $fatal(1,"new AR after PD first fault");
             if (!m_hp0_arvalid || m_hp0_araddr !== A) $fatal(1,"old AR withdrawn on PD fault");
             // Unowed response one edge later must not take first-fault priority.

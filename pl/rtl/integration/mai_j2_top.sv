@@ -1,8 +1,12 @@
 `default_nettype none
 // Offline, common-clock integration. The production mapping, reset guard,
 // coherency witness and interrupt controller remain external obligations.
-module mai_j2_top (
+module mai_j2_engine #(parameter bit GUARDED = 1'b0) (
     input wire clk, rstn, arm_proven,
+    input wire guard_stop, guard_online,
+    input wire [63:0] guard_epoch, guard_floor,
+    output wire mon_start, mon_ack, mon_term, mon_failed,
+    output wire [511:0] mon_d,
     output wire irq,
     output logic vis_req, output wire [63:0] vis_epoch, vis_gen,
     input wire vis_ack, input wire [63:0] vis_ack_epoch, vis_ack_gen,
@@ -88,7 +92,7 @@ module mai_j2_top (
                          (local_closed && (!wr_counts_ok || !read_counts_ok)));
     wire core_fault = (job_start && !pd_ready) || (running && pd_error);
     wire fail_now = (|rd_fault) || core_fault || wr_fault || counts_fault;
-    wire allow_new = running && !fail_now;
+    wire allow_new = running && !fail_now && !(GUARDED && guard_stop);
     wire success = allow_new && local_closed && vis_req && vis_armed &&
                    vis_ack && vis_ack_epoch == vis_epoch && vis_ack_gen == vis_gen;
     wire term_valid = fault_pending || success;
@@ -110,6 +114,12 @@ module mai_j2_top (
             fault_pending <= fail_now;
             if (job_start) running <= 1'b1;
             if (fail_now || success) begin
+                running <= 1'b0;
+                vis_req <= 1'b0;
+                vis_armed <= 1'b0;
+            end else if (GUARDED && guard_stop) begin
+                // Stop accounting after this edge. Otherwise a legal final
+                // beat during drain would be checked against frozen debt.
                 running <= 1'b0;
                 vis_req <= 1'b0;
                 vis_armed <= 1'b0;
@@ -140,8 +150,10 @@ module mai_j2_top (
         end
     end
 
-    mai_j2_mmio control (
-        .clk(clk), .rstn(rstn), .arm_proven(arm_proven), .irq(irq),
+    mai_j2_mmio #(.GUARDED(GUARDED)) control (
+        .clk(clk), .rstn(rstn), .arm_proven(arm_proven),
+        .guard_stop(guard_stop), .guard_online(guard_online),
+        .guard_epoch(guard_epoch), .guard_floor(guard_floor), .irq(irq),
         .s_axi_awaddr(s_axi_awaddr), .s_axi_awprot(s_axi_awprot),
         .s_axi_awvalid(s_axi_awvalid), .s_axi_awready(s_axi_awready),
         .s_axi_wdata(s_axi_wdata), .s_axi_wstrb(s_axi_wstrb),
@@ -207,6 +219,12 @@ module mai_j2_top (
         .rready(m_hp2_rready)
     );
 
+    assign mon_start = job_start;
+    assign mon_ack = job_ack;
+    assign mon_term = term_valid;
+    assign mon_failed = term_valid && (term_error != MAI_ERR_OK);
+    assign mon_d = job_d;
+
     mai_j2_writer hp0_write (
         .clk(clk), .rstn(rstn), .start(job_start), .running(running), .allow_new(allow_new),
         .m(m), .n(n), .c_base(c_base), .c_bytes(c_bytes),
@@ -219,6 +237,67 @@ module mai_j2_top (
         .wstrb(m_hp0_wstrb), .wlast(m_hp0_wlast), .wvalid(m_hp0_wvalid),
         .wready(m_hp0_wready), .bid(m_hp0_bid), .bresp(m_hp0_bresp),
         .bvalid(m_hp0_bvalid), .bready(m_hp0_bready)
+    );
+endmodule
+
+// Compatibility shell: existing callers retain the original port list and
+// unguarded behavior. Guarded integrations instantiate mai_j2_engine directly.
+module mai_j2_top (
+    input wire clk, rstn, arm_proven,
+    output wire irq,
+    output wire vis_req, output wire [63:0] vis_epoch, vis_gen,
+    input wire vis_ack, input wire [63:0] vis_ack_epoch, vis_ack_gen,
+    input wire [31:0] s_axi_awaddr, input wire [2:0] s_axi_awprot,
+    input wire s_axi_awvalid, output wire s_axi_awready,
+    input wire [31:0] s_axi_wdata, input wire [3:0] s_axi_wstrb,
+    input wire s_axi_wvalid, output wire s_axi_wready,
+    output wire [1:0] s_axi_bresp, output wire s_axi_bvalid, input wire s_axi_bready,
+    input wire [31:0] s_axi_araddr, input wire [2:0] s_axi_arprot,
+    input wire s_axi_arvalid, output wire s_axi_arready,
+    output wire [31:0] s_axi_rdata, output wire [1:0] s_axi_rresp,
+    output wire s_axi_rvalid, input wire s_axi_rready,
+    output wire [5:0] m_hp0_arid, output wire [31:0] m_hp0_araddr,
+    output wire [3:0] m_hp0_arlen, output wire [2:0] m_hp0_arsize,
+    output wire [1:0] m_hp0_arburst, output wire m_hp0_arvalid,
+    input wire m_hp0_arready, input wire [5:0] m_hp0_rid,
+    input wire [63:0] m_hp0_rdata, input wire [1:0] m_hp0_rresp,
+    input wire m_hp0_rlast, input wire m_hp0_rvalid, output wire m_hp0_rready,
+    output wire [5:0] m_hp2_arid, output wire [31:0] m_hp2_araddr,
+    output wire [3:0] m_hp2_arlen, output wire [2:0] m_hp2_arsize,
+    output wire [1:0] m_hp2_arburst, output wire m_hp2_arvalid,
+    input wire m_hp2_arready, input wire [5:0] m_hp2_rid,
+    input wire [63:0] m_hp2_rdata, input wire [1:0] m_hp2_rresp,
+    input wire m_hp2_rlast, input wire m_hp2_rvalid, output wire m_hp2_rready,
+    output wire [5:0] m_hp0_awid, output wire [31:0] m_hp0_awaddr,
+    output wire [3:0] m_hp0_awlen, output wire [2:0] m_hp0_awsize,
+    output wire [1:0] m_hp0_awburst, output wire m_hp0_awvalid,
+    input wire m_hp0_awready, output wire [5:0] m_hp0_wid,
+    output wire [63:0] m_hp0_wdata, output wire [7:0] m_hp0_wstrb,
+    output wire m_hp0_wlast, output wire m_hp0_wvalid, input wire m_hp0_wready,
+    input wire [5:0] m_hp0_bid, input wire [1:0] m_hp0_bresp,
+    input wire m_hp0_bvalid, output wire m_hp0_bready
+);
+    wire unused_start, unused_ack, unused_term, unused_failed;
+    wire [511:0] unused_d;
+    mai_j2_engine #(.GUARDED(1'b0)) engine (
+        .clk(clk), .rstn(rstn), .arm_proven(arm_proven),
+        .guard_stop(1'b0), .guard_online(1'b1), .guard_epoch(64'b0), .guard_floor(64'b0),
+        .mon_start(unused_start), .mon_ack(unused_ack), .mon_term(unused_term),
+        .mon_failed(unused_failed), .mon_d(unused_d),
+        .irq(irq), .vis_req(vis_req), .vis_epoch(vis_epoch), .vis_gen(vis_gen),
+        .vis_ack(vis_ack), .vis_ack_epoch(vis_ack_epoch), .vis_ack_gen(vis_ack_gen),
+        .s_axi_awaddr(s_axi_awaddr), .s_axi_awprot(s_axi_awprot), .s_axi_awvalid(s_axi_awvalid), .s_axi_awready(s_axi_awready),
+        .s_axi_wdata(s_axi_wdata), .s_axi_wstrb(s_axi_wstrb), .s_axi_wvalid(s_axi_wvalid), .s_axi_wready(s_axi_wready),
+        .s_axi_bresp(s_axi_bresp), .s_axi_bvalid(s_axi_bvalid), .s_axi_bready(s_axi_bready),
+        .s_axi_araddr(s_axi_araddr), .s_axi_arprot(s_axi_arprot), .s_axi_arvalid(s_axi_arvalid), .s_axi_arready(s_axi_arready),
+        .s_axi_rdata(s_axi_rdata), .s_axi_rresp(s_axi_rresp), .s_axi_rvalid(s_axi_rvalid), .s_axi_rready(s_axi_rready),
+        .m_hp0_arid(m_hp0_arid), .m_hp0_araddr(m_hp0_araddr), .m_hp0_arlen(m_hp0_arlen), .m_hp0_arsize(m_hp0_arsize), .m_hp0_arburst(m_hp0_arburst), .m_hp0_arvalid(m_hp0_arvalid),
+        .m_hp0_arready(m_hp0_arready), .m_hp0_rid(m_hp0_rid), .m_hp0_rdata(m_hp0_rdata), .m_hp0_rresp(m_hp0_rresp), .m_hp0_rlast(m_hp0_rlast), .m_hp0_rvalid(m_hp0_rvalid), .m_hp0_rready(m_hp0_rready),
+        .m_hp2_arid(m_hp2_arid), .m_hp2_araddr(m_hp2_araddr), .m_hp2_arlen(m_hp2_arlen), .m_hp2_arsize(m_hp2_arsize), .m_hp2_arburst(m_hp2_arburst), .m_hp2_arvalid(m_hp2_arvalid),
+        .m_hp2_arready(m_hp2_arready), .m_hp2_rid(m_hp2_rid), .m_hp2_rdata(m_hp2_rdata), .m_hp2_rresp(m_hp2_rresp), .m_hp2_rlast(m_hp2_rlast), .m_hp2_rvalid(m_hp2_rvalid), .m_hp2_rready(m_hp2_rready),
+        .m_hp0_awid(m_hp0_awid), .m_hp0_awaddr(m_hp0_awaddr), .m_hp0_awlen(m_hp0_awlen), .m_hp0_awsize(m_hp0_awsize), .m_hp0_awburst(m_hp0_awburst), .m_hp0_awvalid(m_hp0_awvalid), .m_hp0_awready(m_hp0_awready),
+        .m_hp0_wid(m_hp0_wid), .m_hp0_wdata(m_hp0_wdata), .m_hp0_wstrb(m_hp0_wstrb), .m_hp0_wlast(m_hp0_wlast), .m_hp0_wvalid(m_hp0_wvalid), .m_hp0_wready(m_hp0_wready),
+        .m_hp0_bid(m_hp0_bid), .m_hp0_bresp(m_hp0_bresp), .m_hp0_bvalid(m_hp0_bvalid), .m_hp0_bready(m_hp0_bready)
     );
 endmodule
 `default_nettype wire
