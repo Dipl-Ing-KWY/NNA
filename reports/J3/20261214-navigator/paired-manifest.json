@@ -1,0 +1,407 @@
+{
+  "bitstream": {
+    "bytes": 4045692,
+    "path": "artifacts/local/J3/navigator_mai_j3.bit",
+    "sha256": "acb87ba3b28daa1c3c478690c2fd6c243f432972a1ea19001513c0b9f554077d"
+  },
+  "blockers": [
+    "bounded GP0 end to end",
+    "DDR to CPU visibility",
+    "HP2 independent reset containment #27",
+    "real GIC interrupt and DMA/cache synchronization",
+    "exclusive pool, persistent epoch and trusted platform",
+    "boot image, recovery and joint user acceptance"
+  ],
+  "boot_image": null,
+  "build_inputs": {
+    "bytes": 3243,
+    "path": "../Bienenstock-J3/build/j3/pair/inputs.json",
+    "sha256": "28ed5588d0ce776846d0a7c52ee140f5d4013da3b70a2c464146aff3bf651809"
+  },
+  "build_preview": {
+    "bytes": 282750,
+    "path": "build/j3/r03/ps_only.xsa",
+    "sha256": "a77abe1839b22ff3362910d39ba38adabeaa5fc46781b6befe2d8bd5dd458e8d"
+  },
+  "candidate_build_id": "0x4a330003",
+  "configuration": {
+    "bytes": 4045564,
+    "design": "navigator_mai_j3;UserID=0XFFFFFFFF;Version=2025.2;SW_CRC=a4352e77",
+    "device": "7z020clg400",
+    "payload_sha256": "b70a9e3b8cf15bb682b25ea33247be7fd4bc2dc0a65d1a250ebcde5d922c59bc"
+  },
+  "contract": {
+    "binding": "reports/J1/20261214-j13-errata/binding.json",
+    "constants_c": "contracts/mai_v2_j13/generated/mai_v2.h",
+    "constants_sv": "contracts/mai_v2_j13/generated/mai_v2_pkg.sv",
+    "errata": "reports/J1/20261214-j13-errata/MAI-v2-J1.3-E1.md",
+    "golden_index": "contracts/mai_v2_j13/golden/index.json",
+    "record": "reports/J2/20261214-pd03-rtl/freeze.json",
+    "schema": "contracts/mai_v2_j13/schema.json",
+    "sha256": {
+      "artifacts/local/MAI-v2-J1-6e51f022/MAI-v2-2.0.0-j1.3-6e51f022.zip": "6b3ab0fbd9c9feed673ddfb4d514321b452eabffc9cbcbc531c16848f6cfac4e",
+      "contracts/mai_v2_j13/manifest.json": "cad54c7c6846bb4b4d61e3232734ee6c09dad45e8572e0fd4390528c4147f016",
+      "contracts/mai_v2_j13/schema.json": "6e51f022120b61be2044249f14acee0cc038e6c24c20419bde768ce03b4d388e",
+      "reports/J1/20261214-j13-errata/MAI-v2-J1.3-E1.md": "c779346e362e149c01820a992337eef5ee2df62cf8bcb2b446de3d890d64b62d",
+      "reports/J1/20261214-j13-errata/binding.json": "a90ebdaeb4be956206a9bc33409ca4c00832b3e8a0a7cbb25d51d35984a461eb"
+    },
+    "source_commit": "c1ca43ffdb18b22a1b57797d225c7460b0be5e5b",
+    "version": "MAI v2 2.0.0-j1.3 + E1"
+  },
+  "cross_checked": true,
+  "deployable": false,
+  "driver": {
+    "bytes": 19828,
+    "compatible_allowlist": [],
+    "kernel_release": "6.12.40-xilinx-bee-geps1",
+    "module": "bee_matrix2_no_proof",
+    "path": "../Bienenstock-J3/build/j3/evidence/run-05/linux/bee_matrix2_no_proof.ko",
+    "sha256": "0096aaed135ebfc28e76073e8bdc01f46f692c7e8aa2765617f9e9d93af2e4a8",
+    "state": "NO_PROOF"
+  },
+  "dtb": {
+    "bytes": 14309,
+    "path": "../Bienenstock-J3/build/j3/evidence/run-05/qemu/fixture.dtb",
+    "scope": "QEMU test fixture only, no pool or authorization",
+    "sha256": "edf4f824588b396e65750f97f6b9f07cf7591068547d85610fbb465b9decb06c",
+    "source_sha256": "92081d8265089907c967512693b749a019fddd4306db5ff48b01362f6f5bcb1c",
+    "status": "disabled"
+  },
+  "fsbl": {
+    "bytes": 367260,
+    "path": "../Bienenstock-J3/build/j3/fsbl-ps-01/app/executable.elf",
+    "scope": "same PS initialization confirmed, not boot-tested",
+    "sha256": "5875f5c5b55bc7b8c1aa777250b2f4c182195077658c76eac664696994c6e972"
+  },
+  "handoff": {
+    "bytes": 8159,
+    "path": "docs/j3/HANDOFF.md",
+    "sha256": "7980b27593f4350f8d8936e554d36a192c3ca523adebb0445d0184356e73e44d"
+  },
+  "hardware": {
+    "bytes": 9385,
+    "path": "build/j3/r03/hardware.json",
+    "sha256": "b78cc3e88d3fc09bb26b2e4f045a338788cabe5ba46a2069d43ead2d772ae294"
+  },
+  "hardware_executed": false,
+  "interface": {
+    "path": "reports/J3/20261214-navigator/interface.json",
+    "sha256": "e3bba26f3056fb8d529c43595f3f9f08f323deaff8c47ec73c4ea060b41793e7"
+  },
+  "j4_offline_preview": {
+    "bytes": 15441,
+    "path": "../Bienenstock-J3/build/j3/preview-r5/plan.json",
+    "sha256": "8aaf47ba948d42473e3b27d2e651b81d81db55db46ab241d6605b31ad7e660c0"
+  },
+  "j4_plan": {
+    "bytes": 4084,
+    "path": "docs/j3/J4_CHECKLIST.md",
+    "sha256": "d10a2287351a8be31a9244aec95c6d8da322c375c4fbaad6b1d19012e36475cd"
+  },
+  "kernel": {
+    "baseline": "GE_PS",
+    "bytes": 5061992,
+    "commit": "31626ef92ff11f9d3dee01926720572666fcc65a",
+    "compiler": "arm-amd-linux-gnueabi-gcc 13.4.0",
+    "config_sha256": "7c6d2192bc7b9e33f808f41eca35b03b99f3c10542d96b83d857c4421f7de013",
+    "module_symvers_sha256": "5405d8bd516d067c3ebe5587fe44ccee88e34f5e6e58f5d01e099352b9e75551",
+    "path": "../Bienenstock-J3/artifacts/local/J3/geps/zImage",
+    "release": "6.12.40-xilinx-bee-geps1",
+    "sha256": "f172995b736f4f42b2651df7c597245659440b6de4106708f7797a7c3358e7ce"
+  },
+  "linux_candidate": {
+    "bytes": 10499,
+    "path": "../Bienenstock-J3/reports/J3/20261214-navigator/linux-candidate.json",
+    "sha256": "01e95f04bc158c5537697010a7475bd8115d11086af4030c10bfb45d783f5433",
+    "status": "XSA_BIT_MATCH_DISABLED_OFFLINE"
+  },
+  "linux_expected": "../Bienenstock-J3/reports/J3/20261214-navigator/linux-candidate.json",
+  "linux_source_base": "4a8f57369321ecdcaf9e5c4bb823bbef3d1342ae",
+  "linux_source_snapshot": {
+    "bytes": 3880,
+    "path": "../Bienenstock-J3/build/j3/pair/candidate-r5.json",
+    "sha256": "7d6ad1ff98ed0e49ac721dfd2793fa2ad4d359550b989f633abc290da710aff0"
+  },
+  "linux_source_tree": "0f6bb3cf87d7778bc8091a8eb3505fe825721997",
+  "path_slacks_nonnegative": true,
+  "physical_variant": "post",
+  "production_build_allowlist": [],
+  "ps_only": {
+    "bytes": 282749,
+    "has_bitstream": false,
+    "members": {
+      "hwdef.xml": "40c1e8901e69c8635c91b30f01259ccd7ade15efac47dda3922c294d1e1408ea",
+      "j3_ps.bda": "60aae65d5529ffbd3612ffe23b6938bba26c9c38dbcf614d2544e8719caaad8d",
+      "j3_ps.hwh": "8646e7bb2b8c16bc7aefbcacbc90be4b02efad4a8021d6ee2ed9b39ef43d53bf",
+      "ps7_init.c": "773475d7c3f4e327117e70d346288998369dea981ca29babe484a586c598f5c4",
+      "ps7_init.h": "1fc74822d0c605f12fb461ad6bcbac74b880ebefce2a12e8d03f0afc6106ffa2",
+      "ps7_init.html": "6da2d110321d878ba183164c2eb4d96a8a5041b27a875e832ba8246f6fa513c0",
+      "ps7_init.tcl": "1e1ba39cb2c349dafde42d80c96bd63676aa304dfb8a38b2bb7eba55ca3cdcb4",
+      "ps7_init_gpl.c": "9dfeb840b698f303abf31810f4bfbe49fbf5e36c90438891d4e159fc67c32ddf",
+      "ps7_init_gpl.h": "955a8c3af81d7dd6773a5d1b2ea34e4ff80cc649a0cd947ab54c008fe801aef0",
+      "xsa.json": "95b054a74653d1d306f79d534c90de93f3cf4671f104bc6fa7601f12c393a73d",
+      "xsa.xml": "02bb60062904a6e280eee19c062c101ff4beb76c094d4e6c291a78f392e93cf9"
+    },
+    "path": "artifacts/local/J3/navigator_mai_j3_ps_only.xsa",
+    "sha256": "3b261fbe098730bb323d24d70b401f551ffc435444d240343b6682f755101aee"
+  },
+  "ps_only_fsbl": {
+    "bytes": 367260,
+    "path": "../Bienenstock-J3/build/j3/fsbl-ps-01/app/executable.elf",
+    "sha256": "5875f5c5b55bc7b8c1aa777250b2f4c182195077658c76eac664696994c6e972"
+  },
+  "qemu_evidence": {
+    "log": {
+      "bytes": 11058,
+      "path": "../Bienenstock-J3/build/j3/evidence/run-05/qemu/uart0.log",
+      "sha256": "6b7e8b520ac2384480d5867dfc627cc7539224dc6e88882e857e8149f170e8b6"
+    },
+    "module_build": {
+      "bytes": 3368,
+      "path": "../Bienenstock-J3/build/j3/evidence/run-05/kbuild.log",
+      "sha256": "8eac628b5e7daa4fb35c9556565773070a1b30260d4919d61fc02d966e8b358b"
+    },
+    "receipt": {
+      "bytes": 1441,
+      "path": "../Bienenstock-J3/build/j3/evidence/run-05/qemu/receipt.json",
+      "sha256": "6233f288acdf7ddca04558b85b037a2aed9eee6a4b0082446498cffd67b873fa"
+    }
+  },
+  "r5_simulation": {
+    "bytes": 1867,
+    "path": "reports/J3/20261214-navigator/r03-r5.json",
+    "sha256": "de568d8b390d9f56e8c9f75c0035853a44c60b9586e350bf58ae7ba13c8880ad"
+  },
+  "reports": {
+    "bytes": 16134,
+    "path": "reports/J3/20261214-navigator/routes.json",
+    "sha256": "3cdd6d028e4b10c6dd8ed98948d30075e096dea3f3599502f9c5d992d853aa47"
+  },
+  "revision": "r03",
+  "revision_record": {
+    "bytes": 1054,
+    "path": "reports/J3/20261214-navigator/r03.json",
+    "sha256": "c831189abe3d573a9d127df0229267e60935fbff5a2bfc17ded05f22b544b26e"
+  },
+  "rollback": [
+    "unchanged CPU-only dual-core GE_PS and SSH",
+    "separate W3-P1 and WR4.5"
+  ],
+  "routed_dcp_sha256": "9eb6eee0abbfd54db18c8d4d66f9f65c6c72922d025a8165ec569bb0610dadc9",
+  "rtl": {
+    "bytes": 42753,
+    "path": "reports/J3/20261214-navigator/r03-rtl-ordered.json",
+    "sha256": "bf75d2db70590550c52e85e961a5f8fd24fd7aa73ab36c0444783d780a6e2309"
+  },
+  "sdk": {
+    "library": {
+      "bytes": 20530,
+      "path": "../Bienenstock-J3/build/j3/sdk-r4/armv7/libmai2_sdk.a",
+      "sha256": "0f96ce060a0ab4df26ba12e3809a3a5728bfd1c3691a58406ff511a2a6e39fcf"
+    },
+    "probe": {
+      "bytes": 427200,
+      "path": "../Bienenstock-J3/build/j3/sdk-r4/armv7/mai2-probe",
+      "sha256": "e5ebaa7a5e1c5a0a07f2028910946a49cc731c71c05181b2b3707b77ea222803"
+    },
+    "receipt": {
+      "bytes": 2650,
+      "path": "../Bienenstock-J3/build/j3/sdk-r4/build.json",
+      "sha256": "429415ab59e83efe00c9a8f8f43c3eec20b941491644632baf50ec7a40be6a6e"
+    }
+  },
+  "signoff": {
+    "accepted": false,
+    "board_clock_measured": false,
+    "cdc_external_verified": false,
+    "check_timing": {
+      "constant_clock": 0,
+      "generated_clocks": 0,
+      "latch_loops": 0,
+      "loops": 0,
+      "multiple_clock": 0,
+      "no_clock": 0,
+      "no_input_delay": 0,
+      "no_output_delay": 0,
+      "partial_input_delay": 0,
+      "partial_output_delay": 0,
+      "pulse_width_clock": 0,
+      "unconstrained_internal_endpoints": 0
+    },
+    "drc": {
+      "DPIP-1": {
+        "count": 6,
+        "severity": "Warning"
+      },
+      "DPOP-1": {
+        "count": 2,
+        "severity": "Warning"
+      },
+      "DPOP-2": {
+        "count": 195,
+        "severity": "Warning"
+      },
+      "PLBUFGOPT-1": {
+        "count": 1,
+        "severity": "Warning"
+      }
+    },
+    "methodology": {
+      "SYNTH-6": {
+        "count": 64,
+        "severity": "Warning"
+      }
+    },
+    "resources": {
+      "Block RAM Tile": {
+        "available": 140,
+        "pct": 45.71,
+        "used": 64.0
+      },
+      "DSPs": {
+        "available": 220,
+        "pct": 89.09,
+        "used": 196.0
+      },
+      "Slice LUTs": {
+        "available": 53200,
+        "pct": 32.08,
+        "used": 17069.0
+      },
+      "Slice Registers": {
+        "available": 106400,
+        "pct": 11.09,
+        "used": 11803.0
+      }
+    },
+    "timing": {
+      "hold": {
+        "endpoints": 50134,
+        "failed": 0,
+        "total_negative_ns": 0.0,
+        "worst_ns": 0.036
+      },
+      "pulse_width": {
+        "endpoints": 12938,
+        "failed": 0,
+        "total_negative_ns": 0.0,
+        "worst_ns": 3.87
+      },
+      "setup": {
+        "endpoints": 50134,
+        "failed": 0,
+        "total_negative_ns": 0.0,
+        "worst_ns": 0.023
+      }
+    }
+  },
+  "software_revision": "R5",
+  "source": {
+    "base": "529a92a8f082f9286797dd9920a738831ae54671",
+    "checkpoint_export_command": {
+      "bytes": 507,
+      "path": "build/j3/r03/post/export/command.json",
+      "sha256": "a6e1719e0eb60fb9872da2be6ff3b4908fc620be30032e303796938f44b5efd6"
+    },
+    "command": {
+      "bytes": 363,
+      "path": "build/j3/r03/command.json",
+      "sha256": "36fd954d748c63d6b11bab73942bff373d66dda70264fa4b3bc6f860a90b4bab"
+    },
+    "export_recovered": true,
+    "export_tcl": {
+      "bytes": 993,
+      "path": "scripts/build/export_mai_j3.tcl",
+      "sha256": "e16758b2c285f140d7cdb0829d142684cdf13d34f0bb557a88c2b1ebb33437ac"
+    },
+    "launcher": {
+      "bytes": 5530,
+      "path": "scripts/build/run_mai_j3.py",
+      "sha256": "81973e1e1e37ebabaa995ba433083ba789e51da2ec491a6c9eb84a08112673c6"
+    },
+    "packager": {
+      "bytes": 12800,
+      "path": "scripts/build/package_mai_j3.py",
+      "sha256": "f984f1166bf40d57c740d3298108079ff66d7bbae312b96687eadb0f2a95d9b7"
+    },
+    "refine_command": {
+      "bytes": 499,
+      "path": "build/j3/r03/post/command.json",
+      "sha256": "d8d8c587cbacbe61bf808610892352782bda03ff5ae7ac8250a02adba8a8f366"
+    },
+    "refine_tcl": {
+      "bytes": 1789,
+      "path": "scripts/build/refine_mai_j3.tcl",
+      "sha256": "ad5ffe62ce17e970711b88d6bd29275700403b65734b0b47388d75a6de55d68d"
+    },
+    "sha256": {
+      "contracts/mai_v2_j13/generated/mai_v2_pkg.sv": "11091fc80afef96f9550a59f6e41cf91da0af831902b8e6c87e11a30c269d35e",
+      "pl/rtl/compute/compute_engine_top.sv": "d52c14034f077771780d22772e3bd2b9d8f8ef801989fa9f0c605b76de73e3f7",
+      "pl/rtl/compute/m8_pd_gemv.sv": "5a6c5b6b69ce433800b956051ff735315615b68c00a28b9f01b2c6e668b9ef4b",
+      "pl/rtl/compute/m8_prefill_decode_top.sv": "24841e9e3a066e725741cce54b13ea95166d1fecaad5219c2093a78605dffb4a",
+      "pl/rtl/compute/systolic_array.sv": "ebb44bb184aa349969ba95ad5e13ddb3922199812eab0ee889a814c49c0a6eae",
+      "pl/rtl/control/mai_j2_mmio.sv": "bebcca204f5cfd5a80504f271fe5e31905eddd022b3c93f05f767a5442310482",
+      "pl/rtl/control/matrix_w0_panel_read.sv": "ab2c19400e93708500be200460526630526e7fabe37f42bb4e277ea7a4854f64",
+      "pl/rtl/dataflow/m7_a_panel_cache.sv": "d8d27f0324636b54e6578ffe46d61405f5d89188b3c88d70b06f55aa29c9efc5",
+      "pl/rtl/dataflow/mai_j2_bus_watch.sv": "14bff69790e7ecd4b9665357872ddb065e16e568c97b931d446d209c76d204a6",
+      "pl/rtl/dataflow/mai_j2_mm2s.sv": "bc571f8cdeac38a0b8f10746b17bc1421880cc7fb321208652f6bacc732ba214",
+      "pl/rtl/dataflow/mai_j2_writer.sv": "f4fa7c46e70e6cae97d35bce84f366d84824deae062c9e6e00dfed61f528c37d",
+      "pl/rtl/integration/m8_pd_hp_top.sv": "7620025ef7f3b6229ca8eb7a90e216d5e8a0579b6b6543d4a35f552879776d9b",
+      "pl/rtl/integration/mai_j2_fenced_top.sv": "576afb9a6fb3b69da5383ccd5456d99d06db6080eba1ace02f8e716800b84645",
+      "pl/rtl/integration/mai_j2_top.sv": "3ab361cfd4d8020737f974e689660c4f4124efabb1beb13de27c62fa157cfaae",
+      "pl/rtl/integration/mai_j3_plane.sv": "552736b2500c4f7ee187b15465ce3237d4afbb0123ed399e98decfab92422d59",
+      "pl/rtl/integration/mai_j3_platform.sv": "41995ad3d61b5b0a191f4bdb22227a3cd35cd8c998362ae80749adab443a0b25",
+      "pl/rtl/integration/navigator_mai_j3.sv": "2f71d9e205f959a72c913670e97c3f5d7ac8fca24f6dca124621b000df1762ab",
+      "scripts/build/build_navigator_mai_j3.tcl": "1b1319306e05938d60356472ec264be4237a27706e6a959dda76f66a730b24ac",
+      "scripts/build/mai_j3_bd.tcl": "730beabf8c2afbf1199b39cb68c7b6a8214c4f22b024a5d601755bfe2fe94c53",
+      "tests/dma/board/w3_standalone/diag/ps_props.tcl": "6eccff0515a271da60b86ad3a5d9d8bc7db724082b4c88105c5ae289aa063bbd"
+    },
+    "verifier": {
+      "bytes": 16369,
+      "path": "scripts/verification/pair_mai_j3.py",
+      "sha256": "27bd0466414b57d2121353b11b3d84c7a2414c1a8c9121b1faeab734dbd5d65a"
+    }
+  },
+  "stage": "J3",
+  "status": "MATCHED_DISABLED_OFFLINE",
+  "timing": {
+    "placed": {
+      "whs_ns": -0.091,
+      "wns_ns": -0.02
+    },
+    "pre_refine": {
+      "whs_ns": 0.036,
+      "wns_ns": -0.198
+    },
+    "routed": {
+      "whs_ns": 0.036,
+      "wns_ns": 0.023
+    },
+    "synth": {
+      "whs_ns": 0.037,
+      "wns_ns": -0.189
+    }
+  },
+  "topology": {
+    "build_preview": {
+      "exclude_root_timestamp_only": "a535b8cae02b6a704286375b8c78c6b399c1927ffb9fc0fc8ce852aeec4b85b6",
+      "sha256": "b8c62f420fd6d3a3064183f32704f0ff2d24f2f71a3a11f9bd4c34e19eff89d5"
+    },
+    "shared_preview": {
+      "exclude_root_timestamp_only": "a535b8cae02b6a704286375b8c78c6b399c1927ffb9fc0fc8ce852aeec4b85b6",
+      "sha256": "8646e7bb2b8c16bc7aefbcacbc90be4b02efad4a8021d6ee2ed9b39ef43d53bf"
+    },
+    "with_bit": {
+      "exclude_root_timestamp_only": "a535b8cae02b6a704286375b8c78c6b399c1927ffb9fc0fc8ce852aeec4b85b6",
+      "sha256": "b8c62f420fd6d3a3064183f32704f0ff2d24f2f71a3a11f9bd4c34e19eff89d5"
+    }
+  },
+  "user_accepted": false,
+  "verified_on_board": false,
+  "vivado": "2025.2 SW 6299465",
+  "xsa": {
+    "bytes": 1003335,
+    "path": "artifacts/local/J3/navigator_mai_j3.xsa",
+    "sha256": "5501eee46a9c4cdba4a4aea81faf3d92d65d208a41a1d6c7c3a726d1793b8a5b"
+  }
+}

@@ -38,7 +38,9 @@ def one(run):
 
     log = text("vivado.log")
     design = text("routed_timing.rpt")
-    need("Design State : Routed" in design and package.TOP in design and
+    state = "Physopt postRoute" if run == "r03/post" else "Routed"
+    need(matching(design, r"^\| Design State : (.*)$") == state and
+         matching(design, r"^\| Design +: (.*)$") == package.TOP and
          "7z020-clg400" in design and "-2  PRODUCTION" in design, "wrong design")
     rows = design.split("Design Timing Summary", 1)[1]
     matches = re.findall(r"^\s*WNS\(ns\)[^\n]*\n[ -]*\n([^\n]+)", rows, re.M)
@@ -55,7 +57,8 @@ def one(run):
     need(all(x["endpoints"] > 0 for x in timings.values()), "no paths")
     passes = all(x["worst_ns"] >= 0 and not x["failed"] and x["total_negative_ns"] == 0
                  for x in timings.values())
-    need(("Timing constraints are not met." in design) == (not passes), "conflicting timing reports")
+    need(("Timing constraints are not met." in design) == (not passes) and
+         ("All user specified timing constraints are met." in design) == passes, "conflicting timing reports")
     util = text("routed_utilization.rpt")
     resources = {}
     for key in ("Slice LUTs","Slice Registers","Block RAM Tile","DSPs"):
@@ -71,7 +74,7 @@ def one(run):
     cdc = text("cdc.rpt")
     text("clock_interaction.rpt")
     text("route.rpt")
-    return dict(run=run, measured_clock=False, main_clock=main_clock, constrained_ns=10,
+    return dict(run=run, design_state=state, measured_clock=False, main_clock=main_clock, constrained_ns=10,
                 setup_hold_by_stage_ns=stages, timing=timings, nonnegative_timing=passes,
                 checks=checks, routed_nets=package.routes(p/"route.rpt"), resources=resources,
                 drc=drc, methodology=methods, cdc_declares_all_timed="All paths are Safely Timed." in cdc,

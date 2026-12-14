@@ -8,11 +8,14 @@ import os
 import re
 import sys
 import zipfile
+import tempfile
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts/build"))
 import run_mai_j3 as hw
 import package_mai_j3 as pkg
+sys.path.insert(0, str(ROOT / "scripts/verification"))
+import report_mai_j3 as physical
 
 REPORT = ROOT / "reports/J3/20261214-navigator"
 BEE = ROOT.parent / "Bienenstock-J3"
@@ -111,6 +114,7 @@ def make(run, include_hw, include_linux, publish):
         members = {k: digest_member(z, k) for k in z.namelist()}
         topology_hashes = {"shared_preview":topology(z)}
     with zipfile.ZipFile(folder / "ps_only.xsa") as z:
+        topology_hashes["build_preview"] = topology(z)
         for k in ("ps7_init.c", "ps7_init.h", "ps7_init.tcl"):
             require(members[k] == digest_member(z, k), "different PS initialization")
     record = dict(stage="J3", revision=run, status="PS_METADATA_ONLY", deployable=False, user_accepted=False,
@@ -147,16 +151,38 @@ def make(run, include_hw, include_linux, publish):
             topology_hashes["with_bit"] = topology(z)
         for key, name in (("xsa", hw.TOP + ".xsa"), ("bitstream", hw.TOP + ".bit")):
             out = STAGE / name
-            if publish and not out.exists():
-                with out.open("xb") as f:
-                    f.write((active / "export" / name).read_bytes())
-            require(sha(out) == summary["sha256"][name], "staged file mismatch: " + name)
-            record[key] = ref(out)
+            src = active / "export" / name
+            require(sha(src) == summary["sha256"][name], "export drift: " + name)
+            record[key] = dict(path=out.relative_to(ROOT).as_posix(), sha256=sha(src),
+                               bytes=src.stat().st_size)
+            if not publish or out.exists():
+                require(out.resolve() == out and ref(out) == record[key], "staged file mismatch: " + name)
         record["hardware"] = ref(folder / "hardware.json")
         record["routed_dcp_sha256"] = summary["sha256"]["routed.dcp"]
         record["path_slacks_nonnegative"] = summary["path_slacks_nonnegative"]
         record["verified_on_board"] = False
         record["configuration"] = summary["configuration"]
+        joint = read(REPORT/"r03-r5.json")
+        require(joint["ordered"] == record["rtl"]["sha256"] and joint["deployable"] is False and
+                joint["board_tested"] is False and joint["elements"] == 18674 and
+                joint["peer"] == sha(BEE/"build/j3/evidence/compare-r03-r5-q/report.json"),
+                "cross-check drift")
+        record["r5_simulation"] = ref(REPORT/"r03-r5.json")
+        record["reports"] = ref(REPORT/"routes.json")
+        runs = read(REPORT/"routes.json")
+        selected_run = run if summary["artifact_dir"] == "." else run + "/" + summary["artifact_dir"]
+        chosen = [r for r in runs["runs"] if r["run"] == selected_run]
+        require(runs["selected"] == selected_run and len(chosen) == 1 and
+                runs["deployable"] is runs["board_tested"] is runs["accept"] is False and
+                chosen[0] == physical.one(selected_run) and
+                runs["source"] == sha(ROOT/"scripts/verification/report_mai_j3.py") and
+                chosen[0]["nonnegative_timing"] == record["path_slacks_nonnegative"] and
+                all(summary["sha256"].get(k) == v for k,v in chosen[0]["sha256"].items()),
+                "inconsistent physical evidence")
+        record["signoff"] = dict(accepted=False, board_clock_measured=False,
+                                 timing=chosen[0]["timing"], check_timing=chosen[0]["checks"],
+                                 resources=chosen[0]["resources"], drc=chosen[0]["drc"],
+                                 methodology=chosen[0]["methodology"], cdc_external_verified=False)
         record["source"]["checkpoint_export_command"] = ref(active / "export/command.json")
         if "refinement" in summary:
             record["source"]["refine_tcl"] = ref(pkg.REFINE)
@@ -178,6 +204,67 @@ def make(run, include_hw, include_linux, publish):
     return record
 
 
+def publish_local(result):
+    # One writer across the previous-record check, both files and final replacement.
+    # Windows releases the temporary lock file even on abnormal process exit.
+    lock = STAGE/".pairing.lock"
+    require(os.name == "nt", "publication requires the Windows checkout")
+    fd = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_RDWR | os.O_TEMPORARY)
+    try:
+        publish_locked(result)
+    finally:
+        os.close(fd)
+
+
+def publish_locked(result):
+    # No canonical bytes are created until both the record and the old state pass.
+    # Hard links from private, closed files provide no-clobber publication on NTFS.
+    previous = read(OUTPUT) if OUTPUT.exists() else {}
+    require(not previous or (previous.get("deployable") is False and
+            previous["interface"]["sha256"] == IFACE_SHA and
+            all(not previous.get(k) or result.get(k) for k in ("xsa","linux_candidate","cross_checked")) and
+            all(not previous.get(k) or previous[k] == result[k] for k in ("xsa","bitstream"))),
+            "refuse to overwrite another candidate or regress an established pairing")
+    require(result["deployable"] is False and result["production_build_allowlist"] == [] and
+            result["user_accepted"] is False and result["hardware_executed"] is False and
+            result["boot_image"] is None and bool(result["xsa"]) == bool(result["bitstream"]),
+            "invalid disabled candidate")
+    with tempfile.TemporaryDirectory(prefix="stage-", dir=STAGE) as tmp:
+        tmp = Path(tmp)
+        replacements = []
+        if result["xsa"]:
+            selected = ROOT/"build/j3"/result["revision"]/result["physical_variant"]/"export"
+            require(selected.resolve() == selected and ROOT in selected.parents, "unexpected artifact path")
+            for key, name in (("xsa", hw.TOP+".xsa"), ("bitstream", hw.TOP+".bit")):
+                dest = STAGE/name
+                entry = result[key]
+                require(entry["path"] == dest.relative_to(ROOT).as_posix(), "unexpected output path")
+                if dest.exists():
+                    require(dest.resolve() == dest and ref(dest) == entry, "immutable candidate conflict")
+                    continue
+                scratch = tmp/name
+                scratch.write_bytes((selected/name).read_bytes())
+                require(sha(scratch) == entry["sha256"] and scratch.stat().st_size == entry["bytes"],
+                        "candidate changed while staging")
+                replacements.append((scratch, dest))
+        pending = tmp/"paired-manifest.json"
+        hw.save(pending, result)
+        require((read(OUTPUT) if OUTPUT.exists() else {}) == previous, "concurrent manifest update")
+        if result["linux_candidate"]:
+            require(sha(LINUX) == result["linux_candidate"]["sha256"], "peer record changed")
+        created = []
+        try:
+            for src, dst in replacements:
+                os.link(src, dst)
+                created.append((src,dst))
+            os.replace(pending, OUTPUT)
+        except BaseException:
+            for src, dst in created:
+                if dst.exists() and dst.samefile(src):
+                    dst.unlink()
+            raise
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--run", default="r03")
@@ -191,14 +278,7 @@ def main():
             ROOT in REPORT.resolve().parents, "unexpected output location")
     result = make(args.run, args.hardware, args.linux, args.publish_local)
     if args.publish_local:
-        previous = read(OUTPUT) if OUTPUT.exists() else {}
-        require(not previous or (previous.get("deployable") is False and
-                previous["interface"]["sha256"] == IFACE_SHA and
-                all(not previous.get(k) or result.get(k) for k in ("xsa","linux_candidate","cross_checked"))),
-                "refuse to overwrite another candidate or regress an established pairing")
-        tmp = OUTPUT.with_suffix(".json.new")
-        hw.save(tmp, result)
-        os.replace(tmp, OUTPUT)
+        publish_local(result)
     require(read(OUTPUT) == result, "manifest drift")
     print("J3_PAIR", result["status"], "cross_checked", result["cross_checked"], "deployable=false", sha(OUTPUT))
 

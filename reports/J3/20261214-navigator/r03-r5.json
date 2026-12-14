@@ -1,0 +1,48 @@
+{
+  "board_tested": false,
+  "checker": "26b7f589c931e6e380f2f68e3e6e657bb20c4a22b2377475eaeb600890199579",
+  "deployable": false,
+  "elements": 18674,
+  "model_execution_with_j3_rtl": false,
+  "ordered": "bf75d2db70590550c52e85e961a5f8fd24fd7aa73ab36c0444783d780a6e2309",
+  "peer": "3e5c8ae511ad5fa2c9257b122f827f64fc4d38f21c98d9b6308042f3e218839e",
+  "peer_mock": "55321325301adcb407671ac387851c6ddac0a1b3db86871ed15bc4c33e47e0df",
+  "results": {
+    "ffn3": {
+      "elements": 6144,
+      "isolated": 0,
+      "mock_sha256": "3f81a8f3f48cbf27a87723ac88b57718b415e271d87c2f0d44ac3dfe33a639c0",
+      "published": 1,
+      "rtl_sha256": "3f81a8f3f48cbf27a87723ac88b57718b415e271d87c2f0d44ac3dfe33a639c0"
+    },
+    "last_hp2": {
+      "elements": 0,
+      "isolated": 1,
+      "mock_sha256": "d18b75f91736b9e102f4fd8e0e62c5d3596367b9077127f6db9fbc577c8fc585",
+      "published": 0,
+      "rtl_sha256": "81c69bb85eaeba8d9adb7ebb8008817fb8b21e099c21e6825bd133de552d744b"
+    },
+    "out": {
+      "elements": 6144,
+      "isolated": 0,
+      "mock_sha256": "403342e41d62688a826ac35a8ae7a6c4579ea93bed38fdfda53e502631484046",
+      "published": 1,
+      "rtl_sha256": "403342e41d62688a826ac35a8ae7a6c4579ea93bed38fdfda53e502631484046"
+    },
+    "seam": {
+      "elements": 17,
+      "isolated": 0,
+      "mock_sha256": "c9154c969d389810c17aedcba2012c5173b0a490967cb286724e5a4576d221a3",
+      "published": 1,
+      "rtl_sha256": "c9154c969d389810c17aedcba2012c5173b0a490967cb286724e5a4576d221a3"
+    },
+    "split_all": {
+      "elements": 6369,
+      "isolated": 0,
+      "mock_sha256": "d6e3fa3d0bef39338c7649426138d604793a1d2dda9aa904113a0b8b81de9f06",
+      "published": 1,
+      "rtl_sha256": "d6e3fa3d0bef39338c7649426138d604793a1d2dda9aa904113a0b8b81de9f06"
+    }
+  },
+  "scope": "Re-read of distinct Bee R5 simulated CLI and r03 XSim with frozen J2 worker"
+}

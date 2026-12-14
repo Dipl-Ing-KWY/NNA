@@ -1,0 +1,504 @@
+{
+  "accept": false,
+  "board_tested": false,
+  "caveat": "FCLK0 only. No external PS, EMIO or HP reset evidence.",
+  "deployable": false,
+  "runs": [
+    {
+      "cdc_declares_all_timed": true,
+      "checks": {
+        "constant_clock": 0,
+        "generated_clocks": 0,
+        "latch_loops": 0,
+        "loops": 0,
+        "multiple_clock": 0,
+        "no_clock": 0,
+        "no_input_delay": 0,
+        "no_output_delay": 0,
+        "partial_input_delay": 0,
+        "partial_output_delay": 0,
+        "pulse_width_clock": 0,
+        "unconstrained_internal_endpoints": 0
+      },
+      "constrained_ns": 10,
+      "copy_gpio_warnings": 3,
+      "critical": [
+        "CRITICAL WARNING: [Route 35-39] The design did not meet timing requirements. Please run report_timing_summary for detailed reports."
+      ],
+      "design_state": "Routed",
+      "drc": {
+        "DPIP-1": {
+          "count": 8,
+          "severity": "Warning"
+        },
+        "DPOP-1": {
+          "count": 3,
+          "severity": "Warning"
+        },
+        "DPOP-2": {
+          "count": 196,
+          "severity": "Warning"
+        }
+      },
+      "main_clock": "clk_fpga_0  10.000      {0.000 5.000}  P           {ps/ps7/inst/PS7_i/FCLKCLK[0]}",
+      "measured_clock": false,
+      "methodology": {
+        "SYNTH-6": {
+          "count": 64,
+          "severity": "Warning"
+        },
+        "TIMING-16": {
+          "count": 1000,
+          "severity": "Warning"
+        }
+      },
+      "nonnegative_timing": false,
+      "resources": {
+        "Block RAM Tile": {
+          "available": 140,
+          "pct": 45.71,
+          "used": 64.0
+        },
+        "DSPs": {
+          "available": 220,
+          "pct": 89.55,
+          "used": 197.0
+        },
+        "Slice LUTs": {
+          "available": 53200,
+          "pct": 32.95,
+          "used": 17532.0
+        },
+        "Slice Registers": {
+          "available": 106400,
+          "pct": 10.65,
+          "used": 11329.0
+        }
+      },
+      "routed_nets": 39093,
+      "run": "r01",
+      "setup_hold_by_stage_ns": {
+        "placed": [
+          -4.343,
+          -0.142
+        ],
+        "routed": [
+          -5.907,
+          0.036
+        ],
+        "synth": [
+          -6.101,
+          0.037
+        ]
+      },
+      "sha256": {
+        "cdc.rpt": "20b089c9628b50a0c3a6454a70bded87592d2b856688300c1dd1e976691287a9",
+        "check_timing.rpt": "bf9ab4b4b7c8e34330d654f16954daa8368ab5542e4519b3d4e3b3cd537d6708",
+        "clock_interaction.rpt": "4ff26fd0f3407b6c72eb05f63628a45edd10f74872d4f20347d772ea0b3c9746",
+        "clocks.rpt": "e12e295a084f137a90909b9868b3ff60e9345201240636476975d56404a76477",
+        "drc.rpt": "c515ec27347a2852c604f668dcd303649301f48cf3792cbc83de2004720f0eb0",
+        "methodology.rpt": "cd74bd5686c76d921e7a323663a7e723c367d3c6e6ba2de650cdabd4d733ddd6",
+        "metrics.tsv": "74e74a6b8d404d8bc43883a55fa3c011d46c93646e5bb41049c524fd69e7a60e",
+        "route.rpt": "723725cee8c96b028dfe919cdeb3404e9c8c8fc93b7adde5487b2375d1f34ce3",
+        "routed_paths.rpt": "e6248fab41fe8582dac4d0968d4997ba2037b7c94a6c00279c537dbb5a678e2d",
+        "routed_timing.rpt": "5b17c6d1a366cea5e375fcce3055197ed3c52e5b29014ceea44b1e8e39ac26d2",
+        "routed_utilization.rpt": "e9fd6193bb1e74d8077fb22cc940fcf531227ff5da9ee9a77b0d6da7d95c7784",
+        "vivado.log": "bc01e968b2a4a092385f52e53946aaf17131767b50b51f66fccfdbf5e7797fa8"
+      },
+      "timing": {
+        "hold": {
+          "endpoints": 49464,
+          "failed": 0,
+          "total_negative_ns": 0.0,
+          "worst_ns": 0.036
+        },
+        "pulse_width": {
+          "endpoints": 12463,
+          "failed": 0,
+          "total_negative_ns": 0.0,
+          "worst_ns": 3.87
+        },
+        "setup": {
+          "endpoints": 49464,
+          "failed": 13991,
+          "total_negative_ns": -30555.744,
+          "worst_ns": -5.907
+        }
+      },
+      "worst_setup": {
+        "Data Path Delay": "15.243ns  (logic 4.810ns (31.556%)  route 10.433ns (68.444%))",
+        "Destination": "board_plane/accelerator/engine/pd/core/c_queue_reg_0_15_48_53/RAMA/WE",
+        "Source": "board_plane/accelerator/read0/a_next_reg[3]_replica/C"
+      }
+    },
+    {
+      "cdc_declares_all_timed": true,
+      "checks": {
+        "constant_clock": 0,
+        "generated_clocks": 0,
+        "latch_loops": 0,
+        "loops": 0,
+        "multiple_clock": 0,
+        "no_clock": 0,
+        "no_input_delay": 0,
+        "no_output_delay": 0,
+        "partial_input_delay": 0,
+        "partial_output_delay": 0,
+        "pulse_width_clock": 0,
+        "unconstrained_internal_endpoints": 0
+      },
+      "constrained_ns": 10,
+      "copy_gpio_warnings": 3,
+      "critical": [
+        "CRITICAL WARNING: [Route 35-39] The design did not meet timing requirements. Please run report_timing_summary for detailed reports."
+      ],
+      "design_state": "Routed",
+      "drc": {
+        "DPIP-1": {
+          "count": 6,
+          "severity": "Warning"
+        },
+        "DPOP-1": {
+          "count": 1,
+          "severity": "Warning"
+        },
+        "DPOP-2": {
+          "count": 195,
+          "severity": "Warning"
+        }
+      },
+      "main_clock": "clk_fpga_0  10.000      {0.000 5.000}  P           {ps/ps7/inst/PS7_i/FCLKCLK[0]}",
+      "measured_clock": false,
+      "methodology": {
+        "SYNTH-6": {
+          "count": 64,
+          "severity": "Warning"
+        }
+      },
+      "nonnegative_timing": false,
+      "resources": {
+        "Block RAM Tile": {
+          "available": 140,
+          "pct": 45.71,
+          "used": 64.0
+        },
+        "DSPs": {
+          "available": 220,
+          "pct": 89.09,
+          "used": 196.0
+        },
+        "Slice LUTs": {
+          "available": 53200,
+          "pct": 32.69,
+          "used": 17393.0
+        },
+        "Slice Registers": {
+          "available": 106400,
+          "pct": 11.05,
+          "used": 11760.0
+        }
+      },
+      "routed_nets": 39314,
+      "run": "r02",
+      "setup_hold_by_stage_ns": {
+        "placed": [
+          -0.549,
+          -0.129
+        ],
+        "routed": [
+          -0.954,
+          0.036
+        ],
+        "synth": [
+          -1.94,
+          0.037
+        ]
+      },
+      "sha256": {
+        "cdc.rpt": "5a04390b32ba8d153f465b36eeb1bd76e7fcfbbfee057a6ecf7023b4a65f6dfe",
+        "check_timing.rpt": "881929f756a4942feeed4f942a309c4d8fab4cc7e7b086ad95c8618643f45acd",
+        "clock_interaction.rpt": "9be5ce4292bfb7b79b06447aa13b771d67dd40a16c0cb638a4a86d0b9abcf634",
+        "clocks.rpt": "9ad6a13e9a3bd8a07da20b7dcbfbeba35dbdaab8624dfeeee070d800b22c262c",
+        "drc.rpt": "68311b54f84b775728f25841028d6f66b68b9268113d62293375861772c78b0e",
+        "methodology.rpt": "906f6c82a483bb2be15a008013f1734da39a4579532ca2bea59eeec09c8d1f83",
+        "metrics.tsv": "9f9f1dc26d3a46c51a51e3b390af3fc7dd7920935cee191985651068659165fe",
+        "route.rpt": "3cbe8f9ae9089aa9fba8e1c55ca0e9f86609f6fc474872d45e471b2dad3a6807",
+        "routed_paths.rpt": "f01cc024fa94bf5c6ec90a2f7a036914241d2b37ac9da1486399587fe285b2e2",
+        "routed_timing.rpt": "a839fa2f1f7a4706d0c4b0897e1440ffbbe536bd50f4c2a4ac5e76b54caca02f",
+        "routed_utilization.rpt": "4ce320307686a24ab38cd4082e8070ab35397976847c4a15f53ca0473d6f2ca6",
+        "vivado.log": "66c40a8f810a9642d5776005f6c737735d1b776668064a19180ee80efa2fcf6c"
+      },
+      "timing": {
+        "hold": {
+          "endpoints": 50052,
+          "failed": 0,
+          "total_negative_ns": 0.0,
+          "worst_ns": 0.036
+        },
+        "pulse_width": {
+          "endpoints": 12895,
+          "failed": 0,
+          "total_negative_ns": 0.0,
+          "worst_ns": 3.87
+        },
+        "setup": {
+          "endpoints": 50052,
+          "failed": 2216,
+          "total_negative_ns": -891.294,
+          "worst_ns": -0.954
+        }
+      },
+      "worst_setup": {
+        "Data Path Delay": "10.388ns  (logic 3.679ns (35.415%)  route 6.709ns (64.585%))",
+        "Destination": "board_plane/accelerator/engine/control/epoch_hi_q_reg[0]/CE",
+        "Source": "board_plane/accelerator/engine/pd/lane[1].reader/addr_reg[0]_replica/C"
+      }
+    },
+    {
+      "cdc_declares_all_timed": true,
+      "checks": {
+        "constant_clock": 0,
+        "generated_clocks": 0,
+        "latch_loops": 0,
+        "loops": 0,
+        "multiple_clock": 0,
+        "no_clock": 0,
+        "no_input_delay": 0,
+        "no_output_delay": 0,
+        "partial_input_delay": 0,
+        "partial_output_delay": 0,
+        "pulse_width_clock": 0,
+        "unconstrained_internal_endpoints": 0
+      },
+      "constrained_ns": 10,
+      "copy_gpio_warnings": 3,
+      "critical": [
+        "CRITICAL WARNING: [Route 35-39] The design did not meet timing requirements. Please run report_timing_summary for detailed reports."
+      ],
+      "design_state": "Routed",
+      "drc": {
+        "DPIP-1": {
+          "count": 6,
+          "severity": "Warning"
+        },
+        "DPOP-1": {
+          "count": 2,
+          "severity": "Warning"
+        },
+        "DPOP-2": {
+          "count": 195,
+          "severity": "Warning"
+        }
+      },
+      "main_clock": "clk_fpga_0  10.000      {0.000 5.000}  P           {ps/ps7/inst/PS7_i/FCLKCLK[0]}",
+      "measured_clock": false,
+      "methodology": {
+        "SYNTH-6": {
+          "count": 64,
+          "severity": "Warning"
+        }
+      },
+      "nonnegative_timing": false,
+      "resources": {
+        "Block RAM Tile": {
+          "available": 140,
+          "pct": 45.71,
+          "used": 64.0
+        },
+        "DSPs": {
+          "available": 220,
+          "pct": 89.09,
+          "used": 196.0
+        },
+        "Slice LUTs": {
+          "available": 53200,
+          "pct": 32.07,
+          "used": 17063.0
+        },
+        "Slice Registers": {
+          "available": 106400,
+          "pct": 11.09,
+          "used": 11803.0
+        }
+      },
+      "routed_nets": 38652,
+      "run": "r03",
+      "setup_hold_by_stage_ns": {
+        "placed": [
+          -0.02,
+          -0.091
+        ],
+        "routed": [
+          -0.198,
+          0.036
+        ],
+        "synth": [
+          -0.189,
+          0.037
+        ]
+      },
+      "sha256": {
+        "cdc.rpt": "695d4dff595fd9d351b33255311374684f3eedea661384355df2f26811c301ec",
+        "check_timing.rpt": "c3e3663fe73c5d661a35944d50291ab39289a105c5bfef2292189854ab97df5d",
+        "clock_interaction.rpt": "689ee08cf0f4f445647584ed433a6c54af66a89d195afff51b30fed0b98f8baa",
+        "clocks.rpt": "9be42b326ee57bb723a3581b47d651f5ceaf165fede5cce5e227d64c350bd37d",
+        "drc.rpt": "f22b4ee72478e12037d952b46229b224cb9e557375ed7a317c37f099b28af23b",
+        "methodology.rpt": "5248c7b6f0c6a4beb26be90adff69a7051c1c009a454c8ff34eee95250a38f12",
+        "metrics.tsv": "ed04531ad60861aa264144be4cd45556c6f4dca2ad3be8805a9dfba59dfdc164",
+        "route.rpt": "54f4ede455255bb0b6fbb025222bb67efa22dd86056f468ce82d39cc7235b157",
+        "routed_paths.rpt": "fb4f2940d843d38631b9bc2e4e106ef836165597e5bbdb0575d82bf3d6bf4379",
+        "routed_timing.rpt": "28008944783cf330e168a9a2bf30d93253b30679e281cec6ee4d51f36fac641f",
+        "routed_utilization.rpt": "b6e01a6d415d77fa095651ebc58cb07028de261d895b5950e7ae64369f3e7628",
+        "vivado.log": "8d0afc4e799fcd4f4452b5645bc6580002cb6d85106f2f5688c66645fdc4fc78"
+      },
+      "timing": {
+        "hold": {
+          "endpoints": 50134,
+          "failed": 0,
+          "total_negative_ns": 0.0,
+          "worst_ns": 0.036
+        },
+        "pulse_width": {
+          "endpoints": 12937,
+          "failed": 0,
+          "total_negative_ns": 0.0,
+          "worst_ns": 3.87
+        },
+        "setup": {
+          "endpoints": 50134,
+          "failed": 61,
+          "total_negative_ns": -4.769,
+          "worst_ns": -0.198
+        }
+      },
+      "worst_setup": {
+        "Data Path Delay": "9.600ns  (logic 2.028ns (21.125%)  route 7.572ns (78.875%))",
+        "Destination": "board_plane/accelerator/engine/pd/core/os_engine/standard_weights.array_inst/matrix_array.rows[2].cols[7].acc_reg[2][7]/CEP",
+        "Source": "board_plane/accelerator/engine/pd/core/n_q_reg[0]/C"
+      }
+    },
+    {
+      "cdc_declares_all_timed": true,
+      "checks": {
+        "constant_clock": 0,
+        "generated_clocks": 0,
+        "latch_loops": 0,
+        "loops": 0,
+        "multiple_clock": 0,
+        "no_clock": 0,
+        "no_input_delay": 0,
+        "no_output_delay": 0,
+        "partial_input_delay": 0,
+        "partial_output_delay": 0,
+        "pulse_width_clock": 0,
+        "unconstrained_internal_endpoints": 0
+      },
+      "constrained_ns": 10,
+      "copy_gpio_warnings": 0,
+      "critical": [],
+      "design_state": "Physopt postRoute",
+      "drc": {
+        "DPIP-1": {
+          "count": 6,
+          "severity": "Warning"
+        },
+        "DPOP-1": {
+          "count": 2,
+          "severity": "Warning"
+        },
+        "DPOP-2": {
+          "count": 195,
+          "severity": "Warning"
+        },
+        "PLBUFGOPT-1": {
+          "count": 1,
+          "severity": "Warning"
+        }
+      },
+      "main_clock": "clk_fpga_0  10.000      {0.000 5.000}  P           {ps/ps7/inst/PS7_i/FCLKCLK[0]}",
+      "measured_clock": false,
+      "methodology": {
+        "SYNTH-6": {
+          "count": 64,
+          "severity": "Warning"
+        }
+      },
+      "nonnegative_timing": true,
+      "resources": {
+        "Block RAM Tile": {
+          "available": 140,
+          "pct": 45.71,
+          "used": 64.0
+        },
+        "DSPs": {
+          "available": 220,
+          "pct": 89.09,
+          "used": 196.0
+        },
+        "Slice LUTs": {
+          "available": 53200,
+          "pct": 32.08,
+          "used": 17069.0
+        },
+        "Slice Registers": {
+          "available": 106400,
+          "pct": 11.09,
+          "used": 11803.0
+        }
+      },
+      "routed_nets": 38659,
+      "run": "r03/post",
+      "setup_hold_by_stage_ns": {
+        "input": [
+          -0.198,
+          0.036
+        ],
+        "routed": [
+          0.023,
+          0.036
+        ]
+      },
+      "sha256": {
+        "cdc.rpt": "7bc9dd9d5b12bd67234c224189de93b9e75ad2fb9d0444250f716c61e1a4f678",
+        "check_timing.rpt": "16ed5f42ec0a812c166d9acf1d59237cbfce812d2f36c01a4979a24d0f5aafe6",
+        "clock_interaction.rpt": "1b46dc49fd57560fa2bd410a8a43dda5a6aa0ebd28a4a23d04e72687290098da",
+        "clocks.rpt": "9b52c9678eaa6e47464b97366e77adc2e4fc9aca8ea6760e5f7258b05efbd64c",
+        "drc.rpt": "60bdacb5e234e717572f8ec8a1ee7cbac406a4e07cb2d0cd43dbdc18fb457d37",
+        "methodology.rpt": "c5df81e615b9b865e19d2398d2175b5065d168133ffe623da24235aaa7877532",
+        "metrics.tsv": "b5bdc815dd428eb18ae1d194a7ecfc59d80327a0fbf9f73b96ec9393c3771abb",
+        "route.rpt": "1f326d59995da2ba308705ba52d800c36cfe01e4f835e4a5be428f1d76cbc045",
+        "routed_paths.rpt": "a546c2e6444b12936143bad7e200743686eb2be75d3f86de082a240d871c4d5c",
+        "routed_timing.rpt": "61462f6d6c58e83b42b5e3a540dc3ea69fd090f3350e88cf9032f38cddbc92c4",
+        "routed_utilization.rpt": "3b129fa0b6fd30348bb8234144b1b6ffc435f6990ce020ddc35a67738fb3ef39",
+        "vivado.log": "28255ea2bed2b925aab2634f9080afc0620a08ed5743a43bd034c40c45c14c82"
+      },
+      "timing": {
+        "hold": {
+          "endpoints": 50134,
+          "failed": 0,
+          "total_negative_ns": 0.0,
+          "worst_ns": 0.036
+        },
+        "pulse_width": {
+          "endpoints": 12938,
+          "failed": 0,
+          "total_negative_ns": 0.0,
+          "worst_ns": 3.87
+        },
+        "setup": {
+          "endpoints": 50134,
+          "failed": 0,
+          "total_negative_ns": 0.0,
+          "worst_ns": 0.023
+        }
+      },
+      "worst_setup": {
+        "Data Path Delay": "9.370ns  (logic 2.028ns (21.643%)  route 7.342ns (78.357%))",
+        "Destination": "board_plane/accelerator/engine/pd/core/a_low/row_bank[11].mem_reg/ENARDEN",
+        "Source": "board_plane/accelerator/engine/pd/core/n_q_reg[0]/C"
+      }
+    }
+  ],
+  "selected": "r03/post",
+  "source": "47fd72099682c6cfcc4a463fc324d96367b7b10122ef350c0eef858a9b5ef784"
+}

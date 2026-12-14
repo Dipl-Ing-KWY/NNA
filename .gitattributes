@@ -106,3 +106,13 @@
 # Preserve exact Vivado input bytes for the board script used by the reviewed build.
 /scripts/build/mai_j3_bd.tcl -text
 /pl/rtl/control/matrix_w0_panel_read.sv text eol=lf
+
+# The independent hardware and regression receipts hash the checked-out bytes.
+# Pin only the existing CRLF inputs that would otherwise depend on core.autocrlf.
+/pl/rtl/compute/compute_engine_top.sv text eol=crlf
+/pl/rtl/compute/m8_pd_gemv.sv text eol=crlf
+/pl/rtl/compute/m8_prefill_decode_top.sv text eol=crlf
+/pl/tb/compute/tb_m8_pd_hp.sv text eol=crlf
+/docs/spec/implementation/M8_DUAL_HP_V03.md text eol=crlf
+/scripts/verification/run_m8_prefill_decode.py text eol=crlf
+/scripts/verification/run_m8_pd_hp.py text eol=crlf
