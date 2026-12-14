@@ -1,0 +1,386 @@
+{
+  "aggregate": {
+    "asr_only_speedup_needed_for_2x_range": [
+      5.21,
+      7.047
+    ],
+    "first_transcript_identical": true,
+    "first_transcript_sha256": "a95113b21fc6c04f025808eeb63cfe495deb9429fa3de9c9969009f062ad1eaa",
+    "mean_asr_rtf": 1.494,
+    "mean_complete_loop_ms": 25666.333,
+    "mean_net_saving_ms": 5126.033,
+    "reloads": 0,
+    "succeeded_and_free": 15,
+    "ttl_tasks_submitted": 15
+  },
+  "deployable": false,
+  "format": "nna.j2.cpu_receipts.v1",
+  "historical_profile": {
+    "dynamic_quantize_matmul_us": 2197195,
+    "git_blob_sha256": "a0490fc241ebb6cfb1d7467fc4bb9e41bcfdef352e0baff370b14ff70a792144",
+    "kernel_us": 10657438,
+    "same_workload": false,
+    "use": "context only; not a paired speedup baseline"
+  },
+  "read_only": true,
+  "recording": {
+    "bits_per_sample": 32,
+    "block_align": 4,
+    "channels": 1,
+    "duration_ms": 10380.0,
+    "format_tag": 3,
+    "frames": 166080,
+    "path": "D:\\Github_Project\\ASR_Accelerator\\build\\host\\p1_004_board_overlay\\bundle\\audio\\10026684690566417990.wav",
+    "rate_hz": 16000,
+    "sha256": "a72c0b59fdba80850552af7991de07f9f4940846d2d70f0890eeb153c40f164b"
+  },
+  "result": "PASS_WITH_SCOPE_LIMITS",
+  "runtime": {
+    "allowed_cpus": "0-1",
+    "asr_model_sha256": "68c9c943840f7d9cf3e8a4970ba50f404feb5277f611fa82b7e72267786fa84a",
+    "bee_stream_sha256": "0b61a318af8fe43d65ba983f7859a0d10f374ac098cb325a8772c638d8df395e",
+    "intra_threads": 2,
+    "pid": 1771,
+    "provider": "CPU",
+    "tts_model_sha256": "74ab713ba7c6d5e8b0b690a85d468c8fe7a4bc531759dbada9a47ced6007af71"
+  },
+  "scope_notes": [
+    "Connection setup, ASR span, TTS synthesis and post-TTS readback verification are separate fields.",
+    "No transcript, model, waveform, payload or task ID is copied into this output.",
+    "Trace state records have no timestamps; succeeded/free and TTL declaration are checked, and worker event interval is separately checked against 15 s.",
+    "Historical CPU-only evidence is read from existing artifacts; this script does not invoke board access or inference."
+  ],
+  "sessions": [
+    {
+      "asr_windows": [
+        {
+          "action": "observe",
+          "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "sample_offset": 0,
+          "samples": 57600,
+          "source_sha256": "2fbf2666fbab91f6751bba50eba430c44582f0a1dae8a25504f6cbeaee500e73",
+          "worker_ms": 4617.182
+        },
+        {
+          "action": "observe",
+          "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "sample_offset": 57600,
+          "samples": 57600,
+          "source_sha256": "8cf3c163a6e8a9ab6d24023b930041c18ae05976476b8619cb7259d11a7b2fbb",
+          "worker_ms": 5430.783
+        },
+        {
+          "action": "reobserve",
+          "output_sha256": "a95113b21fc6c04f025808eeb63cfe495deb9429fa3de9c9969009f062ad1eaa",
+          "sample_offset": 115200,
+          "samples": 50880,
+          "source_sha256": "a72c0b59fdba80850552af7991de07f9f4940846d2d70f0890eeb153c40f164b",
+          "worker_ms": 5420.572
+        }
+      ],
+      "evidence_sha256": {
+        "events.jsonl": "d4daa4d758230138369b7c65df03f4e15007ded32d2b2ddb16fa11bf4ca0c78a",
+        "result.json": "656abfbe14eed1a9c3286e8ea5b21e46f318f3f6d61b6a2f53472a7ddde09fe7",
+        "trace.jsonl": "739b475f13f05c5c045ebce1b7d80ebf0ce7519a89faa95771e29449910aae67"
+      },
+      "first_transcript_sha256": "a95113b21fc6c04f025808eeb63cfe495deb9429fa3de9c9969009f062ad1eaa",
+      "paired_math": {
+        "asr_rtf": 1.496,
+        "asr_speedup_needed_for_2x_total_with_other_time_fixed": 5.46,
+        "audio_ms": 10380.0,
+        "max_total_speedup_if_asr_instantaneous": 2.578,
+        "net_saving_vs_audio_ms": 5152.545
+      },
+      "path": "live1/session-1",
+      "quality": {
+        "first_cer": 0.0,
+        "first_exact": true,
+        "readback_cer": 0.7,
+        "readback_exact": false,
+        "readback_text_sha256": "b4223302db0cb6fefbef4505a1846c1c2bda44e260956db31e47a5615e161c32"
+      },
+      "sid": 1,
+      "tasks": {
+        "receipts": [
+          {
+            "resource": "free",
+            "terminal": "succeeded",
+            "ttl_ms": 15000,
+            "worker_interval_ms": 4625.046
+          },
+          {
+            "resource": "free",
+            "terminal": "succeeded",
+            "ttl_ms": 15000,
+            "worker_interval_ms": 5435.476
+          },
+          {
+            "resource": "free",
+            "terminal": "succeeded",
+            "ttl_ms": 15000,
+            "worker_interval_ms": 5425.161
+          },
+          {
+            "resource": "free",
+            "terminal": "succeeded",
+            "ttl_ms": 15000,
+            "worker_interval_ms": 2.238
+          },
+          {
+            "resource": "free",
+            "terminal": "succeeded",
+            "ttl_ms": 15000,
+            "worker_interval_ms": 2875.49
+          }
+        ],
+        "reloads": 0,
+        "submitted": 5,
+        "succeeded_and_free": 5,
+        "ttl_ms": 15000
+      },
+      "timing_ms": {
+        "asr_span": 15532.545,
+        "complete_loop": 25375.0,
+        "connection_setup": 485.0,
+        "outside_asr_span": 9842.455,
+        "readback_event": 2875.49,
+        "readback_nested_worker": 2860.087,
+        "reuse_event": 2.238,
+        "tts_event": 6862.746,
+        "tts_nested_worker": 6860.841
+      },
+      "verified_summary": {
+        "asr_ms": 15532.5,
+        "elapsed_ms": 25375,
+        "tasks": 5
+      },
+      "window_ms": 3600
+    },
+    {
+      "asr_windows": [
+        {
+          "action": "observe",
+          "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "sample_offset": 0,
+          "samples": 83200,
+          "source_sha256": "47cddd9111108091ecd2f3c1d0412ccb0adb3711733740ba8c909acbe3ae3206",
+          "worker_ms": 6411.706
+        },
+        {
+          "action": "reobserve",
+          "output_sha256": "a95113b21fc6c04f025808eeb63cfe495deb9429fa3de9c9969009f062ad1eaa",
+          "sample_offset": 83200,
+          "samples": 82880,
+          "source_sha256": "a72c0b59fdba80850552af7991de07f9f4940846d2d70f0890eeb153c40f164b",
+          "worker_ms": 9020.389
+        }
+      ],
+      "evidence_sha256": {
+        "events.jsonl": "c33a91fc103fd9643dde293fccb6589196b93a365673d3a6cdc52b222ffbf40c",
+        "result.json": "84dcd4dcfd56e6afd4263527eee25097cb07aa73caaae3917ac36aa824a90293",
+        "trace.jsonl": "dd34396093eb34f8afa91454a0250c17b2089a10fe58c1040aaf341105a687da"
+      },
+      "first_transcript_sha256": "a95113b21fc6c04f025808eeb63cfe495deb9429fa3de9c9969009f062ad1eaa",
+      "paired_math": {
+        "asr_rtf": 1.489,
+        "asr_speedup_needed_for_2x_total_with_other_time_fixed": 7.047,
+        "audio_ms": 10380.0,
+        "max_total_speedup_if_asr_instantaneous": 2.396,
+        "net_saving_vs_audio_ms": 5079.174
+      },
+      "path": "live1/session-2",
+      "quality": {
+        "first_cer": 0.0,
+        "first_exact": true,
+        "readback_cer": 0.3,
+        "readback_exact": false,
+        "readback_text_sha256": "317600f5fae79685c510a7ac8d1b1079fd5f52211c1a6f9c85f55d11230c7c9c"
+      },
+      "sid": 2,
+      "tasks": {
+        "receipts": [
+          {
+            "resource": "free",
+            "terminal": "succeeded",
+            "ttl_ms": 15000,
+            "worker_interval_ms": 6415.183
+          },
+          {
+            "resource": "free",
+            "terminal": "succeeded",
+            "ttl_ms": 15000,
+            "worker_interval_ms": 9024.129
+          },
+          {
+            "resource": "free",
+            "terminal": "succeeded",
+            "ttl_ms": 15000,
+            "worker_interval_ms": 1.575
+          },
+          {
+            "resource": "free",
+            "terminal": "succeeded",
+            "ttl_ms": 15000,
+            "worker_interval_ms": 3707.47
+          }
+        ],
+        "reloads": 0,
+        "submitted": 4,
+        "succeeded_and_free": 4,
+        "ttl_ms": 15000
+      },
+      "timing_ms": {
+        "asr_span": 15459.174,
+        "complete_loop": 26531.0,
+        "connection_setup": 453.0,
+        "outside_asr_span": 11071.826,
+        "readback_event": 3707.47,
+        "readback_nested_worker": 3704.053,
+        "reuse_event": 1.575,
+        "tts_event": 7283.051,
+        "tts_nested_worker": 7271.973
+      },
+      "verified_summary": {
+        "asr_ms": 15459.2,
+        "elapsed_ms": 26531,
+        "tasks": 4
+      },
+      "window_ms": 5200
+    },
+    {
+      "asr_windows": [
+        {
+          "action": "observe",
+          "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "sample_offset": 0,
+          "samples": 44800,
+          "source_sha256": "21a9ce5abb24cbf66d6ae9ae68680e736274f05c824084013cac6daaa61019e6",
+          "worker_ms": 3659.142
+        },
+        {
+          "action": "observe",
+          "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "sample_offset": 44800,
+          "samples": 44800,
+          "source_sha256": "f04900001fb29d58bbe1eb5c48745794f2b7c9f66bdb79d75120dcdf29250482",
+          "worker_ms": 3642.463
+        },
+        {
+          "action": "observe",
+          "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "sample_offset": 89600,
+          "samples": 44800,
+          "source_sha256": "3d24a78644f5c9803a19876753196b9a16a55ea116abe627a5f5a37eb3d95d1c",
+          "worker_ms": 3639.047
+        },
+        {
+          "action": "reobserve",
+          "output_sha256": "a95113b21fc6c04f025808eeb63cfe495deb9429fa3de9c9969009f062ad1eaa",
+          "sample_offset": 134400,
+          "samples": 31680,
+          "source_sha256": "a72c0b59fdba80850552af7991de07f9f4940846d2d70f0890eeb153c40f164b",
+          "worker_ms": 4495.795
+        }
+      ],
+      "evidence_sha256": {
+        "events.jsonl": "b61b7d78f312f0f64eca0e81fa4b041f6ffe5bd37412c4c3cf35842b2d43a2c3",
+        "result.json": "3af6df63186ddaf14b5074865acae0840559eb1b122750cbe433e2b8ab59ee5d",
+        "trace.jsonl": "3a3fa805b7ca40cb55ff0af5289162aa9f2953ff2a103b7729e3fadc43107648"
+      },
+      "first_transcript_sha256": "a95113b21fc6c04f025808eeb63cfe495deb9429fa3de9c9969009f062ad1eaa",
+      "paired_math": {
+        "asr_rtf": 1.496,
+        "asr_speedup_needed_for_2x_total_with_other_time_fixed": 5.21,
+        "audio_ms": 10380.0,
+        "max_total_speedup_if_asr_instantaneous": 2.623,
+        "net_saving_vs_audio_ms": 5146.381
+      },
+      "path": "recovered/session-1",
+      "quality": {
+        "first_cer": 0.0,
+        "first_exact": true,
+        "readback_cer": 0.3,
+        "readback_exact": false,
+        "readback_text_sha256": "b602e4c4c518cbc2f0cbbf53af0ae3acb560283a66ba160b8e6ee2ab8c3edfd1"
+      },
+      "sid": 9,
+      "tasks": {
+        "receipts": [
+          {
+            "resource": "free",
+            "terminal": "succeeded",
+            "ttl_ms": 15000,
+            "worker_interval_ms": 3669.634
+          },
+          {
+            "resource": "free",
+            "terminal": "succeeded",
+            "ttl_ms": 15000,
+            "worker_interval_ms": 3646.789
+          },
+          {
+            "resource": "free",
+            "terminal": "succeeded",
+            "ttl_ms": 15000,
+            "worker_interval_ms": 3643.687
+          },
+          {
+            "resource": "free",
+            "terminal": "succeeded",
+            "ttl_ms": 15000,
+            "worker_interval_ms": 4501.743
+          },
+          {
+            "resource": "free",
+            "terminal": "succeeded",
+            "ttl_ms": 15000,
+            "worker_interval_ms": 2.27
+          },
+          {
+            "resource": "free",
+            "terminal": "succeeded",
+            "ttl_ms": 15000,
+            "worker_interval_ms": 2855.859
+          }
+        ],
+        "reloads": 0,
+        "submitted": 6,
+        "succeeded_and_free": 6,
+        "ttl_ms": 15000
+      },
+      "timing_ms": {
+        "asr_span": 15526.381,
+        "complete_loop": 25093.0,
+        "connection_setup": 438.0,
+        "outside_asr_span": 9566.619,
+        "readback_event": 2855.859,
+        "readback_nested_worker": 2851.339,
+        "reuse_event": 2.27,
+        "tts_event": 6617.328,
+        "tts_nested_worker": 6615.599
+      },
+      "verified_summary": {
+        "asr_ms": 15526.4,
+        "elapsed_ms": 25093,
+        "tasks": 6
+      },
+      "window_ms": 2800
+    }
+  ],
+  "single1_comparison": {
+    "asr_tasks": 6,
+    "first_asr_e2e_ms": 32977.537,
+    "first_tts_e2e_ms": 35434.258,
+    "path": "D:\\Github_Project\\Bienenstock-J2\\build\\drivers\\lan-image-01\\speech-01\\single1\\events.jsonl",
+    "sha256": "d1ab7747e3d47319ac84db0a7b1f5dff2c1e6eed6ec612a4a564ebe4052c4a70",
+    "steady_asr_e2e_ms": 15380.995,
+    "steady_tts_e2e_ms": 6565.307,
+    "transcript_sha256": "a95113b21fc6c04f025808eeb63cfe495deb9429fa3de9c9969009f062ad1eaa",
+    "tts_tasks": 6
+  },
+  "verified_summary_sha256": "5da1e6497e618a4024ed89bf16e776f67e37fc39bfea39314715a2968fef0940",
+  "workload": {
+    "path": "D:\\Github_Project\\Bienenstock-J2-Link\\docs\\j2\\link\\workload.json",
+    "sha256": "344f0fd162a0a8b0f6e9db1b4778388ea08d668ab8f146047ba929ebd6a7eca3"
+  }
+}
