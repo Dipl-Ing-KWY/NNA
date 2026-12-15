@@ -1,0 +1,230 @@
+{
+  "E1_sha256": "c779346e362e149c01820a992337eef5ee2df62cf8bcb2b446de3d890d64b62d",
+  "authorized": false,
+  "baseline": "6df0d1bd071f91e78c3b97c27b5f0234eefeca17",
+  "bitstream": {
+    "bytes": 4045692,
+    "path": "artifacts/local/J4/N3/navigator_mai_n3.bit",
+    "sha256": "23b50a304f5cd9cda123835861116c7b81b42b001cf5f6a6e49e8d25c14f68cb"
+  },
+  "board_tested": false,
+  "candidate_build_id": "0x4a340301",
+  "configuration": {
+    "bytes": 4045564,
+    "design": "navigator_mai_n3;UserID=0XFFFFFFFF;Version=2025.2;SW_CRC=3c1aeebf",
+    "device": "7z020clg400",
+    "payload_sha256": "433c093260e6714a7fd86faf7deb73301939e0ca3bf76cdd560dc127ba3fd49e"
+  },
+  "contract": "MAI v2 2.0.0-j1.3+E1",
+  "deployable": false,
+  "device": {
+    "base": "0x43c00000",
+    "candidate_build_id": "0x4a340301",
+    "clock": "FCLK0 shared GP0 converter, HP0, HP2 and PL; sync release ps_reset/peripheral_aresetn. No independent clock monitor.",
+    "clock_hz_design": 100000000,
+    "compatible_candidate": "nna,mai-v2-j3",
+    "gate": "External platform proof sideband, no automatic ARM or visibility acknowledgement. Endpoint must stay disabled without externally verified evidence.",
+    "irq": {
+      "dt_interrupts": [
+        0,
+        31,
+        4
+      ],
+      "intid": 63,
+      "level": "high",
+      "pin": "IRQ_F2P[2]"
+    },
+    "memory": {
+      "coherent": false,
+      "dma_address_bits": 32,
+      "dma_pool_assigned": false,
+      "exclusive_pool": null,
+      "hp0": "AXI3 64-bit A + odd B stripes + C write",
+      "hp2": "AXI3 64-bit even B stripes, read only",
+      "hp_read_id": 0,
+      "stripe_bytes": 512
+    },
+    "mmio": "PS M_AXI_GP0 AXI3 -> AXI4-Lite LE32, aligned full words only. PL decodes a 4096-byte window. No CPU-side deadline inferred.",
+    "part": "xc7z020clg400-2",
+    "size_bytes": 4096,
+    "status": "disabled",
+    "sync_guard": true
+  },
+  "drc_warnings": {
+    "DPIP-1": 6,
+    "DPOP-1": 2,
+    "DPOP-2": 195
+  },
+  "flow": "Vivado 2025.2",
+  "hardware_executed": false,
+  "hold": [
+    "Bound PS7 through GP0 converter request and response independently of FCLK0 before first MMIO.",
+    "Require external cold epoch, isolation, clocks, reset, quiescence and both HP grants before arm.",
+    "Independent same-key downstream DMA retirement and CPU PoC witness before op9 absent. Do not release unproven mappings.",
+    "GIC synchronization and streaming cache lifecycle including E1 remain Linux responsibilities. No IRQ inferred from EMIO.",
+    "Exact new bit, XSA, DT, kernel, driver, runtime and boot pairing plus review required."
+  ],
+  "hwh_sha256": "c208b9498f25d6d1a6b070d3a41a819a73ec72512e1772793c4cad6ceb87b8c8",
+  "interface_sha256": "b48d7b83e01b8fde89bce52484bea50e0e8e1f6135bad4859890d103a48b2e96",
+  "linux_candidate": null,
+  "packaging_script": {
+    "bytes": 8925,
+    "path": "scripts/build/publish_mai_n3.py",
+    "sha256": "ec2c7ebd27d674a0137d01b2cba90b0b439502286248c74f1bfcf932ba9759f7"
+  },
+  "paired_scope": "offline PL pair only; not a Linux boot pair and not authorization",
+  "physical_build": {
+    "bytes": 8069,
+    "path": "build/j3/n3b/hardware.json",
+    "sha256": "a432086bc2627a8cbc70c4cf99b719c4af3ef052c7bdcda76eefef33ac2f3f9c"
+  },
+  "physical_evidence": {
+    "cdc.rpt": {
+      "bytes": 847,
+      "path": "build/j3/n3b/cdc.rpt",
+      "sha256": "173781b57d4625468a36fdb05510af17597a398d581944a608030fade170036a"
+    },
+    "check_timing.rpt": {
+      "bytes": 3208,
+      "path": "build/j3/n3b/check_timing.rpt",
+      "sha256": "c8a6d62c90bf57c3b90ef67bb063932b88e617654fe1814a2e6c0163d67d8bde"
+    },
+    "clocks.rpt": {
+      "bytes": 1547,
+      "path": "build/j3/n3b/clocks.rpt",
+      "sha256": "ad4f5067b7fbb96753a04495990c138e336ba171920e576da7091892e378e5bb"
+    },
+    "drc.rpt": {
+      "bytes": 189726,
+      "path": "build/j3/n3b/drc.rpt",
+      "sha256": "350f8117490feb067792644eb22d987eaeabdcaa46fe24bff28eb66bcb219c0a"
+    },
+    "methodology.rpt": {
+      "bytes": 19240,
+      "path": "build/j3/n3b/methodology.rpt",
+      "sha256": "f27a0e5408a3e416acc44b56282069adc8f0867fbc09376450d057a297858aa9"
+    },
+    "route.rpt": {
+      "bytes": 651,
+      "path": "build/j3/n3b/route.rpt",
+      "sha256": "52f5f837f538304958b9bc3762c26f41dbc0b5c5e5460932637ebbc0de949695"
+    },
+    "routed.dcp": {
+      "bytes": 40386378,
+      "path": "build/j3/n3b/routed.dcp",
+      "sha256": "f1eff891efce4d7cc483a60392b19f2f5c0a2590713ca244584bbfa417796958"
+    },
+    "routed_timing.rpt": {
+      "bytes": 36495,
+      "path": "build/j3/n3b/routed_timing.rpt",
+      "sha256": "37741a69166233d17412f4dcf0ee602c1e8215d9c74bee82a54ad72fd18970ce"
+    },
+    "routed_utilization.rpt": {
+      "bytes": 11360,
+      "path": "build/j3/n3b/routed_utilization.rpt",
+      "sha256": "a1e44ea40941196b4a7099287978499a90f21d3b0b6b60dbd9c0886fb28d966f"
+    }
+  },
+  "production_build_allowlist": [],
+  "ps7_init_sha256": {
+    "ps7_init.c": "773475d7c3f4e327117e70d346288998369dea981ca29babe484a586c598f5c4",
+    "ps7_init.h": "1fc74822d0c605f12fb461ad6bcbac74b880ebefce2a12e8d03f0afc6106ffa2",
+    "ps7_init.html": "6da2d110321d878ba183164c2eb4d96a8a5041b27a875e832ba8246f6fa513c0",
+    "ps7_init.tcl": "1e1ba39cb2c349dafde42d80c96bd63676aa304dfb8a38b2bb7eba55ca3cdcb4",
+    "ps7_init_gpl.c": "9dfeb840b698f303abf31810f4bfbe49fbf5e36c90438891d4e159fc67c32ddf",
+    "ps7_init_gpl.h": "955a8c3af81d7dd6773a5d1b2ea34e4ff80cc649a0cd947ab54c008fe801aef0"
+  },
+  "ps_preview": {
+    "bytes": 3571,
+    "path": "reports/J4/20261215-board/ps-preview.json",
+    "sha256": "91f9853e2504622725a8bf1038bf12bf62c252237c8f86fa5b5b65615d34f4d9"
+  },
+  "resources": {
+    "Block RAM Tile": {
+      "available": 140,
+      "used": 64.0
+    },
+    "DSPs": {
+      "available": 220,
+      "used": 196.0
+    },
+    "Slice LUTs": {
+      "available": 53200,
+      "used": 17486.0
+    },
+    "Slice Registers": {
+      "available": 106400,
+      "used": 12811.0
+    }
+  },
+  "route": ".",
+  "routed_nets": 39901,
+  "schema_sha256": "6e51f022120b61be2044249f14acee0cc038e6c24c20419bde768ce03b4d388e",
+  "scope": "Constrained endpoints only. No timing guarantee for asynchronous or excluded paths.",
+  "source_sha256": {
+    "contracts/mai_v2_j13/generated/mai_v2_pkg.sv": "11091fc80afef96f9550a59f6e41cf91da0af831902b8e6c87e11a30c269d35e",
+    "pl/rtl/compute/compute_engine_top.sv": "d52c14034f077771780d22772e3bd2b9d8f8ef801989fa9f0c605b76de73e3f7",
+    "pl/rtl/compute/m8_pd_gemv.sv": "5a6c5b6b69ce433800b956051ff735315615b68c00a28b9f01b2c6e668b9ef4b",
+    "pl/rtl/compute/m8_prefill_decode_top.sv": "24841e9e3a066e725741cce54b13ea95166d1fecaad5219c2093a78605dffb4a",
+    "pl/rtl/compute/systolic_array.sv": "ebb44bb184aa349969ba95ad5e13ddb3922199812eab0ee889a814c49c0a6eae",
+    "pl/rtl/control/mai_j2_mmio.sv": "bebcca204f5cfd5a80504f271fe5e31905eddd022b3c93f05f767a5442310482",
+    "pl/rtl/control/matrix_w0_panel_read.sv": "ab2c19400e93708500be200460526630526e7fabe37f42bb4e277ea7a4854f64",
+    "pl/rtl/dataflow/m7_a_panel_cache.sv": "d8d27f0324636b54e6578ffe46d61405f5d89188b3c88d70b06f55aa29c9efc5",
+    "pl/rtl/dataflow/mai_j2_bus_watch.sv": "14bff69790e7ecd4b9665357872ddb065e16e568c97b931d446d209c76d204a6",
+    "pl/rtl/dataflow/mai_j2_mm2s.sv": "bc571f8cdeac38a0b8f10746b17bc1421880cc7fb321208652f6bacc732ba214",
+    "pl/rtl/dataflow/mai_j2_writer.sv": "f4fa7c46e70e6cae97d35bce84f366d84824deae062c9e6e00dfed61f528c37d",
+    "pl/rtl/integration/m8_pd_hp_top.sv": "7620025ef7f3b6229ca8eb7a90e216d5e8a0579b6b6543d4a35f552879776d9b",
+    "pl/rtl/integration/mai_j2_fenced_top.sv": "576afb9a6fb3b69da5383ccd5456d99d06db6080eba1ace02f8e716800b84645",
+    "pl/rtl/integration/mai_j2_top.sv": "3ab361cfd4d8020737f974e689660c4f4124efabb1beb13de27c62fa157cfaae",
+    "pl/rtl/integration/mai_n3_observer.sv": "548e896680bfb665db70b024849be4c98471c33539737244095e7f95d1958a99",
+    "pl/rtl/integration/mai_n3_plane.sv": "e408a614dfd0d3b6176d2cb9310c8ce182317a60833e2f8de357ea7de093cdc6",
+    "pl/rtl/integration/mai_n3_platform.sv": "bfe47b8b8f9350c93b34d05a795b88e98e3871bea932b8f6fed4eb57116f647f",
+    "pl/rtl/integration/navigator_mai_n3.sv": "062baa8b15d1943ec513f8a53ea75130ca0b05fbe45a0fd3f2327c9cd8171208",
+    "reports/J4/20261215-board/platform-contract.json": "b48d7b83e01b8fde89bce52484bea50e0e8e1f6135bad4859890d103a48b2e96",
+    "scripts/build/build_navigator_mai_n3.tcl": "68fb5aa6c8d541bc21590f7850999879740d8cce6aab1600d94ebf35988353f1",
+    "scripts/build/export_mai_n3.tcl": "6bc25d06dbcd013507a1af920343c1547462e5b1d24fe95710886723105a6e79",
+    "scripts/build/mai_n3_bd.tcl": "9af5b52cfed526d08267f9dcb3a22206b60337fad87e2fde01df4ea1ccaf9e12",
+    "scripts/build/package_mai_j3.py": "f984f1166bf40d57c740d3298108079ff66d7bbae312b96687eadb0f2a95d9b7",
+    "scripts/build/package_mai_n3.py": "8676044e19826b6db357a260b3f367bfd13bf6146ed0e15eb5bd57defad1300c",
+    "scripts/build/refine_mai_n3.tcl": "63f8168068c82f478346f91b27eaeeb1776c728bd8b83d7ff074aaf62c5b6c40",
+    "scripts/build/run_mai_j3.py": "81973e1e1e37ebabaa995ba433083ba789e51da2ec491a6c9eb84a08112673c6",
+    "tests/dma/board/w3_standalone/diag/ps_props.tcl": "6eccff0515a271da60b86ad3a5d9d8bc7db724082b4c88105c5ae289aa063bbd"
+  },
+  "stage": "N3",
+  "stages": {
+    "placed": {
+      "whs_ns": -0.123,
+      "wns_ns": 0.237
+    },
+    "routed": {
+      "whs_ns": 0.036,
+      "wns_ns": 0.193
+    },
+    "synth": {
+      "whs_ns": 0.037,
+      "wns_ns": -0.078
+    }
+  },
+  "status": "HOLD",
+  "synthesis_bindings": {
+    "G0_SYNC_GUARD": "1'b1",
+    "GUARDED_BUILD_ID": "1244922625",
+    "STAGED_W0": "1'b1"
+  },
+  "timing": {
+    "whs_endpoints": 53033,
+    "whs_ns": 0.036,
+    "wns_endpoints": 53033,
+    "wns_ns": 0.193,
+    "wpws_endpoints": 13945,
+    "wpws_ns": 3.87
+  },
+  "user_accepted": false,
+  "version": "NNA-J4-N3-OBS1",
+  "vivado_critical_warnings": [],
+  "xsa": {
+    "bytes": 1020456,
+    "path": "artifacts/local/J4/N3/navigator_mai_n3.xsa",
+    "sha256": "9c43f833df09479e5e5335d68fba99220a40f73fef2fd2ddad6e006b740815e6"
+  }
+}

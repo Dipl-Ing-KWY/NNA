@@ -1,0 +1,40 @@
+{
+  "build_id": "0x4a340301",
+  "contract_sha256": "b48d7b83e01b8fde89bce52484bea50e0e8e1f6135bad4859890d103a48b2e96",
+  "deployable": false,
+  "edge_log": "91a5b81e03b973b90d1255b8f1c590a48ae8d41328270aa76a025dafb091aac1",
+  "edge_trace": "96039eb80c992834031e7fe1c69169ed68e95650ad01de56a7d40c3b0db4202e",
+  "followup": "Use 328939de as found in module-driver-05 and fit-05. Reverify if peer code changes. Hold on all grants.",
+  "frames_log": "664c7018412c9d2bdc0648048e26c49a56574388177831dcfbf0095f4d8fdeb5",
+  "hardware_executed": false,
+  "hardware_manifest_sha256": "e77ad017bd9c029008dc0d138aa3bb0f68fadc48072927b3b4bc5a3f1033dd55",
+  "inputs": {
+    "build/n3-observer/edge04/check.json": "8bc803240b888d56ad899d89b4843ddf032e868914d83491ba3c5f1f0778eedf",
+    "build/n3-observer/frames06/check.json": "cabe14ee452620a249455ca2b3c03f3c32a8b1ed9e3d3b295daba73532fa11ec",
+    "build/n3-observer/obs07/peer.json": "667ceaa3d0f70ece241654d35d3db2a5e47d257337646b3f65fb0d803d59ec8b"
+  },
+  "patch_applied": false,
+  "peer": {
+    "bee_board.c": "328939de6e8c175fe6259984e91e0adcc944035dce3d4c4f73d264616b7021c0",
+    "bee_board.h": "280ba274209c46e1c3844d9da5a1158aba080278cabd5340366d93f7de1e8fce",
+    "bee_board_private.h": "81174ec7da6c936e17a163d2d803d09e2983a844c2213153103b5d5f145cb004"
+  },
+  "reply_to": "8cfe401340a9e9c890ffc9ef0b8faf4316ae71cdc0c797be0f6350d3914adb0f",
+  "scope": "Exact unmodified Bee C, host-width transport only. No kernel/grants/physical hardware.",
+  "status": "HOLD",
+  "trials": {
+    "capture": [
+      38,
+      38
+    ],
+    "first_read_offsets": [
+      84,
+      84
+    ],
+    "legacy": [
+      126,
+      126
+    ]
+  },
+  "user_accepted": false
+}

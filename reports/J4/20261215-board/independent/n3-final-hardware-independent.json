@@ -1,0 +1,410 @@
+{
+  "baseline": "6df0d1bd071f91e78c3b97c27b5f0234eefeca17",
+  "criteria_sha256": "60e729b7d9dfbd4e89a8640daffcc29412ecad87304f79032253a051d243f277",
+  "frames": {
+    "status": "PASS_HOST_FORMAT_ONLY",
+    "source_sha256": {
+      "bee_board.c": "328939de6e8c175fe6259984e91e0adcc944035dce3d4c4f73d264616b7021c0",
+      "bee_board.h": "280ba274209c46e1c3844d9da5a1158aba080278cabd5340366d93f7de1e8fce",
+      "bee_board_private.h": "81174ec7da6c936e17a163d2d803d09e2983a844c2213153103b5d5f145cb004"
+    },
+    "frames": {
+      "rows": 126,
+      "success": 126,
+      "log_sha256": "664c7018412c9d2bdc0648048e26c49a56574388177831dcfbf0095f4d8fdeb5"
+    },
+    "reader": {
+      "rows": 38,
+      "success": 38,
+      "log_sha256": "389157e88d723c2cef04ddeb883546e2c1dd592368950e1fd6ee368dc4b29118"
+    },
+    "hardware_executed": false,
+    "review_only": false,
+    "disposition": "HOLD"
+  },
+  "edge_replay": {
+    "status": "PASS_REPLAY_ACCOUNTING",
+    "rows": 84,
+    "success": 84,
+    "failures": 0,
+    "first_failure": null,
+    "trace_sha256": "96039eb80c992834031e7fe1c69169ed68e95650ad01de56a7d40c3b0db4202e",
+    "peer": {
+      "bee_board.c": "328939de6e8c175fe6259984e91e0adcc944035dce3d4c4f73d264616b7021c0",
+      "bee_board.h": "280ba274209c46e1c3844d9da5a1158aba080278cabd5340366d93f7de1e8fce",
+      "bee_board_private.h": "81174ec7da6c936e17a163d2d803d09e2983a844c2213153103b5d5f145cb004"
+    },
+    "review_only": false,
+    "transitions": [
+      {
+        "tx": 360,
+        "op": 8,
+        "seen_before_toggle": 0,
+        "first_sample": "002f0000",
+        "distinct_phase_samples": [
+          "002f0000",
+          "00310000"
+        ],
+        "final_sample": "00310000"
+      },
+      {
+        "tx": 363,
+        "op": 8,
+        "seen_before_toggle": 1,
+        "first_sample": "00310000",
+        "distinct_phase_samples": [
+          "00310000",
+          "80300000",
+          "c0310000"
+        ],
+        "final_sample": "c0310000"
+      },
+      {
+        "tx": 821,
+        "op": 9,
+        "seen_before_toggle": 1,
+        "first_sample": "d02f0000",
+        "distinct_phase_samples": [
+          "d02f0000",
+          "d0330000"
+        ],
+        "final_sample": "d0330000"
+      },
+      {
+        "tx": 824,
+        "op": 9,
+        "seen_before_toggle": 0,
+        "first_sample": "d0330000",
+        "distinct_phase_samples": [
+          "d0330000",
+          "50320000",
+          "40330000",
+          "48330000"
+        ],
+        "final_sample": "48330000"
+      },
+      {
+        "tx": 1969,
+        "op": 9,
+        "seen_before_toggle": 0,
+        "first_sample": "502f0000",
+        "distinct_phase_samples": [
+          "502f0000",
+          "50330000"
+        ],
+        "final_sample": "50330000"
+      },
+      {
+        "tx": 1972,
+        "op": 9,
+        "seen_before_toggle": 1,
+        "first_sample": "50330000",
+        "distinct_phase_samples": [
+          "50330000",
+          "d0320000",
+          "c0330000",
+          "c8330000"
+        ],
+        "final_sample": "c8330000"
+      },
+      {
+        "tx": 3117,
+        "op": 9,
+        "seen_before_toggle": 1,
+        "first_sample": "d02f0000",
+        "distinct_phase_samples": [
+          "d02f0000",
+          "d0330000"
+        ],
+        "final_sample": "d0330000"
+      },
+      {
+        "tx": 3120,
+        "op": 9,
+        "seen_before_toggle": 0,
+        "first_sample": "d0330000",
+        "distinct_phase_samples": [
+          "d0330000",
+          "50320000",
+          "40330000",
+          "48330000"
+        ],
+        "final_sample": "48330000"
+      },
+      {
+        "tx": 4265,
+        "op": 9,
+        "seen_before_toggle": 0,
+        "first_sample": "502f0000",
+        "distinct_phase_samples": [
+          "502f0000",
+          "50330000"
+        ],
+        "final_sample": "50330000"
+      },
+      {
+        "tx": 4268,
+        "op": 9,
+        "seen_before_toggle": 1,
+        "first_sample": "50330000",
+        "distinct_phase_samples": [
+          "50330000",
+          "d0320000",
+          "c0330000",
+          "c8330000"
+        ],
+        "final_sample": "c8330000"
+      },
+      {
+        "tx": 5413,
+        "op": 9,
+        "seen_before_toggle": 1,
+        "first_sample": "d02f0000",
+        "distinct_phase_samples": [
+          "d02f0000",
+          "d0330000"
+        ],
+        "final_sample": "d0330000"
+      },
+      {
+        "tx": 5416,
+        "op": 9,
+        "seen_before_toggle": 0,
+        "first_sample": "d0330000",
+        "distinct_phase_samples": [
+          "d0330000",
+          "50320000",
+          "40330000",
+          "48330000"
+        ],
+        "final_sample": "48330000"
+      },
+      {
+        "tx": 6561,
+        "op": 9,
+        "seen_before_toggle": 0,
+        "first_sample": "502f0000",
+        "distinct_phase_samples": [
+          "502f0000",
+          "50330000"
+        ],
+        "final_sample": "50330000"
+      },
+      {
+        "tx": 6564,
+        "op": 9,
+        "seen_before_toggle": 1,
+        "first_sample": "50330000",
+        "distinct_phase_samples": [
+          "50330000",
+          "d0320000",
+          "c0330000",
+          "c8330000"
+        ],
+        "final_sample": "c8330000"
+      }
+    ],
+    "raw_log_sha256": "91a5b81e03b973b90d1255b8f1c590a48ae8d41328270aa76a025dafb091aac1",
+    "disposition": "HOLD"
+  },
+  "normal": {
+    "status": "PASS_N3_NORMAL_XSIM_EDGE_ONLY",
+    "requests": 7312,
+    "gpio_reads_code12": 4085,
+    "n3_edge_groups": 14,
+    "samples_per_group": 12,
+    "transition_sequences": {
+      "360": [
+        "002f0000",
+        "00310000"
+      ],
+      "363": [
+        "00310000",
+        "80300000",
+        "c0310000"
+      ],
+      "821": [
+        "d02f0000",
+        "d0330000"
+      ],
+      "824": [
+        "d0330000",
+        "50320000",
+        "40330000",
+        "48330000"
+      ],
+      "1969": [
+        "502f0000",
+        "50330000"
+      ],
+      "1972": [
+        "50330000",
+        "d0320000",
+        "c0330000",
+        "c8330000"
+      ],
+      "3117": [
+        "d02f0000",
+        "d0330000"
+      ],
+      "3120": [
+        "d0330000",
+        "50320000",
+        "40330000",
+        "48330000"
+      ],
+      "4265": [
+        "502f0000",
+        "50330000"
+      ],
+      "4268": [
+        "50330000",
+        "d0320000",
+        "c0330000",
+        "c8330000"
+      ],
+      "5413": [
+        "d02f0000",
+        "d0330000"
+      ],
+      "5416": [
+        "d0330000",
+        "50320000",
+        "40330000",
+        "48330000"
+      ],
+      "6561": [
+        "502f0000",
+        "50330000"
+      ],
+      "6564": [
+        "50330000",
+        "d0320000",
+        "c0330000",
+        "c8330000"
+      ]
+    },
+    "wire_sha256": "d2babead3a6f4ccdb1cd509d6c1236e81023feceaa22aa305dd55bf3f5dfc3ea",
+    "console_sha256": "e9f48646d9bec48ecad4680e4ea880f7a15d63f714614da5e691d4c16e97d2b4",
+    "hardware_executed": false,
+    "disposition": "HOLD"
+  },
+  "hardware": {
+    "status": "HOLD",
+    "hardware_manifest_sha256": "e77ad017bd9c029008dc0d138aa3bb0f68fadc48072927b3b4bc5a3f1033dd55",
+    "bit_sha256": "23b50a304f5cd9cda123835861116c7b81b42b001cf5f6a6e49e8d25c14f68cb",
+    "xsa_sha256": "9c43f833df09479e5e5335d68fba99220a40f73fef2fd2ddad6e006b740815e6",
+    "embedded_bit_matches": true,
+    "original_bit_sha256": "989c2ad01d6d79f98e639b6c7a26399bab69b05f581f111ccf2974660cfe842e",
+    "original_vs_final_distinct": true,
+    "routed_export_matches_final": true,
+    "build_id": "0x4a340301",
+    "guard_bound": true,
+    "queue_ports": {
+      "hp0_racount": {
+        "bits": 3,
+        "net": "ps7_S_AXI_HP0_RACOUNT"
+      },
+      "hp0_rcount": {
+        "bits": 8,
+        "net": "ps7_S_AXI_HP0_RCOUNT"
+      },
+      "hp0_wacount": {
+        "bits": 6,
+        "net": "ps7_S_AXI_HP0_WACOUNT"
+      },
+      "hp0_wcount": {
+        "bits": 8,
+        "net": "ps7_S_AXI_HP0_WCOUNT"
+      },
+      "hp2_racount": {
+        "bits": 3,
+        "net": "ps7_S_AXI_HP2_RACOUNT"
+      },
+      "hp2_rcount": {
+        "bits": 8,
+        "net": "ps7_S_AXI_HP2_RCOUNT"
+      },
+      "hp2_wacount": {
+        "bits": 6,
+        "net": "ps7_S_AXI_HP2_WACOUNT"
+      },
+      "hp2_wcount": {
+        "bits": 8,
+        "net": "ps7_S_AXI_HP2_WCOUNT"
+      }
+    },
+    "routed_wns_ns": 0.193,
+    "routed_whs_ns": 0.036,
+    "resources": {
+      "Block RAM Tile": {
+        "available": 140,
+        "used": 64.0
+      },
+      "DSPs": {
+        "available": 220,
+        "used": 196.0
+      },
+      "Slice LUTs": {
+        "available": 53200,
+        "used": 17486.0
+      },
+      "Slice Registers": {
+        "available": 106400,
+        "used": 12811.0
+      }
+    },
+    "drc_warnings": {
+      "DPIP-1": 6,
+      "DPOP-1": 2,
+      "DPOP-2": 195
+    },
+    "physical_evidence": {
+      "cdc.rpt": {
+        "sha256": "173781b57d4625468a36fdb05510af17597a398d581944a608030fade170036a",
+        "bytes": 847
+      },
+      "check_timing.rpt": {
+        "sha256": "c8a6d62c90bf57c3b90ef67bb063932b88e617654fe1814a2e6c0163d67d8bde",
+        "bytes": 3208
+      },
+      "clocks.rpt": {
+        "sha256": "ad4f5067b7fbb96753a04495990c138e336ba171920e576da7091892e378e5bb",
+        "bytes": 1547
+      },
+      "drc.rpt": {
+        "sha256": "350f8117490feb067792644eb22d987eaeabdcaa46fe24bff28eb66bcb219c0a",
+        "bytes": 189726
+      },
+      "methodology.rpt": {
+        "sha256": "f27a0e5408a3e416acc44b56282069adc8f0867fbc09376450d057a297858aa9",
+        "bytes": 19240
+      },
+      "route.rpt": {
+        "sha256": "52f5f837f538304958b9bc3762c26f41dbc0b5c5e5460932637ebbc0de949695",
+        "bytes": 651
+      },
+      "routed.dcp": {
+        "sha256": "f1eff891efce4d7cc483a60392b19f2f5c0a2590713ca244584bbfa417796958",
+        "bytes": 40386378
+      },
+      "routed_timing.rpt": {
+        "sha256": "37741a69166233d17412f4dcf0ee602c1e8215d9c74bee82a54ad72fd18970ce",
+        "bytes": 36495
+      },
+      "routed_utilization.rpt": {
+        "sha256": "a1e44ea40941196b4a7099287978499a90f21d3b0b6b60dbd9c0886fb28d966f",
+        "bytes": 11360
+      }
+    },
+    "board_tested": false,
+    "deployable": false,
+    "limits": [
+      "RTL/HWH prove source-level connectivity; no independent post-synthesis netlist pin-trace extraction performed.",
+      "WNS/WHS and PSFCLK0 configuration do not prove physical clock frequency.",
+      "No physical DDR visibility, GP0 bounded response, GIC, Linux cache, HP-reset containment, or board test."
+    ]
+  },
+  "checker_sha256": "8333e033b8819492e049726ba0b9966e98e0c2fe3fcae37b49eee9330b2d0559",
+  "command": "python tests/mai_j4_n3/independent_n3_final_audit.py --frames frames06 --edges edge04 --normal n3-normal06 --out build/n3-verify/n3-final-hardware-independent.json"
+}

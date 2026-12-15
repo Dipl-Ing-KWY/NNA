@@ -139,3 +139,11 @@
 /scripts/verification/*mai_n2* text eol=lf
 /tests/mai_j4_n2/** text eol=lf
 /reports/N2/** text eol=lf
+
+# N3 hardware, platform profile and verification records bind byte-exact sources.
+/pl/rtl/integration/*mai_n3* text eol=lf
+/pl/tb/integration/mai_n3* text eol=lf
+/scripts/build/*mai_n3* text eol=lf
+/scripts/verification/*mai_n3* text eol=lf
+/tests/mai_j4_n3/** text eol=lf
+/reports/N3/** text eol=lf

@@ -1,0 +1,63 @@
+{
+  "compiled": {
+    "bee_board.c": "48a4f1085d8f356ab4f81ec15e8049d3e70c72589e6838bbbd59310ae2e57ade",
+    "bee_board.h": "280ba274209c46e1c3844d9da5a1158aba080278cabd5340366d93f7de1e8fce",
+    "bee_board_private.h": "6bebc9ff7d571e96af5322b7210706abe1baa6f54103703e70d9d00a82e8be14"
+  },
+  "deployable": false,
+  "failures": [
+    "9 8 0 -138 2",
+    "9 8 1 -138 2"
+  ],
+  "frames": {
+    "command": [
+      "D:\\vivado\\2025.2\\tps\\mingw\\10.0.0\\win64.o\\nt\\bin\\gcc.exe",
+      "-std=c11",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-I.",
+      "-Iheaders/mai2_n3",
+      "frames.c",
+      "-o",
+      "D:\\Github_Project\\NNA-J4-N3\\build\\n3-observer\\frames03\\frames.exe"
+    ],
+    "delayed": 62,
+    "log_sha256": "e02bfe0395fb2dadb4735448e36a8a17d33e5d0813ca80f904a238815ed828e5",
+    "success": 124,
+    "total": 126
+  },
+  "hardware_executed": false,
+  "patch_sha256": null,
+  "peer": {
+    "bee_board.c": "48a4f1085d8f356ab4f81ec15e8049d3e70c72589e6838bbbd59310ae2e57ade",
+    "bee_board.h": "280ba274209c46e1c3844d9da5a1158aba080278cabd5340366d93f7de1e8fce",
+    "bee_board_private.h": "6bebc9ff7d571e96af5322b7210706abe1baa6f54103703e70d9d00a82e8be14"
+  },
+  "reader": {
+    "command": [
+      "D:\\vivado\\2025.2\\tps\\mingw\\10.0.0\\win64.o\\nt\\bin\\gcc.exe",
+      "-std=c11",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-I.",
+      "-Iheaders/mai2_n3",
+      "reader.c",
+      "bee_board.c",
+      "-o",
+      "D:\\Github_Project\\NNA-J4-N3\\build\\n3-observer\\frames03\\reader.exe"
+    ],
+    "delayed": 19,
+    "log_sha256": "389157e88d723c2cef04ddeb883546e2c1dd592368950e1fd6ee368dc4b29118",
+    "success": 38,
+    "total": 38
+  },
+  "remaining": "legacy_wait_online still rejects PREPARED=1. TX116 aec00000 -> c0310000 is seen=1,online=1,NEUTRAL,op=8,payload=0,prepared=1. Both delay variants expire after two correct sends. Do not require PREPARED=0 post-toggle. Keep exact new seen, op, payload, ONLINE, NEUTRAL and no fault; preserve pre-toggle prepared check. Commit may have a short transition before ONLINE rises/op9 VIS falls, so allow a bounded propagation interval for the matching new seen before requiring stable terminal state.",
+  "review_only": false,
+  "runner": "39e0ada9bbde89067347b90c86afb80992eb8f8cc0dc5ffd101639423a63d6b9",
+  "scope": "Host format tests only. No external grants provided. No Linux, GIC, CPU cache or physical DDR.",
+  "scope_extra": "No grants or hardware. Direct private legacy_transfer then legacy_wait_online for op8. Low-level transport only.",
+  "status": "HOLD",
+  "trace": "11f660eb7947a19d1ad55c00ea258d0e0cdca1900655b472021a9ac41b801958"
+}

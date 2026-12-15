@@ -1,0 +1,22 @@
+{
+  "phase": "OBS1 + legacy C adapter review",
+  "status": "HOLD",
+  "snapshot": "0f2204adc52d505f51c1a01d730f57f923f5581819fed61de25f14030db2d919",
+  "source": "D:/Github_Project/NNA-J4-N3/build/j2-verify/n3-normal03/plane/wire.log",
+  "deployable": false,
+  "hardware_executed": false,
+  "findings": [
+    "obs_key_match: data frames 0..95 contain arbitrary bytes; compare low bits with 0x1fff00 mask, not 0x1fffff. Index 0 is 0x4e. Only index 255 has fixed c3.",
+    "obs_wait: pre-rejecting non-marker makes arrival of previous legacy bank branch unreachable. Check only current live flags and tolerate held old word under deadline.",
+    "legacy_wait: after strobe the old seen may briefly remain. When seen changes the platform may ALREADY have re-prepared the held word. Do not require prepared=0 on return; require exact new seen, op and payload. Pre-strobe still requires prepared=1.",
+    "The final op8 acknowledgment already has online=1. For op9 vis_req has already fallen and IRQ may be high. Check terminal phase subject to a bounded wait. Preserve old key and independently confirm side effects."
+  ],
+  "tx": [
+    "TX 115 0 3 ae400000 00000000 00310000",
+    "TX 116 0 3 aec00000 00000000 c0310000",
+    "TX 325 1 3 aec80000 00000000 d0330000",
+    "TX 326 1 3 ae480000 00000000 48330000"
+  ],
+  "local_reader_reference": "artifacts/local/J4/N3/obs1-ffd34c9d-review.patch",
+  "local_reference_only": "Prepared against previous ffd34c9d; port semantics, do not overwrite new work. 38/38 OBS1 C observations on a local scratch copy. No grants or kernel execution."
+}

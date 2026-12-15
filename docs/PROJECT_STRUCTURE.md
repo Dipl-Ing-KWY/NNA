@@ -420,3 +420,10 @@ P0-002 的目录、文件归属、入口说明及忽略规则子项已建立。P
 - [规格](j4/N2_SPEC.md)、[一次联合会话前置与回退](j4/N2_FIRST_SESSION.md)、[只读交接](../reports/N2/HANDOFF.md)、[证据](../reports/J4/20261215-platform/summary.md)。
 - scripts/verification/describe_mai_n2.py 生成 [N1 对应的单一设备视图](../reports/J4/20261215-platform/hardware-contract.json)。run_mai_n2_matrix.py 与 run_mai_n2_wire.py 分别验证工蜂公开入口和蜂巢 wire C 访问 N1 RTL，台架在 pl/tb/integration/mai_n2_*，原始运行目录在 build/j2-verify/，独立判据在 [tests/mai_j4_n2/](../tests/mai_j4_n2/)。不含现场操作。
 - [同会话联合入口](../scripts/verification/run_mai_n2_joint.py)通过 pl/tb/integration/mai_n2_joint_io.h 交接状态。review_mai_n2.py 核对双方已绑定的两次离线结果和回退原件。联合入口的独立证据另列在 reports/J4/20261215-platform/。
+
+## J4 N3 OBS1
+
+- `pl/rtl/integration/{mai_n3_*,navigator_mai_n3}.sv` 接出 PS7 双 HP 队列与只读 EMIO 快照。保留 J3/N1 顶层。
+- `scripts/build/*mai_n3*` 在 D 盘隔离目录构建并从同一布线检查点导出 XSA 和 bit。
+- `scripts/verification/*mai_n3*`、`pl/tb/integration/mai_n3*` 与 `tests/mai_j4_n3/` 用于输入复核、联合仿真与独立检查。
+- `reports/N3/HANDOFF.md`、`reports/J4/20261215-board/` 提供双方绑定文件、首次测试门槛和审核记录。产物留在 `artifacts/local/J4/N3/`。

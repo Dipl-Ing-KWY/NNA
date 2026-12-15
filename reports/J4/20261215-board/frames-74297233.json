@@ -1,0 +1,57 @@
+{
+  "compiled": {
+    "bee_board.c": "742972332d6d968702c5178568e09335788998467a1bfa42536afb0b6831eb2f",
+    "bee_board.h": "280ba274209c46e1c3844d9da5a1158aba080278cabd5340366d93f7de1e8fce",
+    "bee_board_private.h": "81174ec7da6c936e17a163d2d803d09e2983a844c2213153103b5d5f145cb004"
+  },
+  "deployable": false,
+  "frames": {
+    "command": [
+      "D:\\vivado\\2025.2\\tps\\mingw\\10.0.0\\win64.o\\nt\\bin\\gcc.exe",
+      "-std=c11",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-I.",
+      "-Iheaders/mai2_n3",
+      "frames.c",
+      "-o",
+      "D:\\Github_Project\\NNA-J4-N3\\build\\n3-observer\\frames04\\frames.exe"
+    ],
+    "delayed": 63,
+    "log_sha256": "664c7018412c9d2bdc0648048e26c49a56574388177831dcfbf0095f4d8fdeb5",
+    "success": 126,
+    "total": 126
+  },
+  "hardware_executed": false,
+  "patch_sha256": null,
+  "peer": {
+    "bee_board.c": "742972332d6d968702c5178568e09335788998467a1bfa42536afb0b6831eb2f",
+    "bee_board.h": "280ba274209c46e1c3844d9da5a1158aba080278cabd5340366d93f7de1e8fce",
+    "bee_board_private.h": "81174ec7da6c936e17a163d2d803d09e2983a844c2213153103b5d5f145cb004"
+  },
+  "reader": {
+    "command": [
+      "D:\\vivado\\2025.2\\tps\\mingw\\10.0.0\\win64.o\\nt\\bin\\gcc.exe",
+      "-std=c11",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-I.",
+      "-Iheaders/mai2_n3",
+      "reader.c",
+      "bee_board.c",
+      "-o",
+      "D:\\Github_Project\\NNA-J4-N3\\build\\n3-observer\\frames04\\reader.exe"
+    ],
+    "delayed": 19,
+    "log_sha256": "389157e88d723c2cef04ddeb883546e2c1dd592368950e1fd6ee368dc4b29118",
+    "success": 38,
+    "total": 38
+  },
+  "review_only": false,
+  "runner": "39e0ada9bbde89067347b90c86afb80992eb8f8cc0dc5ffd101639423a63d6b9",
+  "scope": "Host format tests only. No external grants provided. No Linux, GIC, CPU cache or physical DDR.",
+  "status": "HOLD",
+  "trace": "11f660eb7947a19d1ad55c00ea258d0e0cdca1900655b472021a9ac41b801958"
+}

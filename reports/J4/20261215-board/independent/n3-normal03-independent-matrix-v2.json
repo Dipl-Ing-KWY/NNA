@@ -1,0 +1,91 @@
+{
+  "ack_count": 6,
+  "canonical_checkout_commit": "6df0d1bd071f91e78c3b97c27b5f0234eefeca17",
+  "cases": {
+    "ffn3": {
+      "elements": 6144,
+      "generations": [
+        1
+      ],
+      "oracle": "INT64 exact",
+      "shape": [
+        32,
+        640,
+        192,
+        1
+      ]
+    },
+    "m17": {
+      "elements": 289,
+      "generations": [
+        3
+      ],
+      "oracle": "INT64 exact",
+      "shape": [
+        17,
+        33,
+        17,
+        1
+      ]
+    },
+    "one_mv": {
+      "elements": 17,
+      "generations": [
+        4
+      ],
+      "oracle": "INT64 exact",
+      "shape": [
+        1,
+        9,
+        17,
+        113
+      ]
+    },
+    "out": {
+      "elements": 6144,
+      "generations": [
+        2
+      ],
+      "oracle": "INT64 exact",
+      "shape": [
+        32,
+        2432,
+        192,
+        76
+      ]
+    },
+    "seam": {
+      "elements": 17,
+      "generations": [
+        5,
+        6
+      ],
+      "oracle": "INT64 exact",
+      "shape": [
+        1,
+        2433,
+        17,
+        131
+      ]
+    }
+  },
+  "fallback": 0,
+  "generations": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "inputs_sha256": "898d31a640d2ff9243314dce6401f48db041767c2ca63af164e4f07a60e7f5c7",
+  "limits": [
+    "simulated PS, DDR, IRQ, cache and file transport only",
+    "does not prove Linux provider, physical visibility, GP0 bounds, physical clock, HP2 reset containment (#27), or board execution"
+  ],
+  "n2_frozen_base_commit": "514ffa3d3efc90121ead6d4def7b9abe111d1fcc",
+  "raw_dir": "D:\\Github_Project\\NNA-J4-N3\\build\\j2-verify\\n3-normal03\\plane",
+  "result_sha256": "a4b6ae59d5216a17a8724dec9d14571fc55220ba0f4950dd2b30009013bd3448",
+  "run": "D:\\Github_Project\\NNA-J4-N3\\build\\j2-verify\\n3-normal03",
+  "status": "PASS_N3_INDEPENDENT_XSIM_MATRIX"
+}

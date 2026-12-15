@@ -1,0 +1,44 @@
+{
+  "id": "OBS1-peer-review-02",
+  "contract_sha256": "b48d7b83e01b8fde89bce52484bea50e0e8e1f6135bad4859890d103a48b2e96",
+  "status": "HOLD",
+  "peer_file": "ports/zynq/mai2_n3/bee_board.c",
+  "peer_sha256": "ffd34c9ddfbe789dd2dcb423f5944cd525be66c13b0e88502f4f9df14242cde1",
+  "supersedes_first_note": "Separate prepare function now present. Continue to verify both nonce values.",
+  "source": "D:/Github_Project/NNA-J4-N3/build/j2-verify/n3-normal03/plane/wire.log",
+  "cases": [
+    {
+      "seq": 2,
+      "query": "0xae7d01ff",
+      "sample_hi32": "0x003dffc3",
+      "stage": "after neutral and external grant, pre-op8, online=0"
+    },
+    {
+      "seq": 212,
+      "query": "0xaefd00ff",
+      "sample_hi32": "0xd03cffc3",
+      "stage": "before op9, nonce=0, online=1"
+    },
+    {
+      "seq": 328,
+      "query": "0xae7d01ff",
+      "sample_hi32": "0x483dffc3",
+      "stage": "IRQ high"
+    },
+    {
+      "seq": 576,
+      "query": "0xae7d00ff",
+      "sample_hi32": "0x403cffc3",
+      "stage": "after keyed ACK"
+    }
+  ],
+  "check": [
+    "(sample & 0x1fffff) must equal 0x1cffc3 | (nonce << 16). Hard-coded 0x1dffc3 rejects second capture.",
+    "Within unchanged deadline, allow prior valid held echo during propagation. Require two identical matching live+payload samples for current index. Abort failed/isolated, lost neutral, unexpected toggle or phase. No reissue.",
+    "Track previous serial per lease. Enforce next nonzero sequence before use, not expected=received. Reject ambiguous wrap.",
+    "Require online state for admitted jobs. A separate, explicitly authorized pre-op8 query must expect neutral=1, online=0. Never relax admission for jobs.",
+    "OBS1 reports local C base/bytes/key (not CPU PoC). Capture flags change across stages. BOOT→VIS→IRQ→ACK observed flags=1,11,19,3."
+  ],
+  "deployable": false,
+  "hardware_executed": false
+}

@@ -1,0 +1,264 @@
+{
+  "id": "NNA-J4-N3-OBS1",
+  "kind": "privileged-platform-only",
+  "scope": "offline candidate interface, immutable design input; hardware identity and validation follow in separate files",
+  "status": "HOLD",
+  "deployable": false,
+  "user_accepted": false,
+  "hardware_executed": false,
+  "approved_build_ids": [],
+  "approval": "2026-12-15 13:35 Europe/Berlin Sentinel_ad160d968eec8191a086b7c190301e87 offline only",
+  "candidate_build_id": "0x4a340301",
+  "base_commit": "6df0d1bd071f91e78c3b97c27b5f0234eefeca17",
+  "contract": "MAI v2 2.0.0-j1.3+E1",
+  "schema_sha256": "6e51f022120b61be2044249f14acee0cc038e6c24c20419bde768ce03b4d388e",
+  "E1_sha256": "c779346e362e149c01820a992337eef5ee2df62cf8bcb2b446de3d890d64b62d",
+  "n2": {
+    "hardware_contract": "reports/J4/20261215-platform/hardware-contract.json",
+    "hardware_contract_sha256": "5dbfb7445087f05d02e9da8c99cbb8b560b7c26dab49b2476ec00f56aff77188",
+    "session_manifest_sha256": "9da748b408a8586f666dc16b2798f380e9157b26eb2a8b6eacbb3fba9affe870",
+    "bee_patch_sha256": "11530462e1d918c926c1c786c1d5b0317b19f409b10017418d60d3068252feb0",
+    "bee_tree": "85e77eef65c465c145204a8772ab78a773d41407",
+    "inherits": "MAI register offsets and masks, DMA, transport and retirement only. Old identity and artifact hashes prohibited for N3."
+  },
+  "device": {
+    "base": "0x43c00000",
+    "candidate_build_id": "0x4a340301",
+    "compatible_candidate": "nna,mai-v2-j3",
+    "gate": "External platform proof sideband, no automatic ARM or visibility acknowledgement. Endpoint must stay disabled without externally verified evidence.",
+    "irq": {
+      "dt_interrupts": [
+        0,
+        31,
+        4
+      ],
+      "intid": 63,
+      "level": "high",
+      "pin": "IRQ_F2P[2]"
+    },
+    "memory": {
+      "coherent": false,
+      "dma_address_bits": 32,
+      "dma_pool_assigned": false,
+      "exclusive_pool": null,
+      "hp0": "AXI3 64-bit A + odd B stripes + C write",
+      "hp2": "AXI3 64-bit even B stripes, read only",
+      "hp_read_id": 0,
+      "stripe_bytes": 512
+    },
+    "mmio": "PS M_AXI_GP0 AXI3 -> AXI4-Lite LE32, aligned full words only. PL decodes a 4096-byte window. No CPU-side deadline inferred.",
+    "size_bytes": 4096,
+    "status": "disabled",
+    "sync_guard": true,
+    "part": "xc7z020clg400-2",
+    "clock_hz_design": 100000000,
+    "clock": "FCLK0 shared GP0 converter, HP0, HP2 and PL; sync release ps_reset/peripheral_aresetn. No independent clock monitor."
+  },
+  "dma": {
+    "a": {
+      "address": "r*align8(K)+k",
+      "pad": 0,
+      "span": "M*align8(K)"
+    },
+    "address": "private u32 bus address, not CPU physical or user supplied; a shared B address is valid only after proving both HP address translations",
+    "alignment": "base multiple of BASE_ALIGN, exclusive reservation rounded up to REGION_ALIGN, prove non-alias across mappings and no shared cache lines; over-align allocations to platform cache limits; only padded span is transferred",
+    "b": {
+      "address": "((n//16)*K+k)*16+n%16",
+      "pad": 0,
+      "span": "ceil(N/16)*K*16"
+    },
+    "c": {
+      "adaptation": "Convert PD panel/tile/row output to row-major offsets. For KEEP=0x0f write zero in upper 32 bits and use a full final beat; no use of masked tail data.",
+      "address": "r*align8(4*N)+4*n",
+      "pad": 0,
+      "span": "M*align8(4*N)"
+    },
+    "padding": "producer zeroes transport padding; non-elements are excluded from arithmetic. C writes zero high half on odd N. No K padding in B",
+    "segments": "W0 width profile: HP0 reads A and part of B and writes C, HP2 reads B only. Exact aggregate coverage without overlap. Every segment a positive multiple of BEAT_BYTES, page-confined to 4096 B, full strobes, no DRE. No assumed split ratio"
+  },
+  "emio": {
+    "gpio_t": "0xffffffff00000000",
+    "i": {
+      "failed": 54,
+      "irq": 59,
+      "isolate_cause": [
+        58,
+        55
+      ],
+      "isolated": 61,
+      "neutral": 53,
+      "online": 62,
+      "op": [
+        52,
+        49
+      ],
+      "payload": [
+        47,
+        32
+      ],
+      "prepared": 48,
+      "seen": 63,
+      "vis_req": 60
+    },
+    "i_input_bits": "63:32",
+    "o_normal_prefix": "0xae000000",
+    "o_op": [
+      22,
+      19
+    ],
+    "o_output_bits": "31:0",
+    "o_payload": [
+      15,
+      0
+    ],
+    "o_revoke_bit": 24,
+    "o_toggle": 23,
+    "o_zero": [
+      18,
+      16
+    ],
+    "op8": "op0..7 fresh epoch + persisted floor; op8 data=0 once under external quiescence. Then verify online.",
+    "op9": "Only on vis_req after independent proof. op0..7 current epoch + generation; op9 data=0. No automatic ACK.",
+    "scope": "privileged platform, both GPIO banks exclusive; directions are GPIO_T at PL boundary",
+    "startup": "zero before grant; wait stable neutral, no failure and seen=0",
+    "transfer": [
+      "keep previous toggle and write complete frame",
+      "order and verify stable seen/echo/prepared plus phase",
+      "toggle bit 23 only and hold until stable matching seen",
+      "check status separately; no retry on ambiguity"
+    ],
+    "unobservable": [
+      "vis_base",
+      "vis_bytes",
+      "vis_epoch",
+      "vis_gen",
+      "per-beat AXI and stall counters",
+      "actual FCLK0"
+    ],
+    "words": [
+      "epoch[15:0]",
+      "epoch[31:16]",
+      "epoch[47:32]",
+      "epoch[63:48]",
+      "key[15:0]",
+      "key[31:16]",
+      "key[47:32]",
+      "key[63:48]"
+    ]
+  },
+  "observer": {
+    "revision": 1,
+    "scope": "exclusive kernel platform. Requires independent grants first. Read only, no ARM or VIS_ACK, no change to MMIO/UAPI. Between bundles only. Never write a query with changed seen.",
+    "gpio_o": "0xae7d0000 | (seen << 23) | (nonce << 8) | index",
+    "gpio_i_hi32": "bits 31:21 live as legacy, 20:17=0xe, 16=nonce, 15:8=index, 7:0=data. Only accept after two matching stable samples under independent deadline.",
+    "protocol": [
+      "neutral, no failed or isolated; external authority before 0xae. Preserve direction and seen. First nonce=1, alternate after each capture.",
+      "prepare index 255 with new nonce; hold until echo with 0xc3. Select index 0 and hold to capture once.",
+      "read 0..95 with unchanged nonce. Match echo on every byte. Reject serial discontinuity, reset, state change, unexpected epoch, generation, span, debt or error.",
+      "return by preparing the complete next authorized legacy frame at unchanged seen. Verify full normal echo and prepared before toggling. No retries on failure."
+    ],
+    "bytes": 96,
+    "encoding": "24 x LE32",
+    "magic": "0x33414e4e",
+    "words": [
+      "magic",
+      "build_id",
+      "serial_from_1",
+      "tick_lo",
+      "flags",
+      "vis_epoch_lo",
+      "vis_epoch_hi",
+      "vis_gen_lo",
+      "vis_gen_hi",
+      "vis_base",
+      "vis_bytes",
+      "ar0",
+      "ar2",
+      "r0",
+      "r2",
+      "aw",
+      "w",
+      "b",
+      "cycles",
+      "wait",
+      "hp0_queues",
+      "hp2_queues",
+      "irq_rise_count",
+      "tick_hi"
+    ],
+    "flags": {
+      "rstn": 0,
+      "online": 1,
+      "isolated": 2,
+      "vis_req": 3,
+      "irq": 4,
+      "isolate_cause": [
+        15,
+        8
+      ]
+    },
+    "queue_fields": {
+      "racount": [
+        2,
+        0
+      ],
+      "rcount": [
+        10,
+        3
+      ],
+      "wacount": [
+        16,
+        11
+      ],
+      "wcount": [
+        24,
+        17
+      ]
+    },
+    "tick": "64-bit FCLK0 since PL reset. Independently bracket two captures [a,b],[c,d] with c>b. delta_ticks/(d-a) <= Hz <= delta_ticks/(c-b) including reference uncertainty. No watchdog.",
+    "limits": "Sampled PS7 AFI queue occupancy and local counters only. Zero queues, B, elapsed time, VIS_REQ, IRQ edges or user data cannot authorize op9. No CPU/PL reread of C for proof."
+  },
+  "retirement": {
+    "after_irq": [
+      "same epoch, generation, HWM and immutable T; all SUCCESS_MASK bits, no fault",
+      "exact per-lane byte and command counts; status and terminal stable",
+      "mask controller, exact keyed ACK, confirm READY and cleared T_VALID/IRQ, barrier",
+      "reconcile GIC level, pending, active and callbacks outside handler lock",
+      "CPU cache sync after proven DMA and IRQ retirement; trusted private copy only",
+      "durable CONSUMED, idempotent CONFIRM_HANDOFF before rebind or next issue",
+      "checked private INT64 reduction, final INT32 range, publish once after all tiles"
+    ],
+    "before_op9": [
+      "one admitted job mapped to exclusive padded ranges",
+      "vis_req asserted after local engine and wire closure",
+      "independent matched external retirement and output observation at point of coherence"
+    ],
+    "hp0": "A then B odd global 512-byte stripes; C writes only. B starts after first 512 bytes.",
+    "hp2": "B even global 512-byte stripes from offset 0. No writes.",
+    "rd_beats": "AXI3 INCR, 8 bytes/beat, <=16 beats. Page splits do not change global B parity.",
+    "rd_commands": "Split each role segment at absolute 4KiB pages. T_RDx counts mover commands and statuses, not bursts.",
+    "result_scope": "PL does not own Linux E1 or logical jobs. A stage failure or uncertain order prevents publication.",
+    "wr_commands": "C_BYTES/8 single-beat AW/W/B; zero high half on odd N; full strobes."
+  },
+  "first_session": {
+    "expected_physical_jobs": 6,
+    "fallback_count_required": 0,
+    "first_epoch": "external nonzero fresh",
+    "generation": "persist before doorbell",
+    "ordered_logical_cases": [
+      "ffn3",
+      "out",
+      "m17",
+      "one_mv",
+      "seam"
+    ],
+    "short_asr": "separate after actual matrix gates and review; no CPU substitution"
+  },
+  "hold": [
+    "Bound PS7 through GP0 converter request and response independently of FCLK0 before first MMIO.",
+    "Require external cold epoch, isolation, clocks, reset, quiescence and both HP grants before arm.",
+    "Independent same-key downstream DMA retirement and CPU PoC witness before op9 absent. Do not release unproven mappings.",
+    "GIC synchronization and streaming cache lifecycle including E1 remain Linux responsibilities. No IRQ inferred from EMIO.",
+    "Exact new bit, XSA, DT, kernel, driver, runtime and boot pairing plus review required."
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "afi": {
+    "S_AXI_HP0_RACOUNT": {
+      "bits": 3,
+      "external": "hp0_racount",
+      "net": "ps7_S_AXI_HP0_RACOUNT"
+    },
+    "S_AXI_HP0_RCOUNT": {
+      "bits": 8,
+      "external": "hp0_rcount",
+      "net": "ps7_S_AXI_HP0_RCOUNT"
+    },
+    "S_AXI_HP0_WACOUNT": {
+      "bits": 6,
+      "external": "hp0_wacount",
+      "net": "ps7_S_AXI_HP0_WACOUNT"
+    },
+    "S_AXI_HP0_WCOUNT": {
+      "bits": 8,
+      "external": "hp0_wcount",
+      "net": "ps7_S_AXI_HP0_WCOUNT"
+    },
+    "S_AXI_HP2_RACOUNT": {
+      "bits": 3,
+      "external": "hp2_racount",
+      "net": "ps7_S_AXI_HP2_RACOUNT"
+    },
+    "S_AXI_HP2_RCOUNT": {
+      "bits": 8,
+      "external": "hp2_rcount",
+      "net": "ps7_S_AXI_HP2_RCOUNT"
+    },
+    "S_AXI_HP2_WACOUNT": {
+      "bits": 6,
+      "external": "hp2_wacount",
+      "net": "ps7_S_AXI_HP2_WACOUNT"
+    },
+    "S_AXI_HP2_WCOUNT": {
+      "bits": 8,
+      "external": "hp2_wcount",
+      "net": "ps7_S_AXI_HP2_WCOUNT"
+    }
+  },
+  "candidate_build_id": "0x4a340301",
+  "contract_sha256": "b48d7b83e01b8fde89bce52484bea50e0e8e1f6135bad4859890d103a48b2e96",
+  "deployable": false,
+  "fclk0": "ps7_FCLK_CLK0",
+  "hardware_executed": false,
+  "hwh_sha256": "c208b9498f25d6d1a6b070d3a41a819a73ec72512e1772793c4cad6ceb87b8c8",
+  "irq": {
+    "dt_interrupts": [
+      0,
+      31,
+      4
+    ],
+    "intid": 63,
+    "level": "high",
+    "pin": "IRQ_F2P[2]"
+  },
+  "mmio": {
+    "ADDRESSBLOCK": "Reg",
+    "BASENAME": "C_BASEADDR",
+    "BASEVALUE": "0x43C00000",
+    "HIGHNAME": "C_HIGHADDR",
+    "HIGHVALUE": "0x43C00FFF",
+    "INSTANCE": "M_MAI",
+    "IS_DATA": "TRUE",
+    "IS_INSTRUCTION": "TRUE",
+    "MASTERBUSINTERFACE": "M_AXI_GP0",
+    "MEMTYPE": "REGISTER",
+    "SLAVEBUSINTERFACE": "M_MAI"
+  },
+  "n1_xsa_reference": "d5620571fe173e056b04606d58b8893663758ff36ece39fe9356fd4d8135d2df",
+  "parameters": {
+    "PCW_CLK0_FREQ": "100000000",
+    "PCW_DDR_RAM_HIGHADDR": "0x3FFFFFFF",
+    "PCW_ENET0_ENET0_IO": "MIO 16 .. 27",
+    "PCW_ENET0_GRP_MDIO_IO": "MIO 52 .. 53",
+    "PCW_EN_CLK1_PORT": "0",
+    "PCW_GPIO_EMIO_GPIO_IO": "64",
+    "PCW_SD0_PERIPHERAL_ENABLE": "1",
+    "PCW_S_AXI_HP0_DATA_WIDTH": "64",
+    "PCW_S_AXI_HP2_DATA_WIDTH": "64",
+    "PCW_UART0_PERIPHERAL_ENABLE": "1",
+    "PCW_USE_M_AXI_GP0": "1",
+    "PCW_USE_S_AXI_HP0": "1",
+    "PCW_USE_S_AXI_HP1": "0",
+    "PCW_USE_S_AXI_HP2": "1",
+    "PCW_USE_S_AXI_HP3": "0"
+  },
+  "ps7_init_matches_N1": true,
+  "ps7_init_sha256": {
+    "ps7_init.c": "773475d7c3f4e327117e70d346288998369dea981ca29babe484a586c598f5c4",
+    "ps7_init.h": "1fc74822d0c605f12fb461ad6bcbac74b880ebefce2a12e8d03f0afc6106ffa2",
+    "ps7_init.html": "6da2d110321d878ba183164c2eb4d96a8a5041b27a875e832ba8246f6fa513c0",
+    "ps7_init.tcl": "1e1ba39cb2c349dafde42d80c96bd63676aa304dfb8a38b2bb7eba55ca3cdcb4",
+    "ps7_init_gpl.c": "9dfeb840b698f303abf31810f4bfbe49fbf5e36c90438891d4e159fc67c32ddf",
+    "ps7_init_gpl.h": "955a8c3af81d7dd6773a5d1b2ea34e4ff80cc649a0cd947ab54c008fe801aef0"
+  },
+  "ps_only": {
+    "bytes": 282920,
+    "path": "build/j3/n3b/ps_only.xsa",
+    "sha256": "3214a11058c01925e8d03b96d211b308487eaee32ebb7b588222f8305d2f8998"
+  },
+  "scope": "No bitstream in preview. 100 MHz is configured only. No boot/DDR/CPU/IRQ proof.",
+  "source_manifest": {
+    "bytes": 2943,
+    "path": "build/j3/n3b/rtl.json",
+    "sha256": "a6db912aeccd5cbc3e3a80e6df176b0b0c3b5b9891d8090a55e834589fefb673"
+  },
+  "stage": "N3 PS metadata only",
+  "status": "HOLD",
+  "synthesis_bindings": {
+    "G0_SYNC_GUARD": "1'b1",
+    "GUARDED_BUILD_ID": "1244922625",
+    "STAGED_W0": "1'b1"
+  }
+}

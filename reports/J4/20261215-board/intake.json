@@ -1,0 +1,30 @@
+{
+  "bee_artifacts": 16,
+  "bee_members": 142,
+  "deployable": false,
+  "hardware_executed": false,
+  "nna_members": 210,
+  "patches": {
+    "J4-N2-from-develop.patch": {
+      "from": "4a8f57369321ecdcaf9e5c4bb823bbef3d1342ae",
+      "sha256": "fda29cb54b6d51616a7e3bdf48d4c9a88c7f6770680ada292942345b9965928e",
+      "to": "85e77eef65c465c145204a8772ab78a773d41407"
+    },
+    "J4-N2.patch": {
+      "from": "8fa32676fccc62ed5323eb7b799222c31986bcf1",
+      "sha256": "11530462e1d918c926c1c786c1d5b0317b19f409b10017418d60d3068252feb0",
+      "to": "85e77eef65c465c145204a8772ab78a773d41407"
+    }
+  },
+  "peer": "4490d0049dc5c4fc027616288939cfab2958cb711ba7b0e0195826203e69f4f6",
+  "pins": {
+    "FINAL.json": "a86d8aae9294b0dee4ddc07d9013a20e4e377b633450ec6a3d43b13326792731",
+    "MAI-v2-J1.3-E1.md": "c779346e362e149c01820a992337eef5ee2df62cf8bcb2b446de3d890d64b62d",
+    "NNA-N2-6df0d1b-review.zip": "f07cf4b0ef7fde7aca8b55b59c80bf5b58493537cfe28ac910f79fe47648967b",
+    "NNA-N2-6df0d1b.patch": "b4dbc0f53664241a8c2dccd74e4f45af8be108634f4e64c584758f4b387149a1",
+    "platform-contract.json": "b48d7b83e01b8fde89bce52484bea50e0e8e1f6135bad4859890d103a48b2e96",
+    "schema.json": "6e51f022120b61be2044249f14acee0cc038e6c24c20419bde768ce03b4d388e"
+  },
+  "status": "HOLD",
+  "user_accepted": false
+}

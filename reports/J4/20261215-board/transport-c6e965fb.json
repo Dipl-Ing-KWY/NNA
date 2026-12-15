@@ -1,0 +1,19 @@
+{
+  "deployable": false,
+  "edge_samples": 168,
+  "hardware_executed": false,
+  "inputs_sha256": "f48016cb78b2e8f233f0e36542eedd85eb8a2a9e7bb584aa3e4e76e01fa4253e",
+  "kernel": false,
+  "legacy_words": 63,
+  "pages": 19,
+  "peer_c": {
+    "bee_board.c": "c6e965fba955f6359850628fdc994081b119b208454bf8bef8fd6960f5c128b0",
+    "bee_board.h": "280ba274209c46e1c3844d9da5a1158aba080278cabd5340366d93f7de1e8fce",
+    "bee_board_private.h": "81174ec7da6c936e17a163d2d803d09e2983a844c2213153103b5d5f145cb004"
+  },
+  "production_authority": false,
+  "reads": 4085,
+  "result_sha256": "681de2d48a06cedb92d747028218e1c8d16cd298213a8f2404e346e3426af6dc",
+  "status": "XSIM_PRIVATE_TRANSPORT_ONLY",
+  "writes": 1969
+}

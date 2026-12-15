@@ -1,0 +1,54 @@
+{
+  "commands": [
+    {
+      "argv": [
+        "D:\\vivado\\2025.2\\Vivado\\bin\\xvlog.BAT",
+        "--sv",
+        "D:\\Github_Project\\NNA-J4-N3\\pl\\rtl\\integration\\mai_n3_observer.sv",
+        "D:\\Github_Project\\NNA-J4-N3\\tests\\mai_j4_n3\\tb_observer_hold.sv"
+      ],
+      "log": "xvlog.log",
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "D:\\vivado\\2025.2\\Vivado\\bin\\xelab.BAT",
+        "--timescale",
+        "1ns/1ps",
+        "--override_timeunit",
+        "--override_timeprecision",
+        "tb_mai_n3_observer_hold",
+        "-s",
+        "observer_hold"
+      ],
+      "log": "xelab.log",
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "D:\\vivado\\2025.2\\Vivado\\bin\\xsim.BAT",
+        "observer_hold",
+        "--runall",
+        "--onerror",
+        "quit"
+      ],
+      "log": "xsim.log",
+      "returncode": 0
+    }
+  ],
+  "limitations": [
+    "direct observer module test; platform GPIO page handshake and legacy op9 reversion are checked separately in normal N3 joint run",
+    "simulated queue inputs do not prove PS7 AFI or physical HP queue measurement"
+  ],
+  "logs": {
+    "xelab.log": "c616356f358f41958da97a109e65bcb64eaedac6bc4b28b2885a1a39afba4e0b",
+    "xsim.log": "585ad08f4ee88598f2f4d54a6dea0251f93e2d73af9a0accd69914440651fcd7",
+    "xvlog.log": "800ae04a2a72556c9c11b27d81528d3a67caf611a60892266bc3692642f63086"
+  },
+  "scope": "RTL page snapshot hold with two distinct 25-bit HP queue pairs; live inputs mutate during reads",
+  "sources": {
+    "rtl_sha256": "548e896680bfb665db70b024849be4c98471c33539737244095e7f95d1958a99",
+    "tb_sha256": "d46e215ad34b292862ca8eb71d3dd12a13c2663f5edc5a3470882805b2d4c52f"
+  },
+  "status": "PASS_N3_OBSERVER_PAGE_HOLD_XSIM"
+}

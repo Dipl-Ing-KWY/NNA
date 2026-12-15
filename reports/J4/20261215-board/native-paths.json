@@ -1,0 +1,220 @@
+{
+  "afi_bits_matched": 50,
+  "bound_paths": {
+    "hp0": {
+      "max": {
+        "data_ns": [
+          1.569,
+          3.056
+        ],
+        "finite_slack": 25,
+        "paths": 25,
+        "worst_slack_ns": 6.506
+      },
+      "min": {
+        "data_ns": [
+          0.551,
+          1.233
+        ],
+        "finite_slack": 25,
+        "paths": 25,
+        "worst_slack_ns": 0.577
+      }
+    },
+    "hp2": {
+      "max": {
+        "data_ns": [
+          1.931,
+          2.981
+        ],
+        "finite_slack": 25,
+        "paths": 25,
+        "worst_slack_ns": 6.67
+      },
+      "min": {
+        "data_ns": [
+          0.818,
+          1.239
+        ],
+        "finite_slack": 25,
+        "paths": 25,
+        "worst_slack_ns": 0.802
+      }
+    },
+    "inbound": {
+      "max": {
+        "data_ns": [
+          0.525,
+          3.093
+        ],
+        "finite_slack": 0,
+        "paths": 96,
+        "worst_slack_ns": null
+      },
+      "min": {
+        "data_ns": [
+          0.215,
+          1.443
+        ],
+        "finite_slack": 0,
+        "paths": 96,
+        "worst_slack_ns": null
+      }
+    },
+    "irq": {
+      "max": {
+        "data_ns": [
+          2.845,
+          2.845
+        ],
+        "finite_slack": 0,
+        "paths": 1,
+        "worst_slack_ns": null
+      },
+      "min": {
+        "data_ns": [
+          1.469,
+          1.469
+        ],
+        "finite_slack": 0,
+        "paths": 1,
+        "worst_slack_ns": null
+      }
+    },
+    "reset": {
+      "max": {
+        "data_ns": [
+          0.577,
+          0.808
+        ],
+        "finite_slack": 3,
+        "paths": 3,
+        "worst_slack_ns": 8.879
+      },
+      "min": {
+        "data_ns": [
+          0.219,
+          0.321
+        ],
+        "finite_slack": 3,
+        "paths": 3,
+        "worst_slack_ns": 0.159
+      }
+    },
+    "reset_input": {
+      "max": {
+        "data_ns": [
+          2.566,
+          2.566
+        ],
+        "finite_slack": 0,
+        "paths": 1,
+        "worst_slack_ns": null
+      },
+      "min": {
+        "data_ns": [
+          1.315,
+          1.315
+        ],
+        "finite_slack": 0,
+        "paths": 1,
+        "worst_slack_ns": null
+      }
+    },
+    "resolution": {
+      "max": {
+        "data_ns": [
+          0.523,
+          0.577
+        ],
+        "finite_slack": 96,
+        "paths": 96,
+        "worst_slack_ns": 9.252
+      },
+      "min": {
+        "data_ns": [
+          0.196,
+          0.219
+        ],
+        "finite_slack": 96,
+        "paths": 96,
+        "worst_slack_ns": 0.118
+      }
+    },
+    "return": {
+      "max": {
+        "data_ns": [
+          0.714,
+          2.793
+        ],
+        "finite_slack": 0,
+        "paths": 32,
+        "worst_slack_ns": null
+      },
+      "min": {
+        "data_ns": [
+          0.313,
+          0.966
+        ],
+        "finite_slack": 0,
+        "paths": 32,
+        "worst_slack_ns": null
+      }
+    },
+    "sampling": {
+      "max": {
+        "data_ns": [
+          0.557,
+          2.23
+        ],
+        "finite_slack": 96,
+        "paths": 96,
+        "worst_slack_ns": 7.366
+      },
+      "min": {
+        "data_ns": [
+          0.218,
+          1.066
+        ],
+        "finite_slack": 96,
+        "paths": 96,
+        "worst_slack_ns": 0.188
+      }
+    }
+  },
+  "bufg": [
+    [
+      "BUFGCTRL_X0Y16",
+      "ps/ps7/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG",
+      "13947"
+    ]
+  ],
+  "dcp_sha256": "f1eff891efce4d7cc483a60392b19f2f5c0a2590713ca244584bbfa417796958",
+  "deployable": false,
+  "files": {
+    "cdc.rpt": "d83b593dad5162b1f121b6d35b0491bbf5a17902c52ba5e6ad823b84d02bf0de",
+    "clock_tree.tsv": "03aed9d1bfd28578ab988f46705b420bce1f01d03cfb2e1809688e2ab37ee5ec",
+    "clocks.rpt": "de8b20fd6e3e9bc673a2a8aa2da234b91e64e82fac76884d8bccbd7440e651ca",
+    "command.json": "d8c0ff7bb96c6f86b1d4c7ad80abd0b2a7bae4b2d8ac9c9df60502fd15b07b15",
+    "console.txt": "b8dcb32f9a24be553c79b65b0343d69759f93cca0dc05dc62ea5399f534b2ffb",
+    "deep_timing.rpt": "91a522b5e7e69c73de78257ae2844a32aa4bde6e578fa4556e48b19a8ca47dec",
+    "drc.rpt": "ff357500a9d44539b8d2c061151ad28e1ce10e415828d0a6179d1bcadc1a34f7",
+    "exceptions.rpt": "236e4b02589878b1441864b3ba9048a0353a6ac91b2620af8b41d58d351acf7a",
+    "gaps.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "guard_fanin.tsv": "9888acebfe5757815f6eab4474238f3930ac6ebc0d953877d59158764097b266",
+    "native_paths.tsv": "4f557378d7e0be817291044c4a53bdcaaea9db6751919cad0e68f6966ba93378",
+    "route.rpt": "52f5f837f538304958b9bc3762c26f41dbc0b5c5e5460932637ebbc0de949695",
+    "sideband.tsv": "bbce6629ae16d58ffec322e2bae97144e94e6d0d121c2e39e0fdf59721e77998"
+  },
+  "hardware_executed": false,
+  "hardware_sha256": "e77ad017bd9c029008dc0d138aa3bb0f68fadc48072927b3b4bc5a3f1033dd55",
+  "notes": [
+    "First PS EMIO stage, return, reset origin and PS IRQ have no finite crossing slack.",
+    "The routed data delays do not establish setup/hold at PS, MTBF, or physical sampling.",
+    "No exception added. Native report_exceptions returned no valid exceptions.",
+    "AFI PS7 pins reach the expected page bit. No downstream DDR retirement inferred."
+  ],
+  "physical_phase_measured": false,
+  "review": "1d73acf98317fd560ae1f75af7b5d5c8e33beb7ac1d36586851cc0c15e6370dd",
+  "status": "HOLD"
+}

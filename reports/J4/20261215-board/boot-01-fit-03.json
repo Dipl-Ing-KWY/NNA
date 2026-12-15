@@ -1,0 +1,100 @@
+{
+  "bitstream": {
+    "bytes": 4045692,
+    "path": "artifacts/local/J4/N3/navigator_mai_n3.bit",
+    "sha256": "23b50a304f5cd9cda123835861116c7b81b42b001cf5f6a6e49e8d25c14f68cb"
+  },
+  "boot_bin": "ca34c91be914770b6567584d388bce2b14385a9d903469cdde25294b1e9fd81f",
+  "boot_path": "D:/Github_Project/Bienenstock-J4-N3/build/n3/boot-01/BOOT.BIN",
+  "boot_receipt_fit_matches": true,
+  "boot_review": "fc1f90ed6cad54ba20ba8ea4db6fbdc436d137e389240390bae0dbaa92dec516",
+  "boot_script_review_only": true,
+  "build_id": "0x4a340301",
+  "deployable": false,
+  "hardware_executed": false,
+  "hardware_sha256": "e77ad017bd9c029008dc0d138aa3bb0f68fadc48072927b3b4bc5a3f1033dd55",
+  "linux": {
+    "adapter_source": {
+      "bee_board.c": "742972332d6d968702c5178568e09335788998467a1bfa42536afb0b6831eb2f",
+      "bee_board.h": "280ba274209c46e1c3844d9da5a1158aba080278cabd5340366d93f7de1e8fce",
+      "bee_board_private.h": "81174ec7da6c936e17a163d2d803d09e2983a844c2213153103b5d5f145cb004"
+    },
+    "arm_receipt": "c5630a0e88c5dbb5b6e51a4657a64a8c76434d410aff434288b03ab2672a6baa",
+    "directory": "D:/Github_Project/Bienenstock-J4-N3/build/n3/fit-03",
+    "fit_payloads": {
+      "boot.cmd.review": "1f05cd266bddff01df9d396bdc74a08d39b13761c77df7a79052a98517e5393d",
+      "boot.scr.review": "27b8d1a0ee5d11319d0713193ed554a2c1ab9d53ca35c9056e84603cbc6a885e",
+      "dtc.json": "15e0b4e0529825e906b1dae30c40e2ea0f43be897bef235fd55fd96cb2f8996f",
+      "image.its": "f2e365602896c1a140e6eabc67ec7a776340e7363ada9ea35802001ebd6b4a74",
+      "image.ub": "5a3597d074b10cc80753ba37d67371c97da81df3b6744fdc6cf522ec1deda8fd",
+      "ramdisk.cpio.gz": "5934cb9b0733b2d3678553f725ddb12da8278e759443658497ffaa245c70da8b",
+      "system.dtb": "c6cc707b77e43e0fa240c70106d31af9b3ed7f5092eef3b8d837f839b1f3a9c3",
+      "system.dts": "1fec1cba50480f019c4b9a970fa6751516e46872646cf6ae7e4c8ac15a834fd6",
+      "zImage": "f172995b736f4f42b2651df7c597245659440b6de4106708f7797a7c3358e7ce"
+    },
+    "initramfs": {
+      "bee-matrix-worker": "157d6e251627298e92f7513b95e36d90719ea0c8c52b5558735d3da7733624dd",
+      "bee-n3-inspection.json": "41907ec3ee1aa44496635f86f45ed1eb23268c9782ea2aa5e85301815740abb9",
+      "bee_matrix2_n3.ko": "a491198351947f8a74d22a345be02a28b1c72e27317a17beaec8ac18194e827c"
+    },
+    "inspected_module": "a491198351947f8a74d22a345be02a28b1c72e27317a17beaec8ac18194e827c",
+    "kernel": "f172995b736f4f42b2651df7c597245659440b6de4106708f7797a7c3358e7ce",
+    "module_crc": 102,
+    "module_directory": "D:/Github_Project/Bienenstock-J4-N3/build/n3/module-driver-03",
+    "module_receipt": "b5c6f717af972d513877107faea6b0dbefd70b3d014bcc2565dbfab224893268",
+    "node": "/axi/matrix@43c00000",
+    "receipt": "78e1ad3aa4d92dbfb8424f85c93715c47157cc04ccd9410d6a15c3a5dc829765",
+    "rollback": {
+      "boot_bin": "739b30d5f50bd59bf7f93fbaabfee01ca259c2c9fe92a6283916665a1f80ebf3",
+      "boot_scr": "4c7ed60cad10872084bf727b2c9ab0eca9eab992635cf3abf67dfe7ed9cc7807",
+      "image_ub": "1281fe815dab4401bb49c94c1cd989ebe4d13c83568f2591aa457c26c5cba536"
+    },
+    "rollback_zip": "e72695fbec1ec9d92bca5d709e0d1522a79aaeac4c79e7bc5b427152a3a17b6e",
+    "status": "disabled",
+    "vermagic": "vermagic=6.12.40-xilinx-bee-geps1 SMP preempt mod_unload modversions ARMv7 p2v8 ",
+    "worker": "157d6e251627298e92f7513b95e36d90719ea0c8c52b5558735d3da7733624dd"
+  },
+  "linux_authorized": false,
+  "partitions": [
+    {
+      "file": "fsbl.elf",
+      "file_sha256": "56483a2586da928c6dcfebad9397fd3470b3615ee17fefe7673c5655e6085132",
+      "offset": 5888,
+      "payload_sha256": "ba66f6d68a94dedc778e9428a1ade060b337db93880ad578dcc1810b5d4fc8ea",
+      "physical_bytes": 98320
+    },
+    {
+      "file": "navigator_mai_n3.bit",
+      "file_sha256": "23b50a304f5cd9cda123835861116c7b81b42b001cf5f6a6e49e8d25c14f68cb",
+      "offset": 104256,
+      "payload_sha256": "3c30557339a3bd06640a2b5bcf6274dec79bf31052fdf865ab1670c5210cd175",
+      "physical_bytes": 4045568
+    },
+    {
+      "file": "u-boot.elf",
+      "file_sha256": "41ae8804ccac659bb615b98d48459248ede626c3ed05b3c43991b6276e55df82",
+      "offset": 4149824,
+      "payload_sha256": "1d326ab19efb41e803fee234d99d74b64dc21cf318475cc7ddef8482708f4403",
+      "physical_bytes": 1059784
+    },
+    {
+      "file": "control.dtb",
+      "file_sha256": "a8bd2ea0d8544926b361704385583845ec97adb1243b934918005d3cb1fe6c40",
+      "offset": 5209664,
+      "payload_sha256": "2701f9c1e14453115f0f9a5f5694b50d76e403b05e4b0ebef13f884366e3dcfd",
+      "physical_bytes": 18032
+    }
+  ],
+  "pl_payload_bytes": 4045564,
+  "platform_contract": "b48d7b83e01b8fde89bce52484bea50e0e8e1f6135bad4859890d103a48b2e96",
+  "same_as_transport_source": true,
+  "scope": "Binary byte checks only. Disabled inspection image. No external grants, no CPU/DDR evidence.",
+  "status": "HOLD",
+  "user_accepted": false,
+  "verification_script": "adcaa3af98fc7292e7299c7860092d9db3ce0fd807aa8e9c2714459554784ba9",
+  "xsa": {
+    "bytes": 1020456,
+    "path": "artifacts/local/J4/N3/navigator_mai_n3.xsa",
+    "sha256": "9c43f833df09479e5e5335d68fba99220a40f73fef2fd2ddad6e006b740815e6"
+  }
+}

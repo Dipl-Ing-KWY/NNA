@@ -1,0 +1,29 @@
+{
+  "id": "N3-OBS1-edge-05",
+  "peer": "742972332d6d968702c5178568e09335788998467a1bfa42536afb0b6831eb2f",
+  "status": "HOLD",
+  "deployable": false,
+  "hardware_executed": false,
+  "observed_stable": {
+    "pages": "38/38",
+    "frames": "126/126",
+    "path": "build/n3-observer/frames04/check.json"
+  },
+  "source": "build/j2-verify/n3-normal04/plane/xsim.log",
+  "clock": "successive negedges of the simulated FCLK0 only",
+  "edges": [
+    {
+      "tx": 363,
+      "query": "aec00000",
+      "per_cycle": "00310000 00310000 00310000 00310000 80300000 c0310000 c0310000 c0310000 c0310000 c0310000 c0310000 c0310000",
+      "phase": "op8 post toggle: new seen before online"
+    },
+    {
+      "tx": 824,
+      "query": "ae480000",
+      "per_cycle": "d0330000 d0330000 d0330000 d0330000 50320000 40330000 48330000 48330000 48330000 48330000 48330000 48330000",
+      "phase": "op9 post toggle: new seen, VIS falls, IRQ rises"
+    }
+  ],
+  "action": "On op8/op9 post-toggle only, under same monotonic deadline, tolerate the exact new seen+op+payload with pre-commit phase and neutral, no fault, no isolation; wait for stable final ON/VIS phase. Never require PREPARED low post-toggle. Never rewrite. Do not ignore a wrong key/phase or authorize from a sample. GPIO_I[63:32] hex. Physical GP0/PoC still absent."
+}
