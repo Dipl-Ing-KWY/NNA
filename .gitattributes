@@ -116,3 +116,11 @@
 /docs/spec/implementation/M8_DUAL_HP_V03.md text eol=crlf
 /scripts/verification/run_m8_prefill_decode.py text eol=crlf
 /scripts/verification/run_m8_pd_hp.py text eol=crlf
+
+# J4 G0 audit and source-only simulator receipts bind exact bytes.
+/pl/tb/integration/*mai_g0* text eol=lf
+/scripts/build/audit_mai_g0_paths.tcl text eol=lf
+/scripts/verification/*mai_g0* text eol=lf
+/docs/j4/** text eol=lf
+/tests/mai_j4/** text eol=lf
+/reports/J4/** text eol=lf

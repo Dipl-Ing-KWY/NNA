@@ -404,3 +404,7 @@ P0-002 的目录、文件归属、入口说明及忽略规则子项已建立。P
 [三模式 PS 离线开发与复现](../tests/dma/board/w3_standalone/diag/psmodes/README.md)及[离线报告](../reports/P7-003/20261213-w3d-psmodes/summary.md)覆盖 FULL、LIGHT、FAST 的 ARM 编译、故障注入和双 HP 矩阵 RTL 回放。保留 PSBATCH 原入口。[九组板测](../reports/P7-003/20261213-w3d-psmodes-board/summary.md)分别记录单项和组级吞吐，可用[离线复算脚本](../tests/dma/board/w3_standalone/diag/psmodes/verify/replay_board.py)核对实板证据包。
 
 [缩短 EMIO 帧间等待](../tests/dma/board/w3_standalone/diag/psgap/README.md)保留既有长等待和完整校验入口。[同次供电实测](../reports/P7-003/20261213-w3d-psgap/summary.md)提供两版 FFN3、OUT 调用与整组数据、IRQ63 轨迹及双归档离线复算。
+
+## J4 第 0 关离线准备
+
+[G0.1 规格](j4/G0_SPEC.md)、[离线入口](j4/REPLAY.md)、[一次上电前置清单](j4/POWER_PLAN.md)与[证据和风险矩阵](../reports/J4/20261215-gate0/summary.md)共同记录 J3 配对边界。板级 plane 与 platform 的可选撤权保护在 pl/rtl/integration，混合 IP 和退休台架在 pl/tb/integration，独立判据在 tests/mai_j4，核验入口在 scripts/verification/recheck_mai_g0.py。scripts/build/audit_mai_g0_paths.tcl 只列时序查询或读取原 DCP，不负责编译部署。

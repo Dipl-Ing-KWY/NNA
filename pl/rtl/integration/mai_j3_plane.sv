@@ -1,6 +1,6 @@
 `default_nettype none
 // Board-facing logic below the PS7 IP boundary. No simulation bypasses.
-module mai_j3_plane (
+module mai_j3_plane #(parameter bit G0_SYNC_GUARD = 1'b0) (
     input wire [63:0] gpio_o, gpio_t,
     output wire [63:0] gpio_i,
     input wire clk, rstn,
@@ -56,10 +56,10 @@ module mai_j3_plane (
     wire fence_valid, platform_trip, hp0_up, hp2_up, arm_proven, vis_ack;
     wire [63:0] fence_epoch, fence_floor, vis_ack_epoch, vis_ack_gen;
 
-    mai_j3_platform platform (.*);
+    mai_j3_platform #(.G0_SYNC_GUARD(G0_SYNC_GUARD)) platform (.*);
     // Convert physical addresses to window-relative offsets. XOR of the
     // complete address preserves every wrong high bit for SLVERR rejection.
-    mai_j2_fenced_top #(.STAGED_W0(1'b1), .GUARDED_BUILD_ID(32'h4a330003)) accelerator (
+    mai_j2_fenced_top #(.STAGED_W0(1'b1), .GUARDED_BUILD_ID(G0_SYNC_GUARD ? 32'h4a340001 : 32'h4a330003)) accelerator (
         .s_axi_awaddr(s_axi_awaddr ^ 32'h43c00000),
         .s_axi_araddr(s_axi_araddr ^ 32'h43c00000), .*
     );

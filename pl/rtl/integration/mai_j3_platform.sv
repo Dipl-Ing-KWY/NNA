@@ -2,7 +2,7 @@
 // Trusted-platform *transport* only. Nothing here observes DDR visibility,
 // isolation beyond PS7, or the Linux IRQ/cache lifecycle. No automatic ACK.
 // The sender must retain data until the return toggle has been observed.
-module mai_j3_platform (
+module mai_j3_platform #(parameter bit G0_SYNC_GUARD = 1'b0) (
     input wire clk, rstn,
     input wire [63:0] gpio_o, gpio_t,
     output logic [63:0] gpio_i,
@@ -29,11 +29,17 @@ module mai_j3_platform (
     wire [3:0] op = sample[22:19];
     wire [15:0] data = sample[15:0];
     wire fire = steady && neutral && authorized && !failed && seen != sample[23];
+    wire guard_window = prepared || (next_word != 0) || admitted || online;
+    // Use only the second synchronizer stage. In guarded builds this trips
+    // before stale sample[] can authorize a pending consumer edge.
+    wire guard_revoke = G0_SYNC_GUARD && guard_window &&
+                        ((sync[31:24] != 8'hAE) ||
+                         (dir_sync != 64'hffffffff_00000000));
 
     assign arm_proven = neutral && framed && sample[27] && !failed;
     assign hp2_up = framed && sample[26];
     assign hp0_up = framed && sample[25];
-    assign platform_trip = failed || ((&warm) && framed && sample[24]) ||
+    assign platform_trip = failed || guard_revoke || ((&warm) && framed && sample[24]) ||
                            ((admitted || online) && !authorized);
     assign fence_epoch = bundle[63:0];
     assign fence_floor = bundle[127:64];

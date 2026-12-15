@@ -150,7 +150,7 @@ def board_bench(top, trace, tail):
     return top, trace.replace("dut.", "dut.accelerator."), tail
 
 
-def bench(bee, folder, board=False):
+def bench(bee, folder, board=False, g0=False):
     # Compose two reviewed pin drivers in build/, without importing any Bee
     # program or modifying a Bee checkout. The extra audit precedes C export.
     tb = (ROOT / sim.TB).read_text(encoding="utf-8")
@@ -191,6 +191,12 @@ def bench(bee, folder, board=False):
     trace = (ROOT / TRACE).read_text(encoding="utf-8")
     if board:
         top, trace, tail = board_bench(top, trace, tail)
+        if g0:
+            old = "mai_j3_plane dut (.*);"
+            expect = "BEE_SIM_BUILD_ID = 32'h4a330003;"
+            require(top.count(old) == 1 and top.count(expect) == 1, "G0 fixture changed")
+            top = top.replace(old, "mai_j3_plane #(.G0_SYNC_GUARD(1'b1)) dut (.*);")
+            top = top.replace(expect, "BEE_SIM_BUILD_ID = 32'h4a340001;")
     bench_file.write_text(top + trace + tail, encoding="utf-8", newline="\n")
     return bench_file
 
@@ -253,7 +259,8 @@ def audit(folder, label, c, data, aa, bb, gold, proc, log):
     return dict(worker=worker, output_sha256=digest(logical), tiles=receipts)
 
 
-def run(bee, link, label, folder, board=False):
+def run(bee, link, label, folder, board=False, g0=False):
+    require(not g0 or board, "G0 requires --board-plane")
     c = json.loads((base.CONTRACT / "schema.json").read_bytes())["constants"]
     verified = base.verify_inputs()
     before = sim.snapshot() | {key: base.sha(ROOT/key) for key in (SELF, TRACE)}
@@ -263,7 +270,7 @@ def run(bee, link, label, folder, board=False):
     data, a, b, gold, info = fixture(label, link, table, c)
     folder.mkdir(parents=True)
     exe, build = build_worker(bee, folder)
-    tb = bench(bee, folder, board)
+    tb = bench(bee, folder, board, g0)
     rtl = sim.RTL + (J3_RTL if board else [])
     programs = {tool: shutil.which(tool) for tool in ("xvlog", "xelab", "xsim")}
     require(all(programs.values()), "missing XSim")
@@ -286,7 +293,11 @@ def run(bee, link, label, folder, board=False):
                   generated_bench_sha256=base.sha(tb))
     if board:
         report.update(scope="J3 plane with PS/DDR/attestation BFMs and real Bee dispatcher",
-                      candidate_id="0x4a330003", not_simulated=["PS7", "GIC", "real DDR", "Linux cache"])
+                      candidate_id="0x4a340001" if g0 else "0x4a330003",
+                      not_simulated=["PS7", "GIC", "real DDR", "Linux cache"])
+    if g0:
+        report.update(scope="J4 gate 0 source-only guard, simulated PS/DDR/attestation, real Bee dispatcher",
+                      paired_hardware=False, hardware_executed=False)
     base.save(folder / "inputs.json", report)
     for key in ("xvlog", "xelab"):
         base.invoke(key, commands[key], folder, folder, 300)
@@ -319,7 +330,8 @@ def run(bee, link, label, folder, board=False):
             "unstable simulation inputs")
     report.update(status="PASS", log_sha256={p.name: base.sha(p) for p in sorted(folder.glob("*.log"))})
     base.save(folder / "result.json", report)
-    print("J3_LINK_OK" if board else "J2_LINK_OK", label, report["worker"], report["output_sha256"], flush=True)
+    tag = "J4_G0_LINK_OK" if g0 else ("J3_LINK_OK" if board else "J2_LINK_OK")
+    print(tag, label, report["worker"], report["output_sha256"], flush=True)
 
 
 def main():
@@ -328,13 +340,14 @@ def main():
     parser.add_argument("--bee", type=Path, default=ROOT.parent / "Bienenstock-J2")
     parser.add_argument("--link", type=Path, default=ROOT.parent / "Bienenstock-J2-Link")
     parser.add_argument("--board-plane", action="store_true", help="J3 PL with simulated PS pins and EMIO")
+    parser.add_argument("--g0-sync-guard", action="store_true", help="source-only ID 0x4a340001 with --board-plane")
     parser.add_argument("--cases", choices=LABELS, nargs="+", default=LABELS)
     args = parser.parse_args()
     folder = args.out.resolve()
     require(base.ALLOWED in folder.parents and ROOT in base.ALLOWED.parents and not folder.exists() and
             re.fullmatch(r"[a-zA-Z0-9_./-]+", folder.relative_to(base.ALLOWED).as_posix()), "select a fresh run")
     for label in args.cases:
-        run(args.bee.resolve(), args.link.resolve(), label, folder / label, args.board_plane)
+        run(args.bee.resolve(), args.link.resolve(), label, folder / label, args.board_plane, args.g0_sync_guard)
 
 
 if __name__ == "__main__":
