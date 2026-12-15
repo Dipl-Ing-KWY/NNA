@@ -1,0 +1,906 @@
+{
+  "approved_build_ids": [],
+  "authorized": false,
+  "bindings": {
+    "bitstream": {
+      "bytes": 4045692,
+      "path": "artifacts/local/J4/N1/navigator_mai_j3.bit",
+      "sha256": "e2b83cb68c0309ee98fb1f823c2c47c7b77120f5e12e3bccda1099e9f9e239f1"
+    },
+    "hardware": {
+      "bytes": 10507,
+      "path": "reports/J4/20261215-normal/hardware.json",
+      "sha256": "e996c7b3d0e78f51c79fa10236ebdf17fd45575d9597dfa6a8ee9266ce17c0a3"
+    },
+    "interface": {
+      "bytes": 4447,
+      "path": "reports/J4/20261215-normal/interface.json",
+      "sha256": "5284cd4c024fd9c99f103a8c9b9fbc1afa618d6aac6f6f116f69750b83aadfad"
+    },
+    "xsa": {
+      "bytes": 994589,
+      "path": "artifacts/local/J4/N1/navigator_mai_j3.xsa",
+      "sha256": "d5620571fe173e056b04606d58b8893663758ff36ece39fe9356fd4d8135d2df"
+    }
+  },
+  "board_tested": false,
+  "candidate_build_id": "0x4a340101",
+  "caps_required_mask": 511,
+  "constants": {
+    "ABI_VERSION": 131072,
+    "ACK_KEY": 1094929202,
+    "ADDR_BITS": 32,
+    "ARM_KEY": 1095912754,
+    "BASE_ALIGN": 64,
+    "BEAT_BYTES": 8,
+    "CAP_ASYMMETRIC_A": 4,
+    "CAP_BPANEL_V1": 8,
+    "CAP_DUAL_HP": 16,
+    "CAP_EPOCH64": 128,
+    "CAP_GEMM": 1,
+    "CAP_GEMV": 2,
+    "CAP_GEN64": 64,
+    "CAP_LEVEL_IRQ": 32,
+    "CAP_RETIRE_DETAIL": 256,
+    "CLK_HZ_TARGET": 100000000,
+    "DESC_BYTES": 64,
+    "ERR_ALIGN": 8,
+    "ERR_BAD_ABI": 1,
+    "ERR_BAD_FIELD": 4,
+    "ERR_BAD_SHAPE": 6,
+    "ERR_BUSY": 3,
+    "ERR_CACHE": 19,
+    "ERR_CORE": 17,
+    "ERR_COUNTS": 22,
+    "ERR_EXHAUSTED": 23,
+    "ERR_IRQ": 18,
+    "ERR_LENGTH": 7,
+    "ERR_NO_PROOF": 2,
+    "ERR_OK": 0,
+    "ERR_OVERFLOW": 21,
+    "ERR_OVERLAP": 10,
+    "ERR_PARTIAL": 12,
+    "ERR_QUARANTINE": 25,
+    "ERR_RANGE": 9,
+    "ERR_RD0": 14,
+    "ERR_RD2": 15,
+    "ERR_RESET": 20,
+    "ERR_STALE_HANDLE": 5,
+    "ERR_STALE_TAG": 11,
+    "ERR_TIMEOUT": 13,
+    "ERR_TRANSPORT": 24,
+    "ERR_WRITE": 16,
+    "LAYOUT_BPANEL_V1": 1,
+    "MAGIC": 843661645,
+    "MAX_A_BYTES": 77824,
+    "MAX_B_BYTES": 466944,
+    "MAX_C_BYTES": 24576,
+    "MAX_INFLIGHT": 1,
+    "MAX_K": 2432,
+    "MAX_M": 32,
+    "MAX_N": 192,
+    "MAX_ZA": 255,
+    "OP_GEMM": 1,
+    "OP_GEMV": 2,
+    "PANEL_COLS": 16,
+    "PROOF_ALL_STATUS": 16,
+    "PROOF_CORE_DONE": 1,
+    "PROOF_HP0_READ": 2,
+    "PROOF_HP0_WRITE": 8,
+    "PROOF_HP2_READ": 4,
+    "PROOF_OUTPUT_CLOSED": 32,
+    "REGION_ALIGN": 64,
+    "REQUIRED_CAPS": 511,
+    "STAGE_ADMIT": 2,
+    "STAGE_ARM": 1,
+    "STAGE_COMPUTE": 5,
+    "STAGE_CPU_SYNC": 9,
+    "STAGE_IRQ": 8,
+    "STAGE_NONE": 0,
+    "STAGE_READ0": 3,
+    "STAGE_READ2": 4,
+    "STAGE_RECOVERY": 10,
+    "STAGE_TERMINAL": 7,
+    "STAGE_WRITE": 6,
+    "STATE_BUSY": 2,
+    "STATE_COMPLETE": 3,
+    "STATE_DISARMED": 0,
+    "STATE_QUARANTINED": 4,
+    "STATE_READY": 1,
+    "SUBMIT_KEY": 1398096434,
+    "SUCCESS_MASK": 63,
+    "USER_BYTES": 64,
+    "WINDOW_BYTES": 4096,
+    "WORD_BYTES": 4
+  },
+  "contract": {
+    "binding": "reports/J1/20261214-j13-errata/binding.json",
+    "constants_c": "contracts/mai_v2_j13/generated/mai_v2.h",
+    "constants_sv": "contracts/mai_v2_j13/generated/mai_v2_pkg.sv",
+    "errata": "reports/J1/20261214-j13-errata/MAI-v2-J1.3-E1.md",
+    "golden_index": "contracts/mai_v2_j13/golden/index.json",
+    "record": "reports/J2/20261214-pd03-rtl/freeze.json",
+    "schema": "contracts/mai_v2_j13/schema.json",
+    "sha256": {
+      "artifacts/local/MAI-v2-J1-6e51f022/MAI-v2-2.0.0-j1.3-6e51f022.zip": "6b3ab0fbd9c9feed673ddfb4d514321b452eabffc9cbcbc531c16848f6cfac4e",
+      "contracts/mai_v2_j13/manifest.json": "cad54c7c6846bb4b4d61e3232734ee6c09dad45e8572e0fd4390528c4147f016",
+      "contracts/mai_v2_j13/schema.json": "6e51f022120b61be2044249f14acee0cc038e6c24c20419bde768ce03b4d388e",
+      "reports/J1/20261214-j13-errata/MAI-v2-J1.3-E1.md": "c779346e362e149c01820a992337eef5ee2df62cf8bcb2b446de3d890d64b62d",
+      "reports/J1/20261214-j13-errata/binding.json": "a90ebdaeb4be956206a9bc33409ca4c00832b3e8a0a7cbb25d51d35984a461eb"
+    },
+    "source_commit": "c1ca43ffdb18b22a1b57797d225c7460b0be5e5b",
+    "version": "MAI v2 2.0.0-j1.3 + E1"
+  },
+  "deployable": false,
+  "device": {
+    "base": "0x43c00000",
+    "candidate_build_id": "0x4a340101",
+    "compatible_candidate": "nna,mai-v2-j3",
+    "gate": "External platform proof sideband, no automatic ARM or visibility acknowledgement. Endpoint must stay disabled without externally verified evidence.",
+    "irq": {
+      "dt_interrupts": [
+        0,
+        31,
+        4
+      ],
+      "intid": 63,
+      "level": "high",
+      "pin": "IRQ_F2P[2]"
+    },
+    "memory": {
+      "coherent": false,
+      "dma_address_bits": 32,
+      "dma_pool_assigned": false,
+      "exclusive_pool": null,
+      "hp0": "AXI3 64-bit A + odd B stripes + C write",
+      "hp2": "AXI3 64-bit even B stripes, read only",
+      "hp_read_id": 0,
+      "stripe_bytes": 512
+    },
+    "mmio": "PS M_AXI_GP0 AXI3 -> AXI4-Lite LE32, aligned full words only. PL decodes a 4096-byte window. No CPU-side deadline inferred.",
+    "size_bytes": 4096,
+    "status": "disabled",
+    "sync_guard": true
+  },
+  "discover_before_writes": [
+    "external proof including bounded GP0",
+    "op8 + online",
+    "identity and limits",
+    "DISARMED, IRQ low, T_VALID=0, no sideband fault"
+  ],
+  "discover_equal": {
+    "ABI": 131072,
+    "BUILD_ID": 1244922113,
+    "HASH0": 586174830,
+    "HASH1": 3194030866,
+    "HASH2": 2669954080,
+    "HASH3": 216968212,
+    "HASH4": 3269867712,
+    "HASH5": 2604736588,
+    "HASH6": 3767301854,
+    "HASH7": 2386054459,
+    "ID": 843661645,
+    "LIMIT_ADDR_BITS": 32,
+    "LIMIT_BASE_ALIGN": 64,
+    "LIMIT_BEAT_BYTES": 8,
+    "LIMIT_CLK_HZ_TARGET": 100000000,
+    "LIMIT_DESC_BYTES": 64,
+    "LIMIT_LAYOUT_BPANEL_V1": 1,
+    "LIMIT_MAX_A_BYTES": 77824,
+    "LIMIT_MAX_B_BYTES": 466944,
+    "LIMIT_MAX_C_BYTES": 24576,
+    "LIMIT_MAX_INFLIGHT": 1,
+    "LIMIT_MAX_K": 2432,
+    "LIMIT_MAX_M": 32,
+    "LIMIT_MAX_N": 192,
+    "LIMIT_MAX_ZA": 255,
+    "LIMIT_PANEL_COLS": 16,
+    "LIMIT_REGION_ALIGN": 64
+  },
+  "dma": {
+    "a": {
+      "address": "r*align8(K)+k",
+      "pad": 0,
+      "span": "M*align8(K)"
+    },
+    "address": "private u32 bus address, not CPU physical or user supplied; a shared B address is valid only after proving both HP address translations",
+    "alignment": "base multiple of BASE_ALIGN, exclusive reservation rounded up to REGION_ALIGN, prove non-alias across mappings and no shared cache lines; over-align allocations to platform cache limits; only padded span is transferred",
+    "b": {
+      "address": "((n//16)*K+k)*16+n%16",
+      "pad": 0,
+      "span": "ceil(N/16)*K*16"
+    },
+    "c": {
+      "adaptation": "Convert PD panel/tile/row output to row-major offsets. For KEEP=0x0f write zero in upper 32 bits and use a full final beat; no use of masked tail data.",
+      "address": "r*align8(4*N)+4*n",
+      "pad": 0,
+      "span": "M*align8(4*N)"
+    },
+    "padding": "producer zeroes transport padding; non-elements are excluded from arithmetic. C writes zero high half on odd N. No K padding in B",
+    "segments": "W0 width profile: HP0 reads A and part of B and writes C, HP2 reads B only. Exact aggregate coverage without overlap. Every segment a positive multiple of BEAT_BYTES, page-confined to 4096 B, full strobes, no DRE. No assumed split ratio"
+  },
+  "emio": {
+    "gpio_t": "0xffffffff00000000",
+    "i": {
+      "failed": 54,
+      "irq": 59,
+      "isolate_cause": [
+        58,
+        55
+      ],
+      "isolated": 61,
+      "neutral": 53,
+      "online": 62,
+      "op": [
+        52,
+        49
+      ],
+      "payload": [
+        47,
+        32
+      ],
+      "prepared": 48,
+      "seen": 63,
+      "vis_req": 60
+    },
+    "i_input_bits": "63:32",
+    "o_normal_prefix": "0xae000000",
+    "o_op": [
+      22,
+      19
+    ],
+    "o_output_bits": "31:0",
+    "o_payload": [
+      15,
+      0
+    ],
+    "o_revoke_bit": 24,
+    "o_toggle": 23,
+    "o_zero": [
+      18,
+      16
+    ],
+    "op8": "op0..7 fresh epoch + persisted floor; op8 data=0 once under external quiescence. Then verify online.",
+    "op9": "Only on vis_req after independent proof. op0..7 current epoch + generation; op9 data=0. No automatic ACK.",
+    "scope": "privileged platform, both GPIO banks exclusive; directions are GPIO_T at PL boundary",
+    "startup": "zero before grant; wait stable neutral, no failure and seen=0",
+    "transfer": [
+      "keep previous toggle and write complete frame",
+      "order and verify stable seen/echo/prepared plus phase",
+      "toggle bit 23 only and hold until stable matching seen",
+      "check status separately; no retry on ambiguity"
+    ],
+    "unobservable": [
+      "vis_base",
+      "vis_bytes",
+      "vis_epoch",
+      "vis_gen",
+      "per-beat AXI and stall counters",
+      "actual FCLK0"
+    ],
+    "words": [
+      "epoch[15:0]",
+      "epoch[31:16]",
+      "epoch[47:32]",
+      "epoch[63:48]",
+      "key[15:0]",
+      "key[31:16]",
+      "key[47:32]",
+      "key[63:48]"
+    ]
+  },
+  "first_session": {
+    "expected_physical_jobs": 6,
+    "fallback_count_required": 0,
+    "first_epoch": "external nonzero fresh",
+    "generation": "persist before doorbell",
+    "ordered_logical_cases": [
+      "ffn3",
+      "out",
+      "m17",
+      "one_mv",
+      "seam"
+    ],
+    "short_asr": "separate after actual matrix gates and review; no CPU substitution"
+  },
+  "format": "NNA-J4-N2-platform-v1",
+  "input_root": "D:/Github_Project/NNA-J4-N1",
+  "paired_manifest": "D:/Github_Project/NNA-J4-N1/reports/J4/20261215-normal/paired-manifest.json",
+  "paired_manifest_sha256": "4dd0eb1857c96a82d1fb2485815d2421cc4704ee2c98108a52b4c982bd3830c8",
+  "platform": {
+    "actual_frequency_hz": null,
+    "board": "Navigator Zynq-7020, 1 GiB DDR3",
+    "clock": "FCLK_CLK0",
+    "ddr_bytes": 1073741824,
+    "gem0_mio": [
+      16,
+      27
+    ],
+    "mdio_mio": [
+      52,
+      53
+    ],
+    "part": "xc7z020clg400-2",
+    "ps": "processing_system7:5.5",
+    "required_clock_hz": 100000000,
+    "reset": "FCLK_RESET0_N -> proc_sys_reset -> common peripheral_aresetn. No HP-only reset or automatic recovery.",
+    "sd0_mio": [
+      40,
+      45
+    ],
+    "sd_cd": 10,
+    "uart0_mio": [
+      14,
+      15
+    ]
+  },
+  "production_build_allowlist": [],
+  "register_source": "Generated view of the single frozen schema, byte offsets. No extension.",
+  "registers": [
+    {
+      "access": "RO",
+      "meaning": "MAGIC",
+      "name": "ID",
+      "offset": 0
+    },
+    {
+      "access": "RO",
+      "meaning": "ABI_VERSION",
+      "name": "ABI",
+      "offset": 4
+    },
+    {
+      "access": "RO",
+      "meaning": "required feature bits",
+      "name": "CAPS",
+      "offset": 8
+    },
+    {
+      "access": "RO",
+      "meaning": "nonzero release identity, allowlist required",
+      "name": "BUILD_ID",
+      "offset": 12
+    },
+    {
+      "access": "RO",
+      "meaning": "LE32 of SHA256 bytes 0..3",
+      "name": "HASH0",
+      "offset": 16
+    },
+    {
+      "access": "RO",
+      "meaning": "LE32 of SHA256 bytes 4..7",
+      "name": "HASH1",
+      "offset": 20
+    },
+    {
+      "access": "RO",
+      "meaning": "LE32 of SHA256 bytes 8..11",
+      "name": "HASH2",
+      "offset": 24
+    },
+    {
+      "access": "RO",
+      "meaning": "LE32 of SHA256 bytes 12..15",
+      "name": "HASH3",
+      "offset": 28
+    },
+    {
+      "access": "RO",
+      "meaning": "LE32 of SHA256 bytes 16..19",
+      "name": "HASH4",
+      "offset": 32
+    },
+    {
+      "access": "RO",
+      "meaning": "LE32 of SHA256 bytes 20..23",
+      "name": "HASH5",
+      "offset": 36
+    },
+    {
+      "access": "RO",
+      "meaning": "LE32 of SHA256 bytes 24..27",
+      "name": "HASH6",
+      "offset": 40
+    },
+    {
+      "access": "RO",
+      "meaning": "LE32 of SHA256 bytes 28..31",
+      "name": "HASH7",
+      "offset": 44
+    },
+    {
+      "access": "RO",
+      "meaning": "max m",
+      "name": "LIMIT_MAX_M",
+      "offset": 48
+    },
+    {
+      "access": "RO",
+      "meaning": "max k",
+      "name": "LIMIT_MAX_K",
+      "offset": 52
+    },
+    {
+      "access": "RO",
+      "meaning": "max n",
+      "name": "LIMIT_MAX_N",
+      "offset": 56
+    },
+    {
+      "access": "RO",
+      "meaning": "max za",
+      "name": "LIMIT_MAX_ZA",
+      "offset": 60
+    },
+    {
+      "access": "RO",
+      "meaning": "max a bytes",
+      "name": "LIMIT_MAX_A_BYTES",
+      "offset": 64
+    },
+    {
+      "access": "RO",
+      "meaning": "max b bytes",
+      "name": "LIMIT_MAX_B_BYTES",
+      "offset": 68
+    },
+    {
+      "access": "RO",
+      "meaning": "max c bytes",
+      "name": "LIMIT_MAX_C_BYTES",
+      "offset": 72
+    },
+    {
+      "access": "RO",
+      "meaning": "base align",
+      "name": "LIMIT_BASE_ALIGN",
+      "offset": 76
+    },
+    {
+      "access": "RO",
+      "meaning": "region align",
+      "name": "LIMIT_REGION_ALIGN",
+      "offset": 80
+    },
+    {
+      "access": "RO",
+      "meaning": "beat bytes",
+      "name": "LIMIT_BEAT_BYTES",
+      "offset": 84
+    },
+    {
+      "access": "RO",
+      "meaning": "panel cols",
+      "name": "LIMIT_PANEL_COLS",
+      "offset": 88
+    },
+    {
+      "access": "RO",
+      "meaning": "max inflight",
+      "name": "LIMIT_MAX_INFLIGHT",
+      "offset": 92
+    },
+    {
+      "access": "RO",
+      "meaning": "addr bits",
+      "name": "LIMIT_ADDR_BITS",
+      "offset": 96
+    },
+    {
+      "access": "RO",
+      "meaning": "desc bytes",
+      "name": "LIMIT_DESC_BYTES",
+      "offset": 100
+    },
+    {
+      "access": "RO",
+      "meaning": "clk hz target",
+      "name": "LIMIT_CLK_HZ_TARGET",
+      "offset": 104
+    },
+    {
+      "access": "RO",
+      "meaning": "layout bpanel v1",
+      "name": "LIMIT_LAYOUT_BPANEL_V1",
+      "offset": 108
+    },
+    {
+      "access": "RO",
+      "meaning": "state",
+      "name": "STATE",
+      "offset": 112
+    },
+    {
+      "access": "RO",
+      "meaning": "irq level",
+      "name": "IRQ_LEVEL",
+      "offset": 116
+    },
+    {
+      "access": "RO",
+      "meaning": "epoch lo",
+      "name": "EPOCH_LO",
+      "offset": 120
+    },
+    {
+      "access": "RO",
+      "meaning": "epoch hi",
+      "name": "EPOCH_HI",
+      "offset": 124
+    },
+    {
+      "access": "RO",
+      "meaning": "hwm lo",
+      "name": "HWM_LO",
+      "offset": 128
+    },
+    {
+      "access": "RO",
+      "meaning": "hwm hi",
+      "name": "HWM_HI",
+      "offset": 132
+    },
+    {
+      "access": "RO",
+      "meaning": "control rc",
+      "name": "CONTROL_RC",
+      "offset": 136
+    },
+    {
+      "access": "RO",
+      "meaning": "dirty",
+      "name": "DIRTY",
+      "offset": 140
+    },
+    {
+      "access": "WO",
+      "meaning": "epoch lo",
+      "name": "ARM_EPOCH_LO",
+      "offset": 144
+    },
+    {
+      "access": "WO",
+      "meaning": "epoch hi",
+      "name": "ARM_EPOCH_HI",
+      "offset": 148
+    },
+    {
+      "access": "WO",
+      "meaning": "floor lo",
+      "name": "ARM_FLOOR_LO",
+      "offset": 152
+    },
+    {
+      "access": "WO",
+      "meaning": "floor hi",
+      "name": "ARM_FLOOR_HI",
+      "offset": 156
+    },
+    {
+      "access": "WO",
+      "meaning": "commit",
+      "name": "ARM_COMMIT",
+      "offset": 160
+    },
+    {
+      "access": "WO",
+      "meaning": "epoch lo",
+      "name": "ACK_EPOCH_LO",
+      "offset": 164
+    },
+    {
+      "access": "WO",
+      "meaning": "epoch hi",
+      "name": "ACK_EPOCH_HI",
+      "offset": 168
+    },
+    {
+      "access": "WO",
+      "meaning": "gen lo",
+      "name": "ACK_GEN_LO",
+      "offset": 172
+    },
+    {
+      "access": "WO",
+      "meaning": "gen hi",
+      "name": "ACK_GEN_HI",
+      "offset": 176
+    },
+    {
+      "access": "WO",
+      "meaning": "commit",
+      "name": "ACK_COMMIT",
+      "offset": 180
+    },
+    {
+      "access": "WO",
+      "meaning": "SUBMIT_KEY, atomically validate and latch the full shadow",
+      "name": "SUBMIT",
+      "offset": 184
+    },
+    {
+      "access": "RO",
+      "meaning": "first fault stage, retained while quarantined",
+      "name": "FAULT_STAGE",
+      "offset": 188
+    },
+    {
+      "access": "WO",
+      "meaning": "epoch lo",
+      "name": "D_EPOCH_LO",
+      "offset": 192
+    },
+    {
+      "access": "WO",
+      "meaning": "epoch hi",
+      "name": "D_EPOCH_HI",
+      "offset": 196
+    },
+    {
+      "access": "WO",
+      "meaning": "gen lo",
+      "name": "D_GEN_LO",
+      "offset": 200
+    },
+    {
+      "access": "WO",
+      "meaning": "gen hi",
+      "name": "D_GEN_HI",
+      "offset": 204
+    },
+    {
+      "access": "WO",
+      "meaning": "op",
+      "name": "D_OP",
+      "offset": 208
+    },
+    {
+      "access": "WO",
+      "meaning": "m",
+      "name": "D_M",
+      "offset": 212
+    },
+    {
+      "access": "WO",
+      "meaning": "k",
+      "name": "D_K",
+      "offset": 216
+    },
+    {
+      "access": "WO",
+      "meaning": "n",
+      "name": "D_N",
+      "offset": 220
+    },
+    {
+      "access": "WO",
+      "meaning": "za",
+      "name": "D_ZA",
+      "offset": 224
+    },
+    {
+      "access": "WO",
+      "meaning": "a iova",
+      "name": "D_A_IOVA",
+      "offset": 228
+    },
+    {
+      "access": "WO",
+      "meaning": "a bytes",
+      "name": "D_A_BYTES",
+      "offset": 232
+    },
+    {
+      "access": "WO",
+      "meaning": "b iova",
+      "name": "D_B_IOVA",
+      "offset": 236
+    },
+    {
+      "access": "WO",
+      "meaning": "b bytes",
+      "name": "D_B_BYTES",
+      "offset": 240
+    },
+    {
+      "access": "WO",
+      "meaning": "c iova",
+      "name": "D_C_IOVA",
+      "offset": 244
+    },
+    {
+      "access": "WO",
+      "meaning": "c bytes",
+      "name": "D_C_BYTES",
+      "offset": 248
+    },
+    {
+      "access": "WO",
+      "meaning": "flags",
+      "name": "D_FLAGS",
+      "offset": 252
+    },
+    {
+      "access": "RO",
+      "meaning": "epoch lo",
+      "name": "T_EPOCH_LO",
+      "offset": 256
+    },
+    {
+      "access": "RO",
+      "meaning": "epoch hi",
+      "name": "T_EPOCH_HI",
+      "offset": 260
+    },
+    {
+      "access": "RO",
+      "meaning": "gen lo",
+      "name": "T_GEN_LO",
+      "offset": 264
+    },
+    {
+      "access": "RO",
+      "meaning": "gen hi",
+      "name": "T_GEN_HI",
+      "offset": 268
+    },
+    {
+      "access": "RO",
+      "meaning": "error",
+      "name": "T_ERROR",
+      "offset": 272
+    },
+    {
+      "access": "RO",
+      "meaning": "proof",
+      "name": "T_PROOF",
+      "offset": 276
+    },
+    {
+      "access": "RO",
+      "meaning": "rd0 bytes",
+      "name": "T_RD0_BYTES",
+      "offset": 280
+    },
+    {
+      "access": "RO",
+      "meaning": "rd2 bytes",
+      "name": "T_RD2_BYTES",
+      "offset": 284
+    },
+    {
+      "access": "RO",
+      "meaning": "wr bytes",
+      "name": "T_WR_BYTES",
+      "offset": 288
+    },
+    {
+      "access": "RO",
+      "meaning": "rd0 issued",
+      "name": "T_RD0_ISSUED",
+      "offset": 292
+    },
+    {
+      "access": "RO",
+      "meaning": "rd0 retired",
+      "name": "T_RD0_RETIRED",
+      "offset": 296
+    },
+    {
+      "access": "RO",
+      "meaning": "rd2 issued",
+      "name": "T_RD2_ISSUED",
+      "offset": 300
+    },
+    {
+      "access": "RO",
+      "meaning": "rd2 retired",
+      "name": "T_RD2_RETIRED",
+      "offset": 304
+    },
+    {
+      "access": "RO",
+      "meaning": "wr issued",
+      "name": "T_WR_ISSUED",
+      "offset": 308
+    },
+    {
+      "access": "RO",
+      "meaning": "wr retired",
+      "name": "T_WR_RETIRED",
+      "offset": 312
+    },
+    {
+      "access": "RO",
+      "meaning": "immutable terminal bank valid until tagged ACK or external recovery",
+      "name": "T_VALID",
+      "offset": 316
+    }
+  ],
+  "retirement": {
+    "after_irq": [
+      "same epoch, generation, HWM and immutable T; all SUCCESS_MASK bits, no fault",
+      "exact per-lane byte and command counts; status and terminal stable",
+      "mask controller, exact keyed ACK, confirm READY and cleared T_VALID/IRQ, barrier",
+      "reconcile GIC level, pending, active and callbacks outside handler lock",
+      "CPU cache sync after proven DMA and IRQ retirement; trusted private copy only",
+      "durable CONSUMED, idempotent CONFIRM_HANDOFF before rebind or next issue",
+      "checked private INT64 reduction, final INT32 range, publish once after all tiles"
+    ],
+    "before_op9": [
+      "one admitted job mapped to exclusive padded ranges",
+      "vis_req asserted after local engine and wire closure",
+      "independent matched external retirement and output observation at point of coherence"
+    ],
+    "hp0": "A then B odd global 512-byte stripes; C writes only. B starts after first 512 bytes.",
+    "hp2": "B even global 512-byte stripes from offset 0. No writes.",
+    "rd_beats": "AXI3 INCR, 8 bytes/beat, <=16 beats. Page splits do not change global B parity.",
+    "rd_commands": "Split each role segment at absolute 4KiB pages. T_RDx counts mover commands and statuses, not bursts.",
+    "result_scope": "PL does not own Linux E1 or logical jobs. A stage failure or uncertain order prevents publication.",
+    "wr_commands": "C_BYTES/8 single-beat AW/W/B; zero high half on odd N; full strobes."
+  },
+  "schema_mmio": {
+    "access": "unmapped, misaligned, bad strobe, RO write and WO read return SLVERR, no execution, invalidate fresh staging; legal control rejections return OKAY plus CONTROL_RC. An access error or uncertain write is never permission to retry; isolate until resolved",
+    "ack": "under same owner verify current epoch and HWM, T_VALID and immutable state around complete T snapshot, match submitted epoch+generation. Mask IRQ source at controller, tagged ACK_EPOCH and ACK_GEN then ACK_KEY to ACK_COMMIT only in COMPLETE. On exact match clear level and T_VALID atomically, READY. Read back deassert and state, fence and synchronize all IRQ handlers and deferred work outside IRQ-held lock. Never ACK a mismatched or uncertain job. Before next submit ensure previous level deasserted at controller, pending and active state reconciled and old workers joined. Re-enable delivery with owner installed, then recheck level and terminal on enable and immediately after submit. No lock needed by handler held across join.",
+    "admission_order": "First applicable rejection wins. Bad bus access SLVERR invalidates staging. Well-formed wrong-state or mixed shadow writes return OKAY plus ERR_BUSY, clear staging. Any terminal or reset wins over concurrent writes. Single trusted producer, ordered completion of each write, read back DIRTY before commit. For legal commit reject by state, bad key, missing fresh words, stale epoch or generation, flags/op/Za, shape, length, alignment, range, overlap in order. Nonzero RC without any uncertain access proves only that attempt was rejected. User parser first checks record size, ABI, lease/proofs, opcode/flags/Za, shape, lengths then handle authorization.",
+    "arm": "DISARMED reset default. After external recovery proof, trusted owner writes fresh nonzero epoch and persisted generation floor then ARM_KEY to ARM_COMMIT. Only clean DISARMED can arm; HWM=floor. No register is evidence of external isolation. ARM requires a strictly newer nonzero epoch from the trusted owner, persisted floor and all four ARM words. ACK requires all four ACK words. SUBMIT requires all sixteen D words.",
+    "descriptor": {
+      "admit": "single serialized owner holds lock through all halves, barrier after sync and shadow writes; SUBMIT_KEY atomically snapshots only complete D in READY matching current epoch and GEN > HWM, updates HWM before first DMA, else no DMA; no second acceptance before ACK. Read back CONTROL_RC then HWM and state before any new control write. CONTROL_RC sticky until next commit, rejected shadow write or reset, not overwritten by DMA terminal",
+      "encoding": "ordered contiguous 32-bit shadow words (not fetched from DDR), low half first, no implicit defaults, FLAGS=0, exact padded spans, no physical dimension over LIMIT; driver-only programming",
+      "first": "D_EPOCH_LO",
+      "fresh": "DIRTY[15:0] D, [19:16] ARM, [23:20] ACK in register order. Other bits zero. Accepted full-word writes set freshness. Every commit attempt, invalid access, reset, terminal or state transition clears all staging. DIRTY[31:24]=0. No mixing banks; wrong-state or mixed write rejected, clears staging. Rewriting a word before commit replaces that word",
+      "last": "D_FLAGS",
+      "prefix": "D_",
+      "reject": "nonzero CONTROL_RC for rejected ARM, ACK or SUBMIT, preserves active and terminal bank, HWM and IRQ. Never infer rejection from a host timeout. For ambiguous commit quarantine the lease and consume the reserved generation"
+    },
+    "discovery": "Before any MMIO require trusted static mapping, loaded device identity chain, safe clocks/reset and bounded GP0 incl. failure containment. Otherwise query software policy only, NO_PROOF with unobserved values absent, no speculative reads. ID, ABI and all digest words exact, BUILD_ID externally approved, (CAPS & REQUIRED_CAPS)==REQUIRED_CAPS, unknown optional bits ignored. This profile requires every LIMIT field equal to its named constant. Limits express target maxima, not admission. Missing owner, device type, reset, clocks, GP0 bounded response, IRQ, isolation, cache or pool proof => ERR_NO_PROOF",
+    "fault": "FAULT_STAGE and T_ERROR reset to NONE/OK. Latch first accepted-job failure. Same-edge priority HP0 read, HP2 read, core, HP0 write, terminal. Error wins over success. Failed terminal never ACKable or rearmable in band. Driver records separate first software stage and cause including IRQ and CPU_SYNC; a hardware reset loses PL evidence.",
+    "interface": "one dedicated 4 KiB aligned window, base, compatible and build allowlist TBD. Separate from W0, W3 and diagnostic EMIO. AXI-Lite LE u32 naturally aligned WSTRB=0xf only, AW and W independent, one transaction at a time; each pair has exactly one side effect and B response. R/B stable while stalled",
+    "rc": {
+      "accepted": "OK",
+      "alignment": "ALIGN",
+      "aperture": "RANGE",
+      "flags_op_za": "BAD_FIELD",
+      "freshness": "PARTIAL",
+      "key": "BAD_FIELD",
+      "length": "LENGTH",
+      "overlap": "OVERLAP",
+      "shape": "BAD_SHAPE",
+      "state": "BUSY",
+      "tag": "STALE_TAG"
+    },
+    "reset_values": "Quiescent reset values after reset release are DISARMED, cleared DIRTY, T_VALID=0, IRQ_LEVEL=0, CONTROL_RC=OK, empty EPOCH/HWM and other dynamic words zero. ROM fields persist. External isolation must precede access. T fields without T_VALID have no meaning. High halves occupy bits 63:32.",
+    "retirement": "T_PROOF must include all SUCCESS_MASK bits, T_ERROR=0, counters may not wrap, RD0_BYTES+RD2_BYTES=A_BYTES+B_BYTES, WR_BYTES=C_BYTES. For RD0,RD2,WR, all accepted commands match successful retired statuses, exact per-command DATA, KEEP, LAST and status, no held VALID, in-flight response, queue, packer or future writer. Unused lane requires zero commands and explicit closed proof. Never use IDLE, C stream end, or command counts alone. Independently match each issued segment to its role, exact address, length, route and returned bytes. A and C covered once on HP0, B covered once by the disjoint union. Count each accepted AW and all W beats, match final B responses in addition to mover status. Prove visibility at the CPU point of coherence. No aggregate-counter-only or local-STS-only proof.",
+    "snapshot": "Commit linearizes at the unique accepted full AW/W pair. Latch the descriptor before DMA. All terminal fields latch together; cross clocks as a coherent bank with handshake. Read valid/state/epoch before and after the bank, check immutable tuple, HWM and no reset/identity event. Any instability fails closed. Live multiword reads outside a stable state need explicit snapshot or retry under lock.",
+    "terminal": "latch immutable T_* with T_VALID=1 before IRQ_LEVEL=1, on success enter COMPLETE, on accepted failure QUARANTINED. First fault blocks new offers; count same-edge handshakes, hold every previously asserted VALID and payload until handshake or proven end-to-end containment. Do not equate cancel with withdrawal. Failed snapshot describes first fault only and cannot certify later drain. IRQ is level notification only; W1C or read-clear forbidden"
+  },
+  "schema_sha256": "6e51f022120b61be2044249f14acee0cc038e6c24c20419bde768ce03b4d388e",
+  "software_binding": "N1 only. A changed Linux image, driver or DT needs independent N2 pairing.",
+  "source_commit": "514ffa3d3efc90121ead6d4def7b9abe111d1fcc",
+  "stage": "offline",
+  "status": "HOLD",
+  "stop": {
+    "before_first_mmio": [
+      "trusted identity chain, ownership and production allowlist",
+      "actual clock and reset health",
+      "independent full GP0 bound and late transfer containment",
+      "external isolation and fresh HP queues",
+      "dedicated DMA pool, IRQ and cache ownership",
+      "trusted retirement and visibility provider"
+    ],
+    "cpu_gp0_bound_ns": null,
+    "external_visibility_provider": false,
+    "independent_clock_monitor": false,
+    "independent_hp2_reset_fence": false,
+    "issue": "NNA #27; Bienenstock #6",
+    "local_gp0_limit_cycles": 16,
+    "local_gp0_scope": "only unpaired received writes or B/R stalls at Lite slave with FCLK0 running",
+    "on_uncertainty": [
+      "no new work, no results",
+      "quarantine device and keep buffers, ownership, keys and first error",
+      "no ACK of ambiguous job, no reset, hot reload or retry",
+      "recover only with independently verified retirement or containment"
+    ]
+  }
+}

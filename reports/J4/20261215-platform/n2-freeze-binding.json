@@ -1,0 +1,47 @@
+{
+  "baseline": "514ffa3d3efc90121ead6d4def7b9abe111d1fcc",
+  "contract": {
+    "path": "reports/J4/20261215-platform/hardware-contract.json",
+    "sha256": "5dbfb7445087f05d02e9da8c99cbb8b560b7c26dab49b2476ec00f56aff77188"
+  },
+  "head": "514ffa3d3efc90121ead6d4def7b9abe111d1fcc",
+  "limitations": [
+    "No N2 worker execution or XSim was run.",
+    "N1 pairing verifies only the offline artifact binding, not N2 hardware identity or deployment."
+  ],
+  "limits": {
+    "cpu_gp0_bound_ns": null,
+    "external_visibility_provider": false,
+    "independent_clock_monitor": false,
+    "independent_hp2_reset_fence": false
+  },
+  "n1_manifest": {
+    "artifacts": {
+      "bitstream": {
+        "actual": "e2b83cb68c0309ee98fb1f823c2c47c7b77120f5e12e3bccda1099e9f9e239f1",
+        "expected": "e2b83cb68c0309ee98fb1f823c2c47c7b77120f5e12e3bccda1099e9f9e239f1",
+        "path": "artifacts/local/J4/N1/navigator_mai_j3.bit"
+      },
+      "hardware": {
+        "actual": "e996c7b3d0e78f51c79fa10236ebdf17fd45575d9597dfa6a8ee9266ce17c0a3",
+        "expected": "e996c7b3d0e78f51c79fa10236ebdf17fd45575d9597dfa6a8ee9266ce17c0a3",
+        "path": "reports/J4/20261215-normal/hardware.json"
+      },
+      "interface": {
+        "actual": "5284cd4c024fd9c99f103a8c9b9fbc1afa618d6aac6f6f116f69750b83aadfad",
+        "expected": "5284cd4c024fd9c99f103a8c9b9fbc1afa618d6aac6f6f116f69750b83aadfad",
+        "path": "reports/J4/20261215-normal/interface.json"
+      },
+      "xsa": {
+        "actual": "d5620571fe173e056b04606d58b8893663758ff36ece39fe9356fd4d8135d2df",
+        "expected": "d5620571fe173e056b04606d58b8893663758ff36ece39fe9356fd4d8135d2df",
+        "path": "artifacts/local/J4/N1/navigator_mai_j3.xsa"
+      }
+    },
+    "embedded_bit_sha256": "e2b83cb68c0309ee98fb1f823c2c47c7b77120f5e12e3bccda1099e9f9e239f1",
+    "path": "reports/J4/20261215-normal/paired-manifest.json",
+    "sha256": "4dd0eb1857c96a82d1fb2485815d2421cc4704ee2c98108a52b4c982bd3830c8"
+  },
+  "schema_sha256": "6e51f022120b61be2044249f14acee0cc038e6c24c20419bde768ce03b4d388e",
+  "status": "PASS_FROZEN_INPUT_BINDING_ONLY"
+}

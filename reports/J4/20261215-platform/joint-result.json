@@ -1,0 +1,179 @@
+{
+  "deployable": false,
+  "elements": 12611,
+  "files": {
+    "inputs.json": "829bc5ed89ff22b0dd49d40919e91d1c5fc6189560c13a9b1c4a0d79e5cb45ca",
+    "wire.log": "9ae7600dada7926854d2732ce66ea111e86734601f315780c3f4661657f41ebb",
+    "worker.log": "670b4fced2e79aad400c9e68cdedce16e9dd9282021dd9cbffcd1433130dac72",
+    "xsim-console.log": "e5de7c8e69b6df3a1af286f6213a09228fec9654f99f99fa96d27aa5f618f188"
+  },
+  "hardware_executed": false,
+  "logical": 5,
+  "omitted": [
+    "physical PS and DDR",
+    "real external op9 provider",
+    "Linux device",
+    "GIC",
+    "ARM cache",
+    "ASR"
+  ],
+  "physical": 6,
+  "prior_session": "9da748b408a8586f666dc16b2798f380e9157b26eb2a8b6eacbb3fba9affe870",
+  "published": {
+    "ffn3": "3f81a8f3f48cbf27a87723ac88b57718b415e271d87c2f0d44ac3dfe33a639c0",
+    "m17": "4ed0558e5f9945a673b7e8ca044591c81d65047eb80d3e4fcb97391069063183",
+    "one_mv": "4dadc9aecb13993007dd35ee280e8bb34ba2cc1970ecc67d9d834de309dcd993",
+    "out": "403342e41d62688a826ac35a8ae7a6c4579ea93bed38fdfda53e502631484046",
+    "seam": "c9154c969d389810c17aedcba2012c5173b0a490967cb286724e5a4576d221a3"
+  },
+  "real_fallbacks": null,
+  "requests": 1384,
+  "served_by": "one API worker, one C wire host, one XSim N1 plane, shared epoch/generation",
+  "status": "PASS_N2_JOINT_XSIM_ONLY",
+  "tags": [
+    {
+      "epoch": 1,
+      "generation": 1,
+      "padded_c": "3f81a8f3f48cbf27a87723ac88b57718b415e271d87c2f0d44ac3dfe33a639c0",
+      "terminal": [
+        1,
+        1,
+        0,
+        63,
+        81920,
+        61440,
+        24576,
+        125,
+        125,
+        150,
+        150,
+        3072,
+        3072,
+        1,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "epoch": 1,
+      "generation": 2,
+      "padded_c": "403342e41d62688a826ac35a8ae7a6c4579ea93bed38fdfda53e502631484046",
+      "terminal": [
+        1,
+        2,
+        0,
+        63,
+        311296,
+        233472,
+        24576,
+        475,
+        475,
+        570,
+        570,
+        3072,
+        3072,
+        1,
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "epoch": 1,
+      "generation": 3,
+      "padded_c": "b5389e235ea37a9a3af58c568f6b1f7c8de8d4ca9bba14bc528fba9f2d87de12",
+      "terminal": [
+        1,
+        3,
+        0,
+        63,
+        1192,
+        544,
+        1224,
+        2,
+        2,
+        3,
+        3,
+        153,
+        153,
+        1,
+        0,
+        1,
+        3
+      ]
+    },
+    {
+      "epoch": 1,
+      "generation": 4,
+      "padded_c": "589fb681d4c0b79920c1bce3060caab5b8f484fcb1a1df251364c36f86afcd39",
+      "terminal": [
+        1,
+        4,
+        0,
+        63,
+        16,
+        288,
+        72,
+        1,
+        1,
+        2,
+        2,
+        9,
+        9,
+        1,
+        0,
+        1,
+        4
+      ]
+    },
+    {
+      "epoch": 1,
+      "generation": 5,
+      "padded_c": "416d0f97f613664571d1093a14d32ada751ed64f516f1f1d63967a0e0efd4e82",
+      "terminal": [
+        1,
+        5,
+        0,
+        63,
+        41344,
+        38912,
+        72,
+        77,
+        77,
+        95,
+        95,
+        9,
+        9,
+        1,
+        0,
+        1,
+        5
+      ]
+    },
+    {
+      "epoch": 1,
+      "generation": 6,
+      "padded_c": "0bed8a6f0168fef70a0c82ece7770c4c9efba84b962d70ff271094800a484f48",
+      "terminal": [
+        1,
+        6,
+        0,
+        63,
+        8,
+        32,
+        72,
+        1,
+        1,
+        1,
+        1,
+        9,
+        9,
+        1,
+        0,
+        1,
+        6
+      ]
+    }
+  ]
+}

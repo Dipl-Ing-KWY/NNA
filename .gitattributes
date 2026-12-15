@@ -133,3 +133,9 @@
 /pl/tb/integration/mai_n1_pair.c text eol=lf
 # Both teams already hash these exact mixed-line-ending bytes.
 /reports/J4/20261215-normal/worker-inputs.json -text !eol whitespace=trailing-space,space-before-tab,cr-at-eol
+
+# N2 offline public API and register co-simulation receipts.
+/pl/tb/integration/mai_n2* text eol=lf
+/scripts/verification/*mai_n2* text eol=lf
+/tests/mai_j4_n2/** text eol=lf
+/reports/N2/** text eol=lf

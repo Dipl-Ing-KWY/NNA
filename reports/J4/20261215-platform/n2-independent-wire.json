@@ -1,0 +1,78 @@
+{
+  "ack_count": 6,
+  "frame_count": 63,
+  "generations": [
+    {
+      "c_sha256": "84e8271e7dd113c4cc85375de9b6b97b009d0b9dc66b105d7e9160a066a5e71e",
+      "epoch": 4294967297,
+      "generation": 1,
+      "generation_key": 4294967294,
+      "proof": 63,
+      "rd0_bytes": 81920,
+      "rd2_bytes": 61440,
+      "wr_bytes": 24576
+    },
+    {
+      "c_sha256": "2442d228954c34c22219f34b3f5f3443f996f9f3cf4f635e62d4a11264f5e555",
+      "epoch": 4294967297,
+      "generation": 2,
+      "generation_key": 4294967295,
+      "proof": 63,
+      "rd0_bytes": 311296,
+      "rd2_bytes": 233472,
+      "wr_bytes": 24576
+    },
+    {
+      "c_sha256": "fcfb4ecb9f7ca35fb3ec689df76d896dbe144392e0676cccf15fd600bef6f3b5",
+      "epoch": 4294967297,
+      "generation": 3,
+      "generation_key": 4294967296,
+      "proof": 63,
+      "rd0_bytes": 1192,
+      "rd2_bytes": 544,
+      "wr_bytes": 1224
+    },
+    {
+      "c_sha256": "3f426747d373768004204bee0081d2901441bca2024e42cc2f71c4d33aeeb84c",
+      "epoch": 4294967297,
+      "generation": 4,
+      "generation_key": 4294967297,
+      "proof": 63,
+      "rd0_bytes": 16,
+      "rd2_bytes": 288,
+      "wr_bytes": 72
+    },
+    {
+      "c_sha256": "a5f346a6c379ca166462650dee1c91b672b63f2cd05d3d5c422959d8bf19b7f2",
+      "epoch": 4294967297,
+      "generation": 5,
+      "generation_key": 4294967298,
+      "proof": 63,
+      "rd0_bytes": 41344,
+      "rd2_bytes": 38912,
+      "wr_bytes": 72
+    },
+    {
+      "c_sha256": "2a9338ea39d4aeefbb8bae238a72bec71de6b0ac338e0cce24a9b948f147fd9e",
+      "epoch": 4294967297,
+      "generation": 6,
+      "generation_key": 4294967299,
+      "proof": 63,
+      "rd0_bytes": 8,
+      "rd2_bytes": 32,
+      "wr_bytes": 72
+    }
+  ],
+  "inputs_sha256": "0b6c97c8879572c812c1471984c9ad719400257374fc42f40127ad04cc5873fc",
+  "limitations": [
+    "XSim mailbox, GPIO/EMIO and DDR sink are simulated; no physical wire, PS, Linux provider, cache, IRQ controller or board DMA exercised.",
+    "Offline result does not prove hardware visibility, CPU-readable DDR, GP0 bounded access or physical HP2 fault isolation."
+  ],
+  "matrix_result_sha256": "fbaba72111899b3ff039924eb2c058362401fdf9eba38c16015183c2ed84c034",
+  "matrix_run": "D:\\Github_Project\\NNA-J4-N2\\build\\j2-verify\\n2-matrix02",
+  "run_root": "D:\\Github_Project\\NNA-J4-N2\\build\\j2-verify\\n2-wire02",
+  "status": "PASS_N2_WIRE_INDEPENDENT_XSIM_EVIDENCE",
+  "tx_count": 1336,
+  "wire_log_sha256": "1879b39ef92fc21f90bcf7c1a1107e42a3e258f9a361549a0874a8ba58640c75",
+  "xsim_console_sha256": "f5d51abb8fb5eadc2ed52e210e3e881a0438236c7ad0817a251c283bbc952dc6"
+}

@@ -1,0 +1,210 @@
+{
+  "ack_count": 6,
+  "cases": {
+    "ffn3": {
+      "physical": [
+        {
+          "c_padded_sha256": "84e8271e7dd113c4cc85375de9b6b97b009d0b9dc66b105d7e9160a066a5e71e",
+          "generation": 1,
+          "terminal": [
+            1,
+            1,
+            0,
+            63,
+            81920,
+            61440,
+            24576,
+            125,
+            125,
+            150,
+            150,
+            3072,
+            3072,
+            1,
+            0,
+            1,
+            1
+          ]
+        }
+      ],
+      "publication_sha256": "3f81a8f3f48cbf27a87723ac88b57718b415e271d87c2f0d44ac3dfe33a639c0",
+      "shape_za": [
+        32,
+        640,
+        192,
+        1
+      ]
+    },
+    "m17": {
+      "physical": [
+        {
+          "c_padded_sha256": "fcfb4ecb9f7ca35fb3ec689df76d896dbe144392e0676cccf15fd600bef6f3b5",
+          "generation": 3,
+          "terminal": [
+            1,
+            3,
+            0,
+            63,
+            1192,
+            544,
+            1224,
+            2,
+            2,
+            3,
+            3,
+            153,
+            153,
+            1,
+            0,
+            1,
+            3
+          ]
+        }
+      ],
+      "publication_sha256": "4ed0558e5f9945a673b7e8ca044591c81d65047eb80d3e4fcb97391069063183",
+      "shape_za": [
+        17,
+        33,
+        17,
+        1
+      ]
+    },
+    "one_mv": {
+      "physical": [
+        {
+          "c_padded_sha256": "3f426747d373768004204bee0081d2901441bca2024e42cc2f71c4d33aeeb84c",
+          "generation": 4,
+          "terminal": [
+            1,
+            4,
+            0,
+            63,
+            16,
+            288,
+            72,
+            1,
+            1,
+            2,
+            2,
+            9,
+            9,
+            1,
+            0,
+            1,
+            4
+          ]
+        }
+      ],
+      "publication_sha256": "4dadc9aecb13993007dd35ee280e8bb34ba2cc1970ecc67d9d834de309dcd993",
+      "shape_za": [
+        1,
+        9,
+        17,
+        113
+      ]
+    },
+    "out": {
+      "physical": [
+        {
+          "c_padded_sha256": "2442d228954c34c22219f34b3f5f3443f996f9f3cf4f635e62d4a11264f5e555",
+          "generation": 2,
+          "terminal": [
+            1,
+            2,
+            0,
+            63,
+            311296,
+            233472,
+            24576,
+            475,
+            475,
+            570,
+            570,
+            3072,
+            3072,
+            1,
+            0,
+            1,
+            2
+          ]
+        }
+      ],
+      "publication_sha256": "403342e41d62688a826ac35a8ae7a6c4579ea93bed38fdfda53e502631484046",
+      "shape_za": [
+        32,
+        2432,
+        192,
+        76
+      ]
+    },
+    "seam": {
+      "physical": [
+        {
+          "c_padded_sha256": "a5f346a6c379ca166462650dee1c91b672b63f2cd05d3d5c422959d8bf19b7f2",
+          "generation": 5,
+          "terminal": [
+            1,
+            5,
+            0,
+            63,
+            41344,
+            38912,
+            72,
+            77,
+            77,
+            95,
+            95,
+            9,
+            9,
+            1,
+            0,
+            1,
+            5
+          ]
+        },
+        {
+          "c_padded_sha256": "2a9338ea39d4aeefbb8bae238a72bec71de6b0ac338e0cce24a9b948f147fd9e",
+          "generation": 6,
+          "terminal": [
+            1,
+            6,
+            0,
+            63,
+            8,
+            32,
+            72,
+            1,
+            1,
+            1,
+            1,
+            9,
+            9,
+            1,
+            0,
+            1,
+            6
+          ]
+        }
+      ],
+      "publication_sha256": "c9154c969d389810c17aedcba2012c5173b0a490967cb286724e5a4576d221a3",
+      "shape_za": [
+        1,
+        2433,
+        17,
+        131
+      ]
+    }
+  },
+  "emio_frame_count": 63,
+  "input_sha256": "829bc5ed89ff22b0dd49d40919e91d1c5fc6189560c13a9b1c4a0d79e5cb45ca",
+  "limitations": [
+    "All execution is XSim with simulated PS, mailbox, EMIO and DDR; no board/Linux/cache/physical IRQ run.",
+    "Does not establish GP0 bounded access, hardware CPU visibility, independent clock monitor, or HP2 reset containment (#27)."
+  ],
+  "plane_console_sha256": "e5de7c8e69b6df3a1af286f6213a09228fec9654f99f99fa96d27aa5f618f188",
+  "plane_wire_log_sha256": "9ae7600dada7926854d2732ce66ea111e86734601f315780c3f4661657f41ebb",
+  "run_root": "D:\\Github_Project\\NNA-J4-N2\\build\\j2-verify\\n2-joint01",
+  "status": "PASS_N2_JOINT_INDEPENDENT_XSIM_EVIDENCE",
+  "tx_count": 1384,
+  "worker_log_sha256": "670b4fced2e79aad400c9e68cdedce16e9dd9282021dd9cbffcd1433130dac72"
+}

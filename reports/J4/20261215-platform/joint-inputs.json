@@ -1,0 +1,141 @@
+{
+  "commands": {
+    "host": [
+      "D:\\Github_Project\\NNA-J4-N2\\build\\j2-verify\\n2-joint01\\plane\\wire.exe"
+    ],
+    "host_build": [
+      "D:\\vivado\\2025.2\\tps\\mingw\\10.0.0\\win64.o\\nt\\bin\\gcc.exe",
+      "-std=c11",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-I",
+      "D:\\Github_Project\\NNA-J4-N2\\contracts\\mai_v2_j13\\generated",
+      "-I",
+      "D:\\Github_Project\\NNA-J4-N2\\build\\j2-verify\\n2-joint01\\plane\\source\\ports\\zynq\\mai2_n2",
+      "-I",
+      "D:\\Github_Project\\NNA-J4-N2\\pl\\tb\\integration",
+      "-DESTALE=116",
+      "-DPAIRED_BUILD_ID=0x4a340101",
+      "-DTEST_A=0x00010000",
+      "-DTEST_B=0x00030fc0",
+      "-DTEST_C=0x000b0000",
+      "D:\\Github_Project\\NNA-J4-N2\\build\\j2-verify\\n2-joint01\\plane\\joint_host.c",
+      "D:\\Github_Project\\NNA-J4-N2\\build\\j2-verify\\n2-joint01\\plane\\source\\ports\\zynq\\mai2_n2\\n2_wire.c",
+      "-o",
+      "D:\\Github_Project\\NNA-J4-N2\\build\\j2-verify\\n2-joint01\\plane\\wire.exe"
+    ],
+    "prepare": [
+      "D:\\Python\\python.exe",
+      "-I",
+      "-B",
+      "D:\\Github_Project\\NNA-J4-N2\\scripts\\verification\\run_mai_n2_matrix.py",
+      "--prepare-only",
+      "--out",
+      "D:\\Github_Project\\NNA-J4-N2\\build\\j2-verify\\n2-joint01"
+    ],
+    "worker": [
+      "D:\\Github_Project\\NNA-J4-N2\\build\\j2-verify\\n2-joint01\\mai2-n2-matrix.exe",
+      "D:\\Github_Project\\NNA-J4-N2\\build\\j2-verify\\n2-joint01\\jobs.txt",
+      "6"
+    ],
+    "xelab": [
+      "D:\\vivado\\2025.2\\Vivado\\bin\\xelab.BAT",
+      "--mt",
+      "2",
+      "--timescale",
+      "1ns/1ps",
+      "--override_timeunit",
+      "--override_timeprecision",
+      "tb_mai_j2_fenced",
+      "-s",
+      "joint"
+    ],
+    "xsim": [
+      "D:\\vivado\\2025.2\\Vivado\\bin\\xsim.BAT",
+      "joint",
+      "--runall",
+      "--onerror",
+      "quit"
+    ],
+    "xvlog": [
+      "D:\\vivado\\2025.2\\Vivado\\bin\\xvlog.BAT",
+      "--sv",
+      "D:\\Github_Project\\NNA-J4-N2\\contracts\\mai_v2_j13\\generated\\mai_v2_pkg.sv",
+      "D:\\Github_Project\\NNA-J4-N2\\pl\\rtl\\control\\mai_j2_mmio.sv",
+      "D:\\Github_Project\\NNA-J4-N2\\pl\\rtl\\dataflow\\m7_a_panel_cache.sv",
+      "D:\\Github_Project\\NNA-J4-N2\\pl\\rtl\\compute\\systolic_array.sv",
+      "D:\\Github_Project\\NNA-J4-N2\\pl\\rtl\\compute\\compute_engine_top.sv",
+      "D:\\Github_Project\\NNA-J4-N2\\pl\\rtl\\compute\\m8_pd_gemv.sv",
+      "D:\\Github_Project\\NNA-J4-N2\\pl\\rtl\\compute\\m8_prefill_decode_top.sv",
+      "D:\\Github_Project\\NNA-J4-N2\\pl\\rtl\\control\\matrix_w0_panel_read.sv",
+      "D:\\Github_Project\\NNA-J4-N2\\pl\\rtl\\integration\\m8_pd_hp_top.sv",
+      "D:\\Github_Project\\NNA-J4-N2\\pl\\rtl\\dataflow\\mai_j2_mm2s.sv",
+      "D:\\Github_Project\\NNA-J4-N2\\pl\\rtl\\dataflow\\mai_j2_writer.sv",
+      "D:\\Github_Project\\NNA-J4-N2\\pl\\rtl\\integration\\mai_j2_top.sv",
+      "D:\\Github_Project\\NNA-J4-N2\\pl\\rtl\\dataflow\\mai_j2_bus_watch.sv",
+      "D:\\Github_Project\\NNA-J4-N2\\pl\\rtl\\integration\\mai_j2_fenced_top.sv",
+      "D:\\Github_Project\\NNA-J4-N2\\pl\\rtl\\integration\\mai_j3_platform.sv",
+      "D:\\Github_Project\\NNA-J4-N2\\pl\\rtl\\integration\\mai_j3_plane.sv",
+      "D:\\Github_Project\\NNA-J4-N2\\build\\j2-verify\\n2-joint01\\plane\\link.sv"
+    ]
+  },
+  "deployable": false,
+  "epoch": 1,
+  "first_gen": 1,
+  "generated": {
+    "joint_host.c": "4958aa6ff72b4342f18de8a25035144c03f685676a495e3cb3ab0ac2f88eda61",
+    "link.sv": "1a52ec6eeb7d09e743347abceda50d02136e96738203ccca20f09a3e283e2aff",
+    "n2_wire.c": "88777d9d6fc8750107dec4058f6d69ce425d70a61906f2b8147731947f1c7d1e",
+    "wire.exe": "c84e3bda8962fa44cf94b88a5cc9d3a33e0cd3b3ed9a4927068cd92ec1665549"
+  },
+  "hardware_executed": false,
+  "last_gen": 6,
+  "preloaded_commands": 0,
+  "preloaded_returns": 0,
+  "sources": {
+    "caller": "2d6adead5b80a5560c05355825e70c78b238314fa0221fdae394678d73db3c01",
+    "io": "330bc920affb95ffcc775ab650aa4953d0fe0f552926e20ea172278bcac2260f",
+    "prior_session": "9da748b408a8586f666dc16b2798f380e9157b26eb2a8b6eacbb3fba9affe870",
+    "runner": "b9785e0a047ef7023f9380d20c58e8316ffb0c5baca923d7e24544f1f420126f",
+    "wire": {
+      "bee": {
+        "ports/zynq/mai2/linux/bee_matrix2_core.h": "a717bbff16b34feb63b08a4b6f284de9c3708bcff1a6f478a69ab556fcfc7f9d",
+        "ports/zynq/mai2_n2/n2_wire.c": "88777d9d6fc8750107dec4058f6d69ce425d70a61906f2b8147731947f1c7d1e",
+        "ports/zynq/mai2_n2/n2_wire.h": "14cfdd0535037ffae874692c592780c5f260e8f3da1976caa807377f026ba4fb",
+        "reports/J4/20261215-platform/linux-dependencies.json": "ccbc330c5d741382e64bdccab674a8a1886ce154945aadab0795b16ac2a91d98"
+      },
+      "build_id": "0x4a340101",
+      "nna": {
+        "contracts/mai_v2_j13/generated/mai_v2.h": "a2dc0db9ae7f1684943f2d13bccb5d8ae8754821e32f9c8209aefa657cdd5b54",
+        "contracts/mai_v2_j13/generated/mai_v2_pkg.sv": "11091fc80afef96f9550a59f6e41cf91da0af831902b8e6c87e11a30c269d35e",
+        "pl/rtl/compute/compute_engine_top.sv": "d52c14034f077771780d22772e3bd2b9d8f8ef801989fa9f0c605b76de73e3f7",
+        "pl/rtl/compute/m8_pd_gemv.sv": "5a6c5b6b69ce433800b956051ff735315615b68c00a28b9f01b2c6e668b9ef4b",
+        "pl/rtl/compute/m8_prefill_decode_top.sv": "24841e9e3a066e725741cce54b13ea95166d1fecaad5219c2093a78605dffb4a",
+        "pl/rtl/compute/systolic_array.sv": "ebb44bb184aa349969ba95ad5e13ddb3922199812eab0ee889a814c49c0a6eae",
+        "pl/rtl/control/mai_j2_mmio.sv": "bebcca204f5cfd5a80504f271fe5e31905eddd022b3c93f05f767a5442310482",
+        "pl/rtl/control/matrix_w0_panel_read.sv": "ab2c19400e93708500be200460526630526e7fabe37f42bb4e277ea7a4854f64",
+        "pl/rtl/dataflow/m7_a_panel_cache.sv": "d8d27f0324636b54e6578ffe46d61405f5d89188b3c88d70b06f55aa29c9efc5",
+        "pl/rtl/dataflow/mai_j2_bus_watch.sv": "14bff69790e7ecd4b9665357872ddb065e16e568c97b931d446d209c76d204a6",
+        "pl/rtl/dataflow/mai_j2_mm2s.sv": "bc571f8cdeac38a0b8f10746b17bc1421880cc7fb321208652f6bacc732ba214",
+        "pl/rtl/dataflow/mai_j2_writer.sv": "f4fa7c46e70e6cae97d35bce84f366d84824deae062c9e6e00dfed61f528c37d",
+        "pl/rtl/integration/m8_pd_hp_top.sv": "7620025ef7f3b6229ca8eb7a90e216d5e8a0579b6b6543d4a35f552879776d9b",
+        "pl/rtl/integration/mai_j2_fenced_top.sv": "576afb9a6fb3b69da5383ccd5456d99d06db6080eba1ace02f8e716800b84645",
+        "pl/rtl/integration/mai_j2_top.sv": "3ab361cfd4d8020737f974e689660c4f4124efabb1beb13de27c62fa157cfaae",
+        "pl/rtl/integration/mai_j3_plane.sv": "c64c73c94c3460b8524745736ad7bad307a5cc0d5f9d1c6ec9ac8ae91ceb23bc",
+        "pl/rtl/integration/mai_j3_platform.sv": "7dc0f5a50803967f3acc402f955f78fecbeaad2d49b5763acb9b654edd1ef7ce",
+        "pl/tb/integration/mai_j2_link_trace.svh": "3b1199bbf3498c9a0da4a299d2f29214ede46fd525d6a52875ff28a538827e9d",
+        "pl/tb/integration/mai_j3_transport.svh": "2cb2bf63c7cc39654fbd6e6d194ae1b105cfb42cb9a1061998e1521b59a8ae80",
+        "pl/tb/integration/mai_n2_wire.svh": "76cf24d06f42379f0598e5d51ef69ecbac93cbd64a4073f358d7fc798ecc1ab1",
+        "pl/tb/integration/mai_n2_wire_host.c": "2aae08b2b006ddaf96c539f5380ce6b91ed6b08202d528308712cd732e733943",
+        "pl/tb/integration/tb_mai_j2_fenced.sv": "34c2a6c6344debfe5c49292e33d2717c8ac02e7e25d93ccd794343dddd5fb12f",
+        "reports/J4/20261215-platform/hardware-contract.json": "5dbfb7445087f05d02e9da8c99cbb8b560b7c26dab49b2476ec00f56aff77188",
+        "scripts/verification/run_mai_j2_link.py": "02cea3e4202f55c0b9e2252b6efff3e5d4ef10116b81ac51cb182bf34c0b7176",
+        "scripts/verification/run_mai_n2_wire.py": "ab7729d702be53d2f1667a4bbc5da37dcad7ec5e1e302bb703a63cb3c9a80011"
+      }
+    },
+    "worker_entry": "ef48c9096da44c334a6aec29c443d370605757285df509fa0fdf41d569a16f50"
+  },
+  "worker_inputs": "07540adf6e28fad1542670f5b500216f8125a6b20ba258f0acbe4ac5190f0ada"
+}

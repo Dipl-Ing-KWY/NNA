@@ -414,3 +414,9 @@ P0-002 的目录、文件归属、入口说明及忽略规则子项已建立。P
 - [正常矩阵规格](j4/N1_SPEC.md)、[首轮门槛和回退](j4/N1_FIRST_MATRIX.md)、[同机只读交接](../reports/N1/HANDOFF.md)、[本轮记录](../reports/J4/20261215-normal/summary.md)。
 - 板级顶层仍在 pl/rtl/integration。scripts/build/ 下的 publish_mai_n1.py、run_mai_n1_review.py、review_mai_n1.tcl 与 pair_mai_n1.py 分别校验原生导出、复开时序和配对。D 盘本机原件在 artifacts/local/J4/N1/，保留旧 G0、r03 和 GE_PS。
 - [工蜂 CLI 与板级 plane 仿真](../scripts/verification/run_mai_j2_link.py)及[同租约补充测试台](../scripts/verification/run_mai_n1_sequence.py)共享冻结输入。pl/tb/integration/mai_n1_pair.c 只用于后者。脚本 compare_mai_n1.py、audit_mai_n1.py、check_mai_n1_boot.py、check_mai_n1_fit.py 位于 scripts/verification/，独立判据在 [tests/mai_j4_n1/](../tests/mai_j4_n1/)。离线证据不放行硬件。
+
+### J4 N2 真实矩阵通路的离线核对
+
+- [规格](j4/N2_SPEC.md)、[一次联合会话前置与回退](j4/N2_FIRST_SESSION.md)、[只读交接](../reports/N2/HANDOFF.md)、[证据](../reports/J4/20261215-platform/summary.md)。
+- scripts/verification/describe_mai_n2.py 生成 [N1 对应的单一设备视图](../reports/J4/20261215-platform/hardware-contract.json)。run_mai_n2_matrix.py 与 run_mai_n2_wire.py 分别验证工蜂公开入口和蜂巢 wire C 访问 N1 RTL，台架在 pl/tb/integration/mai_n2_*，原始运行目录在 build/j2-verify/，独立判据在 [tests/mai_j4_n2/](../tests/mai_j4_n2/)。不含现场操作。
+- [同会话联合入口](../scripts/verification/run_mai_n2_joint.py)通过 pl/tb/integration/mai_n2_joint_io.h 交接状态。review_mai_n2.py 核对双方已绑定的两次离线结果和回退原件。联合入口的独立证据另列在 reports/J4/20261215-platform/。

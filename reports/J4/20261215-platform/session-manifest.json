@@ -1,0 +1,605 @@
+{
+  "E1": "c779346e362e149c01820a992337eef5ee2df62cf8bcb2b446de3d890d64b62d",
+  "ack_carry": {
+    "after": {
+      "ack_commit_tx": 692,
+      "control_rc": 0,
+      "epoch": 4294967297,
+      "generation": 4294967296,
+      "host_accepted": true,
+      "irq": 0,
+      "observed_hwm": 4294967296,
+      "pl_ready": true,
+      "t_valid": 0
+    },
+    "before": {
+      "ack_commit_tx": 692,
+      "control_rc": 0,
+      "epoch": 4294967297,
+      "generation": 4294967296,
+      "host_accepted": false,
+      "irq": 0,
+      "observed_hwm": 4294967296,
+      "pl_ready": true,
+      "t_valid": 0
+    }
+  },
+  "actual": {
+    "asr": null,
+    "clock": null,
+    "fallbacks": null,
+    "irq": null,
+    "pl_jobs": null
+  },
+  "authorized": false,
+  "baseline": "514ffa3d3efc90121ead6d4def7b9abe111d1fcc",
+  "board_tested": false,
+  "candidate_build_id": "0x4a340101",
+  "coverage": "offline only, independent public-API and C wire replays, different epoch domains",
+  "deployable": false,
+  "evidence": {
+    "n2-freeze-binding": "49b42bf5e61b2fdbdef12e4c9c88119dc0eaa405ae876c159610d877b67b79a9",
+    "n2-independent-matrix": "4680771db1a697bce5cd07780966cdb288fedc8f6a768544ad889e7ce2659470",
+    "n2-independent-wire": "af9570b02bfa917c637636ba4167b951d69cf7afef59373182c8c3f84e3155f3"
+  },
+  "ge_ps_rollback_rechecked": {
+    "BOOT.BIN": {
+      "bytes": 1182128,
+      "path": "D:/Github_Project/Bienenstock-J2/build/drivers/lan-image-01/sd-actual-01/GE_PS-clean/BOOT.BIN",
+      "sha256": "739b30d5f50bd59bf7f93fbaabfee01ca259c2c9fe92a6283916665a1f80ebf3"
+    },
+    "boot.scr": {
+      "bytes": 3830,
+      "path": "D:/Github_Project/Bienenstock-J2/build/drivers/lan-image-01/sd-actual-01/GE_PS-clean/boot.scr",
+      "sha256": "4c7ed60cad10872084bf727b2c9ab0eca9eab992635cf3abf67dfe7ed9cc7807"
+    },
+    "image.ub": {
+      "bytes": 20591532,
+      "path": "D:/Github_Project/Bienenstock-J2/build/drivers/lan-image-01/sd-actual-01/GE_PS-clean/image.ub",
+      "sha256": "1281fe815dab4401bb49c94c1cd989ebe4d13c83568f2591aa457c26c5cba536"
+    }
+  },
+  "hardware": {
+    "bitstream": {
+      "bytes": 4045692,
+      "path": "artifacts/local/J4/N1/navigator_mai_j3.bit",
+      "sha256": "e2b83cb68c0309ee98fb1f823c2c47c7b77120f5e12e3bccda1099e9f9e239f1"
+    },
+    "hardware": {
+      "bytes": 10507,
+      "path": "reports/J4/20261215-normal/hardware.json",
+      "sha256": "e996c7b3d0e78f51c79fa10236ebdf17fd45575d9597dfa6a8ee9266ce17c0a3"
+    },
+    "interface": {
+      "bytes": 4447,
+      "path": "reports/J4/20261215-normal/interface.json",
+      "sha256": "5284cd4c024fd9c99f103a8c9b9fbc1afa618d6aac6f6f116f69750b83aadfad"
+    },
+    "xsa": {
+      "bytes": 994589,
+      "path": "artifacts/local/J4/N1/navigator_mai_j3.xsa",
+      "sha256": "d5620571fe173e056b04606d58b8893663758ff36ece39fe9356fd4d8135d2df"
+    }
+  },
+  "hardware_contract": "5dbfb7445087f05d02e9da8c99cbb8b560b7c26dab49b2476ec00f56aff77188",
+  "jobs": [
+    {
+      "elements": 6144,
+      "label": "ffn3",
+      "logical_job": 1,
+      "operation": "GEMM",
+      "result_sha256": "3f81a8f3f48cbf27a87723ac88b57718b415e271d87c2f0d44ac3dfe33a639c0",
+      "shape": [
+        32,
+        640,
+        192
+      ],
+      "tiles": [
+        {
+          "dma_A": 20480,
+          "dma_B": 122880,
+          "dma_C": 24576,
+          "k": 640,
+          "m": 32,
+          "n": 192,
+          "tight_A": 20480,
+          "tight_C": 24576,
+          "tile_golden": null,
+          "wire": {
+            "C_padded_sha256": "3f81a8f3f48cbf27a87723ac88b57718b415e271d87c2f0d44ac3dfe33a639c0",
+            "epoch": 4294967297,
+            "generation": 4294967294,
+            "proof": 63,
+            "rd0_bytes": 81920,
+            "rd0_issued": 125,
+            "rd0_retired": 125,
+            "rd2_bytes": 61440,
+            "rd2_issued": 150,
+            "rd2_retired": 150,
+            "tile": 1,
+            "wr_bytes": 24576,
+            "wr_issued": 3072,
+            "wr_retired": 3072
+          },
+          "worker_generation": 1,
+          "worker_ticks_from_start": {
+            "ack": 48343,
+            "ar": 5,
+            "aw": 10124,
+            "b": 47988,
+            "end": 48365,
+            "gen": 1,
+            "irq": 48120,
+            "pd": 47982,
+            "r": 43133,
+            "start": 105,
+            "ticks": 48118,
+            "vis": 47990,
+            "wait_vis": 129
+          },
+          "za": 1
+        }
+      ]
+    },
+    {
+      "elements": 6144,
+      "label": "out",
+      "logical_job": 2,
+      "operation": "GEMM",
+      "result_sha256": "403342e41d62688a826ac35a8ae7a6c4579ea93bed38fdfda53e502631484046",
+      "shape": [
+        32,
+        2432,
+        192
+      ],
+      "tiles": [
+        {
+          "dma_A": 77824,
+          "dma_B": 466944,
+          "dma_C": 24576,
+          "k": 2432,
+          "m": 32,
+          "n": 192,
+          "tight_A": 77824,
+          "tight_C": 24576,
+          "tile_golden": null,
+          "wire": {
+            "C_padded_sha256": "403342e41d62688a826ac35a8ae7a6c4579ea93bed38fdfda53e502631484046",
+            "epoch": 4294967297,
+            "generation": 4294967295,
+            "proof": 63,
+            "rd0_bytes": 311296,
+            "rd0_issued": 475,
+            "rd0_retired": 475,
+            "rd2_bytes": 233472,
+            "rd2_issued": 570,
+            "rd2_retired": 570,
+            "tile": 2,
+            "wr_bytes": 24576,
+            "wr_issued": 3072,
+            "wr_retired": 3072
+          },
+          "worker_generation": 2,
+          "worker_ticks_from_start": {
+            "ack": 131502,
+            "ar": 5,
+            "aw": 38369,
+            "b": 131147,
+            "end": 131524,
+            "gen": 2,
+            "irq": 131279,
+            "pd": 131142,
+            "r": 126620,
+            "start": 105,
+            "ticks": 131277,
+            "vis": 131149,
+            "wait_vis": 129
+          },
+          "za": 76
+        }
+      ]
+    },
+    {
+      "elements": 289,
+      "label": "m17",
+      "logical_job": 3,
+      "operation": "GEMM",
+      "result_sha256": "4ed0558e5f9945a673b7e8ca044591c81d65047eb80d3e4fcb97391069063183",
+      "shape": [
+        17,
+        33,
+        17
+      ],
+      "tiles": [
+        {
+          "dma_A": 680,
+          "dma_B": 1056,
+          "dma_C": 1224,
+          "k": 33,
+          "m": 17,
+          "n": 17,
+          "tight_A": 561,
+          "tight_C": 1156,
+          "tile_golden": "golden/m17/t000",
+          "wire": {
+            "C_padded_sha256": "b5389e235ea37a9a3af58c568f6b1f7c8de8d4ca9bba14bc528fba9f2d87de12",
+            "epoch": 4294967297,
+            "generation": 4294967296,
+            "proof": 63,
+            "rd0_bytes": 1192,
+            "rd0_issued": 2,
+            "rd0_retired": 2,
+            "rd2_bytes": 544,
+            "rd2_issued": 3,
+            "rd2_retired": 3,
+            "tile": 3,
+            "wr_bytes": 1224,
+            "wr_issued": 153,
+            "wr_retired": 153
+          },
+          "worker_generation": 3,
+          "worker_ticks_from_start": {
+            "ack": 1970,
+            "ar": 5,
+            "aw": 342,
+            "b": 1615,
+            "end": 1992,
+            "gen": 3,
+            "irq": 1747,
+            "pd": 1609,
+            "r": 477,
+            "start": 105,
+            "ticks": 1745,
+            "vis": 1617,
+            "wait_vis": 129
+          },
+          "za": 1
+        }
+      ]
+    },
+    {
+      "elements": 17,
+      "label": "one_mv",
+      "logical_job": 4,
+      "operation": "GEMV",
+      "result_sha256": "4dadc9aecb13993007dd35ee280e8bb34ba2cc1970ecc67d9d834de309dcd993",
+      "shape": [
+        1,
+        9,
+        17
+      ],
+      "tiles": [
+        {
+          "dma_A": 16,
+          "dma_B": 288,
+          "dma_C": 72,
+          "k": 9,
+          "m": 1,
+          "n": 17,
+          "tight_A": 9,
+          "tight_C": 68,
+          "tile_golden": "golden/one_mv/t000",
+          "wire": {
+            "C_padded_sha256": "589fb681d4c0b79920c1bce3060caab5b8f484fcb1a1df251364c36f86afcd39",
+            "epoch": 4294967297,
+            "generation": 4294967297,
+            "proof": 63,
+            "rd0_bytes": 16,
+            "rd0_issued": 1,
+            "rd0_retired": 1,
+            "rd2_bytes": 288,
+            "rd2_issued": 2,
+            "rd2_retired": 2,
+            "tile": 4,
+            "wr_bytes": 72,
+            "wr_issued": 9,
+            "wr_retired": 9
+          },
+          "worker_generation": 4,
+          "worker_ticks_from_start": {
+            "ack": 534,
+            "ar": 5,
+            "aw": 107,
+            "b": 179,
+            "end": 556,
+            "gen": 4,
+            "irq": 311,
+            "pd": 173,
+            "r": 126,
+            "start": 105,
+            "ticks": 309,
+            "vis": 181,
+            "wait_vis": 129
+          },
+          "za": 113
+        }
+      ]
+    },
+    {
+      "elements": 17,
+      "label": "seam",
+      "logical_job": 5,
+      "operation": "GEMV",
+      "result_sha256": "c9154c969d389810c17aedcba2012c5173b0a490967cb286724e5a4576d221a3",
+      "shape": [
+        1,
+        2433,
+        17
+      ],
+      "tiles": [
+        {
+          "dma_A": 2432,
+          "dma_B": 77824,
+          "dma_C": 72,
+          "k": 2432,
+          "m": 1,
+          "n": 17,
+          "tight_A": 2432,
+          "tight_C": 68,
+          "tile_golden": "golden/seam/t000",
+          "wire": {
+            "C_padded_sha256": "416d0f97f613664571d1093a14d32ada751ed64f516f1f1d63967a0e0efd4e82",
+            "epoch": 4294967297,
+            "generation": 4294967298,
+            "proof": 63,
+            "rd0_bytes": 41344,
+            "rd0_issued": 77,
+            "rd0_retired": 77,
+            "rd2_bytes": 38912,
+            "rd2_issued": 95,
+            "rd2_retired": 95,
+            "tile": 5,
+            "wr_bytes": 72,
+            "wr_issued": 9,
+            "wr_retired": 9
+          },
+          "worker_generation": 5,
+          "worker_ticks_from_start": {
+            "ack": 17041,
+            "ar": 5,
+            "aw": 8830,
+            "b": 16686,
+            "end": 17063,
+            "gen": 5,
+            "irq": 16818,
+            "pd": 16681,
+            "r": 16630,
+            "start": 105,
+            "ticks": 16816,
+            "vis": 16688,
+            "wait_vis": 129
+          },
+          "za": 131
+        },
+        {
+          "dma_A": 8,
+          "dma_B": 32,
+          "dma_C": 72,
+          "k": 1,
+          "m": 1,
+          "n": 17,
+          "tight_A": 1,
+          "tight_C": 68,
+          "tile_golden": "golden/seam/t001",
+          "wire": {
+            "C_padded_sha256": "0bed8a6f0168fef70a0c82ece7770c4c9efba84b962d70ff271094800a484f48",
+            "epoch": 4294967297,
+            "generation": 4294967299,
+            "proof": 63,
+            "rd0_bytes": 8,
+            "rd0_issued": 1,
+            "rd0_retired": 1,
+            "rd2_bytes": 32,
+            "rd2_issued": 1,
+            "rd2_retired": 1,
+            "tile": 6,
+            "wr_bytes": 72,
+            "wr_issued": 9,
+            "wr_retired": 9
+          },
+          "worker_generation": 6,
+          "worker_ticks_from_start": {
+            "ack": 478,
+            "ar": 5,
+            "aw": 50,
+            "b": 123,
+            "end": 500,
+            "gen": 6,
+            "irq": 255,
+            "pd": 117,
+            "r": 19,
+            "start": 105,
+            "ticks": 253,
+            "vis": 125,
+            "wait_vis": 129
+          },
+          "za": 131
+        }
+      ]
+    }
+  ],
+  "layout_analysis_only": {
+    "A": {
+      "max_padding": 224,
+      "more_4KiB_pages": 895,
+      "needs_padding": 68096,
+      "row_shapes": 77824
+    },
+    "C": {
+      "max_padding": 128,
+      "more_4KiB_pages": 34,
+      "needs_padding": 3072,
+      "row_shapes": 6144
+    }
+  },
+  "linux_n1_files_rechecked": {
+    "BOOT.BIN": {
+      "bytes": 5227696,
+      "path": "D:/Github_Project/Bienenstock-J4-N1/build/n1/inputs-01/BOOT.BIN",
+      "sha256": "5abe93d15d6dbd58fd4fc8af3fe2364610ffed31a921b45adc4380872e182e5f"
+    },
+    "bee_matrix2_n1.ko": {
+      "bytes": 24992,
+      "path": "D:/Github_Project/Bienenstock-J4-N1/build/n1/inputs-01/bee_matrix2_n1.ko",
+      "sha256": "50f87fffb88f8fdf501799cce58eae069a30e921194618ab00d9aab400b3b030"
+    },
+    "boot.scr": {
+      "bytes": 3830,
+      "path": "D:/Github_Project/Bienenstock-J4-N1/build/n1/inputs-01/boot.scr",
+      "sha256": "4c7ed60cad10872084bf727b2c9ab0eca9eab992635cf3abf67dfe7ed9cc7807"
+    },
+    "control.dtb": {
+      "bytes": 18029,
+      "path": "D:/Github_Project/Bienenstock-J4-N1/build/n1/inputs-01/control.dtb",
+      "sha256": "a8bd2ea0d8544926b361704385583845ec97adb1243b934918005d3cb1fe6c40"
+    },
+    "fsbl.elf": {
+      "bytes": 367280,
+      "path": "D:/Github_Project/Bienenstock-J4-N1/build/n1/inputs-01/fsbl.elf",
+      "sha256": "56483a2586da928c6dcfebad9397fd3470b3615ee17fefe7673c5655e6085132"
+    },
+    "image.ub": {
+      "bytes": 20867892,
+      "path": "D:/Github_Project/Bienenstock-J4-N1/build/n1/inputs-01/image.ub",
+      "sha256": "aa24f89ecd9d1d5df640e4f60c66f5bf08367b7996eb73ce12270b703c4e38dc"
+    },
+    "interface.json": {
+      "bytes": 4447,
+      "path": "D:/Github_Project/NNA-J4-N1/reports/J4/20261215-normal/interface.json",
+      "sha256": "5284cd4c024fd9c99f103a8c9b9fbc1afa618d6aac6f6f116f69750b83aadfad"
+    },
+    "navigator_mai_j3.bit": {
+      "bytes": 4045692,
+      "path": "D:/Github_Project/Bienenstock-J4-N1/build/n1/inputs-01/navigator_mai_j3.bit",
+      "sha256": "e2b83cb68c0309ee98fb1f823c2c47c7b77120f5e12e3bccda1099e9f9e239f1"
+    },
+    "navigator_mai_j3.xsa": {
+      "bytes": 994589,
+      "path": "D:/Github_Project/Bienenstock-J4-N1/build/n1/inputs-01/navigator_mai_j3.xsa",
+      "sha256": "d5620571fe173e056b04606d58b8893663758ff36ece39fe9356fd4d8135d2df"
+    },
+    "ramdisk.cpio.gz": {
+      "bytes": 15789505,
+      "path": "D:/Github_Project/Bienenstock-J4-N1/build/n1/inputs-01/ramdisk.cpio.gz",
+      "sha256": "26793548a977e412b014f8022c79f5aabd308e1092c93ec1cfd5ec20b3216f66"
+    },
+    "system.dtb": {
+      "bytes": 14309,
+      "path": "D:/Github_Project/Bienenstock-J4-N1/build/n1/inputs-01/system.dtb",
+      "sha256": "edf4f824588b396e65750f97f6b9f07cf7591068547d85610fbb465b9decb06c"
+    },
+    "u-boot.elf": {
+      "bytes": 8607676,
+      "path": "D:/Github_Project/Bienenstock-J4-N1/build/n1/inputs-01/u-boot.elf",
+      "sha256": "41ae8804ccac659bb615b98d48459248ede626c3ed05b3c43991b6276e55df82"
+    },
+    "zImage": {
+      "bytes": 5061992,
+      "path": "D:/Github_Project/Bienenstock-J4-N1/build/n1/inputs-01/zImage",
+      "sha256": "f172995b736f4f42b2651df7c597245659440b6de4106708f7797a7c3358e7ce"
+    }
+  },
+  "linux_n2_boot_pair": null,
+  "n2_wire_software": {
+    "ports/zynq/mai2/linux/bee_matrix2_core.h": "a717bbff16b34feb63b08a4b6f284de9c3708bcff1a6f478a69ab556fcfc7f9d",
+    "ports/zynq/mai2_n2/n2_wire.c": "88777d9d6fc8750107dec4058f6d69ce425d70a61906f2b8147731947f1c7d1e",
+    "ports/zynq/mai2_n2/n2_wire.h": "14cfdd0535037ffae874692c592780c5f260e8f3da1976caa807377f026ba4fb",
+    "reports/J4/20261215-platform/linux-dependencies.json": "ccbc330c5d741382e64bdccab674a8a1886ce154945aadab0795b16ac2a91d98"
+  },
+  "paired_n1_sha256": "4dd0eb1857c96a82d1fb2485815d2421cc4704ee2c98108a52b4c982bd3830c8",
+  "peer_replay_sha256": "5b8369325d20f4edee5d6d7fb2e44da77403ccaced6f0f81545886879eb1bdc8",
+  "peer_wire_r2_sha256": "6370f1cef5a64b959e1d6fd9df4ebae3007eeaeb9029135a91f5062f858f9d67",
+  "physical_release": "separate review by user required",
+  "platform": {
+    "actual_frequency_hz": null,
+    "board": "Navigator Zynq-7020, 1 GiB DDR3",
+    "clock": "FCLK_CLK0",
+    "ddr_bytes": 1073741824,
+    "gem0_mio": [
+      16,
+      27
+    ],
+    "mdio_mio": [
+      52,
+      53
+    ],
+    "part": "xc7z020clg400-2",
+    "ps": "processing_system7:5.5",
+    "required_clock_hz": 100000000,
+    "reset": "FCLK_RESET0_N -> proc_sys_reset -> common peripheral_aresetn. No HP-only reset or automatic recovery.",
+    "sd0_mio": [
+      40,
+      45
+    ],
+    "sd_cd": 10,
+    "uart0_mio": [
+      14,
+      15
+    ]
+  },
+  "production_build_allowlist": [],
+  "raw": {
+    "build/j2-verify/n2-matrix02": {
+      "driver.log": "670b4fced2e79aad400c9e68cdedce16e9dd9282021dd9cbffcd1433130dac72",
+      "inputs.json": "59028a24f16393e8fc9e4ed84b1bfdbd99b946bcba699ec69528a76b85999fe4",
+      "result.json": "fbaba72111899b3ff039924eb2c058362401fdf9eba38c16015183c2ed84c034",
+      "xsim-console.log": "bf8756d3bac636d4b97485785bcd5fb6db1fd1d19fa995072fd9303ebd1d45c2"
+    },
+    "build/j2-verify/n2-wire01": {
+      "inputs.json": "584bd0e65ac7939b7ff7d4fb5180f719d83989937bda634c2c84598af925cd2b",
+      "wire.log": "bd6681d8b4fdd7bb3ba3dd870a70751b5b657b423e964850e431011e1bd2c983",
+      "xsim-console.log": "4122355399eb596a194c3a57f159bc50047c5ca62e4a0b3da3a3c8bce47e2517"
+    },
+    "build/j2-verify/n2-wire02": {
+      "inputs.json": "0b6c97c8879572c812c1471984c9ad719400257374fc42f40127ad04cc5873fc",
+      "result.json": "9ec32f890c7fecce1d5462618d571a346533269b657f42a04c30c7f9b3c56d90",
+      "wire.log": "1879b39ef92fc21f90bcf7c1a1107e42a3e258f9a361549a0874a8ba58640c75",
+      "xsim-console.log": "f5d51abb8fb5eadc2ed52e210e3e881a0438236c7ad0817a251c283bbc952dc6"
+    }
+  },
+  "schema": "6e51f022120b61be2044249f14acee0cc038e6c24c20419bde768ce03b4d388e",
+  "simulated_fallbacks": 0,
+  "source_files": {
+    "pl/tb/integration/mai_n2_matrix.c": "2d6adead5b80a5560c05355825e70c78b238314fa0221fdae394678d73db3c01",
+    "scripts/verification/describe_mai_n2.py": "741e54fe4638fac56406bdcb4c50dd750789d45dba14421c3083acf91b3dd81c",
+    "scripts/verification/review_mai_n2.py": "d4f9634ac55ac5c26e66756b4968911cbe83ed04543082c65619de7973c8fb28",
+    "scripts/verification/run_mai_n2_matrix.py": "ef48c9096da44c334a6aec29c443d370605757285df509fa0fdf41d569a16f50",
+    "tests/mai_j4_n2/check_n2_freeze.py": "2a56d3b1bc986625f30cbef38b6e716ddc29b26bf9dccfc3865f6c5b681c14ed",
+    "tests/mai_j4_n2/criteria.md": "eaaa41ec1896ca812949d0547ef6218f6c3bf0f9e184fe4cda7b23af5758d895",
+    "tests/mai_j4_n2/review_n2_matrix.py": "fe4adb055a4f3af6fffd5b682a5b23135af744b40bc6b2d7989ab4880fbff71b",
+    "tests/mai_j4_n2/review_n2_wire.py": "fa93ce70eaa312e34b2a523f95cc54f79d104ea6307bdf0e3ff6607c749f482a"
+  },
+  "status": "HOLD",
+  "timing_n1_ns": {
+    "whs_endpoints": 50125,
+    "whs_ns": 0.036,
+    "wns_endpoints": 50125,
+    "wns_ns": 0.003,
+    "wpws_endpoints": 12934,
+    "wpws_ns": 3.87
+  },
+  "unresolved": {
+    "before_first_mmio": [
+      "trusted identity chain, ownership and production allowlist",
+      "actual clock and reset health",
+      "independent full GP0 bound and late transfer containment",
+      "external isolation and fresh HP queues",
+      "dedicated DMA pool, IRQ and cache ownership",
+      "trusted retirement and visibility provider"
+    ],
+    "cpu_gp0_bound_ns": null,
+    "external_visibility_provider": false,
+    "independent_clock_monitor": false,
+    "independent_hp2_reset_fence": false,
+    "issue": "NNA #27; Bienenstock #6",
+    "local_gp0_limit_cycles": 16,
+    "local_gp0_scope": "only unpaired received writes or B/R stalls at Lite slave with FCLK0 running",
+    "on_uncertainty": [
+      "no new work, no results",
+      "quarantine device and keep buffers, ownership, keys and first error",
+      "no ACK of ambiguous job, no reset, hot reload or retry",
+      "recover only with independently verified retirement or containment"
+    ]
+  },
+  "user_accepted": false
+}
