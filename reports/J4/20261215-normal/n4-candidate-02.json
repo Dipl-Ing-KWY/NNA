@@ -1,0 +1,148 @@
+{
+  "archive": "f9a01161d53498b02be9bdf395c32845e6d6a286ca12305cdf643bd4a612d62c",
+  "archive_path": "build/n4/candidate-02/Bienenstock-N4-COLD1.zip",
+  "artifact_sha256": {
+    "BOOT.BIN": "ca34c91be914770b6567584d388bce2b14385a9d903469cdde25294b1e9fd81f",
+    "boot.scr": "468b289af0c0e61a9fd552f6c6a174c5b5d80cf0115b6ab8d56686b5576695b6",
+    "image.ub": "f98e9dc7b01d63f9122c74bcc724062ea36475338c597c07962cb8560675db8c"
+  },
+  "bit": "23b50a304f5cd9cda123835861116c7b81b42b001cf5f6a6e49e8d25c14f68cb",
+  "build": "0x4a340301",
+  "checked_live_source_files": 45,
+  "checker": "336e742184ac7235deb0ad8796253a9c836841d76d10d760b0cb839de1afe099",
+  "component_sha256": {
+    "control_dtb": "a8bd2ea0d8544926b361704385583845ec97adb1243b934918005d3cb1fe6c40",
+    "fsbl": "56483a2586da928c6dcfebad9397fd3470b3615ee17fefe7673c5655e6085132",
+    "kernel": "f172995b736f4f42b2651df7c597245659440b6de4106708f7797a7c3358e7ce",
+    "manual_entry": "1b494d66ab19d158c1d30cc106d53e9be93205a5aead099e23afb7b59ea2df5a",
+    "module": "4a9ddbb21fb9718717a6849d042bd7c0fef6166cc2d8fe4a243d0e162203c260",
+    "ramdisk": "ee64b0788aa63a9bafdf377cc4b4b80416d42d884dfdba82dffdffdefff33f10",
+    "selected_dtb": "41421c41979237aaa091623ce264ffed22030c8fa1ed6519070604df8b883527",
+    "uboot": "41ae8804ccac659bb615b98d48459248ede626c3ed05b3c43991b6276e55df82",
+    "worker": "2e375d07e75ea999f7b6d91e45bcdd7f61e02ec085198d1381d935d5aa9e7ca5"
+  },
+  "contract": "e73b78dc29f7b921203891a9f0057a96ed22333fbfa57b2a444e1c2f9becf802",
+  "cross_reference": "pair.json references session 05. This receipt binds session 06 via the three exact arm-driver-05 wire sources.",
+  "deployable": false,
+  "deployment_authorized": false,
+  "dt": {
+    "claim": "DT declaration only",
+    "fclk0_index": 15,
+    "irq": 63,
+    "pool": [
+      402653184,
+      4194304
+    ],
+    "reset": 512,
+    "rx": [
+      86,
+      117
+    ],
+    "tx": [
+      54,
+      85
+    ]
+  },
+  "fit_review": "c4fc93614c287891b25b07b8e99e8904cd0e7381365cfd28e2c9bbacfbc75634",
+  "hardware_executed": false,
+  "live_source_sha256": {
+    "build/j2/generated/bee_freeze.h": "dbdc0cfe9ee672ad975be77e1286173147137fc5a94c16c13e918e7dd5d638c8",
+    "build/j2/generated/mai_v2.h": "a2dc0db9ae7f1684943f2d13bccb5d8ae8754821e32f9c8209aefa657cdd5b54",
+    "build/j2/generated/n4_profile.h": "40a9011d54b6cb103d099eb504328dc54b00698f67825dc3e9816100b0088762",
+    "ports/zynq/mai2/linux/bee2_platform_guard.c": "c355ffcdb6ad011da7d0eec5b1b3018a489fba5b0895feb6d486b1a46952812f",
+    "ports/zynq/mai2/linux/bee2_platform_guard.h": "973fd25153b08d0ceb17be9e4e7888c4ce01be68a227c6a38a821efe21d59ad3",
+    "ports/zynq/mai2/linux/bee_matrix2_core.c": "c078e469a06632eb4fe7d873a532bff6d22c59a80b9020a7006ecdacfb365677",
+    "ports/zynq/mai2/linux/bee_matrix2_core.h": "a717bbff16b34feb63b08a4b6f284de9c3708bcff1a6f478a69ab556fcfc7f9d",
+    "ports/zynq/mai2/linux/bee_matrix2_ioctl.h": "716a0f4bfc42036a923eb64d77bc7930b0f6129d4871844239e0e2f80251a3fd",
+    "ports/zynq/mai2/linux/bee_matrix2_ioctl_bridge.c": "8f0503045580fda01575bc6e34e78668e73f94f4004bec5c396db344b12823f9",
+    "ports/zynq/mai2/linux/bee_matrix2_uapi.h": "eaa32593b4730f1941b96bc8ea87b69d6bc003b236f66c76a4734ca657fff7c2",
+    "ports/zynq/mai2/mai2.c": "39868945154b7823159bea3e4139ab17fc8440569cb6c2c2ea4c761c4f759b74",
+    "ports/zynq/mai2/mai2.h": "ed5a5b3096aee326d23de38da4a2bab589ebe4ef33ce7bb73875a4f37f8441de",
+    "ports/zynq/mai2/mai2_internal.h": "d4bdbb37ca8f20e259c14dcc4a026bde802cb4fe46d38fe1464ef5a2acfde24f",
+    "ports/zynq/mai2/mai2_phys.c": "d6bfdd5dd16029c3e3d6e56ec96039d236d0f6f5bb56e15210c0e4c527ce72cf",
+    "ports/zynq/mai2_n1/bee_matrix2_ioctl_bridge_n1.c": "05f4d79ff4e9aebfb33eb3465f3f68c12e8f561fbcc139c90a739cb188f64113",
+    "ports/zynq/mai2_n1/bee_matrix2_n1.h": "5a2be7a5f6bd28c9ea2de1bf48656a84ee05391c0c37fc120914ac7b595e2ab6",
+    "ports/zynq/mai2_n1/bee_matrix2_n1_session.c": "4bfe12ade26b103d443163edc8118135a66cd08dfc2cef801094bbd44841c0cd",
+    "ports/zynq/mai2_n2/n2_linux.c": "b791c97d4fe751fb4750ceb14c1d22dbc2115e80bf9fc10d0f61b1e2b90493ec",
+    "ports/zynq/mai2_n2/n2_linux.h": "568832025f325c2448190ee932bc4483f8d6e526d39cacf1af982ac140942858",
+    "ports/zynq/mai2_n2/n2_transaction.c": "6760afb5290d3605a0fd994b0470ec634dc6e49f38e28c1d3a9a4af13b4ae694",
+    "ports/zynq/mai2_n2/n2_transaction.h": "df9cbb7cc28495a44e7df05a24c63d42fde8f5cd173b91cd0c16960c4122e792",
+    "ports/zynq/mai2_n2/n2_wire.c": "987b48518f9970e35ac6732c97b67f1a1138c0531f698e93190344df2fcaa095",
+    "ports/zynq/mai2_n2/n2_wire.h": "245834830885f71cd088a18a11605006843cb93a40084a8ad2f55ac3eb7da447",
+    "ports/zynq/mai2_n3/Kbuild": "81e468eae0554601c476ea8e21a26188456891f594592e0fa0848e26e22a07a7",
+    "ports/zynq/mai2_n3/bee_board.c": "5c558ef6361f3574ffdcf397ae2a4dac6c9a14bb1529ce33ff876a72192ce67d",
+    "ports/zynq/mai2_n3/bee_board.h": "280ba274209c46e1c3844d9da5a1158aba080278cabd5340366d93f7de1e8fce",
+    "ports/zynq/mai2_n3/bee_board_private.h": "81174ec7da6c936e17a163d2d803d09e2983a844c2213153103b5d5f145cb004",
+    "ports/zynq/mai2_n3/bee_matrix2_n1_bridge_link.c": "c19e60ce67267e49a441daeadf4e979ee38e7ea0ec93d258d99c795794183b3e",
+    "ports/zynq/mai2_n3/bee_matrix2_n1_core_link.c": "5ff3bfc4cc261558789286c7843d790d06e5542a538e777900353844dc2e9494",
+    "ports/zynq/mai2_n3/bee_matrix2_n1_guard_link.c": "a0a22853c69cf7c7c8380418dcec017698aa25b34d9595a7c65dd70067a3b7d8",
+    "ports/zynq/mai2_n3/bee_matrix2_n1_session_link.c": "07c17cfcb1e207881eb62f2b15a98b65444a63f9f1996b1228924c6fc902a6e5",
+    "ports/zynq/mai2_n3/bee_matrix2_n2_link.c": "8d3939f0e1939417c5991e51cfe3f2a6975dcd88bcacbdf5713c12de11c38723",
+    "ports/zynq/mai2_n3/bee_matrix2_n2_transaction_link.c": "492c81fc13aa93c48407e3021f4baec135ee324565adac9630e322027458414b",
+    "ports/zynq/mai2_n3/bee_matrix2_n2_wire_link.c": "4e0c870a88d2265c4b7130c1b2a4ee95a29ce01dd37d0a7f539a1288e1e61865",
+    "ports/zynq/mai2_n3/bee_normal_io.c": "0e38c5fb139dfbba7de9286b8c86f9e7c7a4af430ccf1eb25b76e1fcf13db6ed",
+    "ports/zynq/mai2_n3/bee_normal_io.h": "6ed5b9242b9054cac0707a1a2fa043a2786bba53fbd1690e7c84d4f0e09d246d",
+    "ports/zynq/mai2_n3/bee_normal_provider.c": "26ec303b95da8c3dc14aec540e10f814796f2d1743bf66e237847d7586f9fdf7",
+    "ports/zynq/mai2_n3/bee_normal_provider.h": "72c8bbb79e5ab7af503d883f365fa740eb1fcff1ab4799d2bfb941dc3115ecbd",
+    "ports/zynq/mai2_n3/bee_worker.c": "3210f6b0544d6a5c859bd70399b3176c6418de4f63d5828016dca901a0e8a47d",
+    "ports/zynq/mai2_n3/bee_worker.h": "ca6c80472af722b5cfa519fd9507cc231800fa4e65bd364a7c3681b2a7d5578f",
+    "ports/zynq/mai2_n3/bee_worker_internal.h": "61785266c57bb6f537edbf40d54ed6b1629c1b1e598f993f8c18f6d7a4e719e2",
+    "ports/zynq/mai2_n3/n4-run.sh": "1b494d66ab19d158c1d30cc106d53e9be93205a5aead099e23afb7b59ea2df5a",
+    "ports/zynq/mai2_n3/worker_cli.c": "2549b49ea1c6ebc7c08f7b2039c9b4e053fddc4bd4a2adfff65c23524bb80842",
+    "ports/zynq/mai2_n3/worker_client.c": "34e9a128f320749539e90d32c70abf94fe7ef64a7e51d50b75a793dafc7d1a68",
+    "ports/zynq/mai2_n3/worker_client.h": "09e953cc6022f3a021b1a246d091aac8a0d7c3739a8ddbeb2cb1a606a5adab23"
+  },
+  "loader_cases": [
+    "absent",
+    "corrupt",
+    "crc_error",
+    "env_error",
+    "present",
+    "returned",
+    "short"
+  ],
+  "loader_scope": "Bash control flow with host stubs. U-Boot execution, hardware and storage remain untested.",
+  "pair": "afd4a343cd77839f2a201464041932840b064110d4dd9f2792daae54ea25ee1b",
+  "prior_session_bound_in_pair": "6835095706cdf16195d2c2f2d569263518dac42a64e01055ab35f2becf628f3d",
+  "real_provider_executed": false,
+  "receipts": {
+    "build/n4/arm-driver-05/arm-object.json": "700e2c31bd845d6bc3032a8b58ccebeac34042bc3e6294d7c62b0f78c619667e",
+    "build/n4/batch-01/manifest.json": "2b31feb34c8056cb88f0c08a9908f66f370164e778e2b4df27e52ef76f3894a4",
+    "build/n4/boot-03/boot-review.json": "6a4b5c572ce517d0bc6fbc17d4defef13fb82c161b6a953ee3e1ac085eb7866c",
+    "build/n4/fit-03/inspection.json": "84d4050ce305b25dd3651130c6f3cf3d3d35889392066fa385f4d0b7b1f42b20",
+    "build/n4/loader-03/loader.json": "ee696f84d0b5c363ceb146469d41d93c8ffcb04b288a23d60a2a44bcf4a40e5a",
+    "build/n4/module-driver-05/module.json": "361c1504d34c4d5ad7f5a4567dad6d012f3596ded8c068b5591b6e7dacc9b7a1",
+    "build/n4/worker-03/worker.json": "f0b1b6c82c8af10c4439dbcec1892aa0369836716da8df526723573bdab4a7da",
+    "reports/J4/20261215-normal/intake.json": "a53532eaf9c02e0d25fd8e85503013c977ecbf4804b142a0a3dc4bd74496fbde",
+    "reports/J4/20261215-normal/n4-peer-replay.json": "70d5c173ed43254b192135faa95607a8d7913f1e08a24009c3983fe7787d303f"
+  },
+  "rollback_3_files": {
+    "boot_bin": "739b30d5f50bd59bf7f93fbaabfee01ca259c2c9fe92a6283916665a1f80ebf3",
+    "boot_scr": "4c7ed60cad10872084bf727b2c9ab0eca9eab992635cf3abf67dfe7ed9cc7807",
+    "image_ub": "1281fe815dab4401bb49c94c1cd989ebe4d13c83568f2591aa457c26c5cba536"
+  },
+  "rollback_archive": "e72695fbec1ec9d92bca5d709e0d1522a79aaeac4c79e7bc5b427152a3a17b6e",
+  "status": "NNA_COLD1_CANDIDATE_02_OFFLINE_REVIEW_ONLY",
+  "transport_session": "5cda0db861ab0deb5d804087d5e0e3d2b299ce72453e65694b8d6b4d5134c518",
+  "transport_source": {
+    "bee_board.c": "5c558ef6361f3574ffdcf397ae2a4dac6c9a14bb1529ce33ff876a72192ce67d",
+    "bee_board.h": "280ba274209c46e1c3844d9da5a1158aba080278cabd5340366d93f7de1e8fce",
+    "bee_board_private.h": "81174ec7da6c936e17a163d2d803d09e2983a844c2213153103b5d5f145cb004"
+  },
+  "unresolved": [
+    "boot selection and PS settings on target",
+    "actual shared DDR bus addresses and exclusivity",
+    "running FCLK/reset and GPIO",
+    "kernel IRQ/GIC, DMA barriers and CPU ownership",
+    "actual close ordering and retained terminal stop",
+    "short ASR not supported by this entry"
+  ],
+  "user_accepted": false,
+  "versions": {
+    "archive": "02",
+    "driver": "05",
+    "fit": "03",
+    "worker": "03"
+  },
+  "xsa": "9c43f833df09479e5e5335d68fba99220a40f73fef2fd2ddad6e006b740815e6"
+}

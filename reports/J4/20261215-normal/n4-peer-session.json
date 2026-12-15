@@ -1,0 +1,208 @@
+{
+  "ack_count": 6,
+  "build_id": "0x4a340301",
+  "contract_sha256": "e73b78dc29f7b921203891a9f0057a96ed22333fbfa57b2a444e1c2f9becf802",
+  "deployable": false,
+  "dma_pool": [
+    402653184,
+    4194304
+  ],
+  "elements": 12611,
+  "epoch": 1,
+  "files": {
+    "axi.log": "f0d6bbf3e4da6bef576db4f9413900d2b8cad73dac662b4a084c92b6468fef47",
+    "e1.closed": "4b68ab3847feda7d6c62c1fbcbeebfa35eab7351ed5e78f4ddadea5df64b8015",
+    "inputs.json": "8e056b9bf0cc84a79009c9130e1ed73e4e2496986ba3097f948c9b40467a1189",
+    "wire.log": "9009d61d4076695d49554c3319b0d11bea8bcf92712e98a61e6cab3c469773c8",
+    "worker.log": "670b4fced2e79aad400c9e68cdedce16e9dd9282021dd9cbffcd1433130dac72",
+    "xsim-console.log": "6eb2adcc48ea9b32c17785e504396945a538b8cf6e8ba6d2aba592dad59d0a2f"
+  },
+  "final": true,
+  "final_e1": true,
+  "gpio_samples": 5460,
+  "hardware_executed": false,
+  "legacy_words": 63,
+  "logical": 5,
+  "omitted": [
+    "physical PS and DDR",
+    "real Linux provider",
+    "GIC",
+    "ARM cache",
+    "board clocks",
+    "ASR"
+  ],
+  "peer": {
+    "bee_board.c": "5c558ef6361f3574ffdcf397ae2a4dac6c9a14bb1529ce33ff876a72192ce67d",
+    "bee_board.h": "280ba274209c46e1c3844d9da5a1158aba080278cabd5340366d93f7de1e8fce",
+    "bee_board_private.h": "81174ec7da6c936e17a163d2d803d09e2983a844c2213153103b5d5f145cb004"
+  },
+  "physical": 6,
+  "prior_session": "9da748b408a8586f666dc16b2798f380e9157b26eb2a8b6eacbb3fba9affe870",
+  "published": {
+    "ffn3": "3f81a8f3f48cbf27a87723ac88b57718b415e271d87c2f0d44ac3dfe33a639c0",
+    "m17": "4ed0558e5f9945a673b7e8ca044591c81d65047eb80d3e4fcb97391069063183",
+    "one_mv": "4dadc9aecb13993007dd35ee280e8bb34ba2cc1970ecc67d9d834de309dcd993",
+    "out": "403342e41d62688a826ac35a8ae7a6c4579ea93bed38fdfda53e502631484046",
+    "seam": "c9154c969d389810c17aedcba2012c5173b0a490967cb286724e5a4576d221a3"
+  },
+  "real_fallbacks": null,
+  "requests": 9367,
+  "revoke_word": "af800000",
+  "revoke_writes": 1,
+  "served_by": "N2 public caller, C register API, Bee ARM/op9 helpers, N3 plane RTL and a model DDR sink",
+  "simulated_ddr": {
+    "A": "18010000",
+    "B": "18030fc0",
+    "C": "180b0000"
+  },
+  "simulation_fallbacks": 0,
+  "snapshots": 26,
+  "status": "PASS_N4_COLD1_XSIM_ONLY",
+  "stop_hi": "e0f20000",
+  "tags": [
+    {
+      "epoch": 1,
+      "generation": 1,
+      "padded_c": "3f81a8f3f48cbf27a87723ac88b57718b415e271d87c2f0d44ac3dfe33a639c0",
+      "terminal": [
+        1,
+        1,
+        0,
+        63,
+        81920,
+        61440,
+        24576,
+        125,
+        125,
+        150,
+        150,
+        3072,
+        3072,
+        1,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "epoch": 1,
+      "generation": 2,
+      "padded_c": "403342e41d62688a826ac35a8ae7a6c4579ea93bed38fdfda53e502631484046",
+      "terminal": [
+        1,
+        2,
+        0,
+        63,
+        311296,
+        233472,
+        24576,
+        475,
+        475,
+        570,
+        570,
+        3072,
+        3072,
+        1,
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "epoch": 1,
+      "generation": 3,
+      "padded_c": "b5389e235ea37a9a3af58c568f6b1f7c8de8d4ca9bba14bc528fba9f2d87de12",
+      "terminal": [
+        1,
+        3,
+        0,
+        63,
+        1192,
+        544,
+        1224,
+        2,
+        2,
+        3,
+        3,
+        153,
+        153,
+        1,
+        0,
+        1,
+        3
+      ]
+    },
+    {
+      "epoch": 1,
+      "generation": 4,
+      "padded_c": "589fb681d4c0b79920c1bce3060caab5b8f484fcb1a1df251364c36f86afcd39",
+      "terminal": [
+        1,
+        4,
+        0,
+        63,
+        16,
+        288,
+        72,
+        1,
+        1,
+        2,
+        2,
+        9,
+        9,
+        1,
+        0,
+        1,
+        4
+      ]
+    },
+    {
+      "epoch": 1,
+      "generation": 5,
+      "padded_c": "416d0f97f613664571d1093a14d32ada751ed64f516f1f1d63967a0e0efd4e82",
+      "terminal": [
+        1,
+        5,
+        0,
+        63,
+        41344,
+        38912,
+        72,
+        77,
+        77,
+        95,
+        95,
+        9,
+        9,
+        1,
+        0,
+        1,
+        5
+      ]
+    },
+    {
+      "epoch": 1,
+      "generation": 6,
+      "padded_c": "0bed8a6f0168fef70a0c82ece7770c4c9efba84b962d70ff271094800a484f48",
+      "terminal": [
+        1,
+        6,
+        0,
+        63,
+        8,
+        32,
+        72,
+        1,
+        1,
+        1,
+        1,
+        9,
+        9,
+        1,
+        0,
+        1,
+        6
+      ]
+    }
+  ]
+}

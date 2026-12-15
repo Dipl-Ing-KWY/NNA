@@ -147,3 +147,11 @@
 /scripts/verification/*mai_n3* text eol=lf
 /tests/mai_j4_n3/** text eol=lf
 /reports/N3/** text eol=lf
+
+# COLD1 byte-pinned host transport, route and verification evidence.
+/pl/tb/integration/mai_n4* text eol=lf
+/scripts/verification/*mai_n4* text eol=lf
+/tests/mai_j4_n4/** text eol=lf
+/reports/J4/20261215-normal/n4-* text eol=lf
+/reports/J4/20261215-normal/N4-HANDOFF.md text eol=lf
+/reports/J4/20261215-normal/platform-contract.json text eol=lf

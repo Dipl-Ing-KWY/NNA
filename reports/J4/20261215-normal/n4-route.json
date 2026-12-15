@@ -1,0 +1,64 @@
+{
+  "bit": "23b50a304f5cd9cda123835861116c7b81b42b001cf5f6a6e49e8d25c14f68cb",
+  "build_id": "0x4a340301",
+  "contract": "e73b78dc29f7b921203891a9f0057a96ed22333fbfa57b2a444e1c2f9becf802",
+  "dcp_sha256": "f1eff891efce4d7cc483a60392b19f2f5c0a2590713ca244584bbfa417796958",
+  "deployable": false,
+  "edf_sha256": "1fee91a4e6b89a8d8a1d185a47464a003d181e62e1245a0ef54595ce02281099",
+  "excludes": [
+    "physical clocks and reset",
+    "runtime HP address map or security settings",
+    "actual CPU cache, DDR and GIC",
+    "GP0 hang or HP2 fault containment"
+  ],
+  "hardware_executed": false,
+  "ps7": {
+    "bvalid_loads": [
+      "board_plane.accelerator.engine.hp0_write",
+      "board_plane.accelerator.write0"
+    ],
+    "direct_bits": 110,
+    "direct_hp0_widths": {
+      "AWADDR": 32,
+      "AWREADY": 1,
+      "AWVALID": 1,
+      "BID": 6,
+      "BREADY": 1,
+      "BRESP": 2,
+      "BVALID": 1,
+      "WDATA": 64,
+      "WREADY": 1,
+      "WVALID": 1
+    },
+    "ps7_cell": "processing_system7_v5_5_processing_system7",
+    "ties": {
+      "SAXIHP0AWBURST": "01",
+      "SAXIHP0AWCACHE": "0000",
+      "SAXIHP0AWID": "000000",
+      "SAXIHP0AWLEN": "0000",
+      "SAXIHP0AWLOCK": "00",
+      "SAXIHP0AWPROT": "000",
+      "SAXIHP0AWSIZE": "11",
+      "SAXIHP0WID": "000000",
+      "SAXIHP0WLAST": "1",
+      "SAXIHP0WSTRB": "11111111",
+      "SAXIHP2AWVALID": "0",
+      "SAXIHP2BREADY": "0",
+      "SAXIHP2WVALID": "0"
+    }
+  },
+  "routed_10ns": {
+    "whs_endpoints": 53033,
+    "whs_ns": 0.036,
+    "wns_endpoints": 53033,
+    "wns_ns": 0.193,
+    "wpws_endpoints": 13945,
+    "wpws_ns": 3.87
+  },
+  "source_files": 27,
+  "status": "REUSED_N3_COLD1_DESIGN_ONLY",
+  "user_accepted": false,
+  "verifier": "b34791db3bbfebdf8a1302898b8e0af33222e8e9fee969bcb8c13c0a8a5c324a",
+  "xsa": "9c43f833df09479e5e5335d68fba99220a40f73fef2fd2ddad6e006b740815e6",
+  "zstd_sha256": "07da917942f3c1ebb6688214e6748473930ad1c5027a4a38d145f596412e02ef"
+}

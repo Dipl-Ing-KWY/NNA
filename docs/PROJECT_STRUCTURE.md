@@ -427,3 +427,9 @@ P0-002 的目录、文件归属、入口说明及忽略规则子项已建立。P
 - `scripts/build/*mai_n3*` 在 D 盘隔离目录构建并从同一布线检查点导出 XSA 和 bit。
 - `scripts/verification/*mai_n3*`、`pl/tb/integration/mai_n3*` 与 `tests/mai_j4_n3/` 用于输入复核、联合仿真与独立检查。
 - `reports/N3/HANDOFF.md`、`reports/J4/20261215-board/` 提供双方绑定文件、首次测试门槛和审核记录。产物留在 `artifacts/local/J4/N3/`。
+
+## J4 N4 COLD1
+
+- `pl/tb/integration/mai_n4_peer_transport.h` 与 `scripts/verification/*mai_n4*` 连接主机调用入口、受控的 GPIO 传输和模拟 DDR，核对 N3 布线与 N4 试验镜像。保持正式 RTL 和冻结接口不变。
+- `tests/mai_j4_n4/` 存放独立判据与验证入口。原始记录在 `build/j2-verify/n4-normal-*/` 和 `build/n4-verify/`。
+- `reports/J4/20261215-normal/N4-HANDOFF.md`、`platform-contract.json` 和 `n4-*` 为 N4 交接和证据；同目录 N1 记录保持原样。离线审核包在 `artifacts/local/J4/N4/`。

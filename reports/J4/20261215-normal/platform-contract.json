@@ -1,0 +1,326 @@
+{
+  "id": "NNA-J4-N4-COLD1",
+  "revision": 1,
+  "kind": "privileged-platform-only",
+  "scope": "Single cold-boot normal-operation candidate for the original Navigator Zynq-7020, 1 GiB DDR3. Build and review only. No authority for physical execution.",
+  "status": "OFFLINE_COLD_NORMAL_CANDIDATE",
+  "deployable": false,
+  "user_accepted": false,
+  "hardware_executed": false,
+  "production_build_allowlist": [],
+  "normal_candidate_build_ids": [
+    "0x4a340301"
+  ],
+  "candidate_build_id": "0x4a340301",
+  "base_commit": "0e5c8d1ed408dca5bd8daef3f840629c0c084afc",
+  "contract": "MAI v2 2.0.0-j1.3+E1",
+  "schema_sha256": "6e51f022120b61be2044249f14acee0cc038e6c24c20419bde768ce03b4d388e",
+  "E1_sha256": "c779346e362e149c01820a992337eef5ee2df62cf8bcb2b446de3d890d64b62d",
+  "hardware": {
+    "reuse": true,
+    "source_root": "D:/Github_Project/NNA-J4-N3",
+    "manifest": "reports/J4/20261215-board/hardware.json",
+    "manifest_sha256": "e77ad017bd9c029008dc0d138aa3bb0f68fadc48072927b3b4bc5a3f1033dd55",
+    "bit": "artifacts/local/J4/N3/navigator_mai_n3.bit",
+    "bit_sha256": "23b50a304f5cd9cda123835861116c7b81b42b001cf5f6a6e49e8d25c14f68cb",
+    "xsa": "artifacts/local/J4/N3/navigator_mai_n3.xsa",
+    "xsa_sha256": "9c43f833df09479e5e5335d68fba99220a40f73fef2fd2ddad6e006b740815e6",
+    "dcp_sha256": "f1eff891efce4d7cc483a60392b19f2f5c0a2590713ca244584bbfa417796958",
+    "unchanged": [
+      "RTL",
+      "PS7",
+      "OBS1",
+      "MMIO",
+      "IRQ",
+      "MAI v2 numeric and E1 ownership semantics"
+    ],
+    "n3_contract_sha256": "b48d7b83e01b8fde89bce52484bea50e0e8e1f6135bad4859890d103a48b2e96",
+    "n3_joint_sha256": "c8562ec6d748aa78760311639d4c1a7f7676c1b10d688e801b36f7af6a1bb14b",
+    "nna_n3_final_sha256": "2bed6c7ef08937c98e698b7116c69fe1390d95c02ea08a060ae5369f02a824df",
+    "bee_n3_final_sha256": "2eeb25dd66d7b24868f1682563bd818dd685bf916d30898455178ab40303fccb",
+    "reuse_limit": "Require a fresh PS-side pairing of actual DT, boot, kernel, module, worker, batch, rollback and this digest. N3 disabled-node image remains sealed and ineligible."
+  },
+  "profile": {
+    "authority": "Select COLD1 only in a distinct test profile bound to this manifest and matched build, restricted to a privileged exclusive operator. Never reuse production proof flags to encode weaker assumptions. No automatic hardware backend.",
+    "concurrent_sessions": 1,
+    "inflight": 1,
+    "arm_count": 1,
+    "instance": "One full-board power-off cold start and one driver lifetime. No hot reboot, suspend, reprobe, module unload, clock gating, reset, stream replacement, second arm, retry, recovery or direct user MMIO/GPIO/DMA addresses.",
+    "epoch": "One fresh nonzero u64 per isolated boot. Kernel owner outside PL retains the u64 floor through every release/failure. Reserve strictly increasing nonzero generation before doorbell, include ambiguous attempts, reject wrap, initial floor 0 only after fresh isolation. No reentry or reuse of old handles after loss.",
+    "scope_change": "Session-local continuity under cold isolation only. No claim of production persistence, independent bus-timeout guarantee or automated recovery. Keep the dedicated pool out of other allocations even on unplanned restart. Any uncertain exposure is quarantined.",
+    "deferred": [
+      "NNA #27 abnormal HP2 reset and clock loss",
+      "Bienenstock #6 production robustness",
+      "independent GP0 containment on loss of FCLK",
+      "durable cross-boot recovery",
+      "automatic revoke/restart",
+      "endurance and fault injection"
+    ]
+  },
+  "device": {
+    "base": "0x43c00000",
+    "candidate_build_id": "0x4a340301",
+    "compatible_candidate": "nna,mai-v2-j3",
+    "gate": "Bind the same reviewed cold-test profile, dedicated DDR, sole PS GPIO/HP/IRQ owner, stable clocks and reset, neutral before op8. Explicitly selected by operator, no production authority.",
+    "irq": {
+      "dt_interrupts": [
+        0,
+        31,
+        4
+      ],
+      "intid": 63,
+      "level": "high",
+      "pin": "IRQ_F2P[2]"
+    },
+    "memory": {
+      "coherent": false,
+      "dma_address_bits": 32,
+      "dma_pool_assigned": false,
+      "exclusive_pool": "Pair-specific Bee test DT and boot reservation, excluded from other allocators. Validate each actual bus address as DDR on both HP paths. No arbitrary allocation or address chosen by NNA.",
+      "hp0": "AXI3 64-bit A + odd B stripes + C write",
+      "hp2": "AXI3 64-bit even B stripes, read only",
+      "hp_read_id": 0,
+      "stripe_bytes": 512
+    },
+    "mmio": "PS M_AXI_GP0 AXI3 -> AXI4-Lite LE32, aligned full words only. PL decodes a 4096-byte window. No CPU-side deadline inferred.",
+    "size_bytes": 4096,
+    "status": "dedicated test DT only, verify actual enabled resources before use",
+    "sync_guard": true,
+    "part": "xc7z020clg400-2",
+    "clock_hz_design": 100000000,
+    "clock": "FCLK0 shared GP0 converter, HP0, HP2 and PL; sync release ps_reset/peripheral_aresetn. No independent clock monitor."
+  },
+  "boot": {
+    "before_mmio": [
+      "Confirm cold instance, exact board and images, PL configured by matched boot, initialized DDR, no previous outstanding accesses, both HP interfaces and all required clocks/resets continuously valid.",
+      "Sole GPIO owner. Drive neutral, prove seen=0 and neutral with no online, VIS, IRQ, isolated, failed or cause. Check OBS1 magic, build, flags=1, initial serial from 1, IRQ baseline 0 and live ticking. Stable GPIO clock alone cannot prove FCLK.",
+      "Check actual clock configuration and reset status, and bracket OBS1 tick progress with an independent PS timer before GP0. Log reference, uncertainty, time bounds and measured range. No assertion of actual frequency from configuration alone.",
+      "One op8 with boot epoch and reserved floor, verify stable online. No GP0 access while unarmed, clock/reset invalid or uncertain. Verify MAI ID/build/version/caps/limits and matching epoch/floor before admission."
+    ],
+    "gp0": "Serialized full-word little-endian accesses, write barriers and ordered readbacks. Finite monotonic deadline for each operation and the job. A timer does not abort a stuck bus. COLD1 assumes responsive PS7, running FCLK and unchanged reset; residual bus-hang risk must be accepted before hardware testing. Failures latch offline, do not probe a suspect bus.",
+    "clock": "100 MHz nominal shared FCLK0 only. Independent PS bracket [a,b],[c,d] for two tick capture instants with c>b and reference uncertainty included. Frequency interval [delta/(d-a),delta/(c-b)]. Require progress and compatibility with the expected clock and known configuration. Record interval, never claim calibrated precision from a wide bound."
+  },
+  "dma": {
+    "a": {
+      "address": "r*align8(K)+k",
+      "pad": 0,
+      "span": "M*align8(K)"
+    },
+    "address": "private u32 bus address, not CPU physical or user supplied; a shared B address is valid only after proving both HP address translations",
+    "alignment": "base multiple of BASE_ALIGN, exclusive reservation rounded up to REGION_ALIGN, prove non-alias across mappings and no shared cache lines; over-align allocations to platform cache limits; only padded span is transferred",
+    "b": {
+      "address": "((n//16)*K+k)*16+n%16",
+      "pad": 0,
+      "span": "ceil(N/16)*K*16"
+    },
+    "c": {
+      "adaptation": "Convert PD panel/tile/row output to row-major offsets. For KEEP=0x0f write zero in upper 32 bits and use a full final beat; no use of masked tail data.",
+      "address": "r*align8(4*N)+4*n",
+      "pad": 0,
+      "span": "M*align8(4*N)"
+    },
+    "padding": "producer zeroes transport padding; non-elements are excluded from arithmetic. C writes zero high half on odd N. No K padding in B",
+    "segments": "W0 width profile: HP0 reads A and part of B and writes C, HP2 reads B only. Exact aggregate coverage without overlap. Every segment a positive multiple of BEAT_BYTES, page-confined to 4096 B, full strobes, no DRE. No assumed split ratio",
+    "requirement": "Exclusive reserved DDR3 only, within installed RAM and actual HP0+HP2 DDR decode. Exclude OCM, remaps, firmware, kernel, allocators and other masters. Verify identical bus views, no conflicting aliases or speculative CPU use, no shared cache lines. Base and reservation multiple of 64, over-align to cache maintenance granule. Keep reservation protected across boot before any exposure.",
+    "direction": "Use platform DMA API for A and B DMA_TO_DEVICE, C DMA_FROM_DEVICE, or equivalent noncoherent-safe ownership model with barriers. Check mapping errors and 32-bit bus bounds. No CPU/worker or PL proof reads of device-owned C. Cache synchronization is separate from target ordering.",
+    "allocation": "Use the frozen DMA geometry and masked extent checks for every tile. Prepare and synchronize inputs and dedicate output before issuing. No reuse until E1 confirms and ownership returns."
+  },
+  "emio": {
+    "gpio_t": "0xffffffff00000000",
+    "i": {
+      "failed": 54,
+      "irq": 59,
+      "isolate_cause": [
+        58,
+        55
+      ],
+      "isolated": 61,
+      "neutral": 53,
+      "online": 62,
+      "op": [
+        52,
+        49
+      ],
+      "payload": [
+        47,
+        32
+      ],
+      "prepared": 48,
+      "seen": 63,
+      "vis_req": 60
+    },
+    "i_input_bits": "63:32",
+    "o_normal_prefix": "0xae000000",
+    "o_op": [
+      22,
+      19
+    ],
+    "o_output_bits": "31:0",
+    "o_payload": [
+      15,
+      0
+    ],
+    "o_revoke_bit": 24,
+    "o_toggle": 23,
+    "o_zero": [
+      18,
+      16
+    ],
+    "op8": "Once per fresh instance only. op0..7 epoch + session floor, op8 data=0, confirm online. Never rearm.",
+    "op9": "Exactly one op0..7 epoch + generation then op9 data=0 after successful before_op9. Stable expected seen/word phase. Never substitute software IRQ or fixed acknowledgement.",
+    "scope": "Exclusive trusted kernel owner only. PS GPIO output bank 2 and input bank 3. Check actual mux, GPIO_T and pin direction. Preserve MIO and avoid sequential pin writes. No concurrent GPIO/IRQ ownership.",
+    "startup": "zero before grant; wait stable neutral, no failure and seen=0",
+    "transfer": [
+      "keep previous toggle and write complete frame",
+      "order and verify stable seen/echo/prepared plus phase",
+      "toggle bit 23 only and hold until stable matching seen",
+      "check status separately; no retry on ambiguity"
+    ],
+    "unobservable": [
+      "downstream DDR array contents or persistence",
+      "CPU cache state",
+      "GIC pending/active/synchronization",
+      "physical clock validity without independent reference"
+    ],
+    "words": [
+      "epoch[15:0]",
+      "epoch[31:16]",
+      "epoch[47:32]",
+      "epoch[63:48]",
+      "key[15:0]",
+      "key[31:16]",
+      "key[47:32]",
+      "key[63:48]"
+    ],
+    "write": "Atomic complete bank word, preserve other bank and seen until echoed. Order writes/readback, sample complete high 32-bit bank twice under monotonic deadline. Hold every frame. No second commit or blind delay.",
+    "phase_rule": "seen may lead ONLINE after op8 or VIS clear after op9. Only matching seen/op/payload and clean previous phase may wait within original deadline. Verify final phase. The commit toggles seen once per word, nine times per bundle. No OBS inside bundle."
+  },
+  "observer": {
+    "revision": 1,
+    "scope": "Exclusive kernel test session. Capture before op8 only when cold platform checks hold. Between bundles only. Index 255 prepares; 0 captures; finish through 95. No toggle. OBS1 contributes current-key evidence, never authority by itself.",
+    "gpio_o": "0xae7d0000 | (seen << 23) | (nonce << 8) | index",
+    "gpio_i_hi32": "bits 31:21 live as legacy, 20:17=0xe, 16=nonce, 15:8=index, 7:0=data. Only accept after two matching stable samples under independent deadline.",
+    "protocol": [
+      "For the initial query use neutral, seen=0. For every page retain current seen, correct GPIO direction and live authorized prefix without prior faults. First nonce=1, alternate after each capture.",
+      "prepare index 255 with new nonce; hold until echo with 0xc3. Select index 0 and hold to capture once.",
+      "Read indices 0..95 with unchanged nonce. Match echo on every byte. Reject serial discontinuity, reset, state change, unexpected epoch, generation, span, debt or error. Another page may begin at 255 with opposite nonce, between bundles only.",
+      "To return to normal traffic, present the complete next authorized legacy frame at unchanged seen. Verify full normal echo and prepared before toggling. No retries on failure."
+    ],
+    "bytes": 96,
+    "encoding": "24 x LE32",
+    "magic": "0x33414e4e",
+    "words": [
+      "magic",
+      "build_id",
+      "serial_from_1",
+      "tick_lo",
+      "flags",
+      "vis_epoch_lo",
+      "vis_epoch_hi",
+      "vis_gen_lo",
+      "vis_gen_hi",
+      "vis_base",
+      "vis_bytes",
+      "ar0",
+      "ar2",
+      "r0",
+      "r2",
+      "aw",
+      "w",
+      "b",
+      "cycles",
+      "wait",
+      "hp0_queues",
+      "hp2_queues",
+      "irq_rise_count",
+      "tick_hi"
+    ],
+    "flags": {
+      "rstn": 0,
+      "online": 1,
+      "isolated": 2,
+      "vis_req": 3,
+      "irq": 4,
+      "isolate_cause": [
+        15,
+        8
+      ]
+    },
+    "queue_fields": {
+      "racount": [
+        2,
+        0
+      ],
+      "rcount": [
+        10,
+        3
+      ],
+      "wacount": [
+        16,
+        11
+      ],
+      "wcount": [
+        24,
+        17
+      ]
+    },
+    "tick": "64-bit FCLK0 since PL reset. Independently bracket two captures [a,b],[c,d] with c>b. delta_ticks/(d-a) <= Hz <= delta_ticks/(c-b) including reference uncertainty. No watchdog.",
+    "limits": "AFI occupancy is instantaneous, not downstream debt evidence. No inference from elapsed time, VIS_REQ, empty queues, unrelated reads or a sole B. No reread of C as proof.",
+    "phase_flags": {
+      "boot": 1,
+      "vis": 11,
+      "irq": 19,
+      "acked": 3
+    },
+    "counts": "AR/R/AW/W/B/cycles/wait restart per physical job. IRQ-rise count and snapshot serial span the boot. Reject saturation or discontinuity. Check same-key evidence before moving to next phase. Tick and wait fields may advance between pages."
+  },
+  "retirement": {
+    "after_irq": [
+      "Actual level IRQ63 and ISR required. Verify stable clean success, T_VALID, same epoch, generation, HWM and all counters, OBS1 flags=19 with exactly one new IRQ rise. Never ACK failed terminal.",
+      "Mask and issue exact keyed ACK, confirm READY and cleared T_VALID/device IRQ and flags=3, barrier/readback. Join callbacks and verify GIC no active/pending level outside handler locks. No publication before all steps.",
+      "DMA sync C and returning inputs for CPU with ordering barriers before TILE_CPU_READY. Acquire by trusted worker, private copy before durable-in-session CONSUMED. Require idempotent E1 CONFIRM_HANDOFF even on final tile before rebind or reuse. No model access to tiles. Checked INT64 reduction, final INT32 range and publish once."
+    ],
+    "before_op9": [
+      "One active admitted job, exact epoch/generation and DMA mappings in exclusive actual DDR. Clocks/reset unchanged, lease held, no cancellation, prior debt or error. Independent trusted driver tracks the accepted descriptor.",
+      "Wait for the N3 fenced VIS phase. Require two complete consecutive immutable OBS1 pages in that phase. Correct serial and nonce progression, strictly advancing tick, flags=11, same magic/build/key/C bus base/full padded bytes, clean live status, previous IRQ-rise count unchanged. No isolation or cause. AFI queues empty as corroboration.",
+      "Both pages must show the exact same expected per-lane AR burst and R beat counts, AW=W=B=C_bytes/8. N3 hardware independently checks every HP0 address, full W handshake, BID=0, BRESP=OKAY, and every read address, RID, RRESP and RLAST. All commands closed before fenced VIS can assert. Match against the descriptor and exact matched bitstream.",
+      "Combine target-issued HP0 responses with exclusive DDR mapping and ownership guarantees. No previous CPU access remains or may occur until post-IRQ cache handoff. Recheck live epoch/lease and clean VIS under the same deadline. Use the resulting keyed decision once. No substitute proof."
+    ],
+    "hp0": "A then B odd global 512-byte stripes; C writes only. B starts after first 512 bytes.",
+    "hp2": "B even global 512-byte stripes from offset 0. No writes.",
+    "rd_beats": "AXI3 INCR, 8 bytes/beat, <=16 beats. Page splits do not change global B parity.",
+    "rd_commands": "Split each role segment at absolute 4KiB pages. T_RDx counts mover commands and statuses, not bursts.",
+    "result_scope": "PL does not own Linux E1 or logical jobs. A stage failure or uncertain order prevents publication.",
+    "wr_commands": "C_BYTES/8 single-beat AW/W/B; zero high half on odd N; full strobes.",
+    "source": "UG585 v1.15 AXI_HP slave response ordering under normal operation. Writes reach DDR in this map. A future transaction issued after the slave response is ordered after that write. This is future access ordering, not physical cell persistence or automatic CPU cache coherence.",
+    "awcache": "N3 ties HP0 AWCACHE=0000. DDRI ignores ARCACHE/AWCACHE. Do not derive completion from these attribute bits. No B generator or early-response bridge in the N3 PL path.",
+    "count_rule": "A goes to HP0. Split packed B into global 512-byte stripes, even to HP2 and odd to HP0. Split each contiguous role extent at absolute 4 KiB boundaries. Per lane R beats=sum(size/8), AR bursts=sum(ceil(size/128)). Each extent fragment is one mover command, not one AXI burst. C uses one full 8-byte write per beat.",
+    "references": [
+      "https://docs.amd.com/r/en-US/ug585-zynq-7000-SoC-TRM/Performance-Optimization-Summary",
+      "https://docs.amd.com/r/en-US/ug585-zynq-7000-SoC-TRM/AXI-Feature-Support-and-Limitations",
+      "https://docs.amd.com/r/en-US/ug585-zynq-7000-SoC-TRM/Interconnect?tocId=Kp2Rbca7FHjF1AaGHJGIBw",
+      "https://docs.kernel.org/core-api/dma-api-howto.html"
+    ]
+  },
+  "stop": {
+    "normal": "Close submissions. Prove last E1 handoff, no active/held work or mapping debt, clean MMIO and GIC quiescence. Stop GP0. While still clocked and GPIO-owned, write the one revoke word holding seen. Do not toggle, wait for two stable legacy high-bank samples under the original deadline. No OBS1, GP0 or new job after revoke.",
+    "word": "0xaf000000 | (seen << 23)",
+    "expected": "seen retained, ONLINE=1, ISOLATED=1, cause=1, FAILED=1, VIS=0, IRQ=0, NEUTRAL=1. ONLINE remains sticky; this terminal isolation is intentional only on a proven clean stop.",
+    "release": "Unmap only demonstrably retired and CPU-owned resources after IRQ drain and handoff, preserve the reserved pool. Keep exclusive GPIO directions, FCLK and reset policy held until full power-off. A close never authorizes reuse or restart of the platform.",
+    "error": "Latch first failure, stop admission, mask/join IRQ when safe, no retries, fallback, success ACK, proof substitution or publication. Keep uncertainty quarantined including all at-risk mappings across close. No automatic recovery or reboot. Terminal isolation cannot establish missing retirement."
+  },
+  "first_session": {
+    "expected_physical_jobs": 6,
+    "fallback_count_required": 0,
+    "first_epoch": "external nonzero fresh",
+    "generation": "strictly increasing nonzero u64 reserved by the same kernel owner before each doorbell, never reused",
+    "ordered_logical_cases": [
+      "ffn3",
+      "out",
+      "m17",
+      "one_mv",
+      "seam"
+    ],
+    "short_asr": "Only after six actual authenticated PL, IRQ and E1 completions, 12611 exact final INT32 values and zero unexpected fallbacks. Same uninterrupted instance if authorized and supported before terminal stop. Otherwise new cold approval."
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "checker": "db7b834daf75aea6f324bd8a897e906e5a60db4590a426ea63bdb6c50db8a478",
+  "contract": "e73b78dc29f7b921203891a9f0057a96ed22333fbfa57b2a444e1c2f9becf802",
+  "deployable": false,
+  "excluded": [
+    "Linux GPIO controller ownership",
+    "PS configuration in use",
+    "DDR allocator",
+    "runtime CDC, clock, IRQ or reset"
+  ],
+  "hardware_executed": false,
+  "pins": {
+    "fclk0": [
+      "GP0",
+      "HP0",
+      "HP2"
+    ],
+    "independent_fclk_cutoff": false,
+    "inverted_tristate_bits": 64,
+    "irq_f2p": 2,
+    "rx_bits": 32,
+    "tx_bits": 32
+  },
+  "profile": "40a9011d54b6cb103d099eb504328dc54b00698f67825dc3e9816100b0088762",
+  "route": "c7959ee044a6816f21d5c916645e7e4815cf3bd41160442378277372bb3e892e",
+  "status": "COLD1_STATIC_CONNECTIVITY_ONLY"
+}

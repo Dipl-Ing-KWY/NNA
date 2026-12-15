@@ -1,0 +1,394 @@
+{
+  "binding": {
+    "batch_sha256": "2b31feb34c8056cb88f0c08a9908f66f370164e778e2b4df27e52ef76f3894a4",
+    "build_match_only": "0x4a340301",
+    "contract_sha256": "e73b78dc29f7b921203891a9f0057a96ed22333fbfa57b2a444e1c2f9becf802",
+    "deployable": false,
+    "dt_status": "okay",
+    "load_on_boot": false,
+    "module_sha256": "4a9ddbb21fb9718717a6849d042bd7c0fef6166cc2d8fe4a243d0e162203c260",
+    "platform_granted": false,
+    "route_sha256": "c7959ee044a6816f21d5c916645e7e4815cf3bd41160442378277372bb3e892e",
+    "stage": "N4 COLD1 manual",
+    "worker_sha256": "2e375d07e75ea999f7b6d91e45bcdd7f61e02ec085198d1381d935d5aa9e7ca5"
+  },
+  "boot_candidate": "ca34c91be914770b6567584d388bce2b14385a9d903469cdde25294b1e9fd81f",
+  "checker": "cce6f6ebb1f0eed18037fc000c2655c84f15a5d8d3aacf2cb6f19e5ab29f580f",
+  "component": {
+    "fdt": "41421c41979237aaa091623ce264ffed22030c8fa1ed6519070604df8b883527",
+    "kernel": "f172995b736f4f42b2651df7c597245659440b6de4106708f7797a7c3358e7ce",
+    "ramdisk": "ee64b0788aa63a9bafdf377cc4b4b80416d42d884dfdba82dffdffdefff33f10"
+  },
+  "contract": "e73b78dc29f7b921203891a9f0057a96ed22333fbfa57b2a444e1c2f9becf802",
+  "deployable": false,
+  "dt": {
+    "claim": "DT declaration only",
+    "fclk0_index": 15,
+    "irq": 63,
+    "pool": [
+      402653184,
+      4194304
+    ],
+    "reset": 512,
+    "rx": [
+      86,
+      117
+    ],
+    "tx": [
+      54,
+      85
+    ]
+  },
+  "excluded": [
+    "installed bytes",
+    "U-Boot and actual DT",
+    "kernel execution and allocation",
+    "runtime lease, device clocks, DMA, GPIO, IRQ and E1"
+  ],
+  "fit": "f98e9dc7b01d63f9122c74bcc724062ea36475338c597c07962cb8560675db8c",
+  "hardware_executed": false,
+  "inspection": "84d4050ce305b25dd3651130c6f3cf3d3d35889392066fa385f4d0b7b1f42b20",
+  "paired": {
+    "arm": "arm-driver-05",
+    "arm_receipt": "700e2c31bd845d6bc3032a8b58ccebeac34042bc3e6294d7c62b0f78c619667e",
+    "boot": "boot-03",
+    "boot_receipt": "6a4b5c572ce517d0bc6fbc17d4defef13fb82c161b6a953ee3e1ac085eb7866c",
+    "fit": "fit-03",
+    "module": "module-driver-05",
+    "module_receipt": "361c1504d34c4d5ad7f5a4567dad6d012f3596ded8c068b5591b6e7dacc9b7a1",
+    "parts": [
+      {
+        "file": "fsbl.elf",
+        "file_sha256": "56483a2586da928c6dcfebad9397fd3470b3615ee17fefe7673c5655e6085132",
+        "offset": 5888,
+        "payload_sha256": "ba66f6d68a94dedc778e9428a1ade060b337db93880ad578dcc1810b5d4fc8ea",
+        "physical_bytes": 98320
+      },
+      {
+        "file": "navigator_mai_n3.bit",
+        "file_sha256": "23b50a304f5cd9cda123835861116c7b81b42b001cf5f6a6e49e8d25c14f68cb",
+        "offset": 104256,
+        "payload_sha256": "3c30557339a3bd06640a2b5bcf6274dec79bf31052fdf865ab1670c5210cd175",
+        "physical_bytes": 4045568
+      },
+      {
+        "file": "u-boot.elf",
+        "file_sha256": "41ae8804ccac659bb615b98d48459248ede626c3ed05b3c43991b6276e55df82",
+        "offset": 4149824,
+        "payload_sha256": "1d326ab19efb41e803fee234d99d74b64dc21cf318475cc7ddef8482708f4403",
+        "physical_bytes": 1059784
+      },
+      {
+        "file": "control.dtb",
+        "file_sha256": "a8bd2ea0d8544926b361704385583845ec97adb1243b934918005d3cb1fe6c40",
+        "offset": 5209664,
+        "payload_sha256": "2701f9c1e14453115f0f9a5f5694b50d76e403b05e4b0ebef13f884366e3dcfd",
+        "physical_bytes": 18032
+      }
+    ],
+    "physical": [
+      {
+        "first_vis_page_tick": 89868,
+        "flags": [
+          11,
+          11,
+          19,
+          3
+        ],
+        "generation": 1,
+        "hp_counts": {
+          "AR0": 640,
+          "AR2": 510,
+          "AW": 3072,
+          "B": 3072,
+          "R0": 10240,
+          "R2": 7680,
+          "W": 3072
+        },
+        "last_b_harness_cycle": 89217,
+        "read0_read2_write0_bytes": [
+          81920,
+          61440,
+          24576
+        ],
+        "second_vis_page_tick": 107842,
+        "xsim_stages": {
+          "ack": 115326,
+          "ar": 5,
+          "aw": 10124,
+          "b": 47988,
+          "end": 132082,
+          "gen": 1,
+          "irq": 88806,
+          "pd": 47983,
+          "r": 43130,
+          "start": 1399,
+          "ticks": 88804,
+          "vis": 47990,
+          "wait_vis": 40815
+        }
+      },
+      {
+        "first_vis_page_tick": 311357,
+        "flags": [
+          11,
+          11,
+          19,
+          3
+        ],
+        "generation": 2,
+        "hp_counts": {
+          "AR0": 2432,
+          "AR2": 1938,
+          "AW": 3072,
+          "B": 3072,
+          "R0": 38912,
+          "R2": 29184,
+          "W": 3072
+        },
+        "last_b_harness_cycle": 310562,
+        "read0_read2_write0_bytes": [
+          311296,
+          233472,
+          24576
+        ],
+        "second_vis_page_tick": 329491,
+        "xsim_stages": {
+          "ack": 194900,
+          "ar": 5,
+          "aw": 38367,
+          "b": 131146,
+          "end": 210456,
+          "gen": 2,
+          "irq": 171740,
+          "pd": 131140,
+          "r": 126619,
+          "start": 1239,
+          "ticks": 171738,
+          "vis": 131148,
+          "wait_vis": 40591
+        }
+      },
+      {
+        "first_vis_page_tick": 395972,
+        "flags": [
+          11,
+          11,
+          19,
+          3
+        ],
+        "generation": 3,
+        "hp_counts": {
+          "AR0": 10,
+          "AR2": 6,
+          "AW": 153,
+          "B": 153,
+          "R0": 149,
+          "R2": 68,
+          "W": 153
+        },
+        "last_b_harness_cycle": 395561,
+        "read0_read2_write0_bytes": [
+          1192,
+          544,
+          1224
+        ],
+        "second_vis_page_tick": 408554,
+        "xsim_stages": {
+          "ack": 51754,
+          "ar": 5,
+          "aw": 342,
+          "b": 1616,
+          "end": 65102,
+          "gen": 3,
+          "irq": 30354,
+          "pd": 1610,
+          "r": 477,
+          "start": 999,
+          "ticks": 30352,
+          "vis": 1618,
+          "wait_vis": 28735
+        }
+      },
+      {
+        "first_vis_page_tick": 463512,
+        "flags": [
+          11,
+          11,
+          19,
+          3
+        ],
+        "generation": 4,
+        "hp_counts": {
+          "AR0": 1,
+          "AR2": 3,
+          "AW": 9,
+          "B": 9,
+          "R0": 2,
+          "R2": 36,
+          "W": 9
+        },
+        "last_b_harness_cycle": 462785,
+        "read0_read2_write0_bytes": [
+          16,
+          288,
+          72
+        ],
+        "second_vis_page_tick": 478846,
+        "xsim_stages": {
+          "ack": 56807,
+          "ar": 5,
+          "aw": 105,
+          "b": 177,
+          "end": 71915,
+          "gen": 4,
+          "irq": 34431,
+          "pd": 172,
+          "r": 125,
+          "start": 1127,
+          "ticks": 34429,
+          "vis": 179,
+          "wait_vis": 34251
+        }
+      },
+      {
+        "first_vis_page_tick": 554545,
+        "flags": [
+          11,
+          11,
+          19,
+          3
+        ],
+        "generation": 5,
+        "hp_counts": {
+          "AR0": 323,
+          "AR2": 323,
+          "AW": 9,
+          "B": 9,
+          "R0": 5168,
+          "R2": 4864,
+          "W": 9
+        },
+        "last_b_harness_cycle": 554070,
+        "read0_read2_write0_bytes": [
+          41344,
+          38912,
+          72
+        ],
+        "second_vis_page_tick": 568535,
+        "xsim_stages": {
+          "ack": 68380,
+          "ar": 5,
+          "aw": 8828,
+          "b": 16690,
+          "end": 81648,
+          "gen": 5,
+          "irq": 48356,
+          "pd": 16685,
+          "r": 16629,
+          "start": 1223,
+          "ticks": 48354,
+          "vis": 16692,
+          "wait_vis": 31663
+        }
+      },
+      {
+        "first_vis_page_tick": 624069,
+        "flags": [
+          11,
+          11,
+          19,
+          3
+        ],
+        "generation": 6,
+        "hp_counts": {
+          "AR0": 1,
+          "AR2": 1,
+          "AW": 9,
+          "B": 9,
+          "R0": 1,
+          "R2": 4,
+          "W": 9
+        },
+        "last_b_harness_cycle": 622169,
+        "read0_read2_write0_bytes": [
+          8,
+          32,
+          72
+        ],
+        "second_vis_page_tick": 638395,
+        "xsim_stages": {
+          "ack": 55671,
+          "ar": 5,
+          "aw": 50,
+          "b": 124,
+          "end": 68827,
+          "gen": 6,
+          "irq": 33871,
+          "pd": 119,
+          "r": 19,
+          "start": 1159,
+          "ticks": 33869,
+          "vis": 126,
+          "wait_vis": 33744
+        }
+      }
+    ],
+    "profile": "40a9011d54b6cb103d099eb504328dc54b00698f67825dc3e9816100b0088762",
+    "provider_executed": false,
+    "source": {
+      "Kbuild": "81e468eae0554601c476ea8e21a26188456891f594592e0fa0848e26e22a07a7",
+      "bee_board.c": "5c558ef6361f3574ffdcf397ae2a4dac6c9a14bb1529ce33ff876a72192ce67d",
+      "bee_board.h": "280ba274209c46e1c3844d9da5a1158aba080278cabd5340366d93f7de1e8fce",
+      "bee_board_private.h": "81174ec7da6c936e17a163d2d803d09e2983a844c2213153103b5d5f145cb004",
+      "bee_matrix2_n1_bridge_link.c": "c19e60ce67267e49a441daeadf4e979ee38e7ea0ec93d258d99c795794183b3e",
+      "bee_matrix2_n1_core_link.c": "5ff3bfc4cc261558789286c7843d790d06e5542a538e777900353844dc2e9494",
+      "bee_matrix2_n1_guard_link.c": "a0a22853c69cf7c7c8380418dcec017698aa25b34d9595a7c65dd70067a3b7d8",
+      "bee_matrix2_n1_session_link.c": "07c17cfcb1e207881eb62f2b15a98b65444a63f9f1996b1228924c6fc902a6e5",
+      "bee_matrix2_n2_link.c": "8d3939f0e1939417c5991e51cfe3f2a6975dcd88bcacbdf5713c12de11c38723",
+      "bee_matrix2_n2_transaction_link.c": "492c81fc13aa93c48407e3021f4baec135ee324565adac9630e322027458414b",
+      "bee_matrix2_n2_wire_link.c": "4e0c870a88d2265c4b7130c1b2a4ee95a29ce01dd37d0a7f539a1288e1e61865",
+      "bee_normal_io.c": "0e38c5fb139dfbba7de9286b8c86f9e7c7a4af430ccf1eb25b76e1fcf13db6ed",
+      "bee_normal_io.h": "6ed5b9242b9054cac0707a1a2fa043a2786bba53fbd1690e7c84d4f0e09d246d",
+      "bee_normal_provider.c": "26ec303b95da8c3dc14aec540e10f814796f2d1743bf66e237847d7586f9fdf7",
+      "bee_normal_provider.h": "72c8bbb79e5ab7af503d883f365fa740eb1fcff1ab4799d2bfb941dc3115ecbd",
+      "bee_worker.c": "3210f6b0544d6a5c859bd70399b3176c6418de4f63d5828016dca901a0e8a47d",
+      "bee_worker.h": "ca6c80472af722b5cfa519fd9507cc231800fa4e65bd364a7c3681b2a7d5578f",
+      "bee_worker_internal.h": "61785266c57bb6f537edbf40d54ed6b1629c1b1e598f993f8c18f6d7a4e719e2",
+      "n4-run.sh": "1b494d66ab19d158c1d30cc106d53e9be93205a5aead099e23afb7b59ea2df5a",
+      "worker_cli.c": "2549b49ea1c6ebc7c08f7b2039c9b4e053fddc4bd4a2adfff65c23524bb80842",
+      "worker_client.c": "34e9a128f320749539e90d32c70abf94fe7ef64a7e51d50b75a793dafc7d1a68",
+      "worker_client.h": "09e953cc6022f3a021b1a246d091aac8a0d7c3739a8ddbeb2cb1a606a5adab23"
+    },
+    "xsim_new_transport": "5cda0db861ab0deb5d804087d5e0e3d2b299ce72453e65694b8d6b4d5134c518"
+  },
+  "rootfs": {
+    "bee-matrix-worker": "2e375d07e75ea999f7b6d91e45bcdd7f61e02ec085198d1381d935d5aa9e7ca5",
+    "bee_matrix2_n3.ko": "4a9ddbb21fb9718717a6849d042bd7c0fef6166cc2d8fe4a243d0e162203c260",
+    "n4": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "n4-files.sha256": "9a0f825549c2b75951d5d55b3c06232adb20eba9d81673a907c58f8e9b033f54",
+    "n4-run": "1b494d66ab19d158c1d30cc106d53e9be93205a5aead099e23afb7b59ea2df5a",
+    "n4/batch.txt": "b4247bf0e1e4d093692b44056bf364558931a6a90396bdf1aa54241e8b5c8e71",
+    "n4/binding.json": "53c5359ccf5adaf6df74c027cdc8d98710a104c698ef25c3ab97751e91056d62",
+    "n4/ffn3.a": "5d11367c6b0279f471e0f73e43b566dfb76a49cd30f6781b7e8741572f64e460",
+    "n4/ffn3.b": "3666fad16d5093df478272dabbde67d0745824bea90d5e17b090327bc1c8b8e3",
+    "n4/inputs.sha256": "d6662152ba0decd22a0ff59433b2546626e1a0fdf5cbc23d3cba17f8e353c98c",
+    "n4/m17.a": "9f6f362127602d354bcd2df70353ecbc4575e7ead3b3d3d1baca08e6609229b5",
+    "n4/m17.b": "e4a735ebcef9bf79b8970dcb5d5d654fc4a499ff9c13d6e93a1a07fda3ee5266",
+    "n4/one_mv.a": "d24530479bb9000ed51d02cfb6a09a028ad342792e7b72c0a031cda6deb924be",
+    "n4/one_mv.b": "13df85c704314e96b8c32b78d32ce34c641665ec634cf42fa526afbc51a0d64d",
+    "n4/out.a": "783e1e1df6f86a207a5e881ff70c76e007c25793c4705bd15b0f5e977cea4c83",
+    "n4/out.b": "82f9dd274b298967f2bac24a44be2e8e792a11b43cf518ffec872bc75208f646",
+    "n4/output.sha256": "02dfb6dde01d0c418aac3f414feef5f6d71eb63b95c9e93774e6bae3b0864ffb",
+    "n4/seam.a": "2c797bf075012c672cbd1cec3d89ba1cc0c5b244269e1e1401ac9000f0266b83",
+    "n4/seam.b": "b041fedd65c37e7fe09a7297e2c223256499d89e230277be31429a39f7a12dda"
+  },
+  "script": {
+    "crc32": "a7bb8cea",
+    "le_comparison": "ea8cbba7",
+    "scope": "bytes and ordered command text, U-Boot not executed",
+    "script": "468b289af0c0e61a9fd552f6c6a174c5b5d80cf0115b6ab8d56686b5576695b6"
+  },
+  "status": "N4_FIT_BYTES_ONLY",
+  "user_accepted": false
+}

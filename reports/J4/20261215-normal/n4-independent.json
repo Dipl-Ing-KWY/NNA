@@ -1,0 +1,549 @@
+{
+  "authorization": false,
+  "contract": "e73b78dc29f7b921203891a9f0057a96ed22333fbfa57b2a444e1c2f9becf802",
+  "criteria": "efe87d5445a923e105296555c0c036ed40838d894b3475fc2e32b472462cb53a",
+  "deployable": false,
+  "excludes": [
+    "board boot and PS settings",
+    "Linux execution and physical DMA",
+    "actual clock, GP0, IRQ, cache, close and power-off",
+    "ASR and recovery"
+  ],
+  "hardware_executed": false,
+  "independent_checker": "72fb2b1b01b9d55d64a8ce90596260ea7243af7f6748853d75de6bee6a62934f",
+  "independent_runs": {
+    "05": {
+      "axi_events_by_generation": [
+        28286,
+        81682,
+        692,
+        69,
+        10705,
+        34
+      ],
+      "elements": 12611,
+      "independent_sha256": "6400672d6676e733d7f2b14e0149ec97b40beb532d1164131577174373d2a4b3",
+      "independent_status": "PASS_N4_NORMAL_XSIM_ONLY",
+      "logical": {
+        "ffn3": {
+          "elements": 6144,
+          "generations": [
+            1
+          ],
+          "oracle": "independent Python unbounded integer",
+          "shape": [
+            32,
+            640,
+            192,
+            1
+          ]
+        },
+        "m17": {
+          "elements": 289,
+          "generations": [
+            3
+          ],
+          "oracle": "independent Python unbounded integer",
+          "shape": [
+            17,
+            33,
+            17,
+            1
+          ]
+        },
+        "one_mv": {
+          "elements": 17,
+          "generations": [
+            4
+          ],
+          "oracle": "independent Python unbounded integer",
+          "shape": [
+            1,
+            9,
+            17,
+            113
+          ]
+        },
+        "out": {
+          "elements": 6144,
+          "generations": [
+            2
+          ],
+          "oracle": "independent Python unbounded integer",
+          "shape": [
+            32,
+            2432,
+            192,
+            76
+          ]
+        },
+        "seam": {
+          "elements": 17,
+          "generations": [
+            5,
+            6
+          ],
+          "oracle": "independent Python unbounded integer",
+          "shape": [
+            1,
+            2433,
+            17,
+            131
+          ]
+        }
+      },
+      "pages": 26,
+      "physical": {
+        "checks": "independent address/burst/beat/data/response reconstruction",
+        "generations": [
+          {
+            "B_direction": "PS7-to-PL response; BID=0 BRESP=OKAY",
+            "generation": 1,
+            "ranges": {
+              "A": [
+                "0x18010000",
+                20480
+              ],
+              "B": [
+                "0x18030fc0",
+                122880
+              ],
+              "C": [
+                "0x180b0000",
+                24576
+              ]
+            },
+            "raw_handshakes": {
+              "AR0": 640,
+              "AR2": 510,
+              "AW": 3072,
+              "B": 3072,
+              "R0": 10240,
+              "R2": 7680,
+              "W": 3072
+            }
+          },
+          {
+            "B_direction": "PS7-to-PL response; BID=0 BRESP=OKAY",
+            "generation": 2,
+            "ranges": {
+              "A": [
+                "0x18010000",
+                77824
+              ],
+              "B": [
+                "0x18030fc0",
+                466944
+              ],
+              "C": [
+                "0x180b0000",
+                24576
+              ]
+            },
+            "raw_handshakes": {
+              "AR0": 2432,
+              "AR2": 1938,
+              "AW": 3072,
+              "B": 3072,
+              "R0": 38912,
+              "R2": 29184,
+              "W": 3072
+            }
+          },
+          {
+            "B_direction": "PS7-to-PL response; BID=0 BRESP=OKAY",
+            "generation": 3,
+            "ranges": {
+              "A": [
+                "0x18010000",
+                680
+              ],
+              "B": [
+                "0x18030fc0",
+                1056
+              ],
+              "C": [
+                "0x180b0000",
+                1224
+              ]
+            },
+            "raw_handshakes": {
+              "AR0": 10,
+              "AR2": 6,
+              "AW": 153,
+              "B": 153,
+              "R0": 149,
+              "R2": 68,
+              "W": 153
+            }
+          },
+          {
+            "B_direction": "PS7-to-PL response; BID=0 BRESP=OKAY",
+            "generation": 4,
+            "ranges": {
+              "A": [
+                "0x18010000",
+                16
+              ],
+              "B": [
+                "0x18030fc0",
+                288
+              ],
+              "C": [
+                "0x180b0000",
+                72
+              ]
+            },
+            "raw_handshakes": {
+              "AR0": 1,
+              "AR2": 3,
+              "AW": 9,
+              "B": 9,
+              "R0": 2,
+              "R2": 36,
+              "W": 9
+            }
+          },
+          {
+            "B_direction": "PS7-to-PL response; BID=0 BRESP=OKAY",
+            "generation": 5,
+            "ranges": {
+              "A": [
+                "0x18010000",
+                2432
+              ],
+              "B": [
+                "0x18030fc0",
+                77824
+              ],
+              "C": [
+                "0x180b0000",
+                72
+              ]
+            },
+            "raw_handshakes": {
+              "AR0": 323,
+              "AR2": 323,
+              "AW": 9,
+              "B": 9,
+              "R0": 5168,
+              "R2": 4864,
+              "W": 9
+            }
+          },
+          {
+            "B_direction": "PS7-to-PL response; BID=0 BRESP=OKAY",
+            "generation": 6,
+            "ranges": {
+              "A": [
+                "0x18010000",
+                8
+              ],
+              "B": [
+                "0x18030fc0",
+                32
+              ],
+              "C": [
+                "0x180b0000",
+                72
+              ]
+            },
+            "raw_handshakes": {
+              "AR0": 1,
+              "AR2": 1,
+              "AW": 9,
+              "B": 9,
+              "R0": 1,
+              "R2": 4,
+              "W": 9
+            }
+          }
+        ],
+        "pool": [
+          "0x18000000",
+          4194304
+        ]
+      },
+      "raw_report": "build/n4-verify/lf/n4-normal-05-independent.json",
+      "result": "6835095706cdf16195d2c2f2d569263518dac42a64e01055ab35f2becf628f3d",
+      "stop": {
+        "checked_status_high11": "0xe0e00000",
+        "end_tx": 9373,
+        "id": "T-N4-STOP-01",
+        "revoke_tx": 9370,
+        "status": "PASS",
+        "terminal_gpio_hi": "0xe0f20000"
+      }
+    },
+    "06": {
+      "axi_events_by_generation": [
+        28286,
+        81682,
+        692,
+        69,
+        10705,
+        34
+      ],
+      "elements": 12611,
+      "independent_sha256": "37542d2a7f35e6ce3099fa416313ae832952f729ec8c551c4890449bb9ee2917",
+      "independent_status": "PASS_N4_NORMAL_XSIM_ONLY",
+      "logical": {
+        "ffn3": {
+          "elements": 6144,
+          "generations": [
+            1
+          ],
+          "oracle": "independent Python unbounded integer",
+          "shape": [
+            32,
+            640,
+            192,
+            1
+          ]
+        },
+        "m17": {
+          "elements": 289,
+          "generations": [
+            3
+          ],
+          "oracle": "independent Python unbounded integer",
+          "shape": [
+            17,
+            33,
+            17,
+            1
+          ]
+        },
+        "one_mv": {
+          "elements": 17,
+          "generations": [
+            4
+          ],
+          "oracle": "independent Python unbounded integer",
+          "shape": [
+            1,
+            9,
+            17,
+            113
+          ]
+        },
+        "out": {
+          "elements": 6144,
+          "generations": [
+            2
+          ],
+          "oracle": "independent Python unbounded integer",
+          "shape": [
+            32,
+            2432,
+            192,
+            76
+          ]
+        },
+        "seam": {
+          "elements": 17,
+          "generations": [
+            5,
+            6
+          ],
+          "oracle": "independent Python unbounded integer",
+          "shape": [
+            1,
+            2433,
+            17,
+            131
+          ]
+        }
+      },
+      "pages": 26,
+      "physical": {
+        "checks": "independent address/burst/beat/data/response reconstruction",
+        "generations": [
+          {
+            "B_direction": "PS7-to-PL response; BID=0 BRESP=OKAY",
+            "generation": 1,
+            "ranges": {
+              "A": [
+                "0x18010000",
+                20480
+              ],
+              "B": [
+                "0x18030fc0",
+                122880
+              ],
+              "C": [
+                "0x180b0000",
+                24576
+              ]
+            },
+            "raw_handshakes": {
+              "AR0": 640,
+              "AR2": 510,
+              "AW": 3072,
+              "B": 3072,
+              "R0": 10240,
+              "R2": 7680,
+              "W": 3072
+            }
+          },
+          {
+            "B_direction": "PS7-to-PL response; BID=0 BRESP=OKAY",
+            "generation": 2,
+            "ranges": {
+              "A": [
+                "0x18010000",
+                77824
+              ],
+              "B": [
+                "0x18030fc0",
+                466944
+              ],
+              "C": [
+                "0x180b0000",
+                24576
+              ]
+            },
+            "raw_handshakes": {
+              "AR0": 2432,
+              "AR2": 1938,
+              "AW": 3072,
+              "B": 3072,
+              "R0": 38912,
+              "R2": 29184,
+              "W": 3072
+            }
+          },
+          {
+            "B_direction": "PS7-to-PL response; BID=0 BRESP=OKAY",
+            "generation": 3,
+            "ranges": {
+              "A": [
+                "0x18010000",
+                680
+              ],
+              "B": [
+                "0x18030fc0",
+                1056
+              ],
+              "C": [
+                "0x180b0000",
+                1224
+              ]
+            },
+            "raw_handshakes": {
+              "AR0": 10,
+              "AR2": 6,
+              "AW": 153,
+              "B": 153,
+              "R0": 149,
+              "R2": 68,
+              "W": 153
+            }
+          },
+          {
+            "B_direction": "PS7-to-PL response; BID=0 BRESP=OKAY",
+            "generation": 4,
+            "ranges": {
+              "A": [
+                "0x18010000",
+                16
+              ],
+              "B": [
+                "0x18030fc0",
+                288
+              ],
+              "C": [
+                "0x180b0000",
+                72
+              ]
+            },
+            "raw_handshakes": {
+              "AR0": 1,
+              "AR2": 3,
+              "AW": 9,
+              "B": 9,
+              "R0": 2,
+              "R2": 36,
+              "W": 9
+            }
+          },
+          {
+            "B_direction": "PS7-to-PL response; BID=0 BRESP=OKAY",
+            "generation": 5,
+            "ranges": {
+              "A": [
+                "0x18010000",
+                2432
+              ],
+              "B": [
+                "0x18030fc0",
+                77824
+              ],
+              "C": [
+                "0x180b0000",
+                72
+              ]
+            },
+            "raw_handshakes": {
+              "AR0": 323,
+              "AR2": 323,
+              "AW": 9,
+              "B": 9,
+              "R0": 5168,
+              "R2": 4864,
+              "W": 9
+            }
+          },
+          {
+            "B_direction": "PS7-to-PL response; BID=0 BRESP=OKAY",
+            "generation": 6,
+            "ranges": {
+              "A": [
+                "0x18010000",
+                8
+              ],
+              "B": [
+                "0x18030fc0",
+                32
+              ],
+              "C": [
+                "0x180b0000",
+                72
+              ]
+            },
+            "raw_handshakes": {
+              "AR0": 1,
+              "AR2": 1,
+              "AW": 9,
+              "B": 9,
+              "R0": 1,
+              "R2": 4,
+              "W": 9
+            }
+          }
+        ],
+        "pool": [
+          "0x18000000",
+          4194304
+        ]
+      },
+      "raw_report": "build/n4-verify/lf/n4-normal-06-independent.json",
+      "result": "5cda0db861ab0deb5d804087d5e0e3d2b299ce72453e65694b8d6b4d5134c518",
+      "stop": {
+        "checked_status_high11": "0xe0e00000",
+        "end_tx": 9367,
+        "id": "T-N4-STOP-01",
+        "revoke_tx": 9364,
+        "status": "PASS",
+        "terminal_gpio_hi": "0xe0f20000"
+      }
+    }
+  },
+  "primary_candidate": "02",
+  "review": "e48adcff83d25b542515a380f0ad7c5d3453ff308679ef16c6b74707096189d0",
+  "reviewer": "1d4eca1137f246e7104f170fc1089951d50628eb36a22f1a9b3e6dc484beb938",
+  "same_archive": "f9a01161d53498b02be9bdf395c32845e6d6a286ca12305cdf643bd4a612d62c",
+  "secondary_comparison_only": "0858ce3d01cfa972a2ad863ef0b4c6388314cdb6fa4b62a28490cdfb5a60785d",
+  "status": "N4_OFFLINE_REVIEW_REPRODUCED",
+  "user_accepted": false
+}
