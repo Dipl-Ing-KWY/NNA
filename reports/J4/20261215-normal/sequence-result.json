@@ -1,0 +1,437 @@
+{
+  "binary_sha256": "6b69f87b8ffdc9dc3177c32584f03494355b42baf701d1dcfb7f936a4bfa02ce",
+  "caller_source_sha256": "20ac56845c86fbedb4ba85bb804e5e08133ccaaca699b67bb08a8f4380a48b7c",
+  "cases": {
+    "ffn3": {
+      "files_sha256": {
+        "A.bin": "5d11367c6b0279f471e0f73e43b566dfb76a49cd30f6781b7e8741572f64e460",
+        "B.bin": "3666fad16d5093df478272dabbde67d0745824bea90d5e17b090327bc1c8b8e3",
+        "C.bin": "3f81a8f3f48cbf27a87723ac88b57718b415e271d87c2f0d44ac3dfe33a639c0",
+        "case.json": "d602a20ed00eb196cb34288202508879ed63a520e863d32d73a9cddaf600651d"
+      },
+      "logical": {
+        "k": 640,
+        "m": 32,
+        "n": 192,
+        "op": "GEMM",
+        "sha256": {
+          "A.bin": "5d11367c6b0279f471e0f73e43b566dfb76a49cd30f6781b7e8741572f64e460",
+          "B.bin": "3666fad16d5093df478272dabbde67d0745824bea90d5e17b090327bc1c8b8e3",
+          "C.bin": "3f81a8f3f48cbf27a87723ac88b57718b415e271d87c2f0d44ac3dfe33a639c0"
+        },
+        "tiles": [
+          {
+            "k": 640,
+            "k0": 0,
+            "m": 32,
+            "m0": 0,
+            "n": 192,
+            "n0": 0,
+            "op": "GEMM",
+            "sha256": {
+              "A.bin": "5d11367c6b0279f471e0f73e43b566dfb76a49cd30f6781b7e8741572f64e460",
+              "B.bin": "3666fad16d5093df478272dabbde67d0745824bea90d5e17b090327bc1c8b8e3",
+              "C.bin": "3f81a8f3f48cbf27a87723ac88b57718b415e271d87c2f0d44ac3dfe33a639c0"
+            },
+            "za": 1
+          }
+        ],
+        "za": 1
+      },
+      "receipt": {
+        "case_or_index_sha256": "d602a20ed00eb196cb34288202508879ed63a520e863d32d73a9cddaf600651d",
+        "elements": 6144,
+        "logical": [
+          32,
+          640,
+          192,
+          1
+        ],
+        "op": 1,
+        "sha256": [
+          "5d11367c6b0279f471e0f73e43b566dfb76a49cd30f6781b7e8741572f64e460",
+          "3666fad16d5093df478272dabbde67d0745824bea90d5e17b090327bc1c8b8e3",
+          "3f81a8f3f48cbf27a87723ac88b57718b415e271d87c2f0d44ac3dfe33a639c0"
+        ]
+      }
+    },
+    "out": {
+      "files_sha256": {
+        "A.bin": "783e1e1df6f86a207a5e881ff70c76e007c25793c4705bd15b0f5e977cea4c83",
+        "B.bin": "82f9dd274b298967f2bac24a44be2e8e792a11b43cf518ffec872bc75208f646",
+        "C.bin": "403342e41d62688a826ac35a8ae7a6c4579ea93bed38fdfda53e502631484046",
+        "case.json": "531bea6b6bad94203a4ea22f0fdbf2e6ce6517aaec45696c1fa9448e79e57224"
+      },
+      "logical": {
+        "k": 2432,
+        "m": 32,
+        "n": 192,
+        "op": "GEMM",
+        "sha256": {
+          "A.bin": "783e1e1df6f86a207a5e881ff70c76e007c25793c4705bd15b0f5e977cea4c83",
+          "B.bin": "82f9dd274b298967f2bac24a44be2e8e792a11b43cf518ffec872bc75208f646",
+          "C.bin": "403342e41d62688a826ac35a8ae7a6c4579ea93bed38fdfda53e502631484046"
+        },
+        "tiles": [
+          {
+            "k": 2432,
+            "k0": 0,
+            "m": 32,
+            "m0": 0,
+            "n": 192,
+            "n0": 0,
+            "op": "GEMM",
+            "sha256": {
+              "A.bin": "783e1e1df6f86a207a5e881ff70c76e007c25793c4705bd15b0f5e977cea4c83",
+              "B.bin": "82f9dd274b298967f2bac24a44be2e8e792a11b43cf518ffec872bc75208f646",
+              "C.bin": "403342e41d62688a826ac35a8ae7a6c4579ea93bed38fdfda53e502631484046"
+            },
+            "za": 76
+          }
+        ],
+        "za": 76
+      },
+      "receipt": {
+        "case_or_index_sha256": "531bea6b6bad94203a4ea22f0fdbf2e6ce6517aaec45696c1fa9448e79e57224",
+        "elements": 6144,
+        "logical": [
+          32,
+          2432,
+          192,
+          76
+        ],
+        "op": 1,
+        "sha256": [
+          "783e1e1df6f86a207a5e881ff70c76e007c25793c4705bd15b0f5e977cea4c83",
+          "82f9dd274b298967f2bac24a44be2e8e792a11b43cf518ffec872bc75208f646",
+          "403342e41d62688a826ac35a8ae7a6c4579ea93bed38fdfda53e502631484046"
+        ]
+      }
+    }
+  },
+  "commands": {
+    "caller": [
+      "D:\\Github_Project\\NNA-J4-N1\\build\\j2-verify\\n1-seq02\\mai-n1-sequence.exe",
+      "cases/ffn3",
+      "cases/out"
+    ],
+    "xelab": [
+      "D:\\vivado\\2025.2\\Vivado\\bin\\xelab.BAT",
+      "--mt",
+      "2",
+      "--timescale",
+      "1ns/1ps",
+      "--override_timeunit",
+      "--override_timeprecision",
+      "tb_mai_j2_fenced",
+      "-s",
+      "linked"
+    ],
+    "xsim": [
+      "D:\\vivado\\2025.2\\Vivado\\bin\\xsim.BAT",
+      "linked",
+      "--runall",
+      "--onerror",
+      "quit"
+    ],
+    "xvlog": [
+      "D:\\vivado\\2025.2\\Vivado\\bin\\xvlog.BAT",
+      "--sv",
+      "D:\\Github_Project\\NNA-J4-N1\\contracts\\mai_v2_j13\\generated\\mai_v2_pkg.sv",
+      "D:\\Github_Project\\NNA-J4-N1\\pl\\rtl\\control\\mai_j2_mmio.sv",
+      "D:\\Github_Project\\NNA-J4-N1\\pl\\rtl\\dataflow\\m7_a_panel_cache.sv",
+      "D:\\Github_Project\\NNA-J4-N1\\pl\\rtl\\compute\\systolic_array.sv",
+      "D:\\Github_Project\\NNA-J4-N1\\pl\\rtl\\compute\\compute_engine_top.sv",
+      "D:\\Github_Project\\NNA-J4-N1\\pl\\rtl\\compute\\m8_pd_gemv.sv",
+      "D:\\Github_Project\\NNA-J4-N1\\pl\\rtl\\compute\\m8_prefill_decode_top.sv",
+      "D:\\Github_Project\\NNA-J4-N1\\pl\\rtl\\control\\matrix_w0_panel_read.sv",
+      "D:\\Github_Project\\NNA-J4-N1\\pl\\rtl\\integration\\m8_pd_hp_top.sv",
+      "D:\\Github_Project\\NNA-J4-N1\\pl\\rtl\\dataflow\\mai_j2_mm2s.sv",
+      "D:\\Github_Project\\NNA-J4-N1\\pl\\rtl\\dataflow\\mai_j2_writer.sv",
+      "D:\\Github_Project\\NNA-J4-N1\\pl\\rtl\\integration\\mai_j2_top.sv",
+      "D:\\Github_Project\\NNA-J4-N1\\pl\\rtl\\dataflow\\mai_j2_bus_watch.sv",
+      "D:\\Github_Project\\NNA-J4-N1\\pl\\rtl\\integration\\mai_j2_fenced_top.sv",
+      "D:\\Github_Project\\NNA-J4-N1\\pl\\rtl\\integration\\mai_j3_platform.sv",
+      "D:\\Github_Project\\NNA-J4-N1\\pl\\rtl\\integration\\mai_j3_plane.sv",
+      "D:\\Github_Project\\NNA-J4-N1\\build\\j2-verify\\n1-seq02\\link.sv"
+    ]
+  },
+  "compile_command": [
+    "D:\\vivado\\2025.2\\tps\\mingw\\10.0.0\\win64.o\\nt\\bin\\gcc.exe",
+    "-std=c11",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-DMAI2_EXTERNAL_DRIVER",
+    "-I",
+    "D:\\Github_Project\\NNA-J4-N1\\build\\j2-verify\\n1-seq02\\include",
+    "-I",
+    "D:\\Github_Project\\Bienenstock-J4-N1\\ports\\zynq\\mai2",
+    "-I",
+    "D:\\Github_Project\\Bienenstock-J4-N1\\ports\\zynq\\mai2\\linux",
+    "-idirafter",
+    "D:\\vivado\\2025.2\\gnu\\aarch32\\nt\\gcc-arm-linux-gnueabi\\cortexa9t2hf-neon-amd-linux-gnueabi\\usr\\include",
+    "-o",
+    "D:\\Github_Project\\NNA-J4-N1\\build\\j2-verify\\n1-seq02\\mai-n1-sequence.exe",
+    "D:\\Github_Project\\NNA-J4-N1\\pl\\tb\\integration\\mai_n1_pair.c",
+    "D:\\Github_Project\\Bienenstock-J4-N1\\ports\\zynq\\mai2\\mai2.c",
+    "D:\\Github_Project\\Bienenstock-J4-N1\\ports\\zynq\\mai2\\mai2_phys.c",
+    "D:\\Github_Project\\Bienenstock-J4-N1\\ports\\zynq\\mai2\\linux\\bee_matrix2_core.c",
+    "D:\\Github_Project\\Bienenstock-J4-N1\\ports\\zynq\\mai2\\linux\\bee_matrix2_ioctl_bridge.c",
+    "D:\\Github_Project\\Bienenstock-J4-N1\\ports\\zynq\\mai2\\rtl\\driver_adapter.c"
+  ],
+  "deployable": false,
+  "generated_bench_sha256": "96913a93a7ce13f983b2290d33ec056ccb771e6c284d79cb2725a8ec1e0c6518",
+  "handoff_sha256": {
+    "build/link/handoff/A.bin": "783e1e1df6f86a207a5e881ff70c76e007c25793c4705bd15b0f5e977cea4c83",
+    "build/link/handoff/B.bin": "82f9dd274b298967f2bac24a44be2e8e792a11b43cf518ffec872bc75208f646",
+    "build/link/handoff/C.bin": "403342e41d62688a826ac35a8ae7a6c4579ea93bed38fdfda53e502631484046",
+    "build/link/handoff/case.json": "531bea6b6bad94203a4ea22f0fdbf2e6ce6517aaec45696c1fa9448e79e57224",
+    "build/link/handoff/ffn3/A.bin": "5d11367c6b0279f471e0f73e43b566dfb76a49cd30f6781b7e8741572f64e460",
+    "build/link/handoff/ffn3/B.bin": "3666fad16d5093df478272dabbde67d0745824bea90d5e17b090327bc1c8b8e3",
+    "build/link/handoff/ffn3/C.bin": "3f81a8f3f48cbf27a87723ac88b57718b415e271d87c2f0d44ac3dfe33a639c0",
+    "build/link/handoff/ffn3/case.json": "d602a20ed00eb196cb34288202508879ed63a520e863d32d73a9cddaf600651d",
+    "docs/j2/link/HANDOFF.md": "fc92d43e2b0499c7fc16fd672ad4ef340e7e34bf073e212f3a26637b0ac33052",
+    "docs/j2/link/workload.json": "344f0fd162a0a8b0f6e9db1b4778388ea08d668ab8f146047ba929ebd6a7eca3"
+  },
+  "hardware_executed": false,
+  "limitations": [
+    "same simulated lease/core, not a Linux CLI process",
+    "synthetic PS/DDR/IRQ/cache and file-based XSim transport",
+    "no kernel module/provider, board or real DMA"
+  ],
+  "log_sha256": {
+    "compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "driver.log": "03bdac5fecdafa2d29759a377217d99255711f6002b5ac3264da708cb2b2d5e3",
+    "xelab-console.log": "830315447775349fb13dd47a6dc368e2e6d878ae43cdccacf33acfc599c1f5b3",
+    "xelab.log": "3ca5e15efd6a0db8390deac1455b71c3df5f7fd6cbd54ed70a920021e562e493",
+    "xsim-console.log": "ab78304e4164349fbcc9bbd0cefd91e54732f056fcff592b0ca512b7a8a9f2ae",
+    "xsim.log": "40ee1b89f865d9d62555b01de99ae16edaf94178c1f00f0fbae1976217af17e3",
+    "xvlog-console.log": "0ebd689272ebde0ebac7519d057367908657ad2bf87486d29187ecfed7d88ec7",
+    "xvlog.log": "3c0e8ef98a228693e6039dedd4f586b140e5cd98d1a5467991f8010b92784783"
+  },
+  "pins": {
+    "deployable": false,
+    "files": {
+      "artifacts/local/MAI-v2-J1-6e51f022/MAI-v2-2.0.0-j1.3-6e51f022.zip": "6b3ab0fbd9c9feed673ddfb4d514321b452eabffc9cbcbc531c16848f6cfac4e",
+      "contracts/mai_v2_j13/manifest.json": "cad54c7c6846bb4b4d61e3232734ee6c09dad45e8572e0fd4390528c4147f016",
+      "contracts/mai_v2_j13/schema.json": "6e51f022120b61be2044249f14acee0cc038e6c24c20419bde768ce03b4d388e",
+      "reports/J1/20261214-j13-errata/MAI-v2-J1.3-E1.md": "c779346e362e149c01820a992337eef5ee2df62cf8bcb2b446de3d890d64b62d",
+      "reports/J1/20261214-j13-errata/binding.json": "a90ebdaeb4be956206a9bc33409ca4c00832b3e8a0a7cbb25d51d35984a461eb"
+    },
+    "package_members": 489,
+    "source_commit": "c1ca43ffdb18b22a1b57797d225c7460b0be5e5b",
+    "version": "2.0.0-j1.3"
+  },
+  "profile": "NORMAL_N1",
+  "sequence": [
+    "fence_open once",
+    "FFN3 generation 1",
+    "consume private C",
+    "CONFIRM_HANDOFF generation 1",
+    "OUT generation 2",
+    "consume private C",
+    "CONFIRM_HANDOFF generation 2",
+    "testbench-only final simulated lease close"
+  ],
+  "source_sha256": {
+    "contracts/mai_v2_j13/generated/mai_v2_pkg.sv": "11091fc80afef96f9550a59f6e41cf91da0af831902b8e6c87e11a30c269d35e",
+    "docs/spec/implementation/MAI_V2_J2_FENCED.md": "0bfb9992a7994eaa85746b7ae4e396fd1cf61f904483df8ebb3d525c0af08623",
+    "docs/spec/implementation/MAI_V2_J2_RTL.md": "34876f69aed3d2005088609e2f87eaf1ad7acfd5c83d43768d83d249f95ffd26",
+    "pl/rtl/compute/compute_engine_top.sv": "d52c14034f077771780d22772e3bd2b9d8f8ef801989fa9f0c605b76de73e3f7",
+    "pl/rtl/compute/m8_pd_gemv.sv": "5a6c5b6b69ce433800b956051ff735315615b68c00a28b9f01b2c6e668b9ef4b",
+    "pl/rtl/compute/m8_prefill_decode_top.sv": "24841e9e3a066e725741cce54b13ea95166d1fecaad5219c2093a78605dffb4a",
+    "pl/rtl/compute/systolic_array.sv": "ebb44bb184aa349969ba95ad5e13ddb3922199812eab0ee889a814c49c0a6eae",
+    "pl/rtl/control/mai_j2_mmio.sv": "bebcca204f5cfd5a80504f271fe5e31905eddd022b3c93f05f767a5442310482",
+    "pl/rtl/control/matrix_w0_panel_read.sv": "ab2c19400e93708500be200460526630526e7fabe37f42bb4e277ea7a4854f64",
+    "pl/rtl/dataflow/m7_a_panel_cache.sv": "d8d27f0324636b54e6578ffe46d61405f5d89188b3c88d70b06f55aa29c9efc5",
+    "pl/rtl/dataflow/mai_j2_bus_watch.sv": "14bff69790e7ecd4b9665357872ddb065e16e568c97b931d446d209c76d204a6",
+    "pl/rtl/dataflow/mai_j2_mm2s.sv": "bc571f8cdeac38a0b8f10746b17bc1421880cc7fb321208652f6bacc732ba214",
+    "pl/rtl/dataflow/mai_j2_writer.sv": "f4fa7c46e70e6cae97d35bce84f366d84824deae062c9e6e00dfed61f528c37d",
+    "pl/rtl/integration/m8_pd_hp_top.sv": "7620025ef7f3b6229ca8eb7a90e216d5e8a0579b6b6543d4a35f552879776d9b",
+    "pl/rtl/integration/mai_j2_fenced_top.sv": "576afb9a6fb3b69da5383ccd5456d99d06db6080eba1ace02f8e716800b84645",
+    "pl/rtl/integration/mai_j2_top.sv": "3ab361cfd4d8020737f974e689660c4f4124efabb1beb13de27c62fa157cfaae",
+    "pl/rtl/integration/mai_j3_plane.sv": "c64c73c94c3460b8524745736ad7bad307a5cc0d5f9d1c6ec9ac8ae91ceb23bc",
+    "pl/rtl/integration/mai_j3_platform.sv": "7dc0f5a50803967f3acc402f955f78fecbeaad2d49b5763acb9b654edd1ef7ce",
+    "pl/tb/integration/mai_j2_link_trace.svh": "3b1199bbf3498c9a0da4a299d2f29214ede46fd525d6a52875ff28a538827e9d",
+    "pl/tb/integration/mai_j3_transport.svh": "2cb2bf63c7cc39654fbd6e6d194ae1b105cfb42cb9a1061998e1521b59a8ae80",
+    "pl/tb/integration/mai_n1_pair.c": "20ac56845c86fbedb4ba85bb804e5e08133ccaaca699b67bb08a8f4380a48b7c",
+    "pl/tb/integration/tb_mai_j2.sv": "94b717dba6391d492f289b737a35a857723a9105621b5d862b31764cecaa206e",
+    "pl/tb/integration/tb_mai_j2_fence_edges.sv": "10dcf42ecc7276296a0901e1311f3cee48dcee47907ac6b8c36245f3da503eef",
+    "pl/tb/integration/tb_mai_j2_fenced.sv": "34c2a6c6344debfe5c49292e33d2717c8ac02e7e25d93ccd794343dddd5fb12f",
+    "pl/tb/integration/tb_mai_j2_guard.sv": "1a1ae492c2285063a0bc24a73b95f0ae6281459773403aff753dccd03fbbe5dd",
+    "reports/J2/20261214-pd03-rtl/freeze.json": "0542037e0d9d646430a1a43d67ab56b9bcb89c02828c779852f1b93b6d53b671",
+    "reports/J2/20261214-platform-guard/device-profile.json": "ff525f1bf8ae0c22a01879a149d89c597489979a828ca948f7e2fd97c80a145f",
+    "reports/P7-001/20261201-u2-t5-byte-02/p1.a.bin": "7a6034fa5fb4f3fdf197a23fff9330764efcaa7582feb28678ad8d7a44a9f558",
+    "reports/P7-001/20261201-u2-t5-byte-02/p1.b.bin": "82f9dd274b298967f2bac24a44be2e8e792a11b43cf518ffec872bc75208f646",
+    "reports/P7-001/20261201-u2-t5-byte-02/p2.a.bin": "0bf74a4774196a8363057e8e89e73da4f7582cf82a2aa1ebf35b906b993c8a0c",
+    "reports/P7-001/20261201-u2-t5-byte-02/p2.b.bin": "3666fad16d5093df478272dabbde67d0745824bea90d5e17b090327bc1c8b8e3",
+    "scripts/verification/run_mai_j2.py": "b7cb3967f64286e69a8fcda6d0f48633b6e220db0724825496118452e879450b",
+    "scripts/verification/run_mai_j2_fenced.py": "1d0a37335e7fcb9480f5e8071717b800c48dc68d2420831f6f9efcc037ca761f",
+    "scripts/verification/run_mai_j2_link.py": "02cea3e4202f55c0b9e2252b6efff3e5d4ef10116b81ac51cb182bf34c0b7176",
+    "scripts/verification/run_mai_n1_sequence.py": "9910f8fd1f1371919b5953e4fda25c1904e36c8c2cc244e0c7a90b74b777c1c9",
+    "tests/mai_j2/criteria.md": "d692d41c9740e667b91707e04191076673d59b81cff02f65c972f0328cd023a2",
+    "tests/mai_j2/prepare.py": "b09317ff87cb94a9088a363ead38bcc61b81581d3e0171df86228c9a64a82199",
+    "tests/mai_j2_fenced/criteria.md": "3479f5607952642d68ccbcf39bd6fa5e5b507aaaa8d089b371e3577a41ab5d54"
+  },
+  "status": "PASS",
+  "tiles": [
+    {
+      "c_sha256": "3f81a8f3f48cbf27a87723ac88b57718b415e271d87c2f0d44ac3dfe33a639c0",
+      "command": [
+        1,
+        1,
+        1,
+        32,
+        640,
+        192,
+        1,
+        0,
+        0
+      ],
+      "label": "ffn3",
+      "terminal": [
+        1,
+        1,
+        0,
+        63,
+        81920,
+        61440,
+        24576,
+        125,
+        125,
+        150,
+        150,
+        3072,
+        3072,
+        1,
+        0,
+        1,
+        1
+      ],
+      "ticks": {
+        "ack": 48388,
+        "ar": 5,
+        "aw": 10124,
+        "b": 47988,
+        "end": 48410,
+        "gen": 1,
+        "irq": 48120,
+        "pd": 47982,
+        "r": 43133,
+        "start": 105,
+        "ticks": 48118,
+        "vis": 47990,
+        "wait_vis": 129
+      },
+      "wire": {
+        "ar0": 640,
+        "ar2": 510,
+        "aw": 3072,
+        "b": 3072,
+        "blocked_ar0": 39,
+        "blocked_ar2": 28,
+        "blocked_aw": 240,
+        "blocked_b": 0,
+        "blocked_r0": 10339,
+        "blocked_r2": 17697,
+        "blocked_w": 768,
+        "cause": 0,
+        "gen": 1,
+        "r0": 10240,
+        "r2": 7680,
+        "w": 3072
+      }
+    },
+    {
+      "c_sha256": "403342e41d62688a826ac35a8ae7a6c4579ea93bed38fdfda53e502631484046",
+      "command": [
+        1,
+        2,
+        1,
+        32,
+        2432,
+        192,
+        76,
+        1,
+        0
+      ],
+      "label": "out",
+      "terminal": [
+        1,
+        2,
+        0,
+        63,
+        311296,
+        233472,
+        24576,
+        475,
+        475,
+        570,
+        570,
+        3072,
+        3072,
+        1,
+        0,
+        1,
+        2
+      ],
+      "ticks": {
+        "ack": 131542,
+        "ar": 5,
+        "aw": 38365,
+        "b": 131142,
+        "end": 131564,
+        "gen": 2,
+        "irq": 131274,
+        "pd": 131137,
+        "r": 126615,
+        "start": 105,
+        "ticks": 131272,
+        "vis": 131144,
+        "wait_vis": 129
+      },
+      "wire": {
+        "ar0": 2432,
+        "ar2": 1938,
+        "aw": 3072,
+        "b": 3072,
+        "blocked_ar0": 181,
+        "blocked_ar2": 4,
+        "blocked_aw": 256,
+        "blocked_b": 0,
+        "blocked_r0": 1798,
+        "blocked_r2": 30055,
+        "blocked_w": 769,
+        "cause": 0,
+        "gen": 2,
+        "r0": 38912,
+        "r2": 29184,
+        "w": 3072
+      }
+    }
+  ],
+  "worker_lock": "reports/J4/20261215-normal/worker-inputs.json",
+  "worker_lock_sha256": "2a2ee505140522d0060715d313da282df9bff7b6aef49bef604c48d364ba8167",
+  "worker_source_sha256": {
+    "build/j2/generated/bee_freeze.h": "dbdc0cfe9ee672ad975be77e1286173147137fc5a94c16c13e918e7dd5d638c8",
+    "build/j2/generated/mai_v2.h": "a2dc0db9ae7f1684943f2d13bccb5d8ae8754821e32f9c8209aefa657cdd5b54",
+    "ports/zynq/mai2/linux/bee_matrix2_core.c": "c078e469a06632eb4fe7d873a532bff6d22c59a80b9020a7006ecdacfb365677",
+    "ports/zynq/mai2/linux/bee_matrix2_core.h": "a717bbff16b34feb63b08a4b6f284de9c3708bcff1a6f478a69ab556fcfc7f9d",
+    "ports/zynq/mai2/linux/bee_matrix2_ioctl.h": "716a0f4bfc42036a923eb64d77bc7930b0f6129d4871844239e0e2f80251a3fd",
+    "ports/zynq/mai2/linux/bee_matrix2_ioctl_bridge.c": "8f0503045580fda01575bc6e34e78668e73f94f4004bec5c396db344b12823f9",
+    "ports/zynq/mai2/linux/bee_matrix2_uapi.h": "eaa32593b4730f1941b96bc8ea87b69d6bc003b236f66c76a4734ca657fff7c2",
+    "ports/zynq/mai2/mai2.c": "e6f9efbce8c04da2a5a0bb1d2d41b2a3d12211ed2e53876e16d836408174886e",
+    "ports/zynq/mai2/mai2.h": "ed5a5b3096aee326d23de38da4a2bab589ebe4ef33ce7bb73875a4f37f8441de",
+    "ports/zynq/mai2/mai2_cli.c": "9fe4a666a59e1fbeb811f9f33bb67980559d4a0c886e0ea5fcf25a3d888a3ce4",
+    "ports/zynq/mai2/mai2_internal.h": "82dba5ca63010abe655c04ce396fbe2410730b67bf4fec7fa3e25614e2e01a4c",
+    "ports/zynq/mai2/mai2_phys.c": "d6bfdd5dd16029c3e3d6e56ec96039d236d0f6f5bb56e15210c0e4c527ce72cf",
+    "ports/zynq/mai2/rtl/driver_adapter.c": "a3ea7400a8972f9baa88f3cb14a2a877db636df2e6a0bf15223044d074ebb131",
+    "ports/zynq/mai2/rtl/driver_tx.svh": "1900198497e7fd2acd516d040d2cbdf4f9505753c4abb5ab1ee50869b236ade4",
+    "tools/build_mai2.py": "8c57627ce20a4a35e43da0fdff0f8215afa9f8e1323db76d84b767a0d35074d7",
+    "tools/mai2.lock.json": "2898e2b37e4f7daaf69769e34927e8a9a97bfb76793f50d4cbf6d20bb5c7a5f0",
+    "tools/run_mai2_rtl.py": "00960b300027e9f22bb97cdda3ab14a406c5a17adbfc3f44a8e16012002ec408"
+  },
+  "xsim_executed": true
+}

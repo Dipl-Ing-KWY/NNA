@@ -124,3 +124,12 @@
 /docs/j4/** text eol=lf
 /tests/mai_j4/** text eol=lf
 /reports/J4/** text eol=lf
+
+# N1 physical review and offline worker binding.
+/scripts/build/*mai_n1* text eol=lf
+/scripts/verification/*mai_n1* text eol=lf
+/tests/mai_j4_n1/** text eol=lf
+/reports/N1/** text eol=lf
+/pl/tb/integration/mai_n1_pair.c text eol=lf
+# Both teams already hash these exact mixed-line-ending bytes.
+/reports/J4/20261215-normal/worker-inputs.json -text !eol whitespace=trailing-space,space-before-tab,cr-at-eol

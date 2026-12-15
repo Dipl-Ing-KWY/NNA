@@ -96,7 +96,7 @@ module navigator_mai_j3 (
     wire m_hp0_bvalid;
     wire m_hp0_bready;
 
-    mai_j3_plane board_plane (.*);
+    mai_j3_plane #(.NORMAL_N1(1'b1)) board_plane (.*);
 
     j3_ps ps (
         .FCLK_CLK0(clk), .j3_resetn(rstn), .FCLK_RESET0_N(),

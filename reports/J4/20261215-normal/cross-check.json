@@ -1,0 +1,56 @@
+{
+  "cases": {
+    "ffn3": {
+      "different": 0,
+      "elements": 6144,
+      "input_hashes": {
+        "A.bin": "5d11367c6b0279f471e0f73e43b566dfb76a49cd30f6781b7e8741572f64e460",
+        "B.bin": "3666fad16d5093df478272dabbde67d0745824bea90d5e17b090327bc1c8b8e3",
+        "C.bin": "3f81a8f3f48cbf27a87723ac88b57718b415e271d87c2f0d44ac3dfe33a639c0"
+      },
+      "output_sha256": "3f81a8f3f48cbf27a87723ac88b57718b415e271d87c2f0d44ac3dfe33a639c0",
+      "shape": [
+        32,
+        640,
+        192
+      ],
+      "sim_worker_sha256": "e7867a06fe133cab79c0025f6844db78219020a301c40f959a4b0533b36283ea",
+      "xsim_result_sha256": "dd2c777213ca29144a9fedc317e1984d1a7b163248407c73b6ba428574ee7171",
+      "za": 1
+    },
+    "out": {
+      "different": 0,
+      "elements": 6144,
+      "input_hashes": {
+        "A.bin": "783e1e1df6f86a207a5e881ff70c76e007c25793c4705bd15b0f5e977cea4c83",
+        "B.bin": "82f9dd274b298967f2bac24a44be2e8e792a11b43cf518ffec872bc75208f646",
+        "C.bin": "403342e41d62688a826ac35a8ae7a6c4579ea93bed38fdfda53e502631484046"
+      },
+      "output_sha256": "403342e41d62688a826ac35a8ae7a6c4579ea93bed38fdfda53e502631484046",
+      "shape": [
+        32,
+        2432,
+        192
+      ],
+      "sim_worker_sha256": "a61d0aafe12d1f3a3326b8375f965340a675bff9cb7d905e48507cf3a563eb87",
+      "xsim_result_sha256": "7815447fb03f09479d85dcf0db9c68010ca8d03c57d0bede412aa8394a91d59a",
+      "za": 76
+    }
+  },
+  "cpu_mock_exe_sha256": "69bfb3a090ab9be5dba32c2df3d5cd3c351693ee0ad775e71c5400959f5234ef",
+  "deployable": false,
+  "hardware_executed": false,
+  "independent_mock": "D:\\Github_Project\\Bienenstock-J4-N1\\build\\n1\\independent-20261215",
+  "independent_mock_sha256": "6a0eb88962a7c7a6f8d189b6835b8002fb150fd23f866e8d70efd0fdc7b4969a",
+  "scope": "CPU mock vs XSim driver adapter; excludes kernel and board",
+  "shared_translation_units": {
+    "ports/zynq/mai2/linux/bee_matrix2_core.c": "c078e469a06632eb4fe7d873a532bff6d22c59a80b9020a7006ecdacfb365677",
+    "ports/zynq/mai2/linux/bee_matrix2_ioctl_bridge.c": "8f0503045580fda01575bc6e34e78668e73f94f4004bec5c396db344b12823f9",
+    "ports/zynq/mai2/mai2.c": "e6f9efbce8c04da2a5a0bb1d2d41b2a3d12211ed2e53876e16d836408174886e",
+    "ports/zynq/mai2/mai2_cli.c": "9fe4a666a59e1fbeb811f9f33bb67980559d4a0c886e0ea5fcf25a3d888a3ce4",
+    "ports/zynq/mai2/mai2_phys.c": "d6bfdd5dd16029c3e3d6e56ec96039d236d0f6f5bb56e15210c0e4c527ce72cf",
+    "ports/zynq/mai2/rtl/driver_adapter.c": "a3ea7400a8972f9baa88f3cb14a2a877db636df2e6a0bf15223044d074ebb131"
+  },
+  "simulation": "build/j2-verify/n1-link01",
+  "worker_lock_sha256": "2a2ee505140522d0060715d313da282df9bff7b6aef49bef604c48d364ba8167"
+}

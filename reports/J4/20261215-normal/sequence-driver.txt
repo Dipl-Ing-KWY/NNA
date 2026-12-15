@@ -1,0 +1,16 @@
+N1_PAIR_BEGIN lease=1 epoch=1 cases=ffn3,out
+N1_PAIR_SUBMIT label=ffn3 generation=1 lease=1
+terminal epoch=1 gen=1 error=0 proof=3f rd0=81920 rd2=61440 wr=24576 state=1 irq=0
+handoff gen=1 bytes=24576 confirmed=1
+N1_PAIR_RESULT label=ffn3 generation=1 lease=1 confirmed=1 elements=6144 is_last=0
+N1_PAIR_SUBMIT label=out generation=2 lease=1
+release lease=1 handle=4294967297 retired=1
+release lease=1 handle=4294967298 retired=1
+release lease=1 handle=4294967299 retired=1
+terminal epoch=1 gen=2 error=0 proof=3f rd0=311296 rd2=233472 wr=24576 state=1 irq=0
+handoff gen=2 bytes=24576 confirmed=1
+release lease=1 handle=4294967300 retired=1
+release lease=1 handle=4294967301 retired=1
+release lease=1 handle=4294967302 retired=1
+N1_PAIR_RESULT label=out generation=2 lease=1 confirmed=1 elements=6144 is_last=1
+N1_PAIR_PASS same_lease=1 generations=1,2 confirmed_before_rebind=1 final_close=1

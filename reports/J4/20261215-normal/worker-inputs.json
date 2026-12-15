@@ -1,0 +1,58 @@
+{
+  "version": "N1-worker-inputs-v1",
+  "deployable": false,
+  "bee_start_head": "4a8f57369321ecdcaf9e5c4bb823bbef3d1342ae",
+  "bee_observed_head": "4a8f57369321ecdcaf9e5c4bb823bbef3d1342ae",
+  "worker_cli": "tools/run_mai2_rtl.py",
+  "worker_build": "tools/build_mai2.py",
+  "compile_sources": [
+    "ports/zynq/mai2/mai2.c",
+    "ports/zynq/mai2/mai2_phys.c",
+    "ports/zynq/mai2/mai2_cli.c",
+    "ports/zynq/mai2/linux/bee_matrix2_core.c",
+    "ports/zynq/mai2/linux/bee_matrix2_ioctl_bridge.c",
+    "ports/zynq/mai2/rtl/driver_adapter.c"
+  ],
+  "compile_profile": "MAI2_EXTERNAL_DRIVER host CLI, source set from tools/run_mai2_rtl.py; no kernel module or hardware",
+  "mai_lock_sha256": "2898e2b37e4f7daaf69769e34927e8a9a97bfb76793f50d4cbf6d20bb5c7a5f0",
+  "generated_headers": {
+    "build/j2/generated/bee_freeze.h": "dbdc0cfe9ee672ad975be77e1286173147137fc5a94c16c13e918e7dd5d638c8",
+    "build/j2/generated/mai_v2.h": "a2dc0db9ae7f1684943f2d13bccb5d8ae8754821e32f9c8209aefa657cdd5b54"
+  },
+  "source_sha256": {
+    "tools/run_mai2_rtl.py": "00960b300027e9f22bb97cdda3ab14a406c5a17adbfc3f44a8e16012002ec408",
+    "tools/build_mai2.py": "8c57627ce20a4a35e43da0fdff0f8215afa9f8e1323db76d84b767a0d35074d7",
+    "tools/mai2.lock.json": "2898e2b37e4f7daaf69769e34927e8a9a97bfb76793f50d4cbf6d20bb5c7a5f0",
+    "ports/zynq/mai2/mai2.c": "e6f9efbce8c04da2a5a0bb1d2d41b2a3d12211ed2e53876e16d836408174886e",
+    "ports/zynq/mai2/mai2_phys.c": "d6bfdd5dd16029c3e3d6e56ec96039d236d0f6f5bb56e15210c0e4c527ce72cf",
+    "ports/zynq/mai2/mai2_cli.c": "9fe4a666a59e1fbeb811f9f33bb67980559d4a0c886e0ea5fcf25a3d888a3ce4",
+    "ports/zynq/mai2/mai2_internal.h": "82dba5ca63010abe655c04ce396fbe2410730b67bf4fec7fa3e25614e2e01a4c",
+    "ports/zynq/mai2/mai2.h": "ed5a5b3096aee326d23de38da4a2bab589ebe4ef33ce7bb73875a4f37f8441de",
+    "ports/zynq/mai2/linux/bee_matrix2_core.c": "c078e469a06632eb4fe7d873a532bff6d22c59a80b9020a7006ecdacfb365677",
+    "ports/zynq/mai2/linux/bee_matrix2_core.h": "a717bbff16b34feb63b08a4b6f284de9c3708bcff1a6f478a69ab556fcfc7f9d",
+    "ports/zynq/mai2/linux/bee_matrix2_ioctl_bridge.c": "8f0503045580fda01575bc6e34e78668e73f94f4004bec5c396db344b12823f9",
+    "ports/zynq/mai2/linux/bee_matrix2_ioctl.h": "716a0f4bfc42036a923eb64d77bc7930b0f6129d4871844239e0e2f80251a3fd",
+    "ports/zynq/mai2/linux/bee_matrix2_uapi.h": "eaa32593b4730f1941b96bc8ea87b69d6bc003b236f66c76a4734ca657fff7c2",
+    "ports/zynq/mai2/rtl/driver_adapter.c": "a3ea7400a8972f9baa88f3cb14a2a877db636df2e6a0bf15223044d074ebb131",
+    "ports/zynq/mai2/rtl/driver_tx.svh": "1900198497e7fd2acd516d040d2cbdf4f9505753c4abb5ab1ee50869b236ade4",
+    "build/j2/generated/bee_freeze.h": "dbdc0cfe9ee672ad975be77e1286173147137fc5a94c16c13e918e7dd5d638c8",
+    "build/j2/generated/mai_v2.h": "a2dc0db9ae7f1684943f2d13bccb5d8ae8754821e32f9c8209aefa657cdd5b54"
+  },
+  "link_root": "D:\\Github_Project\\Bienenstock-J2-Link",
+  "link_sha256": {
+    "docs/j2/link/HANDOFF.md": "fc92d43e2b0499c7fc16fd672ad4ef340e7e34bf073e212f3a26637b0ac33052",
+    "docs/j2/link/workload.json": "344f0fd162a0a8b0f6e9db1b4778388ea08d668ab8f146047ba929ebd6a7eca3",
+    "build/link/handoff/case.json": "531bea6b6bad94203a4ea22f0fdbf2e6ce6517aaec45696c1fa9448e79e57224",
+    "build/link/handoff/A.bin": "783e1e1df6f86a207a5e881ff70c76e007c25793c4705bd15b0f5e977cea4c83",
+    "build/link/handoff/B.bin": "82f9dd274b298967f2bac24a44be2e8e792a11b43cf518ffec872bc75208f646",
+    "build/link/handoff/C.bin": "403342e41d62688a826ac35a8ae7a6c4579ea93bed38fdfda53e502631484046",
+    "build/link/handoff/ffn3/case.json": "d602a20ed00eb196cb34288202508879ed63a520e863d32d73a9cddaf600651d",
+    "build/link/handoff/ffn3/A.bin": "5d11367c6b0279f471e0f73e43b566dfb76a49cd30f6781b7e8741572f64e460",
+    "build/link/handoff/ffn3/B.bin": "3666fad16d5093df478272dabbde67d0745824bea90d5e17b090327bc1c8b8e3",
+    "build/link/handoff/ffn3/C.bin": "3f81a8f3f48cbf27a87723ac88b57718b415e271d87c2f0d44ac3dfe33a639c0"
+  },
+  "expected_cases": {
+    "ffn3": "d602a20ed00eb196cb34288202508879ed63a520e863d32d73a9cddaf600651d",
+    "out": "531bea6b6bad94203a4ea22f0fdbf2e6ce6517aaec45696c1fa9448e79e57224"
+  }
+}

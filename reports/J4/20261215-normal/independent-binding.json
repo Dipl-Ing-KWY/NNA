@@ -1,0 +1,181 @@
+{
+  "baseline": "874fde9ce660b23e0d4c4a342b2052b0a1e986ff",
+  "checks": [
+    {
+      "check": "baseline-ancestor",
+      "detail": "HEAD=874fde9ce660b23e0d4c4a342b2052b0a1e986ff; pinned source baseline=874fde9ce660b23e0d4c4a342b2052b0a1e986ff; exit=0",
+      "status": "PASS"
+    },
+    {
+      "check": "sha256:docs/j4/G0_SPEC.md",
+      "detail": "actual=d3d8fa1f31792787db4d475ba6559a5651b8fd9e32d114e7ef86619add2bdd03 expected=d3d8fa1f31792787db4d475ba6559a5651b8fd9e32d114e7ef86619add2bdd03",
+      "status": "PASS"
+    },
+    {
+      "check": "sha256:docs/j4/N1_SPEC.md",
+      "detail": "actual=55b9074cd311ebab1407eade75706afc2b2e7659b339c4d789ae70ef055cd66a expected=55b9074cd311ebab1407eade75706afc2b2e7659b339c4d789ae70ef055cd66a",
+      "status": "PASS"
+    },
+    {
+      "check": "sha256:reports/J4/20261215-normal/interface.json",
+      "detail": "actual=5284cd4c024fd9c99f103a8c9b9fbc1afa618d6aac6f6f116f69750b83aadfad expected=5284cd4c024fd9c99f103a8c9b9fbc1afa618d6aac6f6f116f69750b83aadfad",
+      "status": "PASS"
+    },
+    {
+      "check": "sha256:reports/J2/20261214-pd03-rtl/freeze.json",
+      "detail": "actual=0542037e0d9d646430a1a43d67ab56b9bcb89c02828c779852f1b93b6d53b671 expected=0542037e0d9d646430a1a43d67ab56b9bcb89c02828c779852f1b93b6d53b671",
+      "status": "PASS"
+    },
+    {
+      "check": "sha256:contracts/mai_v2_j13/schema.json",
+      "detail": "actual=6e51f022120b61be2044249f14acee0cc038e6c24c20419bde768ce03b4d388e expected=6e51f022120b61be2044249f14acee0cc038e6c24c20419bde768ce03b4d388e",
+      "status": "PASS"
+    },
+    {
+      "check": "sha256:contracts/mai_v2_j13/manifest.json",
+      "detail": "actual=cad54c7c6846bb4b4d61e3232734ee6c09dad45e8572e0fd4390528c4147f016 expected=cad54c7c6846bb4b4d61e3232734ee6c09dad45e8572e0fd4390528c4147f016",
+      "status": "PASS"
+    },
+    {
+      "check": "sha256:reports/J1/20261214-j13-errata/binding.json",
+      "detail": "actual=a90ebdaeb4be956206a9bc33409ca4c00832b3e8a0a7cbb25d51d35984a461eb expected=a90ebdaeb4be956206a9bc33409ca4c00832b3e8a0a7cbb25d51d35984a461eb",
+      "status": "PASS"
+    },
+    {
+      "check": "sha256:pl/rtl/integration/mai_j3_platform.sv",
+      "detail": "actual=7dc0f5a50803967f3acc402f955f78fecbeaad2d49b5763acb9b654edd1ef7ce expected=7dc0f5a50803967f3acc402f955f78fecbeaad2d49b5763acb9b654edd1ef7ce",
+      "status": "PASS"
+    },
+    {
+      "check": "sha256:scripts/build/mai_j3_bd.tcl",
+      "detail": "actual=730beabf8c2afbf1199b39cb68c7b6a8214c4f22b024a5d601755bfe2fe94c53 expected=730beabf8c2afbf1199b39cb68c7b6a8214c4f22b024a5d601755bfe2fe94c53",
+      "status": "PASS"
+    },
+    {
+      "check": "frozen-deployable",
+      "detail": "False",
+      "status": "PASS"
+    },
+    {
+      "check": "frozen-file:contracts/mai_v2_j13/schema.json",
+      "detail": "recorded=6e51f022120b61be2044249f14acee0cc038e6c24c20419bde768ce03b4d388e; actual=6e51f022120b61be2044249f14acee0cc038e6c24c20419bde768ce03b4d388e",
+      "status": "PASS"
+    },
+    {
+      "check": "frozen-file:contracts/mai_v2_j13/manifest.json",
+      "detail": "recorded=cad54c7c6846bb4b4d61e3232734ee6c09dad45e8572e0fd4390528c4147f016; actual=cad54c7c6846bb4b4d61e3232734ee6c09dad45e8572e0fd4390528c4147f016",
+      "status": "PASS"
+    },
+    {
+      "check": "frozen-file:artifacts/local/MAI-v2-J1-6e51f022/MAI-v2-2.0.0-j1.3-6e51f022.zip",
+      "detail": "recorded=6b3ab0fbd9c9feed673ddfb4d514321b452eabffc9cbcbc531c16848f6cfac4e; actual=6b3ab0fbd9c9feed673ddfb4d514321b452eabffc9cbcbc531c16848f6cfac4e",
+      "status": "PASS"
+    },
+    {
+      "check": "frozen-file:reports/J1/20261214-j13-errata/MAI-v2-J1.3-E1.md",
+      "detail": "recorded=c779346e362e149c01820a992337eef5ee2df62cf8bcb2b446de3d890d64b62d; actual=c779346e362e149c01820a992337eef5ee2df62cf8bcb2b446de3d890d64b62d",
+      "status": "PASS"
+    },
+    {
+      "check": "frozen-file:reports/J1/20261214-j13-errata/binding.json",
+      "detail": "recorded=a90ebdaeb4be956206a9bc33409ca4c00832b3e8a0a7cbb25d51d35984a461eb; actual=a90ebdaeb4be956206a9bc33409ca4c00832b3e8a0a7cbb25d51d35984a461eb",
+      "status": "PASS"
+    },
+    {
+      "check": "frozen-version",
+      "detail": "2.0.0-j1.3",
+      "status": "PASS"
+    },
+    {
+      "check": "frozen-binding-disabled",
+      "detail": "False",
+      "status": "PASS"
+    },
+    {
+      "check": "binding-schema",
+      "detail": "6e51f022120b61be2044249f14acee0cc038e6c24c20419bde768ce03b4d388e",
+      "status": "PASS"
+    },
+    {
+      "check": "plane-parameters",
+      "detail": "legacy/G0 defaults must stay closed",
+      "status": "PASS"
+    },
+    {
+      "check": "board-forces-n1",
+      "detail": "navigator_mai_j3 must force NORMAL_N1=1",
+      "status": "PASS"
+    },
+    {
+      "check": "platform-guard-binding",
+      "detail": "NORMAL_N1 must force the G0 synchronizer guard",
+      "status": "PASS"
+    },
+    {
+      "check": "three-build-identities",
+      "detail": "N1/G0/r03 IDs must remain 0x4a340101 / 0x4a340001 / 0x4a330003",
+      "status": "PASS"
+    },
+    {
+      "check": "g0-platform-param",
+      "detail": "G0 guard parameter default changed",
+      "status": "PASS"
+    },
+    {
+      "check": "interface-stage",
+      "detail": "interface is not clearly disabled/offline",
+      "status": "PASS"
+    },
+    {
+      "check": "interface-identity",
+      "detail": "N1/G0/r03 IDs overlap or drift",
+      "status": "PASS"
+    },
+    {
+      "check": "interface-not-authorized",
+      "detail": "offline N1 interface exposes DMA authorization",
+      "status": "PASS"
+    },
+    {
+      "check": "interface-no-artifacts",
+      "detail": "candidate interface already claims built/board-tested artifacts",
+      "status": "PASS"
+    },
+    {
+      "check": "clock100-bd",
+      "detail": "BD FCLK0 or interface clock frequency is not 100 MHz",
+      "status": "PASS"
+    },
+    {
+      "check": "clock10ns",
+      "detail": "build script must retain its FCLK0 10 ns check",
+      "status": "PASS"
+    }
+  ],
+  "frozen_file_count": 5,
+  "head": "874fde9ce660b23e0d4c4a342b2052b0a1e986ff",
+  "input_sha256": {
+    "contracts/mai_v2_j13/manifest.json": "cad54c7c6846bb4b4d61e3232734ee6c09dad45e8572e0fd4390528c4147f016",
+    "contracts/mai_v2_j13/schema.json": "6e51f022120b61be2044249f14acee0cc038e6c24c20419bde768ce03b4d388e",
+    "docs/j4/G0_SPEC.md": "d3d8fa1f31792787db4d475ba6559a5651b8fd9e32d114e7ef86619add2bdd03",
+    "docs/j4/N1_SPEC.md": "55b9074cd311ebab1407eade75706afc2b2e7659b339c4d789ae70ef055cd66a",
+    "pl/rtl/integration/mai_j3_platform.sv": "7dc0f5a50803967f3acc402f955f78fecbeaad2d49b5763acb9b654edd1ef7ce",
+    "reports/J1/20261214-j13-errata/binding.json": "a90ebdaeb4be956206a9bc33409ca4c00832b3e8a0a7cbb25d51d35984a461eb",
+    "reports/J2/20261214-pd03-rtl/freeze.json": "0542037e0d9d646430a1a43d67ab56b9bcb89c02828c779852f1b93b6d53b671",
+    "reports/J4/20261215-normal/interface.json": "5284cd4c024fd9c99f103a8c9b9fbc1afa618d6aac6f6f116f69750b83aadfad",
+    "scripts/build/mai_j3_bd.tcl": "730beabf8c2afbf1199b39cb68c7b6a8214c4f22b024a5d601755bfe2fe94c53"
+  },
+  "limitations": [
+    "No RTL simulation, Vivado build, timing, XSA/bit pairing, or hardware check was run."
+  ],
+  "source_sha256": {
+    "pl/rtl/integration/mai_j2_fenced_top.sv": "576afb9a6fb3b69da5383ccd5456d99d06db6080eba1ace02f8e716800b84645",
+    "pl/rtl/integration/mai_j3_plane.sv": "c64c73c94c3460b8524745736ad7bad307a5cc0d5f9d1c6ec9ac8ae91ceb23bc",
+    "pl/rtl/integration/mai_j3_platform.sv": "7dc0f5a50803967f3acc402f955f78fecbeaad2d49b5763acb9b654edd1ef7ce",
+    "pl/rtl/integration/navigator_mai_j3.sv": "f4fc685b9f17dc91c712ddb2cbc06d54a5338ac4d897f40c85a282a0a8a90cad",
+    "scripts/build/build_navigator_mai_j3.tcl": "1b1319306e05938d60356472ec264be4237a27706e6a959dda76f66a730b24ac",
+    "scripts/build/mai_j3_bd.tcl": "730beabf8c2afbf1199b39cb68c7b6a8214c4f22b024a5d601755bfe2fe94c53"
+  },
+  "spec_sha256": "d3d8fa1f31792787db4d475ba6559a5651b8fd9e32d114e7ef86619add2bdd03",
+  "status": "PASS_SOURCE_BINDING_ONLY"
+}

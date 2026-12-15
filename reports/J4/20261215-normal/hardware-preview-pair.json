@@ -1,0 +1,171 @@
+{
+  "authorized": false,
+  "bitstream": {
+    "bytes": 4045692,
+    "path": "artifacts/local/J4/N1/navigator_mai_j3.bit",
+    "sha256": "e2b83cb68c0309ee98fb1f823c2c47c7b77120f5e12e3bccda1099e9f9e239f1"
+  },
+  "board_tested": false,
+  "candidate_build_id": "0x4a340101",
+  "contract": {
+    "binding": "reports/J1/20261214-j13-errata/binding.json",
+    "constants_c": "contracts/mai_v2_j13/generated/mai_v2.h",
+    "constants_sv": "contracts/mai_v2_j13/generated/mai_v2_pkg.sv",
+    "errata": "reports/J1/20261214-j13-errata/MAI-v2-J1.3-E1.md",
+    "golden_index": "contracts/mai_v2_j13/golden/index.json",
+    "record": "reports/J2/20261214-pd03-rtl/freeze.json",
+    "schema": "contracts/mai_v2_j13/schema.json",
+    "sha256": {
+      "artifacts/local/MAI-v2-J1-6e51f022/MAI-v2-2.0.0-j1.3-6e51f022.zip": "6b3ab0fbd9c9feed673ddfb4d514321b452eabffc9cbcbc531c16848f6cfac4e",
+      "contracts/mai_v2_j13/manifest.json": "cad54c7c6846bb4b4d61e3232734ee6c09dad45e8572e0fd4390528c4147f016",
+      "contracts/mai_v2_j13/schema.json": "6e51f022120b61be2044249f14acee0cc038e6c24c20419bde768ce03b4d388e",
+      "reports/J1/20261214-j13-errata/MAI-v2-J1.3-E1.md": "c779346e362e149c01820a992337eef5ee2df62cf8bcb2b446de3d890d64b62d",
+      "reports/J1/20261214-j13-errata/binding.json": "a90ebdaeb4be956206a9bc33409ca4c00832b3e8a0a7cbb25d51d35984a461eb"
+    },
+    "source_commit": "c1ca43ffdb18b22a1b57797d225c7460b0be5e5b",
+    "version": "MAI v2 2.0.0-j1.3 + E1"
+  },
+  "deployable": false,
+  "device": {
+    "base": "0x43c00000",
+    "candidate_build_id": "0x4a340101",
+    "compatible_candidate": "nna,mai-v2-j3",
+    "gate": "External platform proof sideband, no automatic ARM or visibility acknowledgement. Endpoint must stay disabled without externally verified evidence.",
+    "irq": {
+      "dt_interrupts": [
+        0,
+        31,
+        4
+      ],
+      "intid": 63,
+      "level": "high",
+      "pin": "IRQ_F2P[2]"
+    },
+    "memory": {
+      "coherent": false,
+      "dma_address_bits": 32,
+      "dma_pool_assigned": false,
+      "exclusive_pool": null,
+      "hp0": "AXI3 64-bit A + odd B stripes + C write",
+      "hp2": "AXI3 64-bit even B stripes, read only",
+      "hp_read_id": 0,
+      "stripe_bytes": 512
+    },
+    "mmio": "PS M_AXI_GP0 AXI3 -> AXI4-Lite LE32, aligned full words only. PL decodes a 4096-byte window. No CPU-side deadline inferred.",
+    "size_bytes": 4096,
+    "status": "disabled",
+    "sync_guard": true
+  },
+  "hardware": {
+    "bytes": 10507,
+    "path": "reports/J4/20261215-normal/hardware.json",
+    "sha256": "e996c7b3d0e78f51c79fa10236ebdf17fd45575d9597dfa6a8ee9266ce17c0a3"
+  },
+  "hardware_accessed": false,
+  "hardware_executed": false,
+  "independent_run": {
+    "bytes": 14923,
+    "path": "reports/J4/20261215-normal/independent-run.json",
+    "sha256": "ca1f3cec8fcc454ed42f35f462a20875b1de300e19b798e41764b21b949297d4"
+  },
+  "interface": {
+    "bytes": 4447,
+    "path": "reports/J4/20261215-normal/interface.json",
+    "sha256": "5284cd4c024fd9c99f103a8c9b9fbc1afa618d6aac6f6f116f69750b83aadfad"
+  },
+  "link": {
+    "bytes": 2687,
+    "path": "reports/J4/20261215-normal/cross-check.json",
+    "sha256": "871f976adf1a5bf04e3f98c1398e6a98b372df37df0d2b9b3b25389a25ea1a3c"
+  },
+  "linux_candidate": null,
+  "linux_file_set_matched": false,
+  "offline_inputs": {
+    "bee_preview": {
+      "bytes": 2606,
+      "path": "D:/Github_Project/Bienenstock-J4-N1/build/n1/preview-binding.json",
+      "sha256": "eda25463a299496b08769c861873ca5ac8c6b7354312c2ffa7e34a076fab20f4"
+    },
+    "fsbl_from_ps_preview": {
+      "bytes": 367280,
+      "path": "D:/Github_Project/Bienenstock-J4-N1/build/n1/fsbl-ps-01/app/executable.elf",
+      "sha256": "56483a2586da928c6dcfebad9397fd3470b3615ee17fefe7673c5655e6085132"
+    },
+    "ge_ps_rollback": {
+      "BOOT.BIN": {
+        "bytes": 1182128,
+        "path": "D:/Github_Project/Bienenstock-J2/build/drivers/lan-image-01/sd-actual-01/GE_PS-clean/BOOT.BIN",
+        "sha256": "739b30d5f50bd59bf7f93fbaabfee01ca259c2c9fe92a6283916665a1f80ebf3"
+      },
+      "boot.scr": {
+        "bytes": 3830,
+        "path": "D:/Github_Project/Bienenstock-J2/build/drivers/lan-image-01/sd-actual-01/GE_PS-clean/boot.scr",
+        "sha256": "4c7ed60cad10872084bf727b2c9ab0eca9eab992635cf3abf67dfe7ed9cc7807"
+      },
+      "image.ub": {
+        "bytes": 20591532,
+        "path": "D:/Github_Project/Bienenstock-J2/build/drivers/lan-image-01/sd-actual-01/GE_PS-clean/image.ub",
+        "sha256": "1281fe815dab4401bb49c94c1cd989ebe4d13c83568f2591aa457c26c5cba536"
+      }
+    }
+  },
+  "pair_tool": {
+    "bytes": 7100,
+    "path": "scripts/build/pair_mai_n1.py",
+    "sha256": "7c57804844e4367b30e984b5f783144395856a1e8a56e8e90b2a5a907c2eccd7"
+  },
+  "paired_archive_verified": false,
+  "paired_scope": "PL + PS preview FSBL + offline XSim worker",
+  "platform": {
+    "actual_frequency_hz": null,
+    "board": "Navigator Zynq-7020, 1 GiB DDR3",
+    "clock": "FCLK_CLK0",
+    "ddr_bytes": 1073741824,
+    "gem0_mio": [
+      16,
+      27
+    ],
+    "mdio_mio": [
+      52,
+      53
+    ],
+    "part": "xc7z020clg400-2",
+    "ps": "processing_system7:5.5",
+    "required_clock_hz": 100000000,
+    "reset": "FCLK_RESET0_N -> proc_sys_reset -> common peripheral_aresetn. No HP-only reset or automatic recovery.",
+    "sd0_mio": [
+      40,
+      45
+    ],
+    "sd_cd": 10,
+    "uart0_mio": [
+      14,
+      15
+    ]
+  },
+  "production_build_allowlist": [],
+  "reasons": [
+    "bounded GP0 end to end",
+    "DDR to CPU visibility",
+    "HP2 independent reset containment #27",
+    "real GIC interrupt and DMA/cache synchronization",
+    "No trusted platform proof provider or production authorization",
+    "Boot, GIC, MMIO deadline, clock and physical DMA require separate review"
+  ],
+  "status": "HOLD",
+  "timing": {
+    "whs_endpoints": 50125,
+    "whs_ns": 0.036,
+    "wns_endpoints": 50125,
+    "wns_ns": 0.003,
+    "wpws_endpoints": 12934,
+    "wpws_ns": 3.87
+  },
+  "user_accepted": false,
+  "version": "NNA-J4-N1-v1",
+  "xsa": {
+    "bytes": 994589,
+    "path": "artifacts/local/J4/N1/navigator_mai_j3.xsa",
+    "sha256": "d5620571fe173e056b04606d58b8893663758ff36ece39fe9356fd4d8135d2df"
+  }
+}

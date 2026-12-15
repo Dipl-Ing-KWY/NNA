@@ -1,0 +1,115 @@
+{
+  "bitstream": null,
+  "board_tested": false,
+  "candidate_build_id": "0x4a340101",
+  "contract": {
+    "binding": "reports/J1/20261214-j13-errata/binding.json",
+    "constants_c": "contracts/mai_v2_j13/generated/mai_v2.h",
+    "constants_sv": "contracts/mai_v2_j13/generated/mai_v2_pkg.sv",
+    "errata": "reports/J1/20261214-j13-errata/MAI-v2-J1.3-E1.md",
+    "golden_index": "contracts/mai_v2_j13/golden/index.json",
+    "record": "reports/J2/20261214-pd03-rtl/freeze.json",
+    "schema": "contracts/mai_v2_j13/schema.json",
+    "sha256": {
+      "artifacts/local/MAI-v2-J1-6e51f022/MAI-v2-2.0.0-j1.3-6e51f022.zip": "6b3ab0fbd9c9feed673ddfb4d514321b452eabffc9cbcbc531c16848f6cfac4e",
+      "contracts/mai_v2_j13/manifest.json": "cad54c7c6846bb4b4d61e3232734ee6c09dad45e8572e0fd4390528c4147f016",
+      "contracts/mai_v2_j13/schema.json": "6e51f022120b61be2044249f14acee0cc038e6c24c20419bde768ce03b4d388e",
+      "reports/J1/20261214-j13-errata/MAI-v2-J1.3-E1.md": "c779346e362e149c01820a992337eef5ee2df62cf8bcb2b446de3d890d64b62d",
+      "reports/J1/20261214-j13-errata/binding.json": "a90ebdaeb4be956206a9bc33409ca4c00832b3e8a0a7cbb25d51d35984a461eb"
+    },
+    "source_commit": "c1ca43ffdb18b22a1b57797d225c7460b0be5e5b",
+    "version": "MAI v2 2.0.0-j1.3 + E1"
+  },
+  "deployable": false,
+  "device": {
+    "base": "0x43c00000",
+    "candidate_build_id": "0x4a340101",
+    "compatible_candidate": "nna,mai-v2-j3",
+    "gate": "External platform proof sideband, no automatic ARM or visibility acknowledgement. Endpoint must stay disabled without externally verified evidence.",
+    "irq": {
+      "dt_interrupts": [
+        0,
+        31,
+        4
+      ],
+      "intid": 63,
+      "level": "high",
+      "pin": "IRQ_F2P[2]"
+    },
+    "memory": {
+      "coherent": false,
+      "dma_address_bits": 32,
+      "dma_pool_assigned": false,
+      "exclusive_pool": null,
+      "hp0": "AXI3 64-bit A + odd B stripes + C write",
+      "hp2": "AXI3 64-bit even B stripes, read only",
+      "hp_read_id": 0,
+      "stripe_bytes": 512
+    },
+    "mmio": "PS M_AXI_GP0 AXI3 -> AXI4-Lite LE32, aligned full words only. PL decodes a 4096-byte window. No CPU-side deadline inferred.",
+    "size_bytes": 4096,
+    "status": "disabled",
+    "sync_guard": true
+  },
+  "hardware": null,
+  "hardware_executed": false,
+  "interface_sha256": "5284cd4c024fd9c99f103a8c9b9fbc1afa618d6aac6f6f116f69750b83aadfad",
+  "notes": "Exact same PS init as J3. Regenerate or independently bind the actual FSBL. Final native export still required.",
+  "platform": {
+    "actual_frequency_hz": null,
+    "board": "Navigator Zynq-7020, 1 GiB DDR3",
+    "clock": "FCLK_CLK0",
+    "ddr_bytes": 1073741824,
+    "gem0_mio": [
+      16,
+      27
+    ],
+    "mdio_mio": [
+      52,
+      53
+    ],
+    "part": "xc7z020clg400-2",
+    "ps": "processing_system7:5.5",
+    "required_clock_hz": 100000000,
+    "reset": "FCLK_RESET0_N -> proc_sys_reset -> common peripheral_aresetn. No HP-only reset or automatic recovery.",
+    "sd0_mio": [
+      40,
+      45
+    ],
+    "sd_cd": 10,
+    "uart0_mio": [
+      14,
+      15
+    ]
+  },
+  "prior_xsa_reference": {
+    "bits": [
+      "navigator_mai_j3.bit"
+    ],
+    "bytes": 1003335,
+    "hwh": "b8c62f420fd6d3a3064183f32704f0ff2d24f2f71a3a11f9bd4c34e19eff89d5",
+    "hwh_without_first_timestamp": "a535b8cae02b6a704286375b8c78c6b399c1927ffb9fc0fc8ce852aeec4b85b6",
+    "init": {
+      "ps7_init.c": "773475d7c3f4e327117e70d346288998369dea981ca29babe484a586c598f5c4",
+      "ps7_init.h": "1fc74822d0c605f12fb461ad6bcbac74b880ebefce2a12e8d03f0afc6106ffa2",
+      "ps7_init.tcl": "1e1ba39cb2c349dafde42d80c96bd63676aa304dfb8a38b2bb7eba55ca3cdcb4"
+    },
+    "path": "../NNA-J3/artifacts/local/J3/navigator_mai_j3.xsa",
+    "sha256": "5501eee46a9c4cdba4a4aea81faf3d92d65d208a41a1d6c7c3a726d1793b8a5b"
+  },
+  "ps_only": {
+    "bits": [],
+    "bytes": 282749,
+    "hwh": "9a1afce774b24d2dc536f3cf3fedef5211e2b4f47e081b3065e082b549557e59",
+    "hwh_without_first_timestamp": "a535b8cae02b6a704286375b8c78c6b399c1927ffb9fc0fc8ce852aeec4b85b6",
+    "init": {
+      "ps7_init.c": "773475d7c3f4e327117e70d346288998369dea981ca29babe484a586c598f5c4",
+      "ps7_init.h": "1fc74822d0c605f12fb461ad6bcbac74b880ebefce2a12e8d03f0afc6106ffa2",
+      "ps7_init.tcl": "1e1ba39cb2c349dafde42d80c96bd63676aa304dfb8a38b2bb7eba55ca3cdcb4"
+    },
+    "path": "build/j3/n1/ps_only.xsa",
+    "sha256": "f754d68e6d9325fb97ef2357cf387956a40ead4633241b2e451f6eeab54b56a7"
+  },
+  "rtl_input_sha256": "8a8165f6d1aa185458a2baaabe4f5f0556bccf450e235c518465e1af21ac229d",
+  "scope": "N1 PS-only preview, no FPGA configuration or software authorization"
+}

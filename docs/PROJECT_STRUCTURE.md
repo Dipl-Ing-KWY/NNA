@@ -408,3 +408,9 @@ P0-002 的目录、文件归属、入口说明及忽略规则子项已建立。P
 ## J4 第 0 关离线准备
 
 [G0.1 规格](j4/G0_SPEC.md)、[离线入口](j4/REPLAY.md)、[一次上电前置清单](j4/POWER_PLAN.md)与[证据和风险矩阵](../reports/J4/20261215-gate0/summary.md)共同记录 J3 配对边界。板级 plane 与 platform 的可选撤权保护在 pl/rtl/integration，混合 IP 和退休台架在 pl/tb/integration，独立判据在 tests/mai_j4，核验入口在 scripts/verification/recheck_mai_g0.py。scripts/build/audit_mai_g0_paths.tcl 只列时序查询或读取原 DCP，不负责编译部署。
+
+### J4 N1 同版离线候选
+
+- [正常矩阵规格](j4/N1_SPEC.md)、[首轮门槛和回退](j4/N1_FIRST_MATRIX.md)、[同机只读交接](../reports/N1/HANDOFF.md)、[本轮记录](../reports/J4/20261215-normal/summary.md)。
+- 板级顶层仍在 pl/rtl/integration。scripts/build/ 下的 publish_mai_n1.py、run_mai_n1_review.py、review_mai_n1.tcl 与 pair_mai_n1.py 分别校验原生导出、复开时序和配对。D 盘本机原件在 artifacts/local/J4/N1/，保留旧 G0、r03 和 GE_PS。
+- [工蜂 CLI 与板级 plane 仿真](../scripts/verification/run_mai_j2_link.py)及[同租约补充测试台](../scripts/verification/run_mai_n1_sequence.py)共享冻结输入。pl/tb/integration/mai_n1_pair.c 只用于后者。脚本 compare_mai_n1.py、audit_mai_n1.py、check_mai_n1_boot.py、check_mai_n1_fit.py 位于 scripts/verification/，独立判据在 [tests/mai_j4_n1/](../tests/mai_j4_n1/)。离线证据不放行硬件。

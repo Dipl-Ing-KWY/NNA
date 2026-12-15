@@ -1,0 +1,98 @@
+{
+  "bee_binding": {
+    "bytes": 4102,
+    "path": "D:/Github_Project/Bienenstock-J4-N1/build/n1/boot-binding.json",
+    "sha256": "f7799133d4349a5a2cdf31f5b420a1c05d4bb7ad8d173de7335bd375773c09b6"
+  },
+  "board_tested": false,
+  "boot": {
+    "bytes": 5227696,
+    "path": "D:/Github_Project/Bienenstock-J4-N1/build/n1/boot-01/BOOT.BIN",
+    "sha256": "5abe93d15d6dbd58fd4fc8af3fe2364610ffed31a921b45adc4380872e182e5f"
+  },
+  "candidate_build_id": "0x4a340101",
+  "deployable": false,
+  "partitions": {
+    "control.dtb": {
+      "attributes": 19,
+      "data_sha256": "2701f9c1e14453115f0f9a5f5694b50d76e403b05e4b0ebef13f884366e3dcfd",
+      "entry": 0,
+      "input": {
+        "bytes": 18029,
+        "path": "D:/Github_Project/Bienenstock-J4-N1/build/n1/boot-01/control.dtb",
+        "sha256": "a8bd2ea0d8544926b361704385583845ec97adb1243b934918005d3cb1fe6c40"
+      },
+      "length": 18032,
+      "load": 1048576,
+      "offset": 5209664
+    },
+    "fsbl.elf": {
+      "attributes": 16,
+      "data_sha256": "ba66f6d68a94dedc778e9428a1ade060b337db93880ad578dcc1810b5d4fc8ea",
+      "entry": 0,
+      "input": {
+        "bytes": 367280,
+        "path": "D:/Github_Project/Bienenstock-J4-N1/build/n1/boot-01/fsbl.elf",
+        "sha256": "56483a2586da928c6dcfebad9397fd3470b3615ee17fefe7673c5655e6085132"
+      },
+      "length": 98320,
+      "load": 0,
+      "offset": 5888,
+      "segments": [
+        {
+          "file_bytes": 67756,
+          "physical_address": 0
+        },
+        {
+          "file_bytes": 16400,
+          "physical_address": 81920
+        }
+      ]
+    },
+    "navigator_mai_j3.bit": {
+      "attributes": 32,
+      "data_sha256": "ea8e6bab01cc57b6f6901f40a938ef9afb145d0f5a3e7ab82ef863324b46369c",
+      "entry": 0,
+      "extra_le_word": "0x20000000",
+      "input": {
+        "bytes": 4045692,
+        "path": "D:/Github_Project/Bienenstock-J4-N1/build/n1/boot-01/navigator_mai_j3.bit",
+        "sha256": "e2b83cb68c0309ee98fb1f823c2c47c7b77120f5e12e3bccda1099e9f9e239f1"
+      },
+      "length": 4045568,
+      "load": 0,
+      "offset": 104256,
+      "payload_sha256": "282842adec94ebb366711302befc1c4d8eef447d00e517e2332dcaa2ad1bc043"
+    },
+    "u-boot.elf": {
+      "attributes": 16,
+      "data_sha256": "1d326ab19efb41e803fee234d99d74b64dc21cf318475cc7ddef8482708f4403",
+      "entry": 67108864,
+      "input": {
+        "bytes": 8607676,
+        "path": "D:/Github_Project/Bienenstock-J4-N1/build/n1/boot-01/u-boot.elf",
+        "sha256": "41ae8804ccac659bb615b98d48459248ede626c3ed05b3c43991b6276e55df82"
+      },
+      "length": 1059784,
+      "load": 67108864,
+      "offset": 4149824,
+      "segments": [
+        {
+          "file_bytes": 1059784,
+          "physical_address": 67108864
+        }
+      ]
+    }
+  },
+  "scope": "local byte comparison including ELF PT_LOAD; excludes boot execution and media contents",
+  "script": {
+    "bytes": 3830,
+    "path": "D:/Github_Project/Bienenstock-J4-N1/build/n1/boot-01/boot.scr",
+    "sha256": "4c7ed60cad10872084bf727b2c9ab0eca9eab992635cf3abf67dfe7ed9cc7807"
+  },
+  "xsa": {
+    "bytes": 994589,
+    "path": "D:/Github_Project/Bienenstock-J4-N1/build/n1/boot-01/navigator_mai_j3.xsa",
+    "sha256": "d5620571fe173e056b04606d58b8893663758ff36ece39fe9356fd4d8135d2df"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "compatible": "nna,mai-v2-j3",
+  "deployable": false,
+  "fit_configuration": "conf-system-top.dtb",
+  "fit_members": {
+    "ramdisk.cpio.gz": {
+      "bytes": 15789505,
+      "node": "/images/ramdisk-1",
+      "sha256": "26793548a977e412b014f8022c79f5aabd308e1092c93ec1cfd5ec20b3216f66"
+    },
+    "system.dtb": {
+      "bytes": 14309,
+      "node": "/images/fdt-system-top.dtb",
+      "sha256": "edf4f824588b396e65750f97f6b9f07cf7591068547d85610fbb465b9decb06c"
+    },
+    "zImage": {
+      "bytes": 5061992,
+      "node": "/images/kernel-1",
+      "sha256": "f172995b736f4f42b2651df7c597245659440b6de4106708f7797a7c3358e7ce"
+    }
+  },
+  "independent_archive": {
+    "bytes": 48082921,
+    "path": "D:/Github_Project/Bienenstock-J4-N1/build/n1/independent-pack/n1-offline-review.zip",
+    "sha256": "e6ff1a8d0b1b1882d8388b26f818ababaa22fb01739722cba1ed6f256789a81d"
+  },
+  "irq": [
+    0,
+    31,
+    4
+  ],
+  "kernel_unchanged": true,
+  "node": "/axi/matrix@43c00000",
+  "original_cpio_modes_and_contents": 1379,
+  "original_dt_nodes": 87,
+  "paired_manifest_sha256": "4dd0eb1857c96a82d1fb2485815d2421cc4704ee2c98108a52b4c982bd3830c8",
+  "ramdisk_additions": {
+    "bee_matrix2_n1.ko": "50f87fffb88f8fdf501799cce58eae069a30e921194618ab00d9aab400b3b030",
+    "mai2-probe": "e5ebaa7a5e1c5a0a07f2028910946a49cc731c71c05181b2b3707b77ea222803"
+  },
+  "reg": [
+    "0x43c00000",
+    4096
+  ],
+  "scope": "static FIT, DT node and CPIO bytes; no kernel boot or device access",
+  "shared_linux_manifest": "44ffdf45c6012012df8324b96c4f47b0b690476ebe54876c1416427d1ee8291e",
+  "status": "disabled"
+}

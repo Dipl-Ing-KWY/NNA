@@ -33,6 +33,9 @@ BIND = {
 }
 INDEX = "344f0fd162a0a8b0f6e9db1b4778388ea08d668ab8f146047ba929ebd6a7eca3"
 HANDOFF = "fc92d43e2b0499c7fc16fd672ad4ef340e7e34bf073e212f3a26637b0ac33052"
+N1_LOCK = "reports/J4/20261215-normal/worker-inputs.json"
+N1_LOCK_SHA = "2a2ee505140522d0060715d313da282df9bff7b6aef49bef604c48d364ba8167"
+N1_BEE_BASE_HEAD = "4a8f57369321ecdcaf9e5c4bb823bbef3d1342ae"
 HOST = Path("D:/vivado/2025.2/tps/mingw/10.0.0/win64.o/nt/bin/gcc.exe")
 CROSS = Path("D:/vivado/2025.2/gnu/aarch32/nt/gcc-arm-linux-gnueabi/bin/arm-linux-gnueabihf-gcc.exe")
 LABELS = ("out", "ffn3", "seam", "split_all", "last_hp2")
@@ -60,6 +63,40 @@ def bind(bee, link):
         if name.startswith("ports/zynq/mai2/") or name == "tools/mai2.lock.json":
             read(bee / name, pin)
     return index["local_cases"]
+
+
+def bind_n1(bee, link):
+    """Authenticate the actual N1 worker checkout and the same pinned handoff."""
+    lock_bytes = read(ROOT / N1_LOCK, N1_LOCK_SHA)
+    lock = json.loads(lock_bytes)
+    require(lock.get("version") == "N1-worker-inputs-v1" and lock.get("deployable") is False,
+            "invalid N1 worker lock")
+    revision = sp.check_output(["git", "-C", bee, "rev-parse", "HEAD"], text=True).strip()
+    require(lock.get("bee_start_head") == N1_BEE_BASE_HEAD and
+            lock.get("bee_observed_head") == N1_BEE_BASE_HEAD,
+            "N1 worker starting/observed HEAD receipt mismatch")
+    ancestry = sp.run(["git", "-C", str(bee), "merge-base", "--is-ancestor",
+                       N1_BEE_BASE_HEAD, revision], stdout=sp.DEVNULL, stderr=sp.DEVNULL)
+    require(ancestry.returncode == 0, f"N1 worker HEAD is not descended from locked base: {revision}")
+    for rel, expected in lock["source_sha256"].items():
+        path = (bee / rel).resolve(strict=True)
+        require(path.is_relative_to(bee.resolve()), f"N1 source escapes Bee checkout: {rel}")
+        read(path, expected)
+    require(lock["mai_lock_sha256"] == lock["source_sha256"]["tools/mai2.lock.json"],
+            "N1 MAI lock binding mismatch")
+    for rel, expected in lock["generated_headers"].items():
+        require(lock["source_sha256"].get(rel) == expected, f"N1 generated-header lock mismatch: {rel}")
+    require(Path(lock["link_root"]).resolve() == link.resolve(), "N1 handoff root mismatch")
+    for rel, expected in lock["link_sha256"].items():
+        read(link / rel, expected)
+    index = json.loads(read(link / WORKLOAD, lock["link_sha256"][WORKLOAD]))
+    table = index["local_cases"]
+    for label, digest in lock["expected_cases"].items():
+        entries = [item for item in table.values() if item.get("case_sha256") == digest]
+        require(len(entries) == 1, f"N1 {label} case not bound in workload")
+        case_dir = link / "build/link/handoff" / ("ffn3" if label == "ffn3" else "")
+        require(base.sha(case_dir / "case.json") == digest, f"N1 {label} fixture hash mismatch")
+    return table, lock
 
 
 def fixture(label, link, table, c):
@@ -121,6 +158,35 @@ def build_worker(bee, folder):
     return exe, list(map(str, argv))
 
 
+def build_worker_n1(bee, folder, lock):
+    """Compile the same-version N1 host ioctl/read worker with its own frozen headers."""
+    src = bee / "ports/zynq/mai2"
+    exe = folder / "bee-matrix-rtl.exe"
+    sysroot = sp.check_output([CROSS, "-print-sysroot"], cwd=folder, text=True).strip()
+    headers = Path(sysroot) / "usr/include"
+    require(sysroot and (headers / "linux/ioctl.h").is_file(), "missing ARM Linux UAPI headers")
+    files = [src / name for name in ("mai2.c", "mai2_phys.c", "mai2_cli.c",
+                                     "linux/bee_matrix2_core.c", "linux/bee_matrix2_ioctl_bridge.c",
+                                     "rtl/driver_adapter.c")]
+    local = folder / "include"
+    local.mkdir()
+    generated = bee / "build/j2/generated"
+    for name in ("bee_freeze.h", "mai_v2.h"):
+        rel = f"build/j2/generated/{name}"
+        shutil.copyfile(generated / name, local / name)
+        require(digest((local / name).read_bytes()) == lock["generated_headers"][rel],
+                f"N1 copied header hash mismatch: {name}")
+    argv = [HOST, "-std=c11", "-O2", "-Wall", "-Wextra", "-Werror", "-DMAI2_EXTERNAL_DRIVER",
+            "-I", local, "-I", src, "-I", src / "linux", "-idirafter", headers, "-o", exe, *files]
+    env = dict(os.environ, PATH=str(HOST.parent) + os.pathsep + os.environ["PATH"])
+    with (folder / "compile.log").open("xb") as log:
+        sp.run(argv, env=env, cwd=folder, stdout=log, stderr=sp.STDOUT, timeout=100, check=True)
+    # Refuse a build if the external, read-only worker changed while compiling.
+    for rel, expected in lock["source_sha256"].items():
+        read((bee / rel).resolve(strict=True), expected)
+    return exe, list(map(str, argv))
+
+
 J3_RTL = ["pl/rtl/integration/mai_j3_platform.sv", "pl/rtl/integration/mai_j3_plane.sv"]
 J3_DRIVER = "pl/tb/integration/mai_j3_transport.svh"
 
@@ -150,7 +216,45 @@ def board_bench(top, trace, tail):
     return top, trace.replace("dut.", "dut.accelerator."), tail
 
 
-def bench(bee, folder, board=False, g0=False):
+def normal_n1_bench(top, trace, tail):
+    # N1 is a normal-workload-only candidate. Keep every positive identity,
+    # admission, descriptor, completion, visibility and ACK check while
+    # removing J3's four deliberate address-rejection probes.
+    probes = (
+        "      j3_read_reject(32'h43c00000);\n",
+        "      j3_read_reject(32'h00000000);\n",
+        "      j3_read_reject(32'h43c01000);\n",
+        "      j3_read_reject(32'h43c00001);\n",
+    )
+    for probe in probes:
+        require(top.count(probe) == 1, "N1 expected one J3 negative-read probe")
+        top = top.replace(probe, "")
+    window = '      $display("J3_WINDOW closed/relative/page/unaligned rejected");\n'
+    require(top.count(window) == 1, "N1 expected J3_WINDOW marker")
+    top = top.replace(window, "")
+    task_start = top.find("  task automatic j3_read_reject(")
+    require(task_start >= 0, "N1 negative-read helper missing")
+    task_end = top.find("  endtask", task_start)
+    require(task_end >= 0, "N1 negative-read helper unterminated")
+    top = top[:task_start] + top[task_end + len("  endtask"):]
+    marker = '  bit j3_identity_checked=0;\n'
+    require(top.count(marker) == 1, "N1 identity declaration changed")
+    top = top.replace(marker, marker + "  logic [31:0] N1_BUILD_ID_READBACK;\n")
+    check_id = "      check_reg(MAI_REG_BUILD_ID,BEE_SIM_BUILD_ID);"
+    require(top.count(check_id) == 1, "N1 BUILD_ID check changed")
+    top = top.replace(check_id,
+                      "      axil_read(MAI_REG_BUILD_ID,N1_BUILD_ID_READBACK);\n"
+                      "      check(N1_BUILD_ID_READBACK==32'h4a340101,\"N1 BUILD_ID mismatch\");")
+    identity = '      $display("J3_IDENTITY pre_write=1 hashes=8 limits=16 disarmed=1");'
+    require(top.count(identity) == 1, "N1 identity marker changed")
+    top = top.replace(identity,
+                      '      $display("N1_IDENTITY pre_write=1 hashes=8 limits=16 disarmed=1 build_id=%08x negative_reads=0", N1_BUILD_ID_READBACK);')
+    require("j3_read_reject(" not in top and "J3_WINDOW" not in top,
+            "N1 generated bench retained a deliberate negative-window check")
+    return top, trace, tail
+
+
+def bench(bee, folder, board=False, g0=False, normal_n1=False):
     # Compose two reviewed pin drivers in build/, without importing any Bee
     # program or modifying a Bee checkout. The extra audit precedes C export.
     tb = (ROOT / sim.TB).read_text(encoding="utf-8")
@@ -191,12 +295,20 @@ def bench(bee, folder, board=False, g0=False):
     trace = (ROOT / TRACE).read_text(encoding="utf-8")
     if board:
         top, trace, tail = board_bench(top, trace, tail)
+        if normal_n1:
+            top, trace, tail = normal_n1_bench(top, trace, tail)
         if g0:
             old = "mai_j3_plane dut (.*);"
             expect = "BEE_SIM_BUILD_ID = 32'h4a330003;"
             require(top.count(old) == 1 and top.count(expect) == 1, "G0 fixture changed")
             top = top.replace(old, "mai_j3_plane #(.G0_SYNC_GUARD(1'b1)) dut (.*);")
             top = top.replace(expect, "BEE_SIM_BUILD_ID = 32'h4a340001;")
+        elif normal_n1:
+            old = "mai_j3_plane dut (.*);"
+            expect = "BEE_SIM_BUILD_ID = 32'h4a330003;"
+            require(top.count(old) == 1 and top.count(expect) == 1, "N1 fixture changed")
+            top = top.replace(old, "mai_j3_plane #(.NORMAL_N1(1'b1)) dut (.*);")
+            top = top.replace(expect, "BEE_SIM_BUILD_ID = 32'h4a340101;")
     bench_file.write_text(top + trace + tail, encoding="utf-8", newline="\n")
     return bench_file
 
@@ -259,18 +371,24 @@ def audit(folder, label, c, data, aa, bb, gold, proc, log):
     return dict(worker=worker, output_sha256=digest(logical), tiles=receipts)
 
 
-def run(bee, link, label, folder, board=False, g0=False):
+def run(bee, link, label, folder, board=False, g0=False, normal_n1=False):
     require(not g0 or board, "G0 requires --board-plane")
+    require(not normal_n1 or (board and not g0), "N1 requires --board-plane and excludes G0")
+    require(not normal_n1 or label in ("ffn3", "out"), "N1 permits only ffn3/out")
     c = json.loads((base.CONTRACT / "schema.json").read_bytes())["constants"]
     verified = base.verify_inputs()
     before = sim.snapshot() | {key: base.sha(ROOT/key) for key in (SELF, TRACE)}
     if board:
         before.update({p: base.sha(ROOT/p) for p in [*J3_RTL, J3_DRIVER]})
-    table = bind(bee, link)
+    n1_lock = None
+    if normal_n1:
+        table, n1_lock = bind_n1(bee, link)
+    else:
+        table = bind(bee, link)
     data, a, b, gold, info = fixture(label, link, table, c)
     folder.mkdir(parents=True)
-    exe, build = build_worker(bee, folder)
-    tb = bench(bee, folder, board, g0)
+    exe, build = build_worker_n1(bee, folder, n1_lock) if normal_n1 else build_worker(bee, folder)
+    tb = bench(bee, folder, board, g0, normal_n1)
     rtl = sim.RTL + (J3_RTL if board else [])
     programs = {tool: shutil.which(tool) for tool in ("xvlog", "xelab", "xsim")}
     require(all(programs.values()), "missing XSim")
@@ -287,17 +405,28 @@ def run(bee, link, label, folder, board=False, g0=False):
             *(str(data[key]) for key in ("m", "k", "n", "za")), str(a), str(b), str(output)]
     if label == "last_hp2":
         args += ["--fault", "last_hp2"]
+    receipt = ({"kind": "N1 worker-input lock", "path": N1_LOCK, "sha256": N1_LOCK_SHA}
+               if normal_n1 else BIND)
     report = dict(pins=verified, deployable=False, scope="NNA offline link, Bee C dispatcher and XSim",
                   label=label, inputs=info, cli=args, commands=commands, source_sha256=before,
-                  receipt=BIND, workload=INDEX, handoff=HANDOFF, worker_sha256=base.sha(exe),
+                  receipt=receipt, workload=INDEX, handoff=HANDOFF, worker_sha256=base.sha(exe),
                   generated_bench_sha256=base.sha(tb))
     if board:
         report.update(scope="J3 plane with PS/DDR/attestation BFMs and real Bee dispatcher",
-                      candidate_id="0x4a340001" if g0 else "0x4a330003",
+                      candidate_id="0x4a340101" if normal_n1 else ("0x4a340001" if g0 else "0x4a330003"),
                       not_simulated=["PS7", "GIC", "real DDR", "Linux cache"])
     if g0:
         report.update(scope="J4 gate 0 source-only guard, simulated PS/DDR/attestation, real Bee dispatcher",
                       paired_hardware=False, hardware_executed=False)
+    if normal_n1:
+        report.update(scope="J4 N1 normal profile, simulated PS/DDR/attestation, real Bee dispatcher",
+                      profile="NORMAL_N1", paired_hardware=False, hardware_executed=False,
+                      worker_lock=N1_LOCK, worker_lock_sha256=N1_LOCK_SHA,
+                      bee_start_head=n1_lock["bee_start_head"],
+                      bee_observed_head=sp.check_output(["git", "-C", bee, "rev-parse", "HEAD"], text=True).strip(),
+                      handoff_sha256=n1_lock["link_sha256"],
+                      worker_source_sha256=n1_lock["source_sha256"],
+                      worker_generated_headers=n1_lock["generated_headers"])
     base.save(folder / "inputs.json", report)
     for key in ("xvlog", "xelab"):
         base.invoke(key, commands[key], folder, folder, 300)
@@ -319,18 +448,25 @@ def run(bee, link, label, folder, board=False, g0=False):
     if board:
         count = len(data["tiles"]) - int(label == "last_hp2")
         proofs = re.findall(r"^J3_EMIO op=9 ep=1 gen=(\d+)", log, re.M)
-        require(log.count("J3_IDENTITY pre_write=1 hashes=8 limits=16 disarmed=1") == 1 and
-                log.count("J3_WINDOW closed/relative/page/unaligned rejected") == 1 and
-                log.count("J3_EMIO op=8 ep=1 gen=0") == 1 and
+        if normal_n1:
+            require(len(re.findall(r"^N1_IDENTITY pre_write=1 hashes=8 limits=16 disarmed=1 build_id=4a340101 negative_reads=0$", log, re.M)) == 1 and
+                    "J3_WINDOW" not in log and "J3_IDENTITY" not in log,
+                    "incomplete N1 positive identity trace or unexpected negative check")
+        else:
+            require(log.count("J3_IDENTITY pre_write=1 hashes=8 limits=16 disarmed=1") == 1 and
+                    log.count("J3_WINDOW closed/relative/page/unaligned rejected") == 1,
+                    "incomplete J3 identity/window trace")
+        require(log.count("J3_EMIO op=8 ep=1 gen=0") == 1 and
                 list(map(int, proofs)) == list(range(1, count+1)), "incomplete J3 EMIO proof trace")
     report.update(audit(folder, label, c, data, a.read_bytes(), b.read_bytes(), gold, proc, log))
-    require(bind(bee, link) == table and base.verify_inputs() == verified and
+    final_table = bind_n1(bee, link)[0] if normal_n1 else bind(bee, link)
+    require(final_table == table and base.verify_inputs() == verified and
             fixture(label, link, table, c)[4] == info and all(base.sha(ROOT / p) == h for p, h in before.items())
             and base.sha(exe) == report["worker_sha256"] and base.sha(tb) == report["generated_bench_sha256"],
             "unstable simulation inputs")
     report.update(status="PASS", log_sha256={p.name: base.sha(p) for p in sorted(folder.glob("*.log"))})
     base.save(folder / "result.json", report)
-    tag = "J4_G0_LINK_OK" if g0 else ("J3_LINK_OK" if board else "J2_LINK_OK")
+    tag = "J4_N1_LINK_OK" if normal_n1 else ("J4_G0_LINK_OK" if g0 else ("J3_LINK_OK" if board else "J2_LINK_OK"))
     print(tag, label, report["worker"], report["output_sha256"], flush=True)
 
 
@@ -340,14 +476,24 @@ def main():
     parser.add_argument("--bee", type=Path, default=ROOT.parent / "Bienenstock-J2")
     parser.add_argument("--link", type=Path, default=ROOT.parent / "Bienenstock-J2-Link")
     parser.add_argument("--board-plane", action="store_true", help="J3 PL with simulated PS pins and EMIO")
-    parser.add_argument("--g0-sync-guard", action="store_true", help="source-only ID 0x4a340001 with --board-plane")
-    parser.add_argument("--cases", choices=LABELS, nargs="+", default=LABELS)
+    profile = parser.add_mutually_exclusive_group()
+    profile.add_argument("--g0-sync-guard", action="store_true", help="source-only ID 0x4a340001 with --board-plane")
+    profile.add_argument("--normal-n1", action="store_true", help="NORMAL_N1 ID 0x4a340101 with --board-plane")
+    parser.add_argument("--cases", choices=LABELS, nargs="+", default=None)
     args = parser.parse_args()
+    if args.normal_n1 and not args.board_plane:
+        parser.error("--normal-n1 requires --board-plane")
+    if args.normal_n1:
+        cases = args.cases if args.cases is not None else ["ffn3", "out"]
+        if any(label not in ("ffn3", "out") for label in cases):
+            parser.error("--normal-n1 permits only ffn3 and out cases")
+    else:
+        cases = args.cases if args.cases is not None else list(LABELS)
     folder = args.out.resolve()
     require(base.ALLOWED in folder.parents and ROOT in base.ALLOWED.parents and not folder.exists() and
             re.fullmatch(r"[a-zA-Z0-9_./-]+", folder.relative_to(base.ALLOWED).as_posix()), "select a fresh run")
-    for label in args.cases:
-        run(args.bee.resolve(), args.link.resolve(), label, folder / label, args.board_plane, args.g0_sync_guard)
+    for label in cases:
+        run(args.bee.resolve(), args.link.resolve(), label, folder / label, args.board_plane, args.g0_sync_guard, args.normal_n1)
 
 
 if __name__ == "__main__":

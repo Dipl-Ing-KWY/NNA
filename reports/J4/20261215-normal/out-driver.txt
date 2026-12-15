@@ -1,0 +1,5 @@
+terminal epoch=1 gen=1 error=0 proof=3f rd0=311296 rd2=233472 wr=24576 state=1 irq=0
+handoff gen=1 bytes=24576 confirmed=1
+release lease=1 handle=4294967297 retired=1
+release lease=1 handle=4294967298 retired=1
+release lease=1 handle=4294967299 retired=1

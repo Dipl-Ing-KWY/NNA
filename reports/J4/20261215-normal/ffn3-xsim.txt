@@ -1,0 +1,25 @@
+
+****** xsim v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Tue Dec 15 11:06:34 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/linked/xsim_script.tcl
+# xsim {linked} -autoloadwcfg -runall -onerror quit
+Time resolution is 1 ps
+run -all
+J3_EMIO op=8 ep=1 gen=0
+N1_IDENTITY pre_write=1 hashes=8 limits=16 disarmed=1 build_id=4a340101 negative_reads=0
+J3_EMIO op=9 ep=1 gen=1
+J2_LINK gen=1 start=105 ar=5 r=43133 aw=10124 b=47988 pd=47982 vis=47990 irq=48120 ack=48388 end=48410 ticks=48118 wait_vis=129
+J2_WIRE gen=1 ar0=640 ar2=510 r0=10240 r2=7680 aw=3072 w=3072 b=3072 blocked_ar0=39 blocked_ar2=28 blocked_r0=10339 blocked_r2=17697 blocked_aw=240 blocked_w=768 blocked_b=0 cause=0
+BEE2_RTL gen=1 M=32 K=640 N=192 error=0 proof=3f cycles=48520 state=1 irq=0
+BEE2_RTL_COMPLETE tiles=1
+$finish called at time : 490450 ns : File "D:/Github_Project/NNA-J4-N1/build/j2-verify/n1-link01/ffn3/link.sv" Line 516
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:00:11 . Memory (MB): peak = 223.473 ; gain = 0.000
+exit
+INFO: xsimkernel Simulation Memory Usage: 24116 KB (Peak: 24116 KB), Simulation CPU Usage: 10249 ms
+INFO: [Common 17-206] Exiting xsim at Tue Dec 15 11:06:47 2026...

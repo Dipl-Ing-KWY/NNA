@@ -1,0 +1,271 @@
+{
+  "authorized": false,
+  "bitstream": {
+    "bytes": 4045692,
+    "path": "artifacts/local/J4/N1/navigator_mai_j3.bit",
+    "sha256": "e2b83cb68c0309ee98fb1f823c2c47c7b77120f5e12e3bccda1099e9f9e239f1"
+  },
+  "board_tested": false,
+  "candidate_build_id": "0x4a340101",
+  "configuration": {
+    "bytes": 4045564,
+    "design": "navigator_mai_j3;UserID=0XFFFFFFFF;Version=2025.2;SW_CRC=2691da36",
+    "device": "7z020clg400",
+    "payload_sha256": "282842adec94ebb366711302befc1c4d8eef447d00e517e2332dcaa2ad1bc043"
+  },
+  "contract": {
+    "binding": "reports/J1/20261214-j13-errata/binding.json",
+    "constants_c": "contracts/mai_v2_j13/generated/mai_v2.h",
+    "constants_sv": "contracts/mai_v2_j13/generated/mai_v2_pkg.sv",
+    "errata": "reports/J1/20261214-j13-errata/MAI-v2-J1.3-E1.md",
+    "golden_index": "contracts/mai_v2_j13/golden/index.json",
+    "record": "reports/J2/20261214-pd03-rtl/freeze.json",
+    "schema": "contracts/mai_v2_j13/schema.json",
+    "sha256": {
+      "artifacts/local/MAI-v2-J1-6e51f022/MAI-v2-2.0.0-j1.3-6e51f022.zip": "6b3ab0fbd9c9feed673ddfb4d514321b452eabffc9cbcbc531c16848f6cfac4e",
+      "contracts/mai_v2_j13/manifest.json": "cad54c7c6846bb4b4d61e3232734ee6c09dad45e8572e0fd4390528c4147f016",
+      "contracts/mai_v2_j13/schema.json": "6e51f022120b61be2044249f14acee0cc038e6c24c20419bde768ce03b4d388e",
+      "reports/J1/20261214-j13-errata/MAI-v2-J1.3-E1.md": "c779346e362e149c01820a992337eef5ee2df62cf8bcb2b446de3d890d64b62d",
+      "reports/J1/20261214-j13-errata/binding.json": "a90ebdaeb4be956206a9bc33409ca4c00832b3e8a0a7cbb25d51d35984a461eb"
+    },
+    "source_commit": "c1ca43ffdb18b22a1b57797d225c7460b0be5e5b",
+    "version": "MAI v2 2.0.0-j1.3 + E1"
+  },
+  "deployable": false,
+  "device": {
+    "base": "0x43c00000",
+    "candidate_build_id": "0x4a340101",
+    "compatible_candidate": "nna,mai-v2-j3",
+    "gate": "External platform proof sideband, no automatic ARM or visibility acknowledgement. Endpoint must stay disabled without externally verified evidence.",
+    "irq": {
+      "dt_interrupts": [
+        0,
+        31,
+        4
+      ],
+      "intid": 63,
+      "level": "high",
+      "pin": "IRQ_F2P[2]"
+    },
+    "memory": {
+      "coherent": false,
+      "dma_address_bits": 32,
+      "dma_pool_assigned": false,
+      "exclusive_pool": null,
+      "hp0": "AXI3 64-bit A + odd B stripes + C write",
+      "hp2": "AXI3 64-bit even B stripes, read only",
+      "hp_read_id": 0,
+      "stripe_bytes": 512
+    },
+    "mmio": "PS M_AXI_GP0 AXI3 -> AXI4-Lite LE32, aligned full words only. PL decodes a 4096-byte window. No CPU-side deadline inferred.",
+    "size_bytes": 4096,
+    "status": "disabled",
+    "sync_guard": true
+  },
+  "drc_warnings": {
+    "DPIP-1": 6,
+    "DPOP-1": 2,
+    "DPOP-2": 195
+  },
+  "expected_clock_hz": 100000000,
+  "flow": "Vivado 2025.2",
+  "guard_source_sha256": {
+    "contracts/mai_v2_j13/generated/mai_v2_pkg.sv": "11091fc80afef96f9550a59f6e41cf91da0af831902b8e6c87e11a30c269d35e",
+    "pl/rtl/compute/compute_engine_top.sv": "d52c14034f077771780d22772e3bd2b9d8f8ef801989fa9f0c605b76de73e3f7",
+    "pl/rtl/compute/m8_pd_gemv.sv": "5a6c5b6b69ce433800b956051ff735315615b68c00a28b9f01b2c6e668b9ef4b",
+    "pl/rtl/compute/m8_prefill_decode_top.sv": "24841e9e3a066e725741cce54b13ea95166d1fecaad5219c2093a78605dffb4a",
+    "pl/rtl/compute/systolic_array.sv": "ebb44bb184aa349969ba95ad5e13ddb3922199812eab0ee889a814c49c0a6eae",
+    "pl/rtl/control/mai_j2_mmio.sv": "bebcca204f5cfd5a80504f271fe5e31905eddd022b3c93f05f767a5442310482",
+    "pl/rtl/control/matrix_w0_panel_read.sv": "ab2c19400e93708500be200460526630526e7fabe37f42bb4e277ea7a4854f64",
+    "pl/rtl/dataflow/m7_a_panel_cache.sv": "d8d27f0324636b54e6578ffe46d61405f5d89188b3c88d70b06f55aa29c9efc5",
+    "pl/rtl/dataflow/mai_j2_bus_watch.sv": "14bff69790e7ecd4b9665357872ddb065e16e568c97b931d446d209c76d204a6",
+    "pl/rtl/dataflow/mai_j2_mm2s.sv": "bc571f8cdeac38a0b8f10746b17bc1421880cc7fb321208652f6bacc732ba214",
+    "pl/rtl/dataflow/mai_j2_writer.sv": "f4fa7c46e70e6cae97d35bce84f366d84824deae062c9e6e00dfed61f528c37d",
+    "pl/rtl/integration/m8_pd_hp_top.sv": "7620025ef7f3b6229ca8eb7a90e216d5e8a0579b6b6543d4a35f552879776d9b",
+    "pl/rtl/integration/mai_j2_fenced_top.sv": "576afb9a6fb3b69da5383ccd5456d99d06db6080eba1ace02f8e716800b84645",
+    "pl/rtl/integration/mai_j2_top.sv": "3ab361cfd4d8020737f974e689660c4f4124efabb1beb13de27c62fa157cfaae",
+    "pl/rtl/integration/mai_j3_plane.sv": "c64c73c94c3460b8524745736ad7bad307a5cc0d5f9d1c6ec9ac8ae91ceb23bc",
+    "pl/rtl/integration/mai_j3_platform.sv": "7dc0f5a50803967f3acc402f955f78fecbeaad2d49b5763acb9b654edd1ef7ce",
+    "pl/rtl/integration/navigator_mai_j3.sv": "f4fc685b9f17dc91c712ddb2cbc06d54a5338ac4d897f40c85a282a0a8a90cad",
+    "scripts/build/build_navigator_mai_j3.tcl": "1b1319306e05938d60356472ec264be4237a27706e6a959dda76f66a730b24ac",
+    "scripts/build/mai_j3_bd.tcl": "730beabf8c2afbf1199b39cb68c7b6a8214c4f22b024a5d601755bfe2fe94c53",
+    "tests/dma/board/w3_standalone/diag/ps_props.tcl": "6eccff0515a271da60b86ad3a5d9d8bc7db724082b4c88105c5ae289aa063bbd"
+  },
+  "hardware_accessed": false,
+  "hardware_executed": false,
+  "hold": [
+    "bounded GP0 end to end",
+    "DDR to CPU visibility",
+    "HP2 independent reset containment #27",
+    "real GIC interrupt and DMA/cache synchronization"
+  ],
+  "hwh_sha256": "9a1afce774b24d2dc536f3cf3fedef5211e2b4f47e081b3065e082b549557e59",
+  "input_commit": "874fde9ce660b23e0d4c4a342b2052b0a1e986ff",
+  "interface_sha256": "5284cd4c024fd9c99f103a8c9b9fbc1afa618d6aac6f6f116f69750b83aadfad",
+  "linux_candidate": null,
+  "packaging_script": {
+    "bytes": 7136,
+    "path": "scripts/build/publish_mai_n1.py",
+    "sha256": "003e6cce3c3dea5e13e6e1904869fbe04f232b8a82fcbb48f153694188657eee"
+  },
+  "paired_scope": "native XSA with its embedded bitstream only",
+  "physical_build": {
+    "bytes": 9278,
+    "path": "build/j3/n1/hardware.json",
+    "sha256": "0fe6774fe7654c48d23e8028e9acdf9959ad3c2efb6bbdc93bf57c3af529f21a"
+  },
+  "physical_evidence": {
+    "cdc.rpt": {
+      "bytes": 858,
+      "path": "build/j3/n1/post/cdc.rpt",
+      "sha256": "c569194b3d85d499ce56566ff4daa1944635b7e9bc2905b014e91ceca05708b4"
+    },
+    "check_timing.rpt": {
+      "bytes": 3219,
+      "path": "build/j3/n1/post/check_timing.rpt",
+      "sha256": "21437bc12e27bab0031344b17c371a7a5a0b1e197ce1d5f7b658bb68c120cc7f"
+    },
+    "clocks.rpt": {
+      "bytes": 1558,
+      "path": "build/j3/n1/post/clocks.rpt",
+      "sha256": "75ea6df0710e1d28cc7f50f9958e5ebd08f3497614c57a23d77cf0f2b0b07c59"
+    },
+    "drc.rpt": {
+      "bytes": 189726,
+      "path": "build/j3/n1/post/drc.rpt",
+      "sha256": "93649fe01f2fea5be97ba24f5c42d0d3d8b2a93a0a098ec48eb295f4d60bc8ea"
+    },
+    "methodology.rpt": {
+      "bytes": 19240,
+      "path": "build/j3/n1/post/methodology.rpt",
+      "sha256": "0e90b6defaa49ec8da608224cd760c908ab925116bbfd4a00cf9e878dc46b53b"
+    },
+    "route.rpt": {
+      "bytes": 651,
+      "path": "build/j3/n1/post/route.rpt",
+      "sha256": "be4fd9cd1b19294eabcd3693a70fa65f3a5a3f17ad8ddb0bd2a58fe4b7a2a62a"
+    },
+    "routed.dcp": {
+      "bytes": 15422417,
+      "path": "build/j3/n1/post/routed.dcp",
+      "sha256": "db9322826806304c7b12f037d049baa578b1be32a925f8102046326a1c740ae7"
+    },
+    "routed_timing.rpt": {
+      "bytes": 32576,
+      "path": "build/j3/n1/post/routed_timing.rpt",
+      "sha256": "508c5cebd158b6450a76caad26f06ec2819443e2dd8ec2fc8ed34caa14194a81"
+    },
+    "routed_utilization.rpt": {
+      "bytes": 11371,
+      "path": "build/j3/n1/post/routed_utilization.rpt",
+      "sha256": "890e4a0fe0b24157fe5910c1d5ef7b0b7ebc808d017b23b086497ee6b9be18ac"
+    }
+  },
+  "platform": {
+    "actual_frequency_hz": null,
+    "board": "Navigator Zynq-7020, 1 GiB DDR3",
+    "clock": "FCLK_CLK0",
+    "ddr_bytes": 1073741824,
+    "gem0_mio": [
+      16,
+      27
+    ],
+    "mdio_mio": [
+      52,
+      53
+    ],
+    "part": "xc7z020clg400-2",
+    "ps": "processing_system7:5.5",
+    "required_clock_hz": 100000000,
+    "reset": "FCLK_RESET0_N -> proc_sys_reset -> common peripheral_aresetn. No HP-only reset or automatic recovery.",
+    "sd0_mio": [
+      40,
+      45
+    ],
+    "sd_cd": 10,
+    "uart0_mio": [
+      14,
+      15
+    ]
+  },
+  "production_build_allowlist": [],
+  "profile": {
+    "matrix": "M=1..32 K=1..2432 N=1..192, U8 minus Za times S8 to S32, Bpanel-v1",
+    "monitor": "bypass forbidden, no hardware authorization from this record",
+    "normal_cases": [
+      "32x640x192 Za1",
+      "32x2432x192 Za76"
+    ],
+    "owner": "exclusive trusted platform, hold isolated and retain allocations on any uncertain retirement",
+    "proof": "external on GPIO, same epoch and generation; no automatic ACK",
+    "transactions_in_flight": 1
+  },
+  "ps7_init_sha256": {
+    "ps7_init.c": "773475d7c3f4e327117e70d346288998369dea981ca29babe484a586c598f5c4",
+    "ps7_init.h": "1fc74822d0c605f12fb461ad6bcbac74b880ebefce2a12e8d03f0afc6106ffa2",
+    "ps7_init.tcl": "1e1ba39cb2c349dafde42d80c96bd63676aa304dfb8a38b2bb7eba55ca3cdcb4"
+  },
+  "ps_preview_sha256": "48c0d6f023ae654d254419914ed831020094e0fe7e25845e846984311152ef4b",
+  "registers": "contracts/mai_v2_j13/generated/mai_v2.h",
+  "resources": {
+    "Block RAM Tile": {
+      "available": 140,
+      "used": 64.0
+    },
+    "DSPs": {
+      "available": 220,
+      "used": 196.0
+    },
+    "Slice LUTs": {
+      "available": 53200,
+      "used": 17075.0
+    },
+    "Slice Registers": {
+      "available": 106400,
+      "used": 11800.0
+    }
+  },
+  "route": "post",
+  "routed_nets": 38655,
+  "scope": "Constrained endpoints only. No timing guarantee for asynchronous or excluded paths.",
+  "stage": "N1",
+  "stages": {
+    "placed": {
+      "whs_ns": -0.073,
+      "wns_ns": 0.099
+    },
+    "pre_refine": {
+      "whs_ns": 0.036,
+      "wns_ns": -0.157
+    },
+    "routed": {
+      "whs_ns": 0.036,
+      "wns_ns": 0.003
+    },
+    "synth": {
+      "whs_ns": 0.037,
+      "wns_ns": -0.189
+    }
+  },
+  "synthesis_bindings": {
+    "G0_SYNC_GUARD": "1'b1",
+    "GUARDED_BUILD_ID": "1244922113",
+    "NORMAL_N1": "1'b1"
+  },
+  "timing": {
+    "whs_endpoints": 50125,
+    "whs_ns": 0.036,
+    "wns_endpoints": 50125,
+    "wns_ns": 0.003,
+    "wpws_endpoints": 12934,
+    "wpws_ns": 3.87
+  },
+  "user_accepted": false,
+  "version": "NNA-J4-N1-v1",
+  "vivado_critical_warnings": [],
+  "xsa": {
+    "bytes": 994589,
+    "path": "artifacts/local/J4/N1/navigator_mai_j3.xsa",
+    "sha256": "d5620571fe173e056b04606d58b8893663758ff36ece39fe9356fd4d8135d2df"
+  }
+}

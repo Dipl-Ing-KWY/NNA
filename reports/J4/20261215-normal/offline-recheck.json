@@ -1,0 +1,154 @@
+{
+  "board_tested": false,
+  "checks": [
+    {
+      "command": [
+        "D:\\Python\\python.exe",
+        "-I",
+        "-B",
+        "scripts/build/package_mai_j3.py",
+        "--run",
+        "n1",
+        "--verify"
+      ],
+      "log": "1-package_mai_j3.txt",
+      "sha256": "f6adce4060a8ad15c81d93906754a2d5f3e89cb27c47c6043f98d82ad847570a"
+    },
+    {
+      "command": [
+        "D:\\Python\\python.exe",
+        "-I",
+        "-B",
+        "scripts/build/publish_mai_n1.py"
+      ],
+      "log": "2-publish_mai_n1.txt",
+      "sha256": "6f60e5138fe6a09069ebf1739f4be78d1aa1d82d71fc4971ac72c1a0e233215b"
+    },
+    {
+      "command": [
+        "D:\\Python\\python.exe",
+        "-I",
+        "-B",
+        "scripts/build/pair_mai_n1.py"
+      ],
+      "log": "3-pair_mai_n1.txt",
+      "sha256": "67934d284c9968c336a72a6d14ec42b7192eccd7282c90a30dcc7ad4bc988c58"
+    },
+    {
+      "command": [
+        "D:\\Python\\python.exe",
+        "-I",
+        "-B",
+        "scripts/verification/check_mai_n1_boot.py"
+      ],
+      "log": "4-check_mai_n1_boot.txt",
+      "sha256": "fdc03dbc5e70c4ed3094d5b2240f9d1587add0e5ec77517ca37291292eb08027"
+    },
+    {
+      "command": [
+        "D:\\Python\\python.exe",
+        "-I",
+        "-B",
+        "scripts/verification/check_mai_n1_fit.py"
+      ],
+      "log": "5-check_mai_n1_fit.txt",
+      "sha256": "36b25a324a5bc60ba30c2e95eef705ebcb11e8d70b1a2096f55cd0f0be3f217a"
+    },
+    {
+      "command": [
+        "D:\\Python\\python.exe",
+        "-I",
+        "-B",
+        "scripts/verification/compare_mai_n1.py",
+        "--run",
+        "D:\\Github_Project\\NNA-J4-N1\\build\\j2-verify\\n1-link01"
+      ],
+      "log": "6-compare_mai_n1.txt",
+      "sha256": "8aced28d9b0578d1819d8acb06d7a07767deebf859d161f9be7ed9b0cb51ecc6"
+    },
+    {
+      "command": [
+        "D:/anaconda3/python.exe",
+        "-I",
+        "-B",
+        "scripts/verification/audit_mai_n1.py",
+        "--review",
+        "build/n1-review/n1"
+      ],
+      "log": "7-audit_mai_n1.txt",
+      "sha256": "07cefc22abca346983e4775363a4ef36ed135c54e37ad1c5cd5a92de193966d3"
+    },
+    {
+      "command": [
+        "D:\\Python\\python.exe",
+        "-I",
+        "-B",
+        "tests/mai_j4_n1/check_n1_binding.py",
+        "--output",
+        "D:\\Github_Project\\NNA-J4-N1\\build\\n1-verify\\bundle01\\binding.json"
+      ],
+      "log": "8-check_n1_binding.txt",
+      "sha256": "5eec001439dc2bdbc9a814bae9c3f359bbb1d4dec84842ef2da83a41c1eb34b4"
+    },
+    {
+      "command": [
+        "D:\\Python\\python.exe",
+        "-I",
+        "-B",
+        "tests/mai_j4_n1/review_n1_evidence.py",
+        "--phase",
+        "run",
+        "--bee",
+        "D:\\Github_Project\\Bienenstock-J4-N1",
+        "--link",
+        "D:\\Github_Project\\Bienenstock-J2-Link",
+        "--output",
+        "D:\\Github_Project\\NNA-J4-N1\\build\\n1-verify\\bundle01\\run.json"
+      ],
+      "log": "9-review_n1_evidence.txt",
+      "sha256": "3aec46499d9667fd7817e0db36e1ef3859425651bcab9f970b323574c139997d"
+    },
+    {
+      "command": [
+        "D:\\Python\\python.exe",
+        "-I",
+        "-B",
+        "tests/mai_j4_n1/review_n1_sequence.py",
+        "--run-root",
+        "D:\\Github_Project\\NNA-J4-N1\\build\\j2-verify\\n1-seq02",
+        "--worker-log",
+        "D:\\Github_Project\\NNA-J4-N1\\build\\j2-verify\\n1-seq02\\driver.log",
+        "--xsim-log",
+        "D:\\Github_Project\\NNA-J4-N1\\build\\j2-verify\\n1-seq02\\xsim-console.log",
+        "--output",
+        "D:\\Github_Project\\NNA-J4-N1\\build\\n1-verify\\bundle01\\sequence.json"
+      ],
+      "log": "10-review_n1_sequence.txt",
+      "sha256": "043a4946de432f3ae42598be9c778fbb2836725dce0eb81137fc8d0144d4522f"
+    },
+    {
+      "command": [
+        "D:\\Python\\python.exe",
+        "-I",
+        "-B",
+        "tests/mai_j4_n1/review_n1_evidence.py",
+        "--phase",
+        "physical",
+        "--output",
+        "D:\\Github_Project\\NNA-J4-N1\\build\\n1-verify\\bundle01\\physical.json"
+      ],
+      "log": "11-review_n1_evidence.txt",
+      "sha256": "38080c132d61fb5dd1289309092c584857f32ebcf4bcc54e2cac8ab6426bde54"
+    }
+  ],
+  "decision": "HOLD",
+  "deployable": false,
+  "pins": {
+    "hardware.json": "e996c7b3d0e78f51c79fa10236ebdf17fd45575d9597dfa6a8ee9266ce17c0a3",
+    "independent-binding.json": "cf5396cbe7fb00a183eeaae4a5421ea68adcb7e0c699ab51a4faa5995032c3f5",
+    "independent-physical.json": "67e865ab2892f9009814ac4d47e6e9051ae73f507256cb5375b463c0c6f7bc53",
+    "independent-run.json": "ca1f3cec8fcc454ed42f35f462a20875b1de300e19b798e41764b21b949297d4",
+    "independent-sequence.json": "a6604eeafe19717d9cd85ba858e0cdc02b1e8fe2a2c3e9cb14fbcfc1c07b9b3c",
+    "paired-manifest.json": "4dd0eb1857c96a82d1fb2485815d2421cc4704ee2c98108a52b4c982bd3830c8"
+  }
+}

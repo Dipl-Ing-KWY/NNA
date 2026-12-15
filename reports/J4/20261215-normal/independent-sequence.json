@@ -1,0 +1,59 @@
+{
+  "baseline": "874fde9ce660b23e0d4c4a342b2052b0a1e986ff",
+  "bench_sha256": "96913a93a7ce13f983b2290d33ec056ccb771e6c284d79cb2725a8ec1e0c6518",
+  "binary_sha256": "6b69f87b8ffdc9dc3177c32584f03494355b42baf701d1dcfb7f936a4bfa02ce",
+  "cases": {
+    "ffn3": {
+      "C_sha256": "3f81a8f3f48cbf27a87723ac88b57718b415e271d87c2f0d44ac3dfe33a639c0",
+      "case_sha256": "d602a20ed00eb196cb34288202508879ed63a520e863d32d73a9cddaf600651d",
+      "shape_za": [
+        32,
+        640,
+        192,
+        1
+      ]
+    },
+    "out": {
+      "C_sha256": "403342e41d62688a826ac35a8ae7a6c4579ea93bed38fdfda53e502631484046",
+      "case_sha256": "531bea6b6bad94203a4ea22f0fdbf2e6ce6517aaec45696c1fa9448e79e57224",
+      "shape_za": [
+        32,
+        2432,
+        192,
+        76
+      ]
+    }
+  },
+  "head": "874fde9ce660b23e0d4c4a342b2052b0a1e986ff",
+  "limitations": [
+    "Offline XSim with synthetic PS/DDR/attestation and host worker only.",
+    "No Linux driver, hardware DMA, physical cache/DDR visibility, GIC, clock measurement, board or deployment evidence."
+  ],
+  "op8": [
+    [
+      "1",
+      "0"
+    ]
+  ],
+  "op9": [
+    [
+      "1",
+      "1"
+    ],
+    [
+      "1",
+      "2"
+    ]
+  ],
+  "sequence_record_sha256": "db1341c6c2321d758ae0b1b6b8b460724f62217a74d7e5324af5e17ce3d58e5b",
+  "sequence_root": "D:\\Github_Project\\NNA-J4-N1\\build\\j2-verify\\n1-seq02",
+  "status": "PASS_NORMAL_SEQUENCE_EVIDENCE",
+  "worker_log": {
+    "path": "D:\\Github_Project\\NNA-J4-N1\\build\\j2-verify\\n1-seq02\\driver.log",
+    "sha256": "03bdac5fecdafa2d29759a377217d99255711f6002b5ac3264da708cb2b2d5e3"
+  },
+  "xsim_log": {
+    "path": "D:\\Github_Project\\NNA-J4-N1\\build\\j2-verify\\n1-seq02\\xsim-console.log",
+    "sha256": "ab78304e4164349fbcc9bbd0cefd91e54732f056fcff592b0ca512b7a8a9f2ae"
+  }
+}

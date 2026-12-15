@@ -1,0 +1,1 @@
+{"ok":true,"issues":1,"ready":1,"consumed":1,"confirmed":1,"merged":1,"published":1,"isolated":0,"packs":1,"b_uploads":1,"gemv_tiles":0,"reason":"ok"}
